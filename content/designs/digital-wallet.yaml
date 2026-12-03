@@ -1,0 +1,213 @@
+id: digital-wallet
+title: Design a digital wallet
+like:
+- Paytm Wallet
+- Amazon Pay balance
+- PayPal balance
+level: core
+group: app
+summary: A wallet is a ledger. Every top-up, payment and transfer is a journal entry that moves money between accounts
+  and always balances to zero, and entries are never edited, only corrected by new ones. Each account's balance is the
+  sum of its entries, kept as a cached figure that changes in the same transaction. Transfers take an idempotency key
+  so a retry can't move money twice. The hard parts are hot accounts that everyone pays into, and proving the books always
+  add up.
+stops:
+- sql
+- database-internals
+- concurrency
+- api-styles
+- reliability-patterns
+- partitioning-replication
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: app
+    name: Wallet app
+    sub: Pay, send, top up
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Wallet API
+    sub: Idempotency keys
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: ledger
+    name: Ledger
+    sub: Entries + balances
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: sql
+  - id: bank
+    name: Banks
+    sub: Top-ups, withdrawals
+    kind: external
+    icon: bank
+    x: 1000
+    y: 340
+  - id: keys
+    name: Idempotency store
+    sub: First result per key
+    kind: store
+    icon: key
+    x: 380
+    y: 550
+    stop: reliability-patterns
+  - id: audit
+    name: Reconciliation
+    sub: Do totals balance?
+    kind: service
+    icon: scale
+    x: 690
+    y: 550
+  edges:
+  - id: a-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: send ₹500
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-keys
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: seen this key?
+      x: 394
+      y: 420
+      anchor: start
+    two: true
+  - id: api-ledger
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: one transaction
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: ledger-bank
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: top-up, payout
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: ledger-audit
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: check totals
+      x: 704
+      y: 420
+      anchor: start
+flows:
+- id: send
+  name: Sending money
+  steps:
+  - text: Asha sends ₹500 to Ravi with a fresh idempotency key.
+    edges:
+    - a-api
+  - text: The API checks the key hasn't been used.
+    edges:
+    - api-keys
+  - text: 'In one database transaction: debit Asha, credit Ravi, update both balances, save the key.'
+    edges:
+    - api-ledger
+  - text: Both apps show the new balances.
+    edges:
+    - a-api
+- id: retry
+  name: A retry
+  steps:
+  - text: The app times out and sends the same request again.
+    edges:
+    - a-api
+  - text: The key is found, so the API returns the stored result. No money moves.
+    edges:
+    - api-keys
+- id: check
+  name: Nightly check
+  steps:
+  - text: A job sums all entries; every transaction must net to zero.
+    edges:
+    - ledger-audit
+  - text: Bank statements are matched to top-ups and payouts.
+    edges:
+    - ledger-bank
+requirements:
+  features:
+  - Add money, pay merchants, send to friends
+  - Balance and full history
+  - Refunds and reversals
+  qualities:
+  - Never create or lose money
+  - Never apply a transfer twice
+  - Every rupee traceable for audit
+numbers:
+  assumption: 'Our assumption: 50 million wallets and 20 million transactions a day.'
+  rows:
+  - what: Journal entries
+    size: about 40 million rows a day
+    how: Two or more per transaction.
+  - what: Peak transfers
+    size: about 1,000 a second
+    how: A few times the daily average.
+  - what: History kept
+    size: years
+    how: Regulators expect records to be kept, so entries are never deleted.
+  realScale:
+  - name: Square
+    text: Books held about 20 TB of data and was run by a three-person team when Square wrote about it.
+    source: &id001
+      title: Books, an immutable double-entry accounting database service
+      publisher: Square
+      year: '2019'
+      url: https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/
+      verified: true
+decisions:
+- title: Double entry
+  text: Each transaction debits and credits accounts by equal amounts, so totals can always be checked.
+- title: Append-only
+  text: Mistakes are fixed with new entries, so history is never rewritten.
+- title: Balance changes in the same transaction
+  text: The cached balance and the entries commit together or not at all.
+breaks:
+- what: A merchant account takes thousands of payments a second.
+  fix: Split it into sub-accounts and sum them, so writes don't queue on one row.
+- what: A client retries a transfer after a timeout.
+  fix: Store the idempotency key with the transaction and return the first result.
+companies:
+- name: Square
+  text: Books records money movement as journal entries between "books" (accounts such as Payments or Payouts). Every
+    entry balances to zero, journal and book entries are append-only, and only the current balance is updated. It runs
+    on Google Cloud Spanner.
+  links:
+  - *id001

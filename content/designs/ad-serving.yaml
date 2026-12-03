@@ -1,0 +1,254 @@
+id: ad-serving
+title: Design ad serving
+like:
+- Google Ads
+- Meta Ads
+- Amazon Ads
+level: advanced
+group: app
+summary: When a page or search needs ads, the ad server finds candidate ads whose targeting matches, drops ineligible
+  ones, predicts each one's chance of a click, and runs an auction that ranks by bid times quality, all in tens of milliseconds.
+  The winner is shown, and impressions and clicks flow back to update budgets and train the models. The hard parts are
+  the time limit, spending budgets evenly through the day, and click fraud.
+stops:
+- machine-learning
+- caching
+- messaging
+- statistics
+- hash-tables
+- spark
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: page
+    name: Page or search
+    sub: Needs 3 ads
+    kind: edge
+    icon: globe
+    x: 110
+    y: 340
+    w: 170
+  - id: srv
+    name: Ad server
+    sub: < 100 ms
+    kind: service
+    icon: server
+    x: 380
+    y: 340
+  - id: idx
+    name: Targeting index
+    sub: Ads by keyword, place
+    kind: store
+    icon: search
+    x: 380
+    y: 130
+    stop: hash-tables
+  - id: ml
+    name: Click model
+    sub: Predict CTR
+    kind: service
+    icon: brain
+    x: 690
+    y: 130
+    stop: machine-learning
+  - id: auc
+    name: Auction
+    sub: Rank, price
+    kind: service
+    icon: scale
+    x: 690
+    y: 340
+    stop: statistics
+  - id: budget
+    name: Budgets
+    sub: Pacing
+    kind: store
+    icon: cache
+    x: 690
+    y: 550
+    stop: caching
+  - id: events
+    name: Event pipeline
+    sub: Impressions, clicks
+    kind: service
+    icon: queue
+    x: 1000
+    y: 340
+    stop: messaging
+  edges:
+  - id: p-s
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: ad request
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: s-idx
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 163
+    label:
+      text: candidates
+      x: 394
+      y: 267
+      anchor: start
+    two: true
+  - id: idx-ml
+    pts:
+    - - 470
+      - 130
+    - - 600
+      - 130
+    label:
+      text: score these
+      x: 535
+      y: 112
+      anchor: middle
+  - id: ml-auc
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: pCTR
+      x: 704
+      y: 210
+      anchor: start
+  - id: s-auc
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: run auction
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: auc-b
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: can spend?
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+  - id: p-ev
+    pts:
+    - - 110
+      - 373
+    - - 110
+      - 604
+    - - 1000
+      - 604
+    - - 1000
+      - 373
+    label:
+      text: impression, click
+      x: 300
+      y: 596
+      anchor: middle
+  - id: ev-b
+    pts:
+    - - 910
+      - 380
+    - - 840
+      - 380
+    - - 840
+      - 550
+    - - 780
+      - 550
+    label:
+      text: spend
+      x: 854
+      y: 435
+      anchor: start
+flows:
+- id: serve
+  name: Serving ads
+  steps:
+  - text: A search for "running shoes" needs ads.
+    edges:
+    - p-s
+  - text: Matching ads are found in the targeting index and ineligible ones removed.
+    edges:
+    - s-idx
+  - text: The model predicts each one's click chance.
+    edges:
+    - idx-ml
+    - ml-auc
+  - text: The auction ranks by bid and quality, checking budgets.
+    edges:
+    - s-auc
+    - auc-b
+  - text: Three ads are returned.
+    edges:
+    - p-s
+- id: click
+  name: A click
+  steps:
+  - text: The user clicks an ad.
+    edges:
+    - p-ev
+  - text: After fraud checks, the cost is taken from the advertiser's budget.
+    edges:
+    - ev-b
+requirements:
+  features:
+  - Advertisers set targeting, bids and budgets
+  - Pick and rank ads for each request
+  - Count impressions and clicks
+  - Stop when budgets run out
+  qualities:
+  - Decide in under 100 ms
+  - Don't overspend budgets
+  - Ads stay relevant and safe
+numbers:
+  assumption: 'Our assumption: 100,000 ad requests a second, 10 million active ads.'
+  rows:
+  - what: Candidates per request
+    size: thousands
+    how: From the targeting index.
+  - what: Scored per request
+    size: hundreds
+    how: After cheap filters.
+  - what: Events back
+    size: millions a second
+    how: Impressions, clicks, conversions.
+decisions:
+- title: Index ads by targeting
+  text: Look up candidates by keyword, place and audience, not scan all ads.
+- title: Rank by bid and quality
+  text: Expected value to the user and advertiser, not just the highest bid.
+- title: Pace budgets
+  text: Spread each budget across the day instead of spending it all by 10 am.
+breaks:
+- what: Click fraud.
+  fix: Filter invalid clicks before billing, with models and rate checks.
+- what: Budget counters lag behind spending.
+  fix: Pace conservatively near the limit and reconcile spend afterwards.
+companies:
+- name: Google Ads
+  text: For each search, Google finds ads whose keywords match, removes ineligible ones (wrong country, disapproved),
+    drops those below the Ad Rank threshold, and orders the rest by Ad Rank, which combines the bid, ad and landing-page
+    quality, the competition and the search's context. The auction runs again for every search.
+  links:
+  - title: The ad auction
+    publisher: Google Ads Help
+    year: current
+    url: https://support.google.com/google-ads/answer/1704431?hl=en
+    verified: true

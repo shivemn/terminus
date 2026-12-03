@@ -1,0 +1,197 @@
+id: link-preview
+title: Design link previews
+like:
+- Slack unfurls
+- WhatsApp link previews
+- iMessage
+level: starter
+group: app
+summary: When a message contains a link, a preview service fetches the page once, reads its Open Graph or Twitter Card
+  tags for a title, description and image, and caches the result by URL so everyone else gets it instantly. The fetcher
+  runs in a locked-down network so a link can't be used to reach internal systems. The hard parts are slow or huge pages,
+  private links, and attackers using the fetcher as a proxy.
+stops:
+- web-http
+- caching
+- web-security
+- messaging
+- reliability-patterns
+- networking
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: user
+    name: Sender
+    sub: Posts a link
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: msg
+    name: Message service
+    sub: Spots links
+    kind: service
+    icon: send
+    x: 380
+    y: 340
+    stop: messaging
+  - id: prev
+    name: Preview service
+    sub: Cache first
+    kind: service
+    icon: link
+    x: 690
+    y: 340
+  - id: cache
+    name: Preview cache
+    sub: By URL
+    kind: store
+    icon: cache
+    x: 690
+    y: 130
+    stop: caching
+  - id: fetch
+    name: Sandboxed fetcher
+    sub: No private IPs
+    kind: service
+    icon: shield
+    x: 690
+    y: 550
+    stop: web-security
+  - id: site
+    name: The website
+    sub: Open Graph tags
+    kind: external
+    icon: globe
+    x: 1000
+    y: 550
+  edges:
+  - id: user-msg
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: message
+      x: 242
+      y: 322
+      anchor: middle
+  - id: msg-prev
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: URL
+      x: 535
+      y: 322
+      anchor: middle
+  - id: prev-cache
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 163
+    label:
+      text: seen?
+      x: 704
+      y: 267
+      anchor: start
+    two: true
+  - id: prev-f
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: fetch it
+      x: 704
+      y: 420
+      anchor: start
+  - id: f-site
+    pts:
+    - - 780
+      - 550
+    - - 910
+      - 550
+    label:
+      text: GET, 1 MB max
+      x: 845
+      y: 532
+      anchor: middle
+    two: true
+flows:
+- id: new
+  name: A new link
+  steps:
+  - text: Someone posts a link.
+    edges:
+    - user-msg
+    - msg-prev
+  - text: It isn't cached, so the fetcher gets the page, refusing private addresses.
+    edges:
+    - prev-cache
+    - prev-f
+    - f-site
+  - text: The title, description and image are cached and attached to the message.
+    edges:
+    - prev-cache
+- id: seen
+  name: A link seen before
+  steps:
+  - text: Another user posts the same link.
+    edges:
+    - user-msg
+    - msg-prev
+  - text: The preview comes from the cache at once.
+    edges:
+    - prev-cache
+requirements:
+  features:
+  - Title, description and image for a link
+  - Apps can provide their own previews
+  - Users can remove a preview
+  qualities:
+  - Preview appears in a second or two
+  - Never lets a link reach internal systems
+  - One fetch per link, not per viewer
+numbers:
+  assumption: 'Our assumption: 20 million messages with links a day, half of them links seen before.'
+  rows:
+  - what: Fetches
+    size: about 120 a second
+    how: 10 million new URLs ÷ 86,400.
+  - what: Cache entries
+    size: tens of millions
+    how: Small JSON per URL with an expiry.
+  - what: Page read
+    size: first 1 MB at most
+    how: Tags are in the head; stop reading after that.
+decisions:
+- title: Cache by URL
+  text: Fetch once, share with everyone who posts or sees the link.
+- title: Sandboxed fetcher
+  text: Block private IP ranges and limit time and size.
+- title: Standard tags first
+  text: Open Graph and Twitter Card tags, then fall back to the page title.
+breaks:
+- what: A link to an internal address (SSRF).
+  fix: Resolve the host and refuse private and local IPs, including after redirects.
+- what: A link to a 5 GB file.
+  fix: Read only headers and the first megabyte, with a short timeout.
+companies:
+- name: Slack
+  text: By default Slack fetches a posted link and builds a preview from its Open Graph and X (Twitter) Card metadata.
+    If an app has registered the link's domain, Slack sends it a link_shared event instead, and the app replies with
+    chat.unfurl to supply its own preview.
+  links:
+  - title: Unfurling links in messages
+    publisher: Slack Docs
+    year: current
+    url: https://docs.slack.dev/messaging/unfurling-links-in-messages/
+    verified: true

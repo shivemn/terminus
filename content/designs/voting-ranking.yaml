@@ -1,0 +1,196 @@
+id: voting-ranking
+title: Design voting and ranking
+like:
+- Reddit
+- Hacker News
+- Product Hunt
+level: starter
+group: app
+summary: Each vote is stored once per user per post, and the post's score is updated by the change, not recounted. A
+  ranking formula mixes score with age, so new posts can rise and old ones fall even with many votes. Ranked lists such
+  as a community's hot page are kept precomputed and updated as scores change. The hard parts are vote manipulation and
+  keeping hot lists fresh without re-sorting everything.
+stops:
+- sql
+- redis
+- trees-heaps
+- caching
+- messaging
+- statistics
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Vote, browse
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Vote API
+    sub: One vote each
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+  - id: votes
+    name: Votes DB
+    sub: User, post, ±1
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: sql
+  - id: scorer
+    name: Scorer
+    sub: Score, hot value
+    kind: service
+    icon: counter
+    x: 690
+    y: 130
+    stop: statistics
+  - id: lists
+    name: Ranked lists
+    sub: Hot per community
+    kind: store
+    icon: cache
+    x: 1000
+    y: 130
+    stop: redis
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: upvote
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-v
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: upsert vote
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: v-s
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 163
+    label:
+      text: score changed
+      x: 704
+      y: 267
+      anchor: start
+  - id: s-l
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: new hot value
+      x: 845
+      y: 112
+      anchor: middle
+  - id: l-u
+    pts:
+    - - 1090
+      - 130
+    - - 1100
+      - 130
+    - - 1100
+      - 600
+    - - 110
+      - 600
+    - - 110
+      - 373
+    label:
+      text: hot page
+      x: 605
+      y: 582
+      anchor: middle
+flows:
+- id: vote
+  name: A vote
+  steps:
+  - text: A user upvotes a post.
+    edges:
+    - u-api
+  - text: The vote row is inserted, or changed if they had voted down.
+    edges:
+    - api-v
+  - text: The score moves by the difference and the hot value is recomputed.
+    edges:
+    - v-s
+  - text: The post's place in the community's hot list is updated.
+    edges:
+    - s-l
+- id: browse
+  name: Opening hot
+  steps:
+  - text: A user opens a community's hot page.
+    edges:
+    - l-u
+  - text: The first 25 posts are read straight from the sorted list; nothing is sorted on request.
+    edges:
+    - l-u
+    nodes:
+    - lists
+requirements:
+  features:
+  - Up and down vote, change or remove a vote
+  - Hot, new and top lists
+  - Score shown on each post
+  qualities:
+  - One vote per person per post
+  - Hot lists update within seconds
+  - Hard to game
+numbers:
+  assumption: 'Our assumption: 50 million votes a day across 1 million active posts.'
+  rows:
+  - what: Votes
+    size: about 600 a second
+    how: 50 million ÷ 86,400.
+  - what: Hot list per community
+    size: top 1,000
+    how: Kept as a sorted set; pages read from it.
+  - what: Vote rows
+    size: one per user per post
+    how: So changing a vote is an update.
+decisions:
+- title: Store votes, keep a score
+  text: The vote row prevents double voting; the score moves by +1, −1 or 2 on a switch.
+- title: Time in the formula
+  text: A post's age adds steadily to newer posts, so hot pages turn over.
+- title: Precomputed lists
+  text: Sorted sets per community, updated when a score changes.
+breaks:
+- what: Vote rings and bots.
+  fix: Detect suspicious patterns and weight or discard their votes before they count.
+- what: A post goes viral in one community.
+  fix: Batch its score updates, a few a second, rather than on every vote.
+companies:
+- name: Reddit
+  text: Reddit's open-sourced code ranks "hot" by the log10 of a post's score (up minus down), signed, plus its age in
+    seconds divided by 45,000, so each 12.5 hours of newness is worth ten times the votes.
+  links:
+  - title: reddit/r2/lib/db/_sorts.pyx
+    publisher: Reddit (open-source code)
+    year: archived
+    url: https://github.com/reddit-archive/reddit/blob/HEAD/r2/r2/lib/db/_sorts.pyx
+    verified: true

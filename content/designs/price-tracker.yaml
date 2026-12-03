@@ -1,0 +1,240 @@
+id: price-tracker
+title: Design a price tracker
+like:
+- Google Flights price tracking
+- Keepa
+- BuyHatke
+level: starter
+group: app
+summary: Users ask to be told when a product or route gets cheaper. A scheduler re-checks each tracked item's price,
+  more often for popular items, and stores the history. When a new price crosses a user's condition, an alert is queued
+  and sent once. The hard parts are checking millions of items without hammering the sources, and not spamming people
+  with tiny changes.
+stops:
+- messaging
+- time-series
+- sql
+- caching
+- reliability-patterns
+- api-styles
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Track, get alerts
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Tracker API
+    sub: Watches
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+  - id: watch
+    name: Watches DB
+    sub: Item, rule, user
+    kind: store
+    icon: database
+    x: 380
+    y: 550
+    stop: sql
+  - id: sched
+    name: Scheduler
+    sub: What to check now
+    kind: service
+    icon: clock
+    x: 690
+    y: 130
+  - id: fetch
+    name: Price fetchers
+    sub: Polite, rate-limited
+    kind: service
+    icon: globe
+    x: 690
+    y: 340
+    stop: reliability-patterns
+  - id: src
+    name: Sources
+    sub: Shops, airlines
+    kind: external
+    icon: cart
+    x: 1000
+    y: 340
+  - id: hist
+    name: Price history
+    sub: Time series
+    kind: store
+    icon: chart
+    x: 690
+    y: 550
+    stop: time-series
+  - id: alerts
+    name: Alert queue
+    sub: Send once
+    kind: service
+    icon: bell
+    x: 1000
+    y: 550
+    stop: messaging
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: track this
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-w
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: save
+      x: 394
+      y: 420
+      anchor: start
+  - id: s-f
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: check these
+      x: 704
+      y: 210
+      anchor: start
+  - id: f-src
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: price?
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: f-h
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: store price
+      x: 704
+      y: 420
+      anchor: start
+  - id: h-alert
+    pts:
+    - - 780
+      - 550
+    - - 910
+      - 550
+    label:
+      text: crossed a rule
+      x: 845
+      y: 532
+      anchor: middle
+  - id: al-u
+    pts:
+    - - 1000
+      - 583
+    - - 1000
+      - 600
+    - - 110
+      - 600
+    - - 110
+      - 373
+    label:
+      text: price dropped!
+      x: 555
+      y: 582
+      anchor: middle
+flows:
+- id: check
+  name: A price check
+  steps:
+  - text: The scheduler picks items due for a check, popular ones more often.
+    edges:
+    - s-f
+  - text: A fetcher gets the current price.
+    edges:
+    - f-src
+  - text: It is stored in the item's history.
+    edges:
+    - f-h
+  - text: It is 18% below the last alert level for some watchers, so alerts are queued.
+    edges:
+    - h-alert
+  - text: Each watcher gets one email.
+    edges:
+    - al-u
+- id: track
+  name: Tracking an item
+  steps:
+  - text: A user tracks a Mumbai–Delhi route.
+    edges:
+    - u-api
+  - text: The watch is saved with the user's rule.
+    edges:
+    - api-w
+requirements:
+  features:
+  - Track an item or a route
+  - See its price history
+  - Get an email or push when the price drops or will likely rise
+  qualities:
+  - Alerts within hours of a change
+  - One alert per real change, not one per check
+  - Polite to the sites being checked
+numbers:
+  assumption: 'Our assumption: 10 million tracked items, 50 million watchers, checked every 6 hours on average.'
+  rows:
+  - what: Price checks
+    size: about 460 a second
+    how: 10 million × 4 a day ÷ 86,400.
+  - what: History
+    size: about 40 million points a day
+    how: One per check, small rows.
+  - what: Alerts
+    size: a few million a day
+    how: Only when a change crosses a watcher's rule.
+decisions:
+- title: Check by popularity
+  text: Popular items are checked often, rarely watched ones rarely.
+- title: Store every price
+  text: History lets you show a chart and spot a real drop from noise.
+- title: Alert on significant change
+  text: A threshold, and at most one alert per change per user.
+breaks:
+- what: A source blocks the checker.
+  fix: Respect rate limits, use official feeds or APIs where they exist, spread checks over time.
+- what: A price flickers up and down.
+  fix: Require the new price to hold for one more check before alerting.
+companies:
+- name: Google Flights
+  text: You can track a route or a specific flight, for chosen dates or "any dates". It emails you when a tracked price
+    changes significantly, when prices are likely to go up, or when a current fare is about to expire and its replacement
+    will likely cost more.
+  links:
+  - title: Track flights and prices
+    publisher: Google Flights Help
+    year: current
+    url: https://support.google.com/travel/answer/6235879?hl=en
+    verified: true

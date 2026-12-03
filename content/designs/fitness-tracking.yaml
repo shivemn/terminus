@@ -1,0 +1,217 @@
+id: fitness-tracking
+title: Design fitness tracking
+like:
+- Strava
+- Nike Run Club
+- Garmin Connect
+level: core
+group: app
+summary: 'A watch or phone records a GPS track and uploads it when the activity ends. The upload is accepted, queued
+  and processed in the background: cleaned, measured, matched against popular stretches of road called segments, and
+  each matching effort ranked on that segment''s leaderboard. Friends see the activity in their feed. The hard parts
+  are matching every upload against millions of segments and keeping leaderboards for very popular ones.'
+stops:
+- messaging
+- graph-algorithms
+- redis
+- time-series
+- file-systems
+- sql
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: watch
+    name: Watch or phone
+    sub: Records GPS
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: up
+    name: Upload API
+    sub: Check, queue
+    kind: service
+    icon: upload
+    x: 380
+    y: 340
+  - id: files
+    name: File store
+    sub: Raw tracks
+    kind: store
+    icon: box
+    x: 380
+    y: 550
+    stop: file-systems
+  - id: q
+    name: Work queue
+    sub: Activities to process
+    kind: service
+    icon: queue
+    x: 690
+    y: 340
+    stop: messaging
+  - id: proc
+    name: Processors
+    sub: Clean, measure, match
+    kind: service
+    icon: route
+    x: 1000
+    y: 340
+    stop: graph-algorithms
+  - id: lb
+    name: Leaderboards
+    sub: Per segment
+    kind: store
+    icon: trophy
+    x: 1000
+    y: 130
+    stop: redis
+  - id: db
+    name: Activities DB
+    sub: Stats, feed
+    kind: store
+    icon: database
+    x: 1000
+    y: 550
+    stop: sql
+  edges:
+  - id: w-up
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: activity.fit
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: up-files
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: save file
+      x: 394
+      y: 420
+      anchor: start
+  - id: up-q
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: process this
+      x: 535
+      y: 322
+      anchor: middle
+  - id: q-p
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+  - id: p-lb
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: efforts
+      x: 1014
+      y: 267
+      anchor: start
+  - id: p-db
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 517
+    label:
+      text: activity
+      x: 1014
+      y: 420
+      anchor: start
+flows:
+- id: upload
+  name: Uploading a run
+  steps:
+  - text: The watch uploads the file after the run.
+    edges:
+    - w-up
+  - text: It is checked for errors and duplicates, saved, and queued; the app gets an upload ID.
+    edges:
+    - up-files
+    - up-q
+  - text: A processor cleans the track and works out distance, pace and elevation.
+    edges:
+    - q-p
+  - text: It finds the segments the run passed and ranks each effort.
+    edges:
+    - p-lb
+  - text: The activity is saved and appears in followers' feeds.
+    edges:
+    - p-db
+requirements:
+  features:
+  - Upload a run or ride
+  - Distance, pace, elevation and map
+  - Segment times and leaderboards
+  - Friends' activities in a feed
+  qualities:
+  - Activity ready seconds after upload
+  - Never lose an upload
+  - Leaderboards stay correct
+numbers:
+  assumption: 'Our assumption: 2 million uploads a day, each a few thousand GPS points.'
+  rows:
+  - what: Uploads
+    size: about 25 a second
+    how: 2 million ÷ 86,400, peaking on weekend mornings.
+  - what: GPS points
+    size: billions a day
+    how: Stored as files, not database rows.
+  - what: Segment efforts
+    size: about 100 a second
+    how: Several matched segments per upload.
+  realScale:
+  - name: Strava
+    text: About 1.4 million uploads a day and 75 to 100 segment efforts a second in 2017; popular segments had over 500,000
+      efforts.
+    source: &id001
+      title: Rebuilding the segment leaderboards infrastructure, part 1
+      publisher: Strava Engineering
+      year: '2017'
+      url: https://medium.com/strava-engineering/rebuilding-the-segment-leaderboards-infrastructure-part-1-background-13d8850c2e77
+      verified: true
+decisions:
+- title: Accept, then process
+  text: The upload returns at once with an ID; processing happens in a queue.
+- title: Raw tracks as files
+  text: Keep the original file in object storage and derived numbers in a database.
+- title: Pre-filter segments by area
+  text: Only test segments whose bounding area the track passes through.
+breaks:
+- what: A segment with half a million efforts.
+  fix: Keep its leaderboard in a sorted structure, not recomputed from all efforts.
+- what: The same file uploaded twice.
+  fix: Detect duplicates on upload and return the first activity.
+companies:
+- name: Strava
+  text: 'Uploads are asynchronous: the file is checked, queued, and the client polls until processing finishes (mean
+    under 2 seconds today); segment matching can finish later. During processing Strava calculates each segment "effort"
+    and ranks it; the old leaderboard system was 60 Redis nodes with about 1.8 TB of memory.'
+  links:
+  - title: Uploading to Strava
+    publisher: Strava Developers
+    year: current
+    url: https://developers.strava.com/docs/uploads/
+    verified: true
+  - *id001

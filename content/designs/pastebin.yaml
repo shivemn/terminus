@@ -1,0 +1,212 @@
+id: pastebin
+title: Design Pastebin
+like:
+- Pastebin
+- GitHub Gist
+- dpaste
+level: starter
+group: app
+summary: Saving a paste stores the text in object storage under a random key and a small metadata row with its owner,
+  expiry and visibility. Reading a paste looks up the key, served from a cache or CDN for popular ones. Expired pastes
+  are cleaned up in the background. It is a URL shortener whose values are big, so the hard parts are keeping text out
+  of the database, abuse, and expiry.
+stops:
+- hash-tables
+- caching
+- sql
+- web-http
+- reliability-patterns
+- cryptography
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Paste, share
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: cdn
+    name: CDN
+    sub: Popular pastes
+    kind: service
+    icon: globe
+    x: 380
+    y: 130
+    stop: caching
+  - id: api
+    name: Paste API
+    sub: Make key, save
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: web-http
+  - id: meta
+    name: Metadata DB
+    sub: Key, owner, expiry
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: sql
+  - id: blobs
+    name: Object storage
+    sub: Paste text
+    kind: store
+    icon: box
+    x: 690
+    y: 550
+  - id: sweep
+    name: Expiry sweeper
+    sub: Deletes old pastes
+    kind: service
+    icon: clock
+    x: 1000
+    y: 340
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: POST /paste
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: u-cdn
+    pts:
+    - - 110
+      - 307
+    - - 110
+      - 130
+    - - 290
+      - 130
+    label:
+      text: GET /x7Kp2q
+      x: 200
+      y: 112
+      anchor: middle
+    two: true
+  - id: cdn-api
+    pts:
+    - - 380
+      - 163
+    - - 380
+      - 307
+    label:
+      text: miss
+      x: 394
+      y: 210
+      anchor: start
+  - id: api-meta
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: key, expiry
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-blob
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 550
+    - - 600
+      - 550
+    label:
+      text: text
+      x: 490
+      y: 532
+      anchor: middle
+    two: true
+  - id: sw-meta
+    pts:
+    - - 910
+      - 340
+    - - 780
+      - 340
+    label:
+      text: expired?
+      x: 845
+      y: 322
+      anchor: middle
+flows:
+- id: create
+  name: Creating a paste
+  steps:
+  - text: A user pastes 300 lines of code.
+    edges:
+    - u-api
+  - text: The API makes a random key, saves the text in object storage and a metadata row.
+    edges:
+    - api-blob
+    - api-meta
+  - text: The user gets a short link.
+    edges:
+    - u-api
+- id: read
+  name: Reading
+  steps:
+  - text: Someone opens the link.
+    edges:
+    - u-cdn
+  - text: The CDN has it; if not, the API reads metadata, checks expiry and fetches the text.
+    edges:
+    - cdn-api
+    - api-meta
+    - api-blob
+requirements:
+  features:
+  - Paste text, get a short link
+  - Optional expiry and private links
+  - Syntax highlighting, raw view
+  qualities:
+  - Reads are fast and cheap
+  - Pastes never collide
+  - Private pastes can't be guessed
+numbers:
+  assumption: 'Our assumption: 1 million new pastes a day, 10 KB average, read 10 times each.'
+  rows:
+  - what: Writes
+    size: about 12 a second
+    how: 1 million ÷ 86,400.
+  - what: Storage
+    size: about 10 GB a day
+    how: 1 million × 10 KB; about 3.6 TB a year before expiry.
+  - what: Reads
+    size: about 120 a second
+    how: Mostly from cache.
+decisions:
+- title: Text in object storage
+  text: Metadata in a database row; the body in cheap blob storage.
+- title: Random keys
+  text: Long enough to be unguessable for private pastes.
+- title: Expire lazily
+  text: Hide expired pastes on read; delete them in a background sweep.
+breaks:
+- what: People paste stolen data or malware.
+  fix: Abuse reports, rate limits per IP, and scanning new pastes.
+- what: One paste goes viral.
+  fix: It is immutable, so cache it at the CDN for a long time.
+companies:
+- name: GitHub Gist
+  text: Gists are Git repositories, so any gist can be forked or cloned, and its full revision history, with diffs, is
+    kept.
+  links:
+  - title: Forking and cloning gists
+    publisher: GitHub Docs
+    year: current
+    url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/forking-and-cloning-gists
+    verified: true

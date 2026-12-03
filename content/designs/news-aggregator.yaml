@@ -1,0 +1,251 @@
+id: news-aggregator
+title: Design a news aggregator
+like:
+- Google News
+- Inshorts
+- Flipboard
+level: core
+group: app
+summary: Crawlers fetch articles from thousands of publishers' feeds every few minutes. Each article is cleaned, de-duplicated
+  and grouped with other reports of the same story, so readers see one story with many sources. A ranker orders stories
+  by freshness, importance and what each reader clicks. The hard parts are clustering a flood of near-identical articles
+  quickly and personalising a catalogue that changes every minute.
+stops:
+- messaging
+- machine-learning
+- hash-tables
+- elasticsearch
+- caching
+- spark
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: pubs
+    name: Publishers
+    sub: RSS, sitemaps
+    kind: external
+    icon: globe
+    x: 110
+    y: 130
+    w: 170
+  - id: crawl
+    name: Crawlers
+    sub: Fetch new articles
+    kind: service
+    icon: spider
+    x: 380
+    y: 130
+  - id: cluster
+    name: Clusterer
+    sub: Group into stories
+    kind: service
+    icon: filter
+    x: 690
+    y: 130
+    stop: hash-tables
+  - id: stories
+    name: Story index
+    sub: Articles, clusters
+    kind: store
+    icon: search
+    x: 1000
+    y: 130
+    stop: elasticsearch
+  - id: rank
+    name: Ranker
+    sub: Fresh, big, for you
+    kind: service
+    icon: star
+    x: 1000
+    y: 340
+    stop: machine-learning
+  - id: feeds
+    name: Feed cache
+    sub: Built ahead
+    kind: store
+    icon: cache
+    x: 690
+    y: 340
+    stop: caching
+  - id: readers
+    name: Readers
+    sub: Read, click
+    kind: edge
+    icon: users
+    x: 380
+    y: 340
+  - id: clicks
+    name: Click log
+    sub: What people read
+    kind: store
+    icon: queue
+    x: 690
+    y: 550
+    stop: messaging
+  edges:
+  - id: p-c
+    pts:
+    - - 195
+      - 130
+    - - 290
+      - 130
+    label:
+      text: new article
+      x: 242
+      y: 112
+      anchor: middle
+  - id: c-cl
+    pts:
+    - - 470
+      - 130
+    - - 600
+      - 130
+    label:
+      text: cleaned text
+      x: 535
+      y: 112
+      anchor: middle
+  - id: cl-s
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: 'story #812'
+      x: 845
+      y: 112
+      anchor: middle
+  - id: s-r
+    pts:
+    - - 1000
+      - 163
+    - - 1000
+      - 307
+    label:
+      text: candidates
+      x: 1014
+      y: 210
+      anchor: start
+  - id: r-f
+    pts:
+    - - 910
+      - 340
+    - - 780
+      - 340
+    label:
+      text: ordered
+      x: 845
+      y: 322
+      anchor: middle
+  - id: f-rd
+    pts:
+    - - 600
+      - 340
+    - - 470
+      - 340
+    label:
+      text: feed
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: rd-clk
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 550
+    - - 600
+      - 550
+    label:
+      text: clicks
+      x: 490
+      y: 532
+      anchor: middle
+  - id: clk-r
+    pts:
+    - - 780
+      - 550
+    - - 1000
+      - 550
+    - - 1000
+      - 373
+    label:
+      text: learn
+      x: 890
+      y: 532
+      anchor: middle
+flows:
+- id: ingest
+  name: A new article
+  steps:
+  - text: A publisher posts an article; its feed shows it.
+    edges:
+    - p-c
+  - text: It is fetched and cleaned.
+    edges:
+    - c-cl
+  - text: It is very similar to 14 other reports, so it joins their story.
+    edges:
+    - cl-s
+  - text: The story moves up because more sources now cover it.
+    edges:
+    - s-r
+    - r-f
+- id: read
+  name: Reading
+  steps:
+  - text: A reader opens the app and gets a feed built ahead.
+    edges:
+    - f-rd
+  - text: Their clicks are logged and shape their next feed.
+    edges:
+    - rd-clk
+    - clk-r
+requirements:
+  features:
+  - Top stories, grouped across sources
+  - A personal feed
+  - Sections by topic and place
+  - Search
+  qualities:
+  - New stories appear within minutes
+  - One story, not twenty copies
+  - Feed loads instantly
+numbers:
+  assumption: 'Our assumption: 50,000 sources, 2 million new articles a day, 50 million daily readers.'
+  rows:
+  - what: New articles
+    size: about 25 a second
+    how: 2 million ÷ 86,400, bursty around news.
+  - what: Stories
+    size: far fewer than articles
+    how: Many articles collapse into one story cluster.
+  - what: Feed reads
+    size: thousands a second
+    how: Served from caches built ahead.
+decisions:
+- title: Cluster before ranking
+  text: Group near-duplicate articles into stories with text similarity (for example MinHash).
+- title: Mix signals
+  text: Freshness, how many sources cover it, and the reader's own clicks.
+- title: Precompute feeds
+  text: Build each section and popular feeds ahead; personalise the last step.
+breaks:
+- what: Breaking news floods in.
+  fix: Merge new articles into an existing cluster instead of making a new story each time.
+- what: A new story has no clicks yet.
+  fix: Rank it by source count and freshness until clicks arrive.
+companies:
+- name: Google News
+  text: Google's 2007 paper describes personalising Google News for millions of users and a constantly changing set of
+    stories, combining three methods (MinHash clustering, probabilistic latent semantic indexing and co-visitation counts)
+    with a linear model.
+  links:
+  - title: 'Google News personalization: scalable online collaborative filtering'
+    publisher: Google (WWW 2007)
+    year: '2007'
+    url: https://archives.iw3c2.org/www2007/paper570.php.html
+    verified: true

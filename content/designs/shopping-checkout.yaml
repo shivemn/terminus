@@ -1,0 +1,243 @@
+id: shopping-checkout
+title: Design a shopping cart and checkout
+like:
+- Amazon
+- Flipkart
+- Myntra
+level: core
+group: app
+summary: 'The cart is written often and must always accept an add, so it lives in a highly available key-value store,
+  merging versions if two replicas diverge. Checkout is the opposite: it must be exact. It re-prices the cart, reserves
+  stock, takes payment and creates the order as one saga, where each step can be undone if a later one fails. The hard
+  parts are carts that must never refuse a write, and never selling stock you don''t have.'
+stops:
+- partitioning-replication
+- sql
+- reliability-patterns
+- messaging
+- microservices
+- concurrency
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: shopper
+    name: Shopper
+    sub: Browse, buy
+    kind: edge
+    icon: cart
+    x: 110
+    y: 340
+    w: 170
+  - id: cart
+    name: Cart service
+    sub: Always writeable
+    kind: service
+    icon: cart
+    x: 380
+    y: 130
+  - id: kv
+    name: Cart store
+    sub: Key-value, replicated
+    kind: store
+    icon: database
+    x: 690
+    y: 130
+    stop: partitioning-replication
+  - id: co
+    name: Checkout
+    sub: Runs the saga
+    kind: service
+    icon: route
+    x: 380
+    y: 340
+    stop: microservices
+  - id: inv
+    name: Inventory
+    sub: Reserve stock
+    kind: store
+    icon: box
+    x: 690
+    y: 340
+    stop: concurrency
+  - id: pay
+    name: Payments
+    sub: Charge once
+    kind: external
+    icon: card
+    x: 1000
+    y: 340
+  - id: orders
+    name: Orders
+    sub: Order record
+    kind: store
+    icon: database
+    x: 690
+    y: 550
+    stop: sql
+  edges:
+  - id: s-cart
+    pts:
+    - - 110
+      - 307
+    - - 110
+      - 130
+    - - 290
+      - 130
+    label:
+      text: add item
+      x: 200
+      y: 112
+      anchor: middle
+    two: true
+  - id: cart-kv
+    pts:
+    - - 470
+      - 130
+    - - 600
+      - 130
+    label:
+      text: write
+      x: 535
+      y: 112
+      anchor: middle
+    two: true
+  - id: s-co
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: checkout
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: co-inv
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: reserve
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: co-pay
+    pts:
+    - - 420
+      - 373
+    - - 420
+      - 450
+    - - 1000
+      - 450
+    - - 1000
+      - 373
+    label:
+      text: charge
+      x: 710
+      y: 432
+      anchor: middle
+    two: true
+  - id: co-ord
+    pts:
+    - - 360
+      - 373
+    - - 360
+      - 550
+    - - 600
+      - 550
+    label:
+      text: create order
+      x: 480
+      y: 532
+      anchor: middle
+flows:
+- id: add
+  name: Adding to cart
+  steps:
+  - text: A shopper adds headphones.
+    edges:
+    - s-cart
+  - text: The cart service writes to the replicated store; it accepts the write even if a replica is down.
+    edges:
+    - cart-kv
+- id: checkout
+  name: Checking out
+  steps:
+  - text: The shopper checks out.
+    edges:
+    - s-co
+  - text: Stock is reserved with a conditional update for 15 minutes.
+    edges:
+    - co-inv
+  - text: Payment is taken with an idempotency key.
+    edges:
+    - co-pay
+  - text: The order is created and the reservation becomes a sale.
+    edges:
+    - co-ord
+    - co-inv
+- id: fail
+  name: Payment fails
+  steps:
+  - text: The card is declined.
+    edges:
+    - co-pay
+  - text: The saga releases the reserved stock.
+    edges:
+    - co-inv
+requirements:
+  features:
+  - Add, remove and change items
+  - Cart kept across devices
+  - Checkout with address and payment
+  - Order confirmation and tracking
+  qualities:
+  - Adding to cart always works
+  - No overselling
+  - A failed payment releases stock
+numbers:
+  assumption: 'Our assumption: 20 million cart updates and 1 million orders on a normal day.'
+  rows:
+  - what: Cart writes
+    size: about 230 a second
+    how: Much higher in sales.
+  - what: Orders
+    size: about 12 a second
+    how: Each touching inventory, payment and orders.
+  - what: Reservations
+    size: held 10–15 minutes
+    how: Released if payment doesn't complete.
+  realScale:
+  - name: Amazon
+    text: Dynamo's shopping cart service handled tens of millions of requests at peak and well over 3 million checkouts
+      in a single day (2007).
+    source: &id001
+      title: Amazon's Dynamo
+      publisher: All Things Distributed (Amazon)
+      year: '2007'
+      url: https://allthingsdistributed.com/2007/10/amazons_dynamo.html
+      verified: true
+decisions:
+- title: 'Cart: availability first'
+  text: Never refuse "add to cart"; merge conflicting versions later.
+- title: 'Checkout: correctness first'
+  text: Reserve stock with a conditional update; take payment with an idempotency key.
+- title: A saga, not one transaction
+  text: Reserve, pay, confirm; if a step fails, undo the earlier ones.
+breaks:
+- what: A merged cart brings back a removed item.
+  fix: Show the cart at checkout for the user to confirm; it's the price of never refusing writes.
+- what: Payment succeeds but order creation fails.
+  fix: Retry order creation from the payment event; never charge again.
+companies:
+- name: Amazon
+  text: 'Dynamo was built so the shopping cart is always writeable: an "Add to Cart" can never be forgotten or rejected,
+    even during failures. When versions diverge the cart application merges them; adds are kept, though deleted items
+    can resurface.'
+  links:
+  - *id001

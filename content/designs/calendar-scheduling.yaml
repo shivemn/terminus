@@ -1,0 +1,212 @@
+id: calendar-scheduling
+title: Design calendar and meeting scheduling
+like:
+- Google Calendar
+- Outlook
+- Calendly
+level: core
+group: app
+summary: Events are stored once per calendar, with recurring events kept as a rule plus exceptions rather than thousands
+  of copies. Finding a meeting time asks each attendee's calendar for busy intervals in a window and computes the gaps
+  they share. Invites go out as notifications, and reminders fire from a scheduler. The hard parts are recurrence, time
+  zones and daylight saving, and two people booking the same room at once.
+stops:
+- sql
+- messaging
+- concurrency
+- api-styles
+- caching
+- sorting-searching
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Plan meetings
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Calendar API
+    sub: Events, invites
+    kind: service
+    icon: calendar
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: events
+    name: Events DB
+    sub: Rules + exceptions
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: sql
+  - id: fb
+    name: Free/busy
+    sub: Busy intervals
+    kind: service
+    icon: search
+    x: 690
+    y: 130
+    stop: sorting-searching
+  - id: rem
+    name: Reminder scheduler
+    sub: Fires on time
+    kind: service
+    icon: clock
+    x: 690
+    y: 550
+    stop: messaging
+  - id: notify
+    name: Notifications
+    sub: Email, push
+    kind: service
+    icon: bell
+    x: 1000
+    y: 550
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: find a time
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-ev
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: save event
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-fb
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 130
+    - - 600
+      - 130
+    label:
+      text: busy for these 5?
+      x: 490
+      y: 112
+      anchor: middle
+    two: true
+  - id: fb-ev
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: expand, merge
+      x: 704
+      y: 210
+      anchor: start
+  - id: ev-rem
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: schedule
+      x: 704
+      y: 420
+      anchor: start
+  - id: rem-n
+    pts:
+    - - 780
+      - 550
+    - - 910
+      - 550
+    label:
+      text: in 10 minutes
+      x: 845
+      y: 532
+      anchor: middle
+flows:
+- id: find
+  name: Finding a time
+  steps:
+  - text: Asha wants an hour with four colleagues next week.
+    edges:
+    - u-api
+  - text: Free/busy expands each calendar's events for the week and returns busy intervals only.
+    edges:
+    - api-fb
+    - fb-ev
+  - text: The gaps everyone shares are suggested.
+    edges:
+    - u-api
+  - text: Asha picks one; the event is saved and invites go out.
+    edges:
+    - api-ev
+- id: remind
+  name: A reminder
+  steps:
+  - text: The event's reminder is scheduled.
+    edges:
+    - ev-rem
+  - text: Ten minutes before, everyone is notified.
+    edges:
+    - rem-n
+requirements:
+  features:
+  - Create, edit and invite to events
+  - Recurring events
+  - Find a time that suits everyone
+  - Reminders
+  qualities:
+  - Never double-book a room
+  - Correct across time zones
+  - Week view loads instantly
+numbers:
+  assumption: 'Our assumption: 50 million users, 20 events a week each.'
+  rows:
+  - what: New events
+    size: about 1,700 a second
+    how: 1 billion a week ÷ 604,800.
+  - what: Busy lookups
+    size: a few attendees per meeting
+    how: Each returns only busy intervals, not event details.
+  - what: Reminders
+    size: peaks on the hour
+    how: Many meetings start at :00 and :30.
+decisions:
+- title: Store the rule, expand on read
+  text: A weekly meeting is one row plus exceptions, expanded for the week being shown.
+- title: Store UTC plus the time zone
+  text: So "9 am every Monday" stays 9 am across daylight-saving changes.
+- title: Rooms are attendees with a lock
+  text: Booking a room is a conditional insert that fails if the slot is taken.
+breaks:
+- what: Daylight saving shifts a recurring meeting.
+  fix: Expand recurrences in the organiser's time zone, not UTC.
+- what: Two people grab the last room slot.
+  fix: A unique constraint on room and time; the second gets "taken".
+companies:
+- name: Google Calendar
+  text: The free/busy API takes a time window and a list of calendars or groups and returns only the busy intervals for
+    each, with no event details; one request can expand up to 50 calendars.
+  links:
+  - title: 'Freebusy: query'
+    publisher: Google Calendar API
+    year: current
+    url: https://developers.google.com/workspace/calendar/v3/reference/freebusy/query?hl=ja
+    verified: true

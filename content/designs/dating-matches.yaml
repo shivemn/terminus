@@ -1,0 +1,219 @@
+id: dating-matches
+title: Design dating app matching
+like:
+- Tinder
+- Bumble
+- Hinge
+level: core
+group: app
+summary: Profiles live in a search index split by geography, so a search for people within 50 km only touches the few
+  shards that cover it. Each search filters by age and preferences, removes people already swiped, and ranks the rest.
+  A swipe is a small write; when two people like each other, a match is created and both are notified. The hard parts
+  are dense cities, never showing someone twice, and making a match appear for both at once.
+stops:
+- elasticsearch
+- partitioning-replication
+- redis
+- messaging
+- hash-tables
+- sql
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: app
+    name: App
+    sub: Swipe stack
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: rec
+    name: Recommendations
+    sub: Filter, rank
+    kind: service
+    icon: filter
+    x: 380
+    y: 340
+  - id: geo
+    name: Geo-sharded index
+    sub: Profiles by place
+    kind: store
+    icon: search
+    x: 690
+    y: 340
+    stop: elasticsearch
+  - id: swipes
+    name: Swipe store
+    sub: Likes and passes
+    kind: store
+    icon: database
+    x: 380
+    y: 550
+    stop: partitioning-replication
+  - id: match
+    name: Match service
+    sub: Mutual like?
+    kind: service
+    icon: star
+    x: 690
+    y: 550
+  - id: notify
+    name: Notifications
+    sub: Push both
+    kind: service
+    icon: bell
+    x: 1000
+    y: 550
+    stop: messaging
+  edges:
+  - id: a-rec
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: next profiles
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: rec-geo
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: nearby shards
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: a-sw
+    pts:
+    - - 110
+      - 373
+    - - 110
+      - 550
+    - - 290
+      - 550
+    label:
+      text: swipe right
+      x: 200
+      y: 532
+      anchor: middle
+  - id: rec-sw
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: already seen?
+      x: 394
+      y: 420
+      anchor: start
+    two: true
+  - id: sw-match
+    pts:
+    - - 470
+      - 550
+    - - 600
+      - 550
+    label:
+      text: like
+      x: 535
+      y: 532
+      anchor: middle
+  - id: match-n
+    pts:
+    - - 780
+      - 550
+    - - 910
+      - 550
+    label:
+      text: it's a match
+      x: 845
+      y: 532
+      anchor: middle
+flows:
+- id: stack
+  name: Getting profiles
+  steps:
+  - text: The app asks for more profiles.
+    edges:
+    - a-rec
+  - text: The service works out which geoshards cover the search radius and queries only those.
+    edges:
+    - rec-geo
+  - text: People already swiped are filtered out, and the rest ranked.
+    edges:
+    - rec-sw
+  - text: The app gets a stack of about 20.
+    edges:
+    - a-rec
+- id: match
+  name: A match
+  steps:
+  - text: Ravi swipes right on Asha.
+    edges:
+    - a-sw
+  - text: The match service sees Asha already liked Ravi.
+    edges:
+    - sw-match
+  - text: A match is created once and both are notified.
+    edges:
+    - match-n
+requirements:
+  features:
+  - A stack of nearby profiles matching my preferences
+  - Swipe left or right
+  - Match when both like each other
+  - Chat after a match
+  qualities:
+  - A new stack in under a second
+  - Never show someone already swiped
+  - Matches appear for both people
+numbers:
+  assumption: 'Our assumption: 20 million daily users, 100 swipes each a day.'
+  rows:
+  - what: Swipes
+    size: about 2 billion a day
+    how: '20 million × 100: about 23,000 a second.'
+  - what: Swipe history
+    size: large
+    how: Kept per user so seen profiles are filtered out; a Bloom filter per user keeps the check cheap.
+  - what: Recommendation searches
+    size: a few thousand a second
+    how: One per stack of about 20 profiles.
+  realScale:
+  - name: Tinder
+    text: Geosharding let the index handle 20 times more computation than the single-index setup; 40–100 geoshards worldwide
+      gave good balance.
+    source: &id001
+      title: 'Geosharded recommendations part 1: sharding approach'
+      publisher: Tinder Tech Blog
+      year: '2019'
+      url: https://medium.com/tinder/geosharded-recommendations-part-1-sharding-approach-d5d54e0ec77a
+      verified: true
+decisions:
+- title: Shard by place
+  text: Recommendations are local, so a query only touches nearby shards.
+- title: Balance shards by people, not area
+  text: A dense city gets a small shard; an ocean gets a huge one.
+- title: Match on the second like
+  text: Store likes; when B likes A, check if A already liked B and create the match then.
+breaks:
+- what: Someone travels to another city.
+  fix: Move their document to the new shard, in order, so it isn't in two places.
+- what: Both like each other at the same moment.
+  fix: Create the match with a unique key on the pair, so it happens once.
+companies:
+- name: Tinder
+  text: Splits its Elasticsearch index by location using Google's S2 cells, grouping cells into shards of roughly equal
+    load so cities get small shards. A query's radius maps to the few shards it covers (3 of 55 in their example).
+  links:
+  - *id001

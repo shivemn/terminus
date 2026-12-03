@@ -1,0 +1,224 @@
+id: nearby-friends
+title: Design nearby friends
+like:
+- Snap Map
+- Find My
+- WhatsApp live location
+level: core
+group: app
+summary: 'Phones that share location send it every few seconds while the app is open. A location service keeps each user''s
+  latest position in memory with an expiry, and publishes it on a channel for that user. Each friend''s open connection
+  subscribes to the channels of friends who share with them, so updates are pushed, not polled. The hard parts are fan-out
+  to many friends, battery, and privacy: sharing is off unless the user turns it on, and only for friends they choose.'
+stops:
+- messaging
+- redis
+- api-styles
+- partitioning-replication
+- authentication
+- caching
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: phone
+    name: Phone
+    sub: Sends location
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: ws
+    name: Connection servers
+    sub: Open sockets
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: loc
+    name: Location service
+    sub: Check, store, publish
+    kind: service
+    icon: pin
+    x: 690
+    y: 340
+  - id: cache
+    name: Latest positions
+    sub: In memory, expiring
+    kind: store
+    icon: cache
+    x: 690
+    y: 550
+    stop: redis
+  - id: pubsub
+    name: Pub/sub
+    sub: A channel per user
+    kind: service
+    icon: queue
+    x: 690
+    y: 130
+    stop: messaging
+  - id: friends
+    name: Friend graph
+    sub: Who shares with whom
+    kind: store
+    icon: database
+    x: 1000
+    y: 340
+    stop: authentication
+  - id: friend
+    name: Friends' phones
+    sub: See the map
+    kind: edge
+    icon: users
+    x: 380
+    y: 130
+  edges:
+  - id: p-ws
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: lat, lng
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: ws-loc
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: update
+      x: 535
+      y: 322
+      anchor: middle
+  - id: loc-cache
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: store, expire
+      x: 704
+      y: 420
+      anchor: start
+  - id: loc-friends
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: allowed viewers
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: loc-pub
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 163
+    label:
+      text: publish
+      x: 704
+      y: 267
+      anchor: start
+  - id: pub-friend
+    pts:
+    - - 600
+      - 130
+    - - 470
+      - 130
+    label:
+      text: push
+      x: 535
+      y: 112
+      anchor: middle
+flows:
+- id: move
+  name: A friend moves
+  steps:
+  - text: Asha's phone sends her new position.
+    edges:
+    - p-ws
+    - ws-loc
+  - text: The service checks she is sharing, and with whom.
+    edges:
+    - loc-friends
+  - text: It overwrites her latest position, which expires if she goes quiet.
+    edges:
+    - loc-cache
+  - text: It publishes on her channel; friends who are online get it pushed.
+    edges:
+    - loc-pub
+    - pub-friend
+- id: open
+  name: Opening the map
+  steps:
+  - text: Ravi opens the map.
+    edges:
+    - pub-friend
+  - text: He gets the latest positions of friends sharing with him, then subscribes to their channels.
+    edges:
+    - loc-cache
+    - loc-friends
+requirements:
+  features:
+  - See friends who share with you on a map
+  - Positions update every few seconds
+  - Share with chosen friends only, or not at all
+  - Stop sharing at once
+  qualities:
+  - A friend's move shows within seconds
+  - Never shows anyone who hasn't chosen to share
+  - Easy on the battery
+numbers:
+  assumption: 'Our assumption: 10 million people sharing at peak, an update every 10 seconds, 100 friends each, 10% of
+    friends online.'
+  rows:
+  - what: Location updates
+    size: 1 million a second
+    how: 10 million ÷ 10.
+  - what: Pushes to friends
+    size: about 10 million a second
+    how: Each update goes to about 10 online friends.
+  - what: Latest positions
+    size: about 1 GB
+    how: 10 million × ~100 bytes, kept in memory with a short expiry.
+  realScale:
+  - name: Snap Map
+    text: About 450 million people use Snap Map each month.
+    source: &id001
+      title: How location sharing is redefining how friends connect
+      publisher: Snap Newsroom
+      year: '2026'
+      url: https://newsroom.snap.com/location-sharing-redefining-friends-connect
+      verified: true
+decisions:
+- title: Latest position only
+  text: Keep one position per user in memory with an expiry; history isn't needed for this feature.
+- title: Push through pub/sub
+  text: Friends subscribe to your channel while their app is open, so nothing polls.
+- title: Privacy checked on the server
+  text: Who may see whom is enforced before anything is published, never only in the app.
+breaks:
+- what: One person with thousands of followers sharing.
+  fix: Cap who can see live location to accepted friends, and batch updates to big audiences.
+- what: Phones drain their battery.
+  fix: Send less often when the user hasn't moved, and only while the app is open.
+companies:
+- name: Snap
+  text: Snap Map has about 450 million monthly users. Location sharing is off by default, and people can share only with
+    friends they have accepted, and change or stop it at any time.
+  links:
+  - *id001

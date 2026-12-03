@@ -1,0 +1,215 @@
+id: multiplayer-game
+title: Design a multiplayer game server
+like:
+- VALORANT
+- BGMI
+- Fortnite
+level: advanced
+group: app
+summary: 'A matchmaker groups players of similar skill near the same region and starts a game server for the match. The
+  server is the authority: clients send inputs, the server runs the game at a fixed tick rate and sends back the state,
+  and clients predict their own movement so it feels instant. To judge a shot fairly, the server rewinds other players
+  to where the shooter saw them. The hard parts are latency, cheating, and fitting many matches on each machine.'
+stops:
+- networking
+- concurrency
+- os-processes-memory
+- scaling-load-balancing
+- systems-security
+- redis
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: players
+    name: Players
+    sub: Inputs, predict
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: mm
+    name: Matchmaker
+    sub: Skill, region
+    kind: service
+    icon: users
+    x: 380
+    y: 130
+  - id: alloc
+    name: Server allocator
+    sub: Find a free slot
+    kind: service
+    icon: server
+    x: 690
+    y: 130
+    stop: scaling-load-balancing
+  - id: gs
+    name: Game server
+    sub: 128 ticks a second
+    kind: service
+    icon: gpu
+    x: 690
+    y: 340
+    stop: concurrency
+  - id: hist
+    name: Position history
+    sub: For rewind
+    kind: store
+    icon: clock
+    x: 690
+    y: 550
+  - id: results
+    name: Results store
+    sub: Ranks, stats
+    kind: store
+    icon: database
+    x: 1000
+    y: 340
+  edges:
+  - id: p-mm
+    pts:
+    - - 110
+      - 307
+    - - 110
+      - 130
+    - - 290
+      - 130
+    label:
+      text: find a match
+      x: 200
+      y: 112
+      anchor: middle
+  - id: mm-al
+    pts:
+    - - 470
+      - 130
+    - - 600
+      - 130
+    label:
+      text: 10 players
+      x: 535
+      y: 112
+      anchor: middle
+  - id: al-gs
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: start match
+      x: 704
+      y: 210
+      anchor: start
+  - id: p-gs
+    pts:
+    - - 195
+      - 340
+    - - 600
+      - 340
+    label:
+      text: inputs / state (UDP)
+      x: 397
+      y: 322
+      anchor: middle
+    two: true
+  - id: gs-h
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: rewind
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+  - id: gs-r
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: match over
+      x: 845
+      y: 322
+      anchor: middle
+flows:
+- id: match
+  name: Starting a match
+  steps:
+  - text: Ten players queue.
+    edges:
+    - p-mm
+  - text: The matchmaker groups them by skill and region.
+    edges:
+    - mm-al
+  - text: A game server slot is found and the match starts.
+    edges:
+    - al-gs
+- id: shot
+  name: A shot
+  steps:
+  - text: A player fires; the input carries when they fired.
+    edges:
+    - p-gs
+  - text: The server rewinds others to that moment and checks the hit.
+    edges:
+    - gs-h
+  - text: The result goes out to everyone in the next tick.
+    edges:
+    - p-gs
+requirements:
+  features:
+  - Matchmaking by skill and region
+  - Real-time play for 10–100 players
+  - Fair hit registration
+  - Reconnect after a drop
+  qualities:
+  - Low, steady latency
+  - The server decides, so cheats can't
+  - Many matches per machine
+numbers:
+  assumption: 'Our assumption: 1 million players in matches at peak, 10 per match, 128 ticks a second.'
+  rows:
+  - what: Matches
+    size: 100,000
+    how: 1 million ÷ 10.
+  - what: Frame budget
+    size: 7.8 ms
+    how: 1 second ÷ 128 ticks, for the whole match's simulation.
+  - what: Packets
+    size: tens of millions a second
+    how: Each player sends and receives every tick.
+  realScale:
+  - name: Riot Games
+    text: 'VALORANT servers cut frame time from 50 ms to under 2 ms, aiming for over three games per core: 108 games
+      (1,080 players) on a 36-core host.'
+    source: &id001
+      title: VALORANT's 128-tick servers
+      publisher: Riot Games Technology
+      year: '2020'
+      url: https://technology.riotgames.com/node/112
+      verified: true
+decisions:
+- title: Server-authoritative
+  text: Clients send inputs, never results; the server decides what happened.
+- title: Fixed tick rate
+  text: The game advances in fixed steps; a higher rate cuts the delay players feel.
+- title: Rewind to judge shots
+  text: Keep a short history of positions and check hits where the shooter saw the target.
+breaks:
+- what: A player with high ping.
+  fix: Match by region and cap how far back the server will rewind.
+- what: A host machine dies.
+  fix: Matches on it end; players are returned to the lobby, and the loss is not counted against them.
+companies:
+- name: Riot Games
+  text: VALORANT runs 128-tick servers so defenders have time to react; at 128 ticks a frame must finish in 7.8125 ms,
+    and with three games per core the target was 2.34 ms. The server validates shots by rewinding saved player positions
+    and animation state.
+  links:
+  - *id001

@@ -1,0 +1,233 @@
+id: live-comments
+title: Design live comments
+like:
+- LinkedIn Live
+- YouTube live chat
+- Instagram Live
+level: core
+group: app
+summary: Every viewer of a live video holds an open connection to a front-end server. A comment is saved, then published
+  to the video's topic; a dispatcher knows which front-end servers have viewers of that video and sends it only to them,
+  and each server pushes it down its connections. Few people write and very many read, so the work is all in fan-out.
+  The hard parts are millions of open connections, hot videos, and sampling when comments arrive faster than anyone can
+  read.
+stops:
+- messaging
+- api-styles
+- scaling-load-balancing
+- concurrency
+- redis
+- hash-tables
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: viewers
+    name: Viewers
+    sub: Open connections
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: fe
+    name: Front-end servers
+    sub: Hold connections
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: disp
+    name: Dispatcher
+    sub: Video → servers
+    kind: service
+    icon: arrows
+    x: 690
+    y: 340
+    stop: messaging
+  - id: api
+    name: Comment API
+    sub: Save, moderate
+    kind: service
+    icon: server
+    x: 690
+    y: 130
+  - id: store
+    name: Comment store
+    sub: Per video
+    kind: store
+    icon: database
+    x: 1000
+    y: 130
+    stop: sql
+  - id: subs
+    name: Subscriptions
+    sub: Which servers watch what
+    kind: store
+    icon: cache
+    x: 690
+    y: 550
+    stop: redis
+  edges:
+  - id: v-fe
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: comments in, out
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: fe-api
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 130
+    - - 600
+      - 130
+    label:
+      text: post comment
+      x: 490
+      y: 112
+      anchor: middle
+  - id: api-store
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: save
+      x: 845
+      y: 112
+      anchor: middle
+  - id: api-disp
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: publish
+      x: 704
+      y: 210
+      anchor: start
+  - id: disp-fe
+    pts:
+    - - 600
+      - 340
+    - - 470
+      - 340
+    label:
+      text: to these servers
+      x: 535
+      y: 322
+      anchor: middle
+  - id: disp-subs
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: who watches?
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+flows:
+- id: post
+  name: A comment
+  steps:
+  - text: A viewer posts "Great talk!".
+    edges:
+    - v-fe
+    - fe-api
+  - text: The comment is saved and checked by moderation.
+    edges:
+    - api-store
+  - text: It is published to the video's topic.
+    edges:
+    - api-disp
+  - text: The dispatcher looks up which servers have viewers of this video and sends it to them.
+    edges:
+    - disp-subs
+    - disp-fe
+  - text: Each server pushes it down its viewers' connections.
+    edges:
+    - v-fe
+- id: join
+  name: A viewer joins
+  steps:
+  - text: A viewer opens the stream and connects.
+    edges:
+    - v-fe
+  - text: If it is this server's first viewer of the video, it subscribes to it.
+    edges:
+    - disp-subs
+requirements:
+  features:
+  - Post a comment on a live video
+  - See others' comments and likes as they happen
+  - Live viewer count
+  - Moderators remove comments
+  qualities:
+  - A comment shows for everyone within a second
+  - Hundreds of thousands of viewers on one video
+  - A front-end server can fail without losing viewers for long
+numbers:
+  assumption: 'Our assumption: a big stream with 500,000 viewers and 200 comments a second.'
+  rows:
+  - what: Deliveries
+    size: 100 million a second
+    how: 200 × 500,000, if every comment went to everyone.
+  - what: Connections per server
+    size: about 100,000
+    how: So about five servers for one big stream.
+  - what: Comments shown
+    size: a sample
+    how: Nobody reads 200 a second; send a sample and all of your own.
+  realScale:
+  - name: LinkedIn
+    text: Single machines held about 100,000 persistent connections in production after tuning the JVM heap and file
+      descriptor limits.
+    source: &id001
+      title: 'Instant messaging at LinkedIn: scaling to hundreds of thousands of persistent connections on one machine'
+      publisher: LinkedIn Engineering
+      year: '2016'
+      url: https://engineering.linkedin.com/blog/2016/10/instant-messaging-at-linkedin--scaling-to-hundreds-of-thousands-
+      verified: true
+  - name: LinkedIn
+    text: Hundreds of likes a second on a video watched by tens of thousands adds up to about a million likes a second
+      delivered, per live video.
+    source: &id002
+      title: 'Streaming a million likes/second: real-time interactions on live video'
+      publisher: QCon London (LinkedIn)
+      year: '2020'
+      url: https://archive.qconlondon.com/node/112704
+      verified: true
+decisions:
+- title: Server-sent events or WebSockets
+  text: One long-lived connection per viewer; the server pushes.
+- title: Subscribe servers, not users
+  text: The dispatcher tracks which servers have viewers of a video, not every viewer.
+- title: Sample under load
+  text: When comments flood in, show a fair sample rather than falling behind.
+breaks:
+- what: One celebrity stream.
+  fix: Spread its viewers over many front-end servers and fan out in parallel.
+- what: A front-end server dies.
+  fix: Clients reconnect to another and resubscribe; they miss a second or two.
+companies:
+- name: LinkedIn
+  text: 'Its real-time platform keeps persistent connections with server-sent events, using Play and Akka: one actor
+    per connection, and pushing an event means sending a message to that actor. The same platform delivers likes, comments
+    and viewer counts on live videos, with publish/subscribe by topic.'
+  links:
+  - *id001
+  - *id002

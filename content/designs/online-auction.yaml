@@ -1,0 +1,235 @@
+id: online-auction
+title: Design an online auction
+like:
+- eBay
+- Catawiki
+- government e-auctions
+level: core
+group: app
+summary: Each auction has one current price and one leader, changed only by a bid service that takes the auction's lock,
+  so two bids can't both win. Bidders give a maximum and the system bids for them in small steps, up to that maximum.
+  Watchers get the new price pushed to them. A scheduler closes each auction at its end time and starts payment. The
+  hard parts are a flood of bids in the last seconds, and being exactly fair about which bid came first.
+stops:
+- sql
+- concurrency
+- messaging
+- api-styles
+- redis
+- reliability-patterns
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: bidders
+    name: Bidders
+    sub: Bid, watch
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Bid API
+    sub: Stamp, queue
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: engine
+    name: Bid engine
+    sub: One auction at a time
+    kind: service
+    icon: scale
+    x: 690
+    y: 340
+    stop: concurrency
+  - id: db
+    name: Auctions DB
+    sub: Price, leader, maximums
+    kind: store
+    icon: database
+    x: 1000
+    y: 340
+    stop: sql
+  - id: push
+    name: Live updates
+    sub: Push new price
+    kind: service
+    icon: send
+    x: 380
+    y: 130
+    stop: messaging
+  - id: closer
+    name: Closer
+    sub: Ends auctions on time
+    kind: service
+    icon: clock
+    x: 690
+    y: 550
+  - id: pay
+    name: Payments
+    sub: Winner pays
+    kind: external
+    icon: card
+    x: 1000
+    y: 550
+  edges:
+  - id: b-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: bid ₹1,200
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-eng
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: queued bid
+      x: 535
+      y: 322
+      anchor: middle
+  - id: eng-db
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: lock, update
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: eng-push
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 130
+    - - 470
+      - 130
+    label:
+      text: new price
+      x: 580
+      y: 112
+      anchor: middle
+  - id: push-b
+    pts:
+    - - 290
+      - 130
+    - - 110
+      - 130
+    - - 110
+      - 307
+    label:
+      text: outbid!
+      x: 200
+      y: 112
+      anchor: middle
+  - id: db-close
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 517
+    label:
+      text: winner
+      x: 1014
+      y: 420
+      anchor: start
+  - id: close-eng
+    pts:
+    - - 690
+      - 517
+    - - 690
+      - 373
+    label:
+      text: time is up
+      x: 704
+      y: 477
+      anchor: start
+flows:
+- id: bid
+  name: A bid
+  steps:
+  - text: Ravi bids with a maximum of ₹1,500.
+    edges:
+    - b-api
+  - text: The API stamps the time and queues it for that auction.
+    edges:
+    - api-eng
+  - text: 'The engine locks the auction: Asha''s maximum is ₹1,400, so Ravi leads at ₹1,450, one increment above.'
+    edges:
+    - eng-db
+  - text: Everyone watching sees the new price; Asha is told she was outbid.
+    edges:
+    - eng-push
+    - push-b
+- id: close
+  name: The auction ends
+  steps:
+  - text: At the end time the closer tells the engine to stop taking bids for this auction.
+    edges:
+    - close-eng
+  - text: Bids already queued are processed, then the auction is closed with a conditional update.
+    edges:
+    - eng-db
+  - text: The winner is charged.
+    edges:
+    - db-close
+requirements:
+  features:
+  - List an item with a start price and end time
+  - Bid, or set a maximum and let the system bid
+  - See the price change live
+  - Winner pays at the end
+  qualities:
+  - Bids decided in strict order, one at a time per auction
+  - A bid is never lost
+  - Last-second bids still count
+numbers:
+  assumption: 'Our assumption: 10 million live auctions, 5,000 bids a second at peak, mostly near closing times.'
+  rows:
+  - what: Bids per auction
+    size: usually a few
+    how: Most auctions are quiet; a few popular ones get many.
+  - what: Hot auction
+    size: hundreds of bids in its last minute
+    how: All for one row, so they must queue.
+  - what: Watchers
+    size: thousands on hot auctions
+    how: Push price changes instead of letting browsers poll.
+decisions:
+- title: Serialise per auction
+  text: A row lock or a single owner per auction decides bids one by one; different auctions run in parallel.
+- title: Proxy bidding
+  text: Store each bidder's maximum and raise their bid only as far as needed.
+- title: Timestamp on arrival
+  text: Stamp a bid when it reaches the server; that order decides ties.
+breaks:
+- what: A burst of bids in the final second.
+  fix: Queue bids per auction and process them in order; close only after the queue drains.
+- what: The closing job is late or runs twice.
+  fix: Close with a conditional update (only if still open), so it happens once.
+companies:
+- name: eBay
+  text: 'Automatic bidding: you enter the most you will pay, and eBay bids for you in increments to keep you in the lead,
+    up to that limit, telling you if you are outbid. Increments grow with the price, for example $1.00 between $25.00
+    and $99.99.'
+  links:
+  - title: Automatic bidding
+    publisher: eBay Help
+    year: current
+    url: https://www.ebay.com/help/buying/bidding/automatic-bidding?id=4014
+    verified: true

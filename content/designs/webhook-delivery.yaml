@@ -1,0 +1,212 @@
+id: webhook-delivery
+title: Design webhook delivery
+like:
+- Stripe webhooks
+- GitHub webhooks
+- Razorpay webhooks
+level: starter
+group: block
+summary: When something happens, an event is saved and queued for each subscribed endpoint. Workers send it as a signed
+  HTTP POST and wait for a 2xx; failures are retried with growing gaps for days. Each endpoint has its own queue so one
+  slow customer can't delay the rest. Receivers must expect duplicates and any order. The hard parts are endpoints that
+  are down for hours, and isolating bad ones.
+stops:
+- messaging
+- reliability-patterns
+- web-http
+- cryptography
+- api-styles
+- sql
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: src
+    name: Product events
+    sub: payment.captured
+    kind: edge
+    icon: chart
+    x: 110
+    y: 340
+    w: 170
+  - id: store
+    name: Event store
+    sub: Every event
+    kind: store
+    icon: database
+    x: 380
+    y: 340
+    stop: sql
+  - id: q
+    name: Per-endpoint queues
+    sub: Isolated
+    kind: service
+    icon: queue
+    x: 690
+    y: 340
+    stop: messaging
+  - id: w
+    name: Delivery workers
+    sub: Sign, POST, retry
+    kind: service
+    icon: send
+    x: 1000
+    y: 340
+    stop: reliability-patterns
+  - id: ep
+    name: Customer endpoints
+    sub: Return 2xx
+    kind: external
+    icon: globe
+    x: 1000
+    y: 550
+  - id: sched
+    name: Retry scheduler
+    sub: Growing gaps
+    kind: service
+    icon: clock
+    x: 690
+    y: 550
+  edges:
+  - id: src-store
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: event
+      x: 242
+      y: 322
+      anchor: middle
+  - id: store-q
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: fan out
+      x: 535
+      y: 322
+      anchor: middle
+  - id: q-w
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+  - id: w-ep
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 517
+    label:
+      text: signed POST
+      x: 1014
+      y: 420
+      anchor: start
+    two: true
+  - id: ep-sched
+    pts:
+    - - 910
+      - 550
+    - - 780
+      - 550
+    label:
+      text: failed
+      x: 845
+      y: 532
+      anchor: middle
+  - id: sched-q
+    pts:
+    - - 690
+      - 517
+    - - 690
+      - 373
+    label:
+      text: retry later
+      x: 704
+      y: 477
+      anchor: start
+flows:
+- id: deliver
+  name: A delivery
+  steps:
+  - text: A payment is captured; the event is saved.
+    edges:
+    - src-store
+  - text: It is queued for each endpoint subscribed to it.
+    edges:
+    - store-q
+  - text: A worker signs and POSTs it; the endpoint returns 200.
+    edges:
+    - q-w
+    - w-ep
+- id: retry
+  name: An endpoint is down
+  steps:
+  - text: The POST times out.
+    edges:
+    - w-ep
+  - text: The event is rescheduled with a longer gap each time, for up to three days.
+    edges:
+    - ep-sched
+    - sched-q
+  - text: Other customers' events keep flowing in their own queues.
+    edges:
+    - q-w
+requirements:
+  features:
+  - Subscribe URLs to event types
+  - Signed deliveries
+  - Automatic retries
+  - Logs and manual resend
+  qualities:
+  - Every event delivered at least once
+  - One bad endpoint never delays others
+  - Receivers can verify the sender
+numbers:
+  assumption: 'Our assumption: 50 million events a day to 200,000 endpoints.'
+  rows:
+  - what: Deliveries
+    size: about 600 a second
+    how: Plus retries.
+  - what: Retry window
+    size: about 3 days
+    how: Growing gaps between attempts.
+  - what: Backlog when a big endpoint is down
+    size: millions
+    how: Held per endpoint, not in one shared queue.
+decisions:
+- title: At least once
+  text: Retry until a 2xx; tell receivers to dedupe by event ID.
+- title: A queue per endpoint
+  text: Slow or dead endpoints back up alone.
+- title: Sign every body
+  text: An HMAC header with a timestamp lets receivers check it came from you and isn't replayed.
+breaks:
+- what: An endpoint is down for days.
+  fix: Stop after the retry window, tell the owner, and let them replay from the events API.
+- what: An endpoint is slow, not down.
+  fix: Short timeouts and a cap on its concurrent deliveries.
+companies:
+- name: Stripe
+  text: Retries undelivered events for up to three days; missed events can be listed from the Events API for 30 days.
+    Log processed event IDs, because retries can deliver duplicates.
+  links:
+  - title: Process undelivered webhook events
+    publisher: Stripe Docs
+    year: current
+    url: https://edge-docs.stripe.com/webhooks/process-undelivered-events
+    verified: true
+- name: Razorpay
+  text: Asks merchants to verify the signature on every webhook, ignore repeats by the x-razorpay-event-id header, and
+    handle events in whatever order they arrive.
+  links:
+  - title: Retries and idempotency
+    publisher: Razorpay Docs
+    year: current
+    url: https://razorpay.com/docs/payments/payment-gateway/s2s-integration/test-s2s/best-practices/retries-and-idempotency.md
+    verified: true

@@ -1,0 +1,189 @@
+id: distributed-lock
+title: Design a distributed lock service
+like:
+- Google Chubby
+- Apache ZooKeeper
+- etcd
+level: advanced
+group: block
+summary: 'Five servers keep one replicated log with a consensus protocol, so they agree on who holds each lock even if
+  two of them fail. A client takes a lock with a lease it must keep renewing; if it stops, the lease expires and someone
+  else can take it. Every grant carries a number that only goes up, a fencing token, so storage can refuse writes from
+  a holder whose lease already ran out. The hard parts are pauses and clocks: a paused holder can wake up still believing
+  it owns the lock.'
+stops:
+- distributed-systems
+- partitioning-replication
+- reliability-patterns
+- concurrency
+- networking
+- database-internals
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: clients
+    name: App servers
+    sub: Want to be leader
+    kind: edge
+    icon: server
+    x: 110
+    y: 340
+    w: 170
+  - id: leader
+    name: Lock leader
+    sub: Grants, leases
+    kind: service
+    icon: lock
+    x: 380
+    y: 340
+    stop: distributed-systems
+  - id: rep
+    name: Replicas
+    sub: Consensus log
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: partitioning-replication
+  - id: storage
+    name: Shared storage
+    sub: Checks fencing token
+    kind: store
+    icon: box
+    x: 380
+    y: 550
+  - id: watch
+    name: Watchers
+    sub: Told of changes
+    kind: edge
+    icon: bell
+    x: 380
+    y: 130
+  edges:
+  - id: c-l
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: acquire, renew
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: l-r
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: agree
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: c-s
+    pts:
+    - - 110
+      - 373
+    - - 110
+      - 550
+    - - 290
+      - 550
+    label:
+      text: write + token 34
+      x: 200
+      y: 532
+      anchor: middle
+  - id: l-w
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 163
+    label:
+      text: lock changed
+      x: 394
+      y: 267
+      anchor: start
+flows:
+- id: acquire
+  name: Taking the lock
+  steps:
+  - text: Server A asks for lock /jobs/leader.
+    edges:
+    - c-l
+  - text: The leader writes the grant through the replicas; a majority agrees.
+    edges:
+    - l-r
+  - text: A gets the lock with token 34 and a 10-second lease it keeps renewing.
+    edges:
+    - c-l
+  - text: A writes to storage with token 34.
+    edges:
+    - c-s
+- id: pause
+  name: A pauses
+  steps:
+  - text: A freezes and stops renewing.
+    edges:
+    - c-l
+  - text: The lease expires; B gets the lock with token 35.
+    edges:
+    - l-r
+    - l-w
+  - text: A wakes and writes with token 34; storage has seen 35 and refuses.
+    edges:
+    - c-s
+requirements:
+  features:
+  - Acquire and release named locks
+  - Elect one leader among servers
+  - Watch a lock and be told when it changes
+  qualities:
+  - Correct even when servers or networks fail
+  - Available with a minority of servers down
+  - Coarse locks held for seconds to hours, not microseconds
+numbers:
+  assumption: 'Our assumption: one cell of five servers serving tens of thousands of clients.'
+  rows:
+  - what: Servers
+    size: '5'
+    how: Survives two failures; a majority of three must agree.
+  - what: Lease
+    size: about 10 seconds
+    how: Renewed every few seconds.
+  - what: Writes
+    size: hundreds a second
+    how: Every write goes through consensus, so this is not a database.
+  realScale:
+  - name: Google
+    text: Several Chubby instances each handled a few tens of thousands of clients at once.
+    source: &id001
+      title: The Chubby lock service for loosely-coupled distributed systems
+      publisher: Google Research (OSDI)
+      year: '2006'
+      url: https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/
+      verified: true
+decisions:
+- title: Consensus, not one server
+  text: A majority of replicas agree on every change, so no single crash loses a lock.
+- title: Leases, not forever
+  text: A holder that dies loses the lock when its lease runs out.
+- title: Fencing tokens
+  text: Storage rejects any write carrying an older token than one it has seen.
+breaks:
+- what: A holder pauses for 30 seconds (garbage collection).
+  fix: Its lease expires and another takes over; fencing tokens stop the old one's late writes.
+- what: The network splits.
+  fix: Only the side with a majority can grant locks.
+companies:
+- name: Google
+  text: Chubby provides coarse-grained locks and small reliable storage through an interface much like a file system
+    with advisory locks. It was designed for availability and reliability rather than speed. GFS and Bigtable use it
+    to elect a master.
+  links:
+  - *id001

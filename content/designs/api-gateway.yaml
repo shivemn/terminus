@@ -1,0 +1,192 @@
+id: api-gateway
+title: Design an API gateway
+like:
+- Netflix Zuul
+- Kong
+- AWS API Gateway
+level: core
+group: block
+summary: Every request from apps enters through one gateway that authenticates it, applies rate limits, routes it to
+  the right service and records metrics. Its logic is a chain of filters, configured without redeploying. Built on non-blocking
+  I/O, one machine holds very many open connections. The hard parts are that every request depends on it, so it must
+  be fast and nearly impossible to take down, and that it shouldn't become a place for business logic.
+stops:
+- api-styles
+- scaling-load-balancing
+- authentication
+- reliability-patterns
+- concurrency
+- microservices
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: apps
+    name: Apps
+    sub: Phones, TVs, web
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: lb
+    name: Load balancer
+    sub: Spread connections
+    kind: service
+    icon: lb
+    x: 380
+    y: 340
+  - id: gw
+    name: Gateway
+    sub: Filters
+    kind: service
+    icon: gateway
+    x: 690
+    y: 340
+    stop: api-styles
+  - id: auth
+    name: Auth
+    sub: Tokens
+    kind: service
+    icon: key
+    x: 690
+    y: 130
+    stop: authentication
+  - id: cfg
+    name: Routes config
+    sub: Pushed to nodes
+    kind: store
+    icon: file
+    x: 690
+    y: 550
+  - id: svcs
+    name: Services
+    sub: Many teams
+    kind: service
+    icon: server
+    x: 1000
+    y: 340
+    stop: microservices
+  edges:
+  - id: apps-lb
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: HTTPS
+      x: 242
+      y: 322
+      anchor: middle
+  - id: lb-gw
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+  - id: gw-svcs
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: routed
+      x: 845
+      y: 322
+      anchor: middle
+  - id: gw-auth
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 163
+    label:
+      text: who is this?
+      x: 704
+      y: 267
+      anchor: start
+    two: true
+  - id: cfg-gw
+    pts:
+    - - 690
+      - 517
+    - - 690
+      - 373
+    label:
+      text: routes, limits
+      x: 704
+      y: 477
+      anchor: start
+flows:
+- id: req
+  name: A request
+  steps:
+  - text: The app calls GET /api/profile.
+    edges:
+    - apps-lb
+    - lb-gw
+  - text: Filters check the token and rate limit.
+    edges:
+    - gw-auth
+  - text: The route sends it to the profile service with a timeout.
+    edges:
+    - gw-svcs
+  - text: Metrics are recorded and the response goes back.
+    nodes:
+    - gw
+- id: slow
+  name: A service fails
+  steps:
+  - text: The profile service starts timing out.
+    edges:
+    - gw-svcs
+  - text: The circuit opens; the gateway fails fast with a fallback instead of piling up requests.
+    nodes:
+    - gw
+requirements:
+  features:
+  - Route requests to services by path
+  - Authenticate and rate-limit
+  - Retries, timeouts and circuit breakers
+  - Metrics and logs for every call
+  qualities:
+  - Adds only milliseconds
+  - Survives a whole service failing
+  - Changes rules without a redeploy
+numbers:
+  assumption: 'Our assumption: 100,000 requests a second from apps, 1 million open connections.'
+  rows:
+  - what: Gateway machines
+    size: tens
+    how: Each handles thousands of requests and tens of thousands of connections.
+  - what: Added latency
+    size: a few ms
+    how: Auth from a cached token check, not a database call.
+  - what: Routes
+    size: hundreds
+    how: Kept in config, pushed to every node.
+decisions:
+- title: Filters
+  text: Auth, limits, routing and logging as small, ordered steps.
+- title: Non-blocking I/O
+  text: A few threads serve many connections, which makes long-lived connections cheap.
+- title: No business logic
+  text: The gateway routes and protects; services decide.
+breaks:
+- what: One service gets slow.
+  fix: Timeouts and circuit breakers per route, so its slowness doesn't tie up the gateway.
+- what: A bad routing config.
+  fix: Roll it out to a few nodes first and roll back automatically on errors.
+companies:
+- name: Netflix
+  text: 'Zuul is Netflix''s cloud gateway, the front door for its users'' traffic, with routing, monitoring and attack
+    protection written as filters. Zuul 2 moved from one blocking thread per connection to Netty''s event loop: the big
+    win was cheap persistent connections; efficiency gains were mixed, and debugging got harder.'
+  links:
+  - title: 'Zuul 2: the Netflix journey to asynchronous, non-blocking systems'
+    publisher: Netflix Technology Blog
+    year: '2016'
+    url: https://medium.com/netflix-techblog/zuul-2-the-netflix-journey-to-asynchronous-non-blocking-systems-45947377fb5c
+    verified: true

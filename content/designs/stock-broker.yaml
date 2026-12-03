@@ -1,0 +1,242 @@
+id: stock-broker
+title: Design a stock broker app
+like:
+- Zerodha Kite
+- Groww
+- Robinhood
+level: advanced
+group: app
+summary: 'Users place orders in the app; the broker checks margin and risk, then sends them through an order management
+  system to the exchange, which does the matching. Prices stream the other way: the exchange feed is fanned out to millions
+  of open connections, each subscribed to the instruments on its screen. Order updates come back from the exchange and
+  are pushed to the user. The hard parts are market-open spikes, risk checks that must never be skipped, and a price
+  stream far bigger than the orders.'
+stops:
+- messaging
+- api-styles
+- reliability-patterns
+- sql
+- redis
+- concurrency
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: app
+    name: Trading app
+    sub: Watchlist, orders
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: gw
+    name: API and sockets
+    sub: Orders in, ticks out
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: risk
+    name: Risk checks
+    sub: Margin, limits
+    kind: service
+    icon: shield
+    x: 690
+    y: 340
+    stop: reliability-patterns
+  - id: oms
+    name: Order management
+    sub: Route to exchange
+    kind: service
+    icon: route
+    x: 1000
+    y: 340
+  - id: exch
+    name: Exchange
+    sub: Matching, prices
+    kind: external
+    icon: bank
+    x: 1000
+    y: 130
+  - id: ticker
+    name: Ticker
+    sub: Fan out prices
+    kind: service
+    icon: chart
+    x: 690
+    y: 130
+    stop: messaging
+  - id: db
+    name: Orders and positions
+    sub: Per user
+    kind: store
+    icon: database
+    x: 690
+    y: 550
+    stop: sql
+  edges:
+  - id: a-gw
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: order, ticks
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: gw-risk
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: new order
+      x: 535
+      y: 322
+      anchor: middle
+  - id: risk-oms
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: approved
+      x: 845
+      y: 322
+      anchor: middle
+  - id: oms-ex
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: order, status
+      x: 1014
+      y: 267
+      anchor: start
+    two: true
+  - id: ex-ticker
+    pts:
+    - - 910
+      - 130
+    - - 780
+      - 130
+    label:
+      text: market feed
+      x: 845
+      y: 112
+      anchor: middle
+  - id: ticker-gw
+    pts:
+    - - 600
+      - 130
+    - - 380
+      - 130
+    - - 380
+      - 307
+    label:
+      text: ticks for your list
+      x: 490
+      y: 112
+      anchor: middle
+  - id: risk-db
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: margin, positions
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+flows:
+- id: order
+  name: Placing an order
+  steps:
+  - text: A user buys 10 shares at market.
+    edges:
+    - a-gw
+    - gw-risk
+  - text: Risk checks the margin and limits.
+    edges:
+    - risk-db
+  - text: The order goes to the exchange through the OMS.
+    edges:
+    - risk-oms
+    - oms-ex
+  - text: The exchange fills it; the status comes back and is pushed to the app.
+    edges:
+    - oms-ex
+    - a-gw
+- id: ticks
+  name: Live prices
+  steps:
+  - text: The exchange feed arrives.
+    edges:
+    - ex-ticker
+  - text: The ticker sends each instrument's ticks only to connections watching it.
+    edges:
+    - ticker-gw
+    - a-gw
+requirements:
+  features:
+  - Live prices for a watchlist
+  - Place, modify and cancel orders
+  - Positions, holdings and margin
+  - Order status pushed as it changes
+  qualities:
+  - Prices arrive within a fraction of a second
+  - No order skips the risk check
+  - Holds up at 9:15 am market open
+numbers:
+  assumption: 'Our assumption: 2 million users connected at once, 50 instruments each, and 500 orders a second at the
+    open.'
+  rows:
+  - what: Price subscriptions
+    size: 100 million
+    how: 2 million × 50.
+  - what: Price ticks out
+    size: millions a second
+    how: Each tick goes to everyone watching that instrument.
+  - what: Orders
+    size: a few hundred a second, peaks much higher
+    how: Tiny next to the price stream.
+  realScale:
+  - name: Zerodha
+    text: Over a million concurrent Kite users at any moment, and a ticker streaming tens of millions of market data
+      packets a second (2021).
+    source: &id001
+      title: 'Scaling with common sense #2: being future ready'
+      publisher: Zerodha Tech
+      year: '2021'
+      url: https://zerodha.tech/blog/being-future-ready-with-common-sense/
+      verified: true
+decisions:
+- title: Split prices from orders
+  text: The ticker is a high-volume broadcast; orders are low-volume and must be exact. Separate systems.
+- title: Risk check before the exchange
+  text: Margin and limits are checked on every order; nothing goes around it.
+- title: The exchange matches
+  text: The broker routes orders; matching and prices are the exchange's job.
+breaks:
+- what: Everyone logs in at 9:15.
+  fix: Pre-scale before the open and keep the login and ticker paths separate.
+- what: The exchange link drops.
+  fix: Queue new orders or reject them clearly; never claim an order was placed until the exchange confirms.
+companies:
+- name: Zerodha
+  text: Built Kite as its own trading platform over the OMS vendor's APIs, wrapping them in clean HTTP/JSON, then opened
+    that as Kite Connect for others to build on. Kite's backend is in Go, with self-hosted Postgres and Redis, Kafka
+    as the message bus and NATS for the ticker.
+  links:
+  - *id001

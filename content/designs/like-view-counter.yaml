@@ -1,0 +1,215 @@
+id: like-view-counter
+title: Design like and view counters
+like:
+- LinkedIn reactions
+- Reddit view counts
+- YouTube views
+level: starter
+group: block
+summary: 'A like is a row (who liked what), so it can be undone and never counted twice, plus a counter beside the post
+  that moves by one. Views are different: there are too many to store one row each, so unique viewers are counted with
+  a HyperLogLog sketch that estimates within a few percent in a few kilobytes. Both are buffered and written in batches,
+  and popular posts'' counts are cached. The hard parts are viral posts where one counter becomes the hottest key in
+  the system.'
+stops:
+- redis
+- hash-tables
+- messaging
+- caching
+- sql
+- statistics
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Like, view
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Counter API
+    sub: Like, view events
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+  - id: likes
+    name: Likes DB
+    sub: Who liked what
+    kind: store
+    icon: database
+    x: 380
+    y: 550
+    stop: sql
+  - id: q
+    name: Event stream
+    sub: Views, likes
+    kind: service
+    icon: queue
+    x: 690
+    y: 340
+    stop: messaging
+  - id: agg
+    name: Aggregator
+    sub: Batch, filter
+    kind: service
+    icon: counter
+    x: 1000
+    y: 340
+  - id: cnt
+    name: Counts
+    sub: Counters, HLL sketches
+    kind: store
+    icon: cache
+    x: 1000
+    y: 130
+    stop: redis
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: like / view
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-likes
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: insert like
+      x: 394
+      y: 420
+      anchor: start
+  - id: api-q
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: event
+      x: 535
+      y: 322
+      anchor: middle
+  - id: q-agg
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+  - id: agg-cnt
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: +1, PFADD
+      x: 1014
+      y: 267
+      anchor: start
+  - id: cnt-u
+    pts:
+    - - 910
+      - 130
+    - - 110
+      - 130
+    - - 110
+      - 307
+    label:
+      text: 1.2k likes · 48k views
+      x: 510
+      y: 112
+      anchor: middle
+flows:
+- id: like
+  name: A like
+  steps:
+  - text: A user likes a post.
+    edges:
+    - u-api
+  - text: A row records who liked what, so a second like does nothing.
+    edges:
+    - api-likes
+  - text: An event adds one to the post's counter in the next batch.
+    edges:
+    - api-q
+    - q-agg
+    - agg-cnt
+- id: view
+  name: A view
+  steps:
+  - text: A user scrolls past a post.
+    edges:
+    - u-api
+    - api-q
+  - text: The aggregator drops repeat views and adds the user to the post's sketch.
+    edges:
+    - q-agg
+    - agg-cnt
+  - text: Counts shown next time are read from the cache.
+    edges:
+    - cnt-u
+requirements:
+  features:
+  - Like, unlike, and see who liked
+  - Count unique views
+  - Show counts everywhere the post appears
+  qualities:
+  - Likes counted exactly
+  - Views close enough, cheaply
+  - Viral posts don't overload anything
+numbers:
+  assumption: 'Our assumption: 1 billion views and 50 million likes a day.'
+  rows:
+  - what: View events
+    size: about 12,000 a second
+    how: 1 billion ÷ 86,400.
+  - what: Exact unique viewers for a 10-million-view post
+    size: about 80 MB
+    how: 10 million 8-byte IDs.
+  - what: Same with HyperLogLog
+    size: about 12 KB
+    how: Redis's HLL, with a standard error of about 0.8%.
+decisions:
+- title: Rows for likes, sketches for views
+  text: Exact where people can see their own action; approximate where they can't tell.
+- title: Buffer and batch
+  text: Add up increments for a second, then write once.
+- title: Cache hot posts
+  text: Viral posts' counts live in memory.
+breaks:
+- what: One viral post.
+  fix: Split its counter into several keys and sum them on read.
+- what: Bots inflate views.
+  fix: 'Filter events before counting: same user within a short window counts once.'
+companies:
+- name: LinkedIn
+  text: A reaction has an actor, an object and a verb, one of 10 fixed types. A caching layer keeps popular posts in
+    memory to handle spikes on viral posts, and counts are shown the same way everywhere a post appears.
+  links:
+  - title: Engineering LinkedIn reactions
+    publisher: LinkedIn Engineering
+    year: '2019'
+    url: https://engineering.linkedin.com/blog/2019/04/engineering-linkedin-reactions
+    verified: true
+- name: Reddit
+  text: Reddit engineers have talked publicly about using probabilistic counting algorithms to make view counting scale.
+  links:
+  - title: 'Counting is hard: probabilistic algorithms for view counting at Reddit'
+    publisher: QCon.ai (Reddit)
+    year: '2018'
+    url: https://www.infoq.com/presentations/algorithms-counting-reddit
+    verified: true

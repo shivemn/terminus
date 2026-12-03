@@ -1,0 +1,213 @@
+id: logging-tracing
+title: Design logging and distributed tracing
+like:
+- Jaeger
+- Elastic (ELK)
+- Datadog APM
+level: core
+group: block
+summary: 'Every service writes structured logs and, for a sample of requests, spans: timed records of each step, tagged
+  with one trace ID passed along on every call. An agent on each host batches them to a queue, collectors index logs
+  for search and join spans into traces, and old data moves to cheap storage. Engineers search logs by trace ID and see
+  one request across fifty services. The hard parts are volume, sampling the right requests, and keeping the pipeline
+  from failing the services it watches.'
+stops:
+- observability
+- log-analysis
+- messaging
+- elasticsearch
+- microservices
+- incident-management
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: svc
+    name: Services
+    sub: Logs and spans
+    kind: edge
+    icon: server
+    x: 110
+    y: 340
+    w: 170
+  - id: agent
+    name: Host agents
+    sub: Batch, sample
+    kind: service
+    icon: upload
+    x: 380
+    y: 340
+  - id: q
+    name: Queue
+    sub: Buffer hours
+    kind: service
+    icon: queue
+    x: 690
+    y: 340
+    stop: messaging
+  - id: coll
+    name: Collectors
+    sub: Parse, join traces
+    kind: service
+    icon: filter
+    x: 1000
+    y: 340
+  - id: idx
+    name: Search index
+    sub: Recent logs
+    kind: store
+    icon: search
+    x: 1000
+    y: 130
+    stop: elasticsearch
+  - id: cold
+    name: Cold storage
+    sub: Old logs
+    kind: store
+    icon: box
+    x: 1000
+    y: 550
+  - id: eng
+    name: Engineers
+    sub: Search, view traces
+    kind: edge
+    icon: users
+    x: 690
+    y: 130
+  edges:
+  - id: svc-agent
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: local
+      x: 242
+      y: 322
+      anchor: middle
+  - id: agent-q
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: batches
+      x: 535
+      y: 322
+      anchor: middle
+  - id: q-coll
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+  - id: coll-idx
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: index
+      x: 1014
+      y: 267
+      anchor: start
+  - id: coll-cold
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 517
+    label:
+      text: archive
+      x: 1014
+      y: 420
+      anchor: start
+  - id: eng-idx
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: trace_id=ab12
+      x: 845
+      y: 112
+      anchor: middle
+    two: true
+flows:
+- id: ship
+  name: A request is traced
+  steps:
+  - text: A checkout request is sampled; every service it touches adds spans with the same trace ID.
+    nodes:
+    - svc
+  - text: Agents batch logs and spans and push them to the queue.
+    edges:
+    - svc-agent
+    - agent-q
+  - text: Collectors join spans into a trace and index logs.
+    edges:
+    - q-coll
+    - coll-idx
+- id: debug
+  name: Debugging
+  steps:
+  - text: An engineer searches for the failing request's trace ID.
+    edges:
+    - eng-idx
+  - text: They see every service's logs and timings for it in one view.
+    edges:
+    - eng-idx
+requirements:
+  features:
+  - Search logs from every service
+  - Follow one request across services
+  - Keep recent data hot, older data cheap
+  qualities:
+  - Logging never slows or breaks the app
+  - New logs searchable within a minute
+  - Handles traffic spikes
+numbers:
+  assumption: 'Our assumption: 2,000 services producing 5 TB of logs a day; 1% of requests traced.'
+  rows:
+  - what: Log volume
+    size: about 60 MB a second
+    how: 5 TB ÷ 86,400, several times that at peak.
+  - what: Hot retention
+    size: 7–14 days
+    how: Searchable index; older data in object storage.
+  - what: Traces
+    size: thousands a second
+    how: Sampled; keeping every trace would cost more than the services.
+  realScale:
+  - name: Uber
+    text: About 500 microservices in late 2015 and over 2,000 by early 2017; Jaeger was recording thousands of traces
+      a second.
+    source: &id001
+      title: Evolving distributed tracing at Uber Engineering
+      publisher: Uber Engineering
+      year: '2017'
+      url: https://www.uber.com/blog/distributed-tracing/
+      verified: true
+decisions:
+- title: One trace ID everywhere
+  text: Passed in every request header so logs and spans join up.
+- title: Agent and queue in between
+  text: Services hand off locally and never wait on the logging backend.
+- title: Sample traces, keep errors
+  text: Trace a small share of requests, plus every slow or failing one.
+breaks:
+- what: A bug logs a million lines a second.
+  fix: Rate-limit per service at the agent and drop, with a counter of what was dropped.
+- what: The index cluster falls behind.
+  fix: The queue buffers hours of data while it catches up.
+companies:
+- name: Uber
+  text: Uber built Jaeger as its microservices grew past 2,000. Trace context travels inside requests; clients fetch
+    sampling rates from the backend; a jaeger-agent on each host takes spans over local UDP and forwards them to collectors
+    that store them in Cassandra.
+  links:
+  - *id001
