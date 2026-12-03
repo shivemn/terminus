@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
 import { MEDIA, TIERS } from '../../lib/schema';
 import { stopDetails } from '../../lib/stops';
+import { shortTitle } from '../../lib/designs';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
@@ -131,7 +132,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
           {designs.map((d) => (
             <li>
               <div class="k-card">
-                <a class="k-card-t" href={`/designs/${d.id}`}>{d.title}</a>
+                <a class="k-card-t" href={`/designs/${d.id}`}>{shortTitle(d)}</a>
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
               </div>
             </li>

@@ -299,3 +299,11 @@
       locator: "Problems rated 800 to 1400, sorted by rating"
       role: alternative
       verified: true
+    - resource: advent-of-code
+      locator: "Any past year, from day 1"
+      verified: true
+      role: alternative
+    - resource: usaco-guide
+      locator: "Bronze, then Silver"
+      verified: true
+      role: alternative

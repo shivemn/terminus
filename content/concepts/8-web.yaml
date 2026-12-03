@@ -36,6 +36,14 @@
       locator: "Newbie challenges"
       role: alternative
       verified: true
+    - resource: flexbox-froggy
+      locator: "All levels"
+      verified: true
+      role: alternative
+    - resource: grid-garden
+      locator: "All levels"
+      verified: true
+      role: alternative
 
 - id: javascript
   title: JavaScript
@@ -74,6 +82,10 @@
     - resource: exercism
       locator: "JavaScript track"
       verified: true
+    - resource: javascript30
+      locator: "All 30 projects"
+      verified: true
+      role: alternative
 
 - id: typescript
   title: TypeScript
@@ -303,6 +315,10 @@
     - resource: portswigger-academy
       locator: "The apprentice-level labs for each topic"
       verified: true
+    - resource: juice-shop
+      locator: "The scoreboard challenges, easiest first"
+      verified: true
+      role: alternative
 
 - id: authentication
   title: Authentication and authorisation

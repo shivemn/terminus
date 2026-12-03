@@ -4465,3 +4465,216 @@
   free: true
   medium: read
   note: Pega's own beginner path, about 35 hours of modules and hands-on challenges. Missions on Pega Academy are free with an account; the certification exam is paid.
+
+- id: codewars
+  title: "Codewars"
+  author: "Codewars"
+  type: site
+  url: https://www.codewars.com/
+  free: true
+  medium: practice
+  note: "Short exercises (kata) written by the community, in many languages, checked by tests in the browser. Free account; a paid tier adds extras."
+
+- id: advent-of-code
+  title: "Advent of Code"
+  author: "Eric Wastl"
+  type: site
+  url: https://adventofcode.com/
+  free: true
+  medium: practice
+  note: "A daily puzzle each December, in any language; every past year stays open."
+
+- id: usaco-guide
+  title: "USACO Guide"
+  author: "Competitive Programming Initiative"
+  type: site
+  url: https://usaco.guide/
+  free: true
+  medium: practice
+  note: "Competitive programming from Bronze to Platinum, with problems for each topic. Free."
+
+- id: sql-murder-mystery
+  title: "SQL Murder Mystery"
+  author: "Knight Lab"
+  type: site
+  url: https://mystery.knightlab.com/
+  free: true
+  medium: practice
+  note: "Solve a murder by querying a database, in the browser."
+
+- id: sqlzoo
+  title: "SQLZoo"
+  author: "SQLZoo"
+  type: site
+  url: https://sqlzoo.net/wiki/SQL_Tutorial
+  free: true
+  medium: practice
+  note: "Short tutorials, each a set of query exercises, from SELECT basics to window functions."
+
+- id: select-star-sql
+  title: "Select Star SQL"
+  author: "Zi Chong Kao"
+  type: book
+  url: https://selectstarsql.com/
+  free: true
+  medium: practice
+  note: "An interactive book: four chapters of queries on one real dataset. No sign-up."
+
+- id: deep-ml
+  title: "Deep-ML"
+  author: "Deep-ML"
+  type: site
+  url: https://www.deep-ml.com/
+  free: true
+  medium: practice
+  note: "Implement machine learning yourself in Python, problem by problem, instead of calling a library. Free to start; a paid tier adds more."
+
+- id: javascript30
+  title: "JavaScript30"
+  author: "Wes Bos"
+  type: course
+  url: https://javascript30.com/
+  free: true
+  medium: practice
+  note: "Thirty small projects in plain JavaScript, no frameworks."
+
+- id: flexbox-froggy
+  title: "Flexbox Froggy"
+  author: "Codepip"
+  type: site
+  url: https://flexboxfroggy.com/
+  free: true
+  medium: practice
+  note: "A game that teaches CSS flexbox, level by level."
+
+- id: grid-garden
+  title: "Grid Garden"
+  author: "Codepip"
+  type: site
+  url: https://cssgridgarden.com/
+  free: true
+  medium: practice
+  note: "A game that teaches CSS grid, level by level."
+
+- id: sadservers
+  title: "SadServers"
+  author: "SadServers"
+  type: site
+  url: https://sadservers.com/
+  free: true
+  medium: practice
+  note: "Broken Linux servers to fix in the browser, from Bash and web servers to Docker and Kubernetes. Free to try without signing up."
+
+- id: oh-my-git
+  title: "Oh My Git!"
+  author: "Oh My Git!"
+  type: site
+  url: https://ohmygit.org/
+  free: true
+  medium: practice
+  note: "An open-source game that shows what Git does inside a repository as you play."
+
+- id: cryptohack
+  title: "CryptoHack"
+  author: "CryptoHack"
+  type: site
+  url: https://cryptohack.org/
+  free: true
+  medium: practice
+  note: "Learn cryptography by breaking it: short courses, then challenges on RSA, elliptic curves and more. Free."
+
+- id: juice-shop
+  title: "OWASP Juice Shop"
+  author: "OWASP"
+  type: site
+  url: https://owasp.org/www-project-juice-shop/
+  free: true
+  medium: practice
+  note: "A deliberately insecure web shop to hack, with a scoreboard of challenges covering the OWASP Top Ten. Open source."
+
+- id: nandgame
+  title: "Nandgame"
+  author: "Nandgame"
+  type: site
+  url: https://nandgame.com/
+  free: true
+  medium: practice
+  note: "Build a computer in the browser, starting from a single logic gate."
+
+- id: kerntype
+  title: "KernType"
+  author: "Method of Action"
+  type: site
+  url: https://type.method.ac/
+  free: true
+  medium: practice
+  note: "A game for learning to space letters evenly, scored out of 100."
+
+- id: cant-unsee
+  title: "Can’t Unsee"
+  author: "Can’t Unsee"
+  type: site
+  url: https://cantunsee.space/
+  free: true
+  medium: practice
+  note: "Pick the better of two nearly identical designs; trains your eye for detail."
+
+- id: cypress-docs
+  title: "Cypress documentation"
+  author: "Cypress"
+  type: site
+  url: https://docs.cypress.io/app/get-started/why-cypress
+  free: true
+  medium: read
+  note: "The open-source app is free; paid products add CI features."
+
+- id: k6-docs
+  title: "Grafana k6 documentation"
+  author: "Grafana Labs"
+  type: site
+  url: https://grafana.com/docs/k6/latest/
+  free: true
+  medium: read
+
+- id: jmeter-manual
+  title: "Apache JMeter user manual"
+  author: "Apache Software Foundation"
+  type: site
+  url: https://jmeter.apache.org/usermanual/get-started.html
+  free: true
+  medium: read
+
+- id: ruby-in-twenty-minutes
+  title: "Ruby in Twenty Minutes"
+  author: "ruby-lang.org"
+  type: site
+  url: https://www.ruby-lang.org/en/documentation/quickstart/
+  free: true
+  medium: read
+
+- id: rails-getting-started
+  title: "Getting Started with Rails"
+  author: "Rails Guides"
+  type: site
+  url: https://guides.rubyonrails.org/getting_started.html
+  free: true
+  medium: read
+  note: "Builds a small shop app with logins, uploads and email, then deploys it."
+
+- id: powershell-101
+  title: "PowerShell 101"
+  author: "Mike F. Robbins, on Microsoft Learn"
+  type: book
+  url: https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction
+  free: true
+  medium: read
+  note: "Free to read on Microsoft Learn."
+
+- id: sas-programming-1
+  title: "SAS Programming 1: Essentials"
+  author: "SAS"
+  type: course
+  url: https://www.sas.com/sas/training/forms/roles/sas-programming-course.html
+  free: true
+  medium: watch
+  note: "Free self-paced e-learning, about 21 hours. Needs a free SAS profile."

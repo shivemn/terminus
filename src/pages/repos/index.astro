@@ -22,7 +22,7 @@ const name = (repo: string) => repo.split('/')[1];
     <dl class="k-glance">
       <div><dt>Repos</dt><dd class="k-big num">{repoCount}</dd></div>
       <div><dt>Topics</dt><dd class="k-big num">{topicCount}</dd></div>
-      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories in December 2026, keeping the ones that teach, plus a few smaller ones that teach one idea best. Each one opened and checked.</dd></div>
+      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories of all time (stars checked December 2026), keeping the ones that teach, plus a few smaller ones that teach one idea best. Each one opened and checked.</dd></div>
       <div><dt>Explain any</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
     </dl>
   </header>
@@ -58,5 +58,5 @@ const name = (repo: string) => repo.split('/')[1];
 
 <style>
   .k-sec:first-of-type { margin-top: 48px; }
-  .names { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; }
+  .names { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
 </style>

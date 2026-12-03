@@ -464,6 +464,10 @@ select { color-scheme: inherit; }
 .k-glance > div:first-child { border-top: 0; }
 .k-glance dt { font-size: 0.88rem; color: var(--ink-2); }
 .k-glance dd { margin: 0; min-width: 0; }
+.k-start { margin: 0; padding: 0; list-style: none; counter-reset: k-start; display: grid; gap: 4px; }
+.k-start li { counter-increment: k-start; display: flex; gap: 10px; align-items: baseline; }
+.k-start li::before { content: counter(k-start); font-family: var(--sign); font-weight: 720; min-width: 1ch; color: var(--ink-2); }
+.k-start a { font-weight: 600; }
 .k-big { font-family: var(--sign); font-stretch: 88%; font-weight: 720; font-size: 1.5rem; line-height: 1; }
 .k-big small { font-family: var(--text); font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
 a.k-big { text-decoration-thickness: 2px; }

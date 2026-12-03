@@ -27,6 +27,10 @@
     - resource: nand2tetris-projects
       locator: "Projects 1–3"
       verified: true
+    - resource: nandgame
+      locator: "All levels, from gates to a working computer"
+      verified: true
+      role: alternative
 
 - id: computer-architecture
   title: How a computer runs a program

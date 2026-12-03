@@ -147,3 +147,7 @@
       locator: "Sets 1–6"
       why: "Break real constructions yourself. Little maths needed to start."
       verified: true
+    - resource: cryptohack
+      locator: "The courses, then the challenges"
+      verified: true
+      role: alternative

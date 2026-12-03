@@ -31,6 +31,10 @@
     - resource: overthewire
       locator: "Bandit, levels 15–30"
       verified: true
+    - resource: sadservers
+      locator: "The scenarios, easiest first"
+      verified: true
+      role: alternative
 
 - id: docker
   title: Containers and Docker

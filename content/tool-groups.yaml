@@ -4,11 +4,11 @@
 
 - id: languages
   title: Languages
-  tools: [programming-basics, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab]
+  tools: [programming-basics, python-depth, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab]
 
 - id: web
   title: Web frameworks
-  tools: [react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core]
+  tools: [html-css, react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core, ruby-rails]
 
 - id: mobile
   title: Mobile
@@ -24,15 +24,15 @@
 
 - id: data
   title: Spreadsheets, BI and data engineering
-  tools: [spreadsheets, bi-tools, tableau, dbt, snowflake, databricks, spark, orchestration]
+  tools: [spreadsheets, bi-tools, tableau, sas, dbt, snowflake, databricks, spark, orchestration]
 
 - id: devops
   title: Developer tools and DevOps
-  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex]
+  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex, powershell]
 
 - id: cloud
   title: Cloud
-  tools: [cloud-basics, azure, gcp, infrastructure-as-code]
+  tools: [cloud-basics, aws, azure, gcp, infrastructure-as-code]
 
 - id: hosting
   title: Hosting and deployment (free tiers)
@@ -40,7 +40,7 @@
 
 - id: testing
   title: Testing
-  tools: [test-automation, selenium, postman, junit, pytest]
+  tools: [test-automation, selenium, playwright, load-testing, postman, junit, pytest]
 
 - id: security
   title: Security
@@ -52,8 +52,8 @@
 
 - id: enterprise
   title: Enterprise platforms
-  tools: [sap-basics, sap-abap, cobol, rpa-uipath, pega]
+  tools: [sap-basics, sap-abap, mainframe-zos, cobol, rpa-uipath, pega]
 
 - id: hardware-games-web3
   title: Chips, electronics, games and blockchain
-  tools: [verilog, pcb-design, plc-scada, ros, game-engines, solidity]
+  tools: [verilog, design-verification, microcontrollers, rtos, embedded-linux, pcb-design, plc-scada, ros, game-engines, solidity]

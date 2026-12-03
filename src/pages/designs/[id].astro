@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import DesignDiagram from '../../components/DesignDiagram.astro';
 import { content } from '../../lib/site';
-import { LEVELS } from '../../lib/designs';
+import { LEVELS, shortTitle } from '../../lib/designs';
 
 export function getStaticPaths() {
   return content().designs.map((d) => ({ params: { id: d.id } }));
@@ -168,7 +168,7 @@ const num = () => String(++k).padStart(2, '0');
     <section class="k-sec more" aria-labelledby="more">
       <p class="k-label"><span class="k-n">{num()}</span>Related designs</p>
       <ul class="k-tiles pieces">
-        {others.map((o) => <li><a class="k-tile" href={`/designs/${o.id}`}>{o.title}</a></li>)}
+        {others.map((o) => <li><a class="k-tile" href={`/designs/${o.id}`}>{shortTitle(o)}</a></li>)}
         <li><a class="k-tile all" href="/designs">All {c.designs.length} designs</a></li>
       </ul>
       <p class="quiet small">

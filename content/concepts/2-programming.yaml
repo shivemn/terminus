@@ -51,6 +51,10 @@
       role: alternative
       why: "If you'd rather start in C#."
       verified: true
+    - resource: codewars
+      locator: "Kata, starting at the easiest rank"
+      verified: true
+      role: alternative
 
 - id: recursion
   title: Recursion
@@ -193,6 +197,10 @@
       locator: "Introduction to GitHub"
       role: alternative
       verified: true
+    - resource: oh-my-git
+      locator: "All levels"
+      verified: true
+      role: alternative
 
 - id: oop-design
   title: Objects and design

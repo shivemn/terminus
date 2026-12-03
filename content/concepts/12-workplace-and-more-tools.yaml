@@ -1129,3 +1129,160 @@
       locator: All lessons, editing the examples as you go
       role: primary
       verified: true
+
+- id: aws
+  title: "Amazon Web Services (AWS)"
+  area: infra
+  kind: tool
+  summary: "The cloud Indian job posts name most. Its core services (compute, storage, networking, databases and identity) and what they cost."
+  hours: 25
+  requires: [cloud-basics]
+  covers:
+    - topic: "IAM"
+      detail: "Users, roles and policies, and the shared responsibility model."
+    - topic: "EC2"
+      detail: "Virtual machines, instance types and auto scaling."
+    - topic: "S3"
+      detail: "Object storage and storage classes."
+    - topic: "VPC"
+      detail: "Your own network: subnets, routing and security groups."
+    - topic: "Databases"
+      detail: "RDS and DynamoDB, and when to use each."
+    - topic: "Lambda"
+      detail: "Running code without managing servers."
+    - topic: "Pricing"
+      detail: "How the bill is worked out, and keeping it small."
+  resources:
+    - resource: aws-cloud-practitioner-essentials
+      locator: "The whole course"
+      verified: true
+
+- id: playwright
+  title: "Playwright and Cypress"
+  area: programming
+  kind: tool
+  summary: "The newer browser-testing tools: end-to-end tests that wait for the page by themselves, run in parallel, and leave a trace to debug failures."
+  hours: 15
+  requires: [javascript, testing-debugging]
+  covers:
+    - topic: "Locators"
+      detail: "Finding elements the way a user would."
+    - topic: "Waiting and assertions"
+      detail: "Tests that wait for the page instead of sleeping."
+    - topic: "Generating tests"
+      detail: "Recording a test by clicking through the app."
+    - topic: "Debugging"
+      detail: "The trace viewer and UI mode."
+    - topic: "Component tests"
+      detail: "Mounting one component in a real browser (Cypress)."
+    - topic: "Running in CI"
+      detail: "Parallel runs, retries and reports."
+  resources:
+    - resource: playwright-docs
+      locator: "Getting Started: Installation through Trace viewer and Setting up CI"
+      verified: true
+    - resource: cypress-docs
+      locator: "Get started, Core concepts, then Write tests"
+      verified: true
+      role: alternative
+
+- id: load-testing
+  title: "Load testing with k6 and JMeter"
+  area: programming
+  kind: tool
+  summary: "How a system behaves under heavy traffic: writing load tests, the kinds of test to run, and reading the results."
+  hours: 12
+  requires: [web-http, testing-debugging]
+  covers:
+    - topic: "Kinds of load test"
+      detail: "Smoke, average load, stress, soak, spike and breakpoint."
+    - topic: "Writing a test"
+      detail: "Scripting requests and the users who send them."
+    - topic: "Checks and thresholds"
+      detail: "Pass or fail a run on response times and errors."
+    - topic: "Scenarios"
+      detail: "Shaping traffic over time."
+    - topic: "Reading results"
+      detail: "Percentiles, throughput and error rates."
+    - topic: "JMeter test plans"
+      detail: "Building a web test plan in JMeter."
+  resources:
+    - resource: k6-docs
+      locator: "Get started, Using k6, then Testing guides: Load test types"
+      verified: true
+    - resource: jmeter-manual
+      locator: "Getting Started, Building a Test Plan, Building a Web Test Plan"
+      verified: true
+      role: alternative
+
+- id: ruby-rails
+  title: "Ruby and Rails"
+  area: web
+  kind: tool
+  summary: "Ruby, and Rails, the framework many startups build their first version with: strong conventions, Active Record, and a full app quickly."
+  hours: 30
+  requires: [programming-basics, web-http]
+  covers:
+    - topic: "Ruby basics"
+      detail: "Objects, blocks and the interactive shell."
+    - topic: "Conventions"
+      detail: "How Rails lays out an app (MVC)."
+    - topic: "Active Record"
+      detail: "Models, migrations and the console."
+    - topic: "Routes, controllers and views"
+      detail: "Handling a request end to end."
+    - topic: "Logins, caching and uploads"
+      detail: "The pieces most apps need."
+    - topic: "Testing and deploying"
+      detail: "Tests, CI and deploying with Kamal."
+  resources:
+    - resource: ruby-in-twenty-minutes
+      locator: "All four parts"
+      verified: true
+    - resource: rails-getting-started
+      locator: "The whole guide"
+      verified: true
+
+- id: powershell
+  title: "PowerShell"
+  area: infra
+  kind: tool
+  summary: "Scripting and automating Windows machines and servers, where commands pass objects to each other rather than text."
+  hours: 10
+  requires: [programming-basics]
+  covers:
+    - topic: "Getting started"
+      detail: "Versions, and setting up your environment."
+    - topic: "Finding commands"
+      detail: "Discovering commands and reading their help."
+    - topic: "The pipeline"
+      detail: "Passing objects from one command to the next."
+    - topic: "Scripts and functions"
+      detail: "Turning commands you repeat into tools."
+  resources:
+    - resource: powershell-101
+      locator: "The whole book, from Getting started"
+      verified: true
+
+- id: sas
+  title: "SAS"
+  area: data
+  kind: tool
+  summary: "A data and statistics language used across finance, healthcare and marketing analytics: reading data in, cleaning it, and reporting on it."
+  hours: 21
+  requires: [programming-basics]
+  covers:
+    - topic: "SAS programs"
+      detail: "Writing and submitting your first programs."
+    - topic: "Reading data"
+      detail: "Raw files, spreadsheets, databases and SAS data sets."
+    - topic: "Cleaning data"
+      detail: "Filtering, transforming and fixing values."
+    - topic: "Combining data"
+      detail: "Merging and appending data sets."
+    - topic: "Reports"
+      detail: "Summary reports with procedures like FREQ, MEANS and UNIVARIATE."
+  resources:
+    - resource: sas-programming-1
+      locator: "The whole course"
+      verified: true

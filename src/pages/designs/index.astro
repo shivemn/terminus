@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
-import { LEVELS } from '../../lib/designs';
+import { LEVELS, START_WITH, shortTitle } from '../../lib/designs';
 
 const c = content();
 const apps = c.designs.filter((d) => d.group === 'app');
@@ -14,6 +14,7 @@ const sections = [
   ...groups.map((g) => ({ id: `level-${g.id}`, title: g.title, note: g.note, items: g.items, block: false })),
   ...(blockItems.length ? [{ id: 'blocks', title: 'Building blocks', note: 'The infrastructure the apps above are built on, each marked with its level.', items: blockItems, block: true }] : []),
 ];
+const start = START_WITH.map((id) => c.designs.find((d) => d.id === id)!);
 const first = (t: string) => t.split(/(?<=\.)\s/)[0];
 ---
 
@@ -34,7 +35,10 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
     <dl class="k-glance">
       <div><dt>Designs</dt><dd class="k-big num">{c.designs.length}</dd></div>
       <div><dt>Levels</dt><dd class="k-tiles">{LEVELS.map((l) => <span class="k-tag">{l.title}</span>)}</dd></div>
-      <div><dt>A note</dt><dd class="k-card-m">These are our designs, written for learning and simplified. What a company actually built comes only from its own posts, talks or docs, linked on each page.</dd></div>
+      <div>
+        <dt>Start with</dt>
+        <dd><ol class="k-start">{start.map((d) => <li><a href={`/designs/${d.id}`}>{shortTitle(d)}</a></li>)}</ol></dd>
+      </div>
     </dl>
   </header>
 
@@ -51,7 +55,7 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
           {g.items.map((d) => (
             <li>
               <div class="k-card">
-                <a class="k-card-t" href={`/designs/${d.id}`}>{d.title}</a>
+                <a class="k-card-t" href={`/designs/${d.id}`}>{shortTitle(d)}</a>
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
                 <p class="k-card-s">{first(d.summary)}</p>
                 <p class="k-card-f">

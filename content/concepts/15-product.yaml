@@ -92,6 +92,14 @@
     - resource: daily-ui
       locator: "The 100-day challenge, one small design a day"
       verified: true
+    - resource: kerntype
+      locator: "All levels"
+      verified: true
+      role: alternative
+    - resource: cant-unsee
+      locator: "The whole game"
+      verified: true
+      role: alternative
 
 - id: technical-writing
   title: Technical writing

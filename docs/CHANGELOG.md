@@ -1,5 +1,13 @@
 # Changelog
 
+## 4 December 2026
+
+- **200 repos, picked from GitHub's most-starred of all time.** 100 more, each opened and its start files checked, in six new topics (machine learning libraries, apps built on language models, coding agents, browsers and scraping, self-hosted apps, component and chart libraries) and the existing ones: from TensorFlow, scikit-learn and the TypeScript compiler (now in Go) to Bun, Zed, Ladybird, FFmpeg, Home Assistant and Playwright. A literal top 200 would include activation scripts, VPN clients and leaked AI prompts, so those were skipped. Long repo names now wrap on phones.
+- **Practice: 88 places, up from 56.** Seventeen new ones, including Codewars, Advent of Code, the USACO Guide, SQL Murder Mystery, SQLZoo, Deep-ML, JavaScript30, SadServers, CryptoHack, OWASP Juice Shop and Nandgame, and fifteen already-checked ones that were missing from the page, such as NeetCode 150, DataLemur and Gandalf. A new group for aptitude and quick maths.
+- **Tools: 109, up from 96.** New stops for AWS, Playwright and Cypress, load testing with k6 and JMeter, Ruby and Rails, PowerShell and SAS, and seven existing stops now on the shelves: Python in depth, HTML and CSS, mainframes, design verification, microcontrollers, real-time operating systems and embedded Linux.
+- **Certifications: 43, up from 34.** CKAD, KCNA, AWS Developer, Data Engineer and AI Practitioner, Databricks Data Engineer Associate, Google Professional Data Engineer and Associate Cloud Engineer, and Google IT Support, each priced from the issuer's own page.
+- **Smaller fixes.** Design tiles drop the word "Design" ("URL shortener", not "Design a URL shortener"); the designs page suggests five to start with instead of a note; job role cards no longer say "Real listings summarised"; the footer keeps only "How routes are checked" and GitHub, since the page links are already in the header.
+
 ## 3 December 2026
 
 - **Twenty-two more system designs, 64 in all.** Apps: nearby friends, a digital wallet, dating matches, live comments, an online auction, a stock broker, a price tracker, a news aggregator, fitness tracking, shopping cart and checkout, Pastebin, calendar scheduling, Reddit-style voting and ranking, a multiplayer game server, ad serving and link previews. Building blocks: a distributed lock, logging and tracing, an API gateway, feature flags, webhook delivery, and like and view counters. Each cites what a real company published: Snap, Square, Tinder, LinkedIn, eBay, Zerodha, Google, Strava, Amazon, GitHub, Reddit, Riot Games, Uber, Netflix, Meta, Stripe, Razorpay and Slack.

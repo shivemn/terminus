@@ -4,35 +4,35 @@
 
 - id: coding
   title: Coding and algorithms
-  resources: [leetcode-150, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges]
+  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide]
 
 - id: data
   title: SQL and data
-  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets]
+  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql]
 
 - id: ml
   title: Machine learning and deep learning
-  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises]
+  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml]
 
 - id: web
   title: Web development
-  resources: [frontend-mentor, fcc-rwd, fcc-backend]
+  resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden]
 
 - id: systems
   title: Systems, built from scratch
-  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x]
+  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame]
 
 - id: devops
   title: Git, DevOps and cloud
-  resources: [learn-git-branching, github-skills, killercoda-k8s]
+  resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git]
 
 - id: security
   title: Security
-  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut]
+  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop]
 
 - id: maths
   title: Maths, probability and quant puzzles
-  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools]
+  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools, matlab-onramp]
 
 - id: finance
   title: Finance
@@ -40,11 +40,11 @@
 
 - id: design
   title: Design
-  resources: [daily-ui]
+  resources: [daily-ui, kerntype, cant-unsee]
 
 - id: embedded
   title: Embedded, chips and robotics
-  resources: [wokwi, hdlbits, eda-playground, openplc-getting-started, ros2-tutorials]
+  resources: [wokwi, hdlbits, eda-playground, openplc-getting-started, ros2-tutorials, yocto-quick-build]
 
 - id: games-web3
   title: Games and smart contracts
@@ -56,4 +56,8 @@
 
 - id: business
   title: Cases and business
-  resources: [mckinsey-interviewing, bain-case-interview]
+  resources: [mckinsey-interviewing, bain-case-interview, exponent-questions]
+
+- id: aptitude
+  title: Aptitude and quick maths
+  resources: [indiabix, zetamac]

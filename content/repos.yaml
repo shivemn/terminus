@@ -1,5 +1,5 @@
-# Repos worth reading: picked from GitHub's most-starred repositories (checked
-# December 2026), keeping only the ones that teach something, plus a few
+# Repos worth reading: picked from GitHub's most-starred repositories of all
+# time (stars checked December 2026), keeping only the ones that teach something, plus a few
 # smaller ones (micrograd, minbpe, llm.c, SQLite) that teach one idea best. Each repo was
 # opened: the "learn" line says what reading it gives you, and every path in
 # "start" was checked to exist. A path ending in / is a folder.
@@ -53,6 +53,14 @@
           start:
             - path: roadmaps/backend/content/
               note: one Markdown file per topic on the backend map
+          checked: 2026-12
+        - repo: prakhar1989/awesome-courses
+          kind: list
+          language: Markdown
+          licence: No licence stated
+          learn: University computer science courses with free lectures or notes, by subject, from algorithms and systems to machine learning.
+          start:
+            - path: README.md
           checked: 2026-12
     - id: build-to-learn
       title: Learn by building
@@ -137,6 +145,17 @@
           start:
             - path: README.md
           checked: 2026-12
+        - repo: rust-lang/rustlings
+          kind: guide
+          language: Rust
+          licence: MIT
+          learn: Small broken Rust programs to fix one at a time, in the order of the Rust book; a watcher checks each one as you save.
+          start:
+            - path: exercises/
+              note: one folder per chapter
+            - path: README.md
+              note: how to install and start
+          checked: 2026-12
     - id: reading-lists
       title: Books and papers
       summary: The best free books and the papers worth reading, collected and kept up to date by large communities.
@@ -171,7 +190,7 @@
           checked: 2026-12
     - id: bookmarks
       title: Lists to keep open while you build
-      summary: Free APIs, free hosting tiers, public datasets and everyday tools, each kept current by thousands of contributors.
+      summary: Free APIs, hosting tiers and datasets, the best libraries for each language, and checklists, each kept current by large communities.
       first: []
       repos:
         - repo: public-apis/public-apis
@@ -214,6 +233,60 @@
           start:
             - path: readme.md
           checked: 2026-12
+        - repo: vinta/awesome-python
+          kind: list
+          language: Markdown
+          licence: CC BY 4.0
+          learn: 'Which Python library to reach for, by job: web frameworks, data, testing, async, command-line tools and many more, each with a one-line description.'
+          start:
+            - path: README.md
+              note: jump to the section for what you are building
+          checked: 2026-12
+        - repo: avelino/awesome-go
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: The Go libraries and tools worth knowing, by category, from web frameworks and databases to testing and command-line apps.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: awesome-selfhosted/awesome-selfhosted
+          kind: list
+          language: Markdown
+          licence: CC BY-SA 3.0
+          learn: 'Free software you can run on your own server instead of a paid service, from wikis and photo libraries to password managers and analytics, with each one''s licence and language.'
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: sindresorhus/awesome-nodejs
+          kind: list
+          language: Markdown
+          licence: Public domain
+          learn: Node.js packages and resources by category, kept to well-made ones.
+          start:
+            - path: readme.md
+          checked: 2026-12
+        - repo: fffaraz/awesome-cpp
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: C and C++ libraries by area, with separate lists of books and talks.
+          start:
+            - path: README.md
+            - path: books.md
+              note: the books
+            - path: videos.md
+              note: the talks
+          checked: 2026-12
+        - repo: thedaviddias/Front-End-Checklist
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: 'Hundreds of rules to check before a website goes live, by category: the head tags, HTML, accessibility, performance, SEO and security, each explained.'
+          start:
+            - path: README.md
+              note: the whole checklist in one page
+          checked: 2026-12
 - id: algorithms
   title: Algorithms and interviews
   note: Algorithms written out in code you can run, and what interviews ask.
@@ -253,6 +326,16 @@
             - path: en/codes/python/
               note: its code
           checked: 2026-12
+        - repo: TheAlgorithms/Java
+          kind: code
+          language: Java
+          licence: MIT
+          learn: Classic algorithms and data structures in plain Java, grouped by topic, each with tests.
+          start:
+            - path: DIRECTORY.md
+              note: the index of everything
+            - path: src/main/java/com/thealgorithms/datastructures/
+          checked: 2026-12
     - id: interviews
       title: Interview preparation
       summary: What technical interviews ask and how to prepare, from people who run them.
@@ -275,6 +358,25 @@
           start:
             - path: topics/
           note: The author says most of these aren't real interview questions; use them to check what you know.
+          checked: 2026-12
+        - repo: kdn251/interviews
+          kind: guide
+          language: Java
+          licence: MIT
+          learn: 'A compact interview study sheet: data structures, algorithms and bit tricks in short notes, with solved problems in Java.'
+          start:
+            - path: README.md
+              note: the study sheet
+            - path: leetcode/
+              note: solved problems by topic
+          checked: 2026-12
+        - repo: lydiahallie/javascript-questions
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: 155 tricky JavaScript questions on scope, closures, the event loop, promises and classes, each answer explained.
+          start:
+            - path: README.md
           checked: 2026-12
     - id: design-patterns
       title: Design patterns
@@ -396,6 +498,26 @@
             - path: sections/
               note: the long version of each practice
           checked: 2026-12
+        - repo: leonardomso/33-js-concepts
+          kind: guide
+          language: JavaScript
+          licence: MIT
+          learn: Thirty-three core JavaScript ideas, from the call stack and closures to promises and the event loop, each with the best articles and videos on it.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: axios/axios
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: 'How the most-used HTTP client works: one request pipeline with interceptors, and adapters that use XMLHttpRequest or fetch in browsers and http in Node.'
+          start:
+            - path: lib/core/Axios.js
+              note: the request pipeline
+            - path: lib/core/InterceptorManager.js
+            - path: lib/adapters/
+              note: browser and Node adapters
+          checked: 2026-12
     - id: command-line
       title: The command line
       summary: Getting fluent in the shell, the tool every other tool runs in.
@@ -408,6 +530,28 @@
           learn: One page of the command-line habits experienced engineers rely on, from basics to processing text, debugging and one-liners.
           start:
             - path: README.md
+          checked: 2026-12
+        - repo: tldr-pages/tldr
+          kind: list
+          language: Markdown
+          licence: CC BY 4.0 and MIT
+          learn: 'Short, example-first help pages for thousands of commands: the few lines you would actually type, instead of the whole manual page.'
+          start:
+            - path: pages/common/
+              note: one file per command
+            - path: pages/common/tar.md
+              note: a typical page
+          checked: 2026-12
+        - repo: ohmyzsh/ohmyzsh
+          kind: code
+          language: Shell
+          licence: MIT
+          learn: 'How a big shell framework is put together: a loader that sources its libraries, then hundreds of plugins that are each a folder of shell functions and aliases.'
+          start:
+            - path: oh-my-zsh.sh
+              note: the loader
+            - path: plugins/git/git.plugin.zsh
+              note: a typical plugin
           checked: 2026-12
 
     - id: security-reading
@@ -446,6 +590,14 @@
             - path: GhidraDocs/GhidraClass/
               note: classes from beginner to advanced
             - path: Ghidra/Features/Decompiler/
+          checked: 2026-12
+        - repo: Hack-with-Github/Awesome-Hacking
+          kind: list
+          language: Markdown
+          licence: Public domain
+          learn: 'An index of security lists by area: web, mobile, reverse engineering, forensics, capture-the-flag, malware analysis and more.'
+          start:
+            - path: README.md
           checked: 2026-12
 - id: ai
   title: AI and machine learning
@@ -500,6 +652,15 @@
             - path: books.md
             - path: courses.md
           checked: 2026-12
+        - repo: microsoft/AI-For-Beginners
+          kind: guide
+          language: Jupyter Notebook
+          licence: MIT
+          learn: Twelve weeks, 24 lessons, from symbolic AI to neural networks, computer vision and language, with notebooks and quizzes.
+          start:
+            - path: lessons/
+            - path: README.md
+          checked: 2026-12
     - id: ai-from-scratch
       title: AI from scratch, in a few files
       summary: Neural networks, tokenizers and whole language models written small enough to read in an evening or a weekend.
@@ -552,6 +713,66 @@
             - path: runs/speedrun.sh
               note: the whole pipeline, start to end
           checked: 2026-12
+        - repo: karpathy/nanoGPT
+          kind: code
+          language: Python
+          licence: MIT
+          learn: A GPT you can train in two short files, the model and the training loop. Karpathy now calls it deprecated in favour of nanochat, but it is still the shortest path to reading one.
+          start:
+            - path: model.py
+              note: the model
+            - path: train.py
+              note: the training loop
+          checked: 2026-12
+        - repo: labmlai/annotated_deep_learning_paper_implementations
+          kind: code
+          language: Python
+          licence: MIT
+          learn: 'Simple PyTorch implementations of deep learning papers with explanations beside the code: transformers, diffusion, GANs, reinforcement learning and optimisers.'
+          start:
+            - path: labml_nn/transformers/
+            - path: readme.md
+              note: the full list
+          checked: 2026-12
+    - id: ml-libraries
+      title: Machine learning libraries
+      summary: The libraries most machine learning is written with, read from the inside.
+      first: [machine-learning]
+      repos:
+        - repo: scikit-learn/scikit-learn
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          learn: Classical machine learning behind one consistent interface (fit, predict, transform), in readable Python with Cython where speed matters.
+          start:
+            - path: sklearn/base.py
+              note: the interface
+            - path: sklearn/linear_model/
+            - path: sklearn/tree/
+          checked: 2026-12
+        - repo: keras-team/keras
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: A deep learning interface that runs on JAX, TensorFlow or PyTorch; layers, models and training loops are short to read.
+          start:
+            - path: keras/src/layers/core/dense.py
+              note: a layer
+            - path: keras/src/models/
+            - path: keras/src/trainers/
+              note: the training loop
+          checked: 2026-12
+        - repo: tensorflow/tensorflow
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: 'Google''s machine learning framework: Python interfaces over a C++ core of operations and kernels.'
+          start:
+            - path: tensorflow/python/
+              note: the Python side
+            - path: tensorflow/core/kernels/
+              note: the operations
+          checked: 2026-12
     - id: llm-inside
       title: Inside a language model
       summary: The code inside real models, from one built step by step to the libraries that run them in production.
@@ -595,6 +816,37 @@
             - path: examples/simple/simple.cpp
               note: about 240 lines, the whole loop
             - path: src/llama-sampler.cpp
+          checked: 2026-12
+        - repo: deepseek-ai/DeepSeek-V3
+          kind: code
+          language: Python
+          licence: MIT
+          learn: An open mixture-of-experts model with 671B parameters of which 37B run for each token, and multi-head latent attention; the inference code is short enough to read.
+          start:
+            - path: README.md
+              note: the model summary
+            - path: inference/model.py
+              note: the model
+          checked: 2026-12
+        - repo: unslothai/unsloth
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: Fine-tunes language and other models faster and with less GPU memory, using hand-written Triton kernels; it now comes as a desktop app too.
+          start:
+            - path: unsloth/kernels/
+              note: the kernels
+            - path: unsloth/models/
+          checked: 2026-12
+        - repo: hiyouga/LlamaFactory
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: Fine-tunes many open models from one config file, with full, LoRA and QLoRA training and preference methods like DPO.
+          start:
+            - path: examples/
+              note: ready-made configs
+            - path: src/llamafactory/train/
           checked: 2026-12
     - id: ai-in-production
       title: Running models for real
@@ -647,6 +899,152 @@
               note: the piece everything plugs into
             - path: libs/core/langchain_core/prompts/chat.py
             - path: libs/core/langchain_core/tools/base.py
+          checked: 2026-12
+        - repo: BerriAI/litellm
+          kind: code
+          language: Python
+          licence: MIT, with an enterprise folder under its own
+          learn: Calls 100+ model providers through one OpenAI-style interface, as a library or as a gateway that adds keys, budgets, retries and fallbacks.
+          start:
+            - path: litellm/main.py
+            - path: litellm/router.py
+              note: retries and fallbacks
+          checked: 2026-12
+    - id: ai-apps
+      title: Apps built on language models
+      summary: Complete AI products, from chat interfaces to RAG engines and agent builders, to see how the pieces fit together.
+      first: [llm-apis, rag]
+      repos:
+        - repo: langgenius/dify
+          kind: code
+          language: Python
+          licence: Its own licence
+          learn: 'A platform for building LLM apps: visual workflows, RAG over your documents and agents, with a Python API and a web front end.'
+          start:
+            - path: api/core/workflow/
+              note: workflows
+            - path: api/core/rag/
+              note: retrieval
+          checked: 2026-12
+        - repo: open-webui/open-webui
+          kind: code
+          language: Python
+          licence: Its own licence
+          learn: A ChatGPT-style interface for local and hosted models, with chats, document upload for RAG, and users and permissions.
+          start:
+            - path: backend/open_webui/
+              note: the Python back end
+            - path: src/lib/components/chat/
+              note: the chat screen
+          checked: 2026-12
+        - repo: langflow-ai/langflow
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Build agents and RAG flows by connecting components on a canvas; each component is a Python class you can open and change.
+          start:
+            - path: src/
+          checked: 2026-12
+        - repo: infiniflow/ragflow
+          kind: code
+          language: Go
+          licence: Apache 2.0
+          learn: 'An open-source RAG engine with agents, focused on understanding documents before retrieving from them: layout-aware parsing, then chunking.'
+          start:
+            - path: internal/deepdoc/
+              note: document understanding
+            - path: internal/ingestion/
+          checked: 2026-12
+        - repo: Shubhamsaboo/awesome-llm-apps
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: Over 100 small, working LLM apps (agents, RAG, voice and multi-agent teams), each a folder you can run.
+          start:
+            - path: starter_ai_agents/
+              note: start here
+            - path: rag_tutorials/
+          checked: 2026-12
+        - repo: crewAIInc/crewAI
+          kind: code
+          language: Python
+          licence: MIT
+          learn: A Python framework for teams of AI agents with roles (Crews) and for event-driven workflows (Flows).
+          start:
+            - path: lib/crewai/src/crewai/
+          checked: 2026-12
+    - id: coding-agents
+      title: Coding agents and their tools
+      summary: Agents that write and run code for you, and the protocol and skills that extend them.
+      first: [ai-agents]
+      repos:
+        - repo: openai/codex
+          kind: code
+          language: Rust
+          licence: Apache 2.0
+          learn: 'OpenAI''s coding agent for the terminal: the loop that sends context to the model, runs the commands it asks for in a sandbox, and shows the changes.'
+          start:
+            - path: codex-rs/core/
+              note: the agent loop
+            - path: codex-rs/
+          checked: 2026-12
+        - repo: cline/cline
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          learn: An open-source coding agent for the editor, the terminal and the desktop.
+          start:
+            - path: apps/vscode/src/core/
+              note: the VS Code extension
+            - path: sdk/packages/core/
+              note: the shared agent core
+          checked: 2026-12
+        - repo: browser-use/browser-use
+          kind: code
+          language: Python
+          licence: MIT
+          learn: 'A browser agent: given a task, the model works in a real browser by writing Python against Chrome''s DevTools Protocol.'
+          start:
+            - path: browser_use/
+          checked: 2026-12
+        - repo: modelcontextprotocol/servers
+          kind: code
+          language: TypeScript
+          licence: MIT and Apache 2.0
+          learn: 'Reference servers for the Model Context Protocol, the standard way to give an AI app tools and data: a filesystem, Git, fetching pages and memory.'
+          start:
+            - path: src/filesystem/
+            - path: src/fetch/
+          checked: 2026-12
+        - repo: punkpeye/awesome-mcp-servers
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: MCP servers by category, from databases and browsers to finance and search.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: anthropics/skills
+          kind: code
+          language: Python
+          licence: Its own licence
+          learn: 'Anthropic''s example Agent Skills: folders of instructions and scripts a model loads only when a task needs them, including the document skills.'
+          start:
+            - path: README.md
+            - path: skills/
+              note: one folder per skill
+            - path: template/
+              note: the template
+          checked: 2026-12
+        - repo: github/spec-kit
+          kind: code
+          language: Python
+          licence: MIT
+          learn: 'GitHub''s toolkit for spec-driven development: write the spec and plan first, then have a coding agent build from them, with templates for each step.'
+          start:
+            - path: spec-driven.md
+              note: the method
+            - path: templates/
           checked: 2026-12
     - id: using-llms
       title: Using LLMs well
@@ -766,6 +1164,47 @@
               note: how data is stored
           note: This GitHub repo is the official mirror; SQLite's own repository uses Fossil.
           checked: 2026-12
+        - repo: denoland/deno
+          kind: code
+          language: Rust
+          licence: MIT
+          learn: 'A JavaScript and TypeScript runtime built on V8 and Rust that is secure by default: a script gets no file, network or environment access unless you grant it.'
+          start:
+            - path: cli/main.rs
+            - path: runtime/
+              note: the runtime and its permissions
+          checked: 2026-12
+        - repo: oven-sh/bun
+          kind: code
+          language: Rust
+          licence: MIT
+          learn: A JavaScript runtime, bundler, test runner and package manager in one, written in Rust on top of JavaScriptCore.
+          start:
+            - path: README.md
+            - path: src/
+          checked: 2026-12
+        - repo: microsoft/TypeScript
+          kind: code
+          language: Go
+          licence: Apache 2.0
+          learn: 'The TypeScript compiler, now written in Go: a scanner, parser, type checker and emitter, in the order a file passes through them.'
+          start:
+            - path: tsc/internal/scanner/
+            - path: tsc/internal/parser/
+            - path: tsc/internal/checker/
+              note: the type checker
+          checked: 2026-12
+        - repo: swiftlang/swift
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: The Swift compiler and standard library; its docs folder explains the design behind generics, ownership and the runtime.
+          start:
+            - path: docs/
+              note: design notes
+            - path: stdlib/public/core/Array.swift
+              note: the standard library, in Swift
+          checked: 2026-12
     - id: servers
       title: Databases and servers
       summary: Small enough to read, used everywhere.
@@ -790,6 +1229,17 @@
           start:
             - path: caddy.go
             - path: modules/caddyhttp/server.go
+          checked: 2026-12
+        - repo: socketio/socket.io
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'Real-time connections for the web: Engine.IO keeps one connection per client over WebSocket or long-polling, and Socket.IO adds rooms, namespaces and reconnection on top.'
+          start:
+            - path: packages/engine.io/lib/
+              note: the connection layer
+            - path: packages/socket.io/lib/namespace.ts
+              note: namespaces and rooms
           checked: 2026-12
     - id: infra-inside
       title: Infrastructure you'll run at work
@@ -866,6 +1316,40 @@
               note: the wire format
             - path: src/google/protobuf/io/coded_stream.cc
               note: reading and writing varints
+          checked: 2026-12
+        - repo: prometheus/prometheus
+          kind: code
+          language: Go
+          licence: Apache 2.0
+          learn: How a metrics system scrapes targets on a schedule, stores time series on disk in blocks, and evaluates queries and alerts.
+          start:
+            - path: scrape/
+              note: collecting metrics
+            - path: tsdb/docs/format/
+              note: the on-disk format
+            - path: promql/engine.go
+              note: the query engine
+          checked: 2026-12
+        - repo: traefik/traefik
+          kind: code
+          language: Go
+          licence: MIT
+          learn: A reverse proxy that configures itself by watching Docker, Kubernetes and other providers, and rebuilds its routes as services come and go.
+          start:
+            - path: pkg/provider/docker/
+              note: reading routes from Docker
+            - path: pkg/server/
+          checked: 2026-12
+        - repo: fatedier/frp
+          kind: code
+          language: Go
+          licence: Apache 2.0
+          learn: 'Exposes a machine behind NAT through a public server: a readable example of tunnelling TCP and HTTP over one long-lived connection.'
+          start:
+            - path: server/service.go
+            - path: client/service.go
+            - path: pkg/msg/msg.go
+              note: the messages between them
           checked: 2026-12
     - id: web-frameworks
       title: Web frameworks
@@ -1024,9 +1508,165 @@
               note: the modules D3 is made of
           note: The code for each part lives in its own repo (d3-scale, d3-shape and so on); this one gathers them.
           checked: 2026-12
+        - repo: vuejs/vue
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'Vue 2''s reactivity and rendering: how changing data triggers a re-render through dependency tracking and a virtual DOM patch. Vue 3 lives in vuejs/core.'
+          start:
+            - path: src/core/observer/
+              note: reactivity
+            - path: src/core/vdom/patch.ts
+              note: the patch
+          checked: 2026-12
+        - repo: angular/angular
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'Google''s full front-end framework: compiler, dependency injection, router and signals, each its own package.'
+          start:
+            - path: packages/core/
+            - path: packages/router/
+            - path: packages/compiler/
+          checked: 2026-12
+        - repo: withastro/astro
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: A site builder that renders pages to HTML at build time and ships JavaScript only for the interactive parts. This site is built with it.
+          start:
+            - path: packages/astro/src/core/build/
+              note: the build
+            - path: packages/astro/src/runtime/server/
+              note: rendering
+          checked: 2026-12
+        - repo: reduxjs/redux
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'A state container whose whole core is a few short files: a store, reducers and middleware.'
+          start:
+            - path: src/createStore.ts
+            - path: src/applyMiddleware.ts
+            - path: src/combineReducers.ts
+          checked: 2026-12
+        - repo: webpack/webpack
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: 'How a bundler turns hundreds of modules into a few files: building the module graph, splitting chunks, and the plugin hooks everything is built on.'
+          start:
+            - path: lib/Compiler.js
+            - path: lib/Compilation.js
+            - path: lib/optimize/SplitChunksPlugin.js
+          checked: 2026-12
+        - repo: react/react-native
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: 'How React components become native iOS and Android views: the renderer, native modules and the layer between JavaScript and native code.'
+          start:
+            - path: packages/react-native/
+            - path: packages/react-native/ReactCommon/
+              note: the shared C++ core
+          checked: 2026-12
+    - id: ui-libraries
+      title: Component and chart libraries
+      summary: How component libraries, charts and diagram tools are built and kept consistent.
+      first: [html-css, javascript]
+      repos:
+        - repo: twbs/bootstrap
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'The CSS framework many sites started from: a Sass grid, utilities and components, with a little script for menus and dialogs.'
+          start:
+            - path: scss/
+              note: the styles
+            - path: js/src/dialog.ts
+              note: a component
+          checked: 2026-12
+        - repo: shadcn-ui/ui
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: Components you copy into your project and own, rather than install, as the start of your own component library, plus the command-line tool that copies them.
+          start:
+            - path: packages/shadcn/
+              note: the command-line tool
+            - path: apps/
+          checked: 2026-12
+        - repo: ant-design/ant-design
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: A large React component library for business apps, with design tokens that theme every component.
+          start:
+            - path: components/button/
+              note: one component
+            - path: components/theme/
+              note: the tokens
+          checked: 2026-12
+        - repo: mui/material-ui
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'React components that implement Google''s Material Design, and the styling system underneath them.'
+          start:
+            - path: packages/mui-material/src/Button/
+              note: one component
+            - path: packages/mui-system/
+          checked: 2026-12
+        - repo: storybookjs/storybook
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: A workshop for building and testing UI components one at a time, outside the app.
+          start:
+            - path: docs/
+            - path: code/
+          checked: 2026-12
+        - repo: mermaid-js/mermaid
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'Turns text like "A --> B" into flowcharts, sequence diagrams and more: a parser for each diagram type and a renderer to SVG.'
+          start:
+            - path: packages/mermaid/src/diagrams/flowchart/
+            - path: packages/mermaid/src/diagrams/sequence/
+          checked: 2026-12
+        - repo: apache/echarts
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          learn: A charting library built for large datasets, drawing with its own rendering engine, ZRender.
+          start:
+            - path: src/chart/line/
+              note: one chart type
+            - path: src/component/
+          checked: 2026-12
+        - repo: chartjs/Chart.js
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: 'Simple canvas charts: one controller per chart type and shared scales, small enough to follow.'
+          start:
+            - path: src/controllers/controller.line.js
+              note: one chart type
+            - path: src/core/core.controller.js
+          checked: 2026-12
+        - repo: excalidraw/excalidraw
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: A whiteboard with a hand-drawn look, collaborative and end-to-end encrypted, that you can also embed in your own app.
+          start:
+            - path: packages/excalidraw/
+            - path: packages/element/
+          checked: 2026-12
     - id: apps-inside
       title: Editors and apps
-      summary: The editors and app frameworks people use daily, and how they're structured underneath.
+      summary: Editors, terminals, a browser and other apps people use daily, and how they're structured underneath.
       first: [programming-basics]
       repos:
         - repo: microsoft/vscode
@@ -1073,9 +1713,310 @@
             - path: packages/flutter/lib/src/rendering/object.dart
               note: layout and painting
           checked: 2026-12
+        - repo: zed-industries/zed
+          kind: code
+          language: Rust
+          licence: GPL-3.0, AGPL-3.0 and Apache 2.0
+          learn: A multiplayer code editor in Rust from the makers of Atom and Tree-sitter, drawn by its own GPU-accelerated UI framework, GPUI.
+          start:
+            - path: crates/gpui/
+              note: the UI framework
+            - path: crates/editor/
+            - path: crates/collab/
+              note: collaboration
+          checked: 2026-12
+        - repo: LadybirdBrowser/ladybird
+          kind: code
+          language: C++
+          licence: BSD-2-Clause
+          learn: A web browser built from scratch rather than on Chrome or Firefox, with its own HTML, CSS and layout engine and its own JavaScript engine. Still alpha.
+          start:
+            - path: Libraries/LibWeb/
+              note: HTML, CSS and layout
+            - path: Libraries/LibJS/
+              note: the JavaScript engine
+            - path: Documentation/
+          checked: 2026-12
+        - repo: ghostty-org/ghostty
+          kind: code
+          language: Zig
+          licence: MIT
+          learn: A fast, native terminal emulator in Zig, also usable as a library; the terminal code shows how escape sequences become a screen.
+          start:
+            - path: src/terminal/
+            - path: src/renderer/
+          checked: 2026-12
+        - repo: microsoft/terminal
+          kind: code
+          language: C++
+          licence: MIT
+          learn: 'Windows Terminal and the Windows console host: text rendering, a parser for terminal escape sequences, and tabs.'
+          start:
+            - path: src/terminal/parser/
+              note: the escape-sequence parser
+            - path: src/renderer/
+          checked: 2026-12
+        - repo: obsproject/obs-studio
+          kind: code
+          language: C
+          licence: GPL-2.0
+          learn: 'Recording and live-streaming software: capture sources feed a video mixing pipeline, then encoders and outputs, each added by plugins.'
+          start:
+            - path: libobs/
+              note: the core
+            - path: plugins/obs-outputs/
+              note: streaming outputs
+          checked: 2026-12
+        - repo: Genymobile/scrcpy
+          kind: code
+          language: C
+          licence: Apache 2.0
+          learn: 'Shows and controls an Android phone from a computer: a small Java server on the phone streams video, and a C client decodes and displays it.'
+          start:
+            - path: doc/develop.md
+              note: how it works
+            - path: server/
+              note: the phone side
+            - path: app/src/
+              note: the computer side
+          checked: 2026-12
+        - repo: tauri-apps/tauri
+          kind: code
+          language: Rust
+          licence: MIT or Apache 2.0
+          learn: 'Small desktop and mobile apps with a web front end and a Rust back end, using the system''s own webview instead of shipping a browser.'
+          start:
+            - path: ARCHITECTURE.md
+              note: how the pieces fit
+            - path: crates/tauri/
+          checked: 2026-12
+        - repo: commaai/openpilot
+          kind: code
+          language: Python
+          licence: MIT
+          learn: 'Driver assistance that upgrades 300+ supported cars: separate processes that pass messages, a driving model, and controls that steer and brake.'
+          start:
+            - path: openpilot/selfdrive/controls/
+              note: steering and braking
+            - path: openpilot/selfdrive/modeld/
+              note: the driving model
+            - path: docs/
+          checked: 2026-12
+        - repo: coder/code-server
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: 'VS Code running on a server and used from a browser: how it wraps VS Code''s source with a web server and login.'
+          start:
+            - path: src/node/
+              note: the server
+            - path: docs/
+          checked: 2026-12
+    - id: data-in
+      title: Browsers, scraping and documents
+      summary: Driving a real browser, crawling sites, and turning pages, PDFs and scans into text a program can use.
+      first: [web-http]
+      repos:
+        - repo: microsoft/playwright
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          learn: Drives Chromium, Firefox and WebKit from one interface for testing and automation, and shows how a library talks to browsers over their debugging protocols.
+          start:
+            - path: packages/playwright-core/src/server/
+              note: the browser side
+          checked: 2026-12
+        - repo: puppeteer/puppeteer
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          learn: Controls Chrome and Firefox from Node, over the DevTools Protocol or WebDriver BiDi.
+          start:
+            - path: packages/puppeteer-core/src/cdp/
+              note: DevTools Protocol
+            - path: packages/puppeteer-core/src/bidi/
+              note: WebDriver BiDi
+          checked: 2026-12
+        - repo: scrapy/scrapy
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          learn: 'The classic Python crawling framework: a scheduler, a downloader and spiders joined by an engine, with middleware at each step.'
+          start:
+            - path: docs/topics/architecture.rst
+              note: the architecture, first
+            - path: scrapy/core/engine.py
+            - path: scrapy/core/scheduler.py
+          checked: 2026-12
+        - repo: unclecode/crawl4ai
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: A crawler that turns web pages into clean Markdown for language models, with a real browser underneath.
+          start:
+            - path: crawl4ai/async_webcrawler.py
+          checked: 2026-12
+        - repo: firecrawl/firecrawl
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          learn: Turns websites into clean Markdown and structured data for agents; this repo has the self-hosted server and the SDKs.
+          start:
+            - path: apps/api/
+              note: the server
+          checked: 2026-12
+        - repo: microsoft/markitdown
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Converts PDFs, Word, Excel, PowerPoint, images and more into Markdown for language models, one converter per format.
+          start:
+            - path: packages/markitdown/src/markitdown/converters/
+              note: one file per format
+          checked: 2026-12
+        - repo: docling-project/docling
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Parses PDFs and many other formats into one structured document, recovering layout, reading order and tables, then exports Markdown or JSON.
+          start:
+            - path: docling/document_converter.py
+            - path: docling/pipeline/
+          checked: 2026-12
+        - repo: yt-dlp/yt-dlp
+          kind: code
+          language: Python
+          licence: Public domain
+          learn: Downloads audio and video from thousands of sites; each site is a small extractor class, so it is a long lesson in parsing real pages and APIs.
+          start:
+            - path: yt_dlp/extractor/common.py
+              note: what every extractor builds on
+            - path: yt_dlp/YoutubeDL.py
+          checked: 2026-12
+        - repo: PaddlePaddle/PaddleOCR
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: 'Turns PDFs and images into structured text, JSON or Markdown: finding text, reading it, and recovering tables and layout.'
+          start:
+            - path: README.md
+            - path: paddleocr/
+          checked: 2026-12
+        - repo: tesseract-ocr/tesseract
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: The long-standing open-source OCR engine, whose newer engine reads whole lines with an LSTM network.
+          start:
+            - path: src/lstm/
+            - path: src/api/baseapi.cpp
+          checked: 2026-12
+    - id: self-hosted
+      title: Apps you can host yourself
+      summary: Complete products people run on their own machines instead of paying for a service.
+      first: [linux-admin, docker]
+      repos:
+        - repo: immich-app/immich
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          learn: 'A self-hosted photo and video library: a server, background jobs for thumbnails and faces, a machine-learning service and mobile apps.'
+          start:
+            - path: server/src/
+              note: the server
+            - path: machine-learning/
+          checked: 2026-12
+        - repo: localsend/localsend
+          kind: code
+          language: Dart
+          licence: Apache 2.0
+          learn: Shares files and messages with nearby devices over your local network, with no internet connection or account.
+          start:
+            - path: app/lib/
+          checked: 2026-12
+        - repo: syncthing/syncthing
+          kind: code
+          language: Go
+          licence: MPL-2.0
+          learn: 'Keeps folders in sync between your own devices with no central server: change detection, a sync protocol and device discovery.'
+          start:
+            - path: lib/model/
+            - path: lib/protocol/
+              note: the sync protocol
+          checked: 2026-12
+        - repo: rustdesk/rustdesk
+          kind: code
+          language: Rust
+          licence: AGPL-3.0
+          learn: 'Remote desktop you can host yourself, instead of TeamViewer: screen capture, video encoding and input sent between machines.'
+          start:
+            - path: src/server/
+            - path: src/client.rs
+          checked: 2026-12
+        - repo: louislam/uptime-kuma
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: A self-hosted uptime monitor that checks sites and services on a schedule and alerts through many notification services.
+          start:
+            - path: server/model/monitor.js
+              note: one check
+            - path: server/notification-providers/
+              note: the alert channels
+          checked: 2026-12
+        - repo: home-assistant/core
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: 'Home automation for thousands of devices: an event bus, a state machine, and integrations that each live in their own folder.'
+          start:
+            - path: homeassistant/core.py
+              note: the event bus and states
+            - path: homeassistant/components/
+              note: one folder per integration
+          checked: 2026-12
+        - repo: supabase/supabase
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          learn: A Postgres development platform with auth, auto-generated APIs and storage; this repo holds the dashboard, docs and the Docker setup that ties the services together.
+          start:
+            - path: docker/docker-compose.yml
+              note: all the services
+            - path: apps/studio/
+              note: the dashboard
+          checked: 2026-12
+        - repo: n8n-io/n8n
+          kind: code
+          language: TypeScript
+          licence: Its own licence
+          learn: 'Workflow automation where each step is a node; reading a few nodes shows how an app''s API is wrapped for a visual editor.'
+          start:
+            - path: packages/nodes-base/nodes/
+              note: the nodes
+            - path: packages/core/
+          checked: 2026-12
+        - repo: netdata/netdata
+          kind: code
+          language: Go
+          licence: GPL-3.0
+          learn: Real-time monitoring that collects metrics on each machine every second with little setup, with thousands of integrations.
+          start:
+            - path: src/
+            - path: docs/
+          checked: 2026-12
+        - repo: dani-garcia/vaultwarden
+          kind: code
+          language: Rust
+          licence: AGPL-3.0
+          learn: A small server, written in Rust, that is compatible with the Bitwarden password manager apps.
+          start:
+            - path: src/api/
+            - path: src/db/
+          checked: 2026-12
     - id: graphics-vision
       title: Games, graphics and vision
-      summary: A game engine, a graphics toolkit and the computer vision library, all open and readable.
+      summary: A game engine, graphics and vision libraries, FFmpeg for video, and a node-based image generator, all open and readable.
       first: [c-and-memory]
       repos:
         - repo: godotengine/godot
@@ -1111,6 +2052,30 @@
             - path: modules/imgproc/src/canny.cpp
               note: edge detection
             - path: samples/python/
+          checked: 2026-12
+        - repo: FFmpeg/FFmpeg
+          kind: code
+          language: C
+          licence: LGPL-2.1 or later
+          learn: 'The library inside almost every video tool: demuxers, decoders, filters and encoders, each a C module you can read on its own.'
+          start:
+            - path: doc/examples/
+              note: small programs that use it
+            - path: libavcodec/
+              note: codecs
+            - path: libavformat/
+              note: containers
+          checked: 2026-12
+        - repo: Comfy-Org/ComfyUI
+          kind: code
+          language: Python
+          licence: GPL-3.0
+          learn: 'Image and video generation as a graph of nodes: each node is a Python class, and the executor runs only the parts of the graph that changed.'
+          start:
+            - path: nodes.py
+              note: the built-in nodes
+            - path: execution.py
+              note: running a graph
           checked: 2026-12
     - id: small-tools
       title: Small tools, read end to end
@@ -1157,6 +2122,80 @@
               note: building a site
             - path: tpl/
               note: the template functions
+          checked: 2026-12
+        - repo: BurntSushi/ripgrep
+          kind: code
+          language: Rust
+          licence: MIT or Unlicense
+          learn: 'How a search tool gets fast: walking directories in parallel while respecting .gitignore, then searching each file the quickest way it can.'
+          start:
+            - path: crates/core/main.rs
+            - path: crates/ignore/
+              note: the parallel, .gitignore-aware walker
+            - path: crates/searcher/
+          checked: 2026-12
+        - repo: sharkdp/bat
+          kind: code
+          language: Rust
+          licence: MIT or Apache 2.0
+          learn: cat with syntax highlighting, Git change markers and paging; a clear example of a polished Rust command-line app.
+          start:
+            - path: src/bin/bat/main.rs
+            - path: src/printer.rs
+              note: how each line is drawn
+          checked: 2026-12
+        - repo: jesseduffield/lazygit
+          kind: code
+          language: Go
+          licence: MIT
+          learn: 'A terminal interface for Git: how it runs git commands, reads their output and redraws its panels as you press keys.'
+          start:
+            - path: pkg/commands/git_commands/
+              note: the git calls
+            - path: pkg/gui/
+              note: the panels
+          checked: 2026-12
+        - repo: nvbn/thefuck
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Corrects the last command you typed. Each fix is a small rule file with a match function and a new-command function, easy to read and to add to.
+          start:
+            - path: thefuck/rules/git_push.py
+              note: a typical rule
+            - path: thefuck/corrector.py
+              note: how rules are applied
+          checked: 2026-12
+        - repo: nvm-sh/nvm
+          kind: code
+          language: Shell
+          licence: MIT
+          learn: Switches between Node versions with one very large shell script; a lesson in how far portable shell can go.
+          start:
+            - path: nvm.sh
+              note: the whole tool
+          checked: 2026-12
+        - repo: astral-sh/uv
+          kind: code
+          language: Rust
+          licence: MIT or Apache 2.0
+          learn: A Python package and project manager written in Rust; the dependency resolver and the cache show where its speed comes from.
+          start:
+            - path: crates/uv-resolver/
+              note: the resolver
+            - path: crates/uv-cache/
+              note: the cache
+          checked: 2026-12
+        - repo: rclone/rclone
+          kind: code
+          language: Go
+          licence: MIT
+          learn: Copies and syncs files between your computer and dozens of cloud storage services; each service is a backend behind one interface.
+          start:
+            - path: fs/fs.go
+              note: the interface every backend meets
+            - path: backend/s3/
+              note: one backend
           checked: 2026-12
     - id: history
       title: History you can read

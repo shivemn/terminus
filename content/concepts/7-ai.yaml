@@ -57,6 +57,10 @@
       locator: "The Getting Started competitions"
       role: alternative
       verified: true
+    - resource: deep-ml
+      locator: "The problems, easiest first"
+      verified: true
+      role: alternative
 
 - id: neural-networks
   title: Neural networks and backpropagation

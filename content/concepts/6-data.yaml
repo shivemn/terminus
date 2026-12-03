@@ -45,6 +45,18 @@
       locator: "Every section, in order"
       role: alternative
       verified: true
+    - resource: sql-murder-mystery
+      locator: "The whole mystery"
+      verified: true
+      role: alternative
+    - resource: sqlzoo
+      locator: "SELECT basics through Self join"
+      verified: true
+      role: alternative
+    - resource: select-star-sql
+      locator: "All four chapters"
+      verified: true
+      role: alternative
 
 - id: database-internals
   title: How databases work

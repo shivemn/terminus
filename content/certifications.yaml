@@ -344,3 +344,93 @@
   price: "US$150"
   why: "Covers putting models into production on AWS: data preparation, training, deployment and monitoring. AWS aims it at people with about a year of ML experience."
   routes: [mlops-engineer, ml-engineer]
+
+- id: ckad
+  title: "Certified Kubernetes Application Developer (CKAD)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/
+  group: cloud
+  cost: high
+  price: "US$445 for the exam; one retake included"
+  why: "A hands-on exam: two hours of real tasks on a command line, not multiple choice. The developer's counterpart to the CKA, and valid for two years."
+  routes: [devops-engineer, platform-engineer, backend-engineer, cloud-engineer]
+
+- id: kcna
+  title: "Kubernetes and Cloud Native Associate (KCNA)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/
+  group: cloud
+  cost: mid
+  price: "US$250 for the exam; one retake included"
+  why: "A 90-minute multiple-choice exam on Kubernetes and the tools around it. An entry step before the hands-on CKA or CKAD."
+  routes: [devops-engineer, cloud-engineer, platform-engineer, support-engineer]
+
+- id: aws-developer-associate
+  title: "AWS Certified Developer – Associate"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-developer-associate/
+  group: cloud
+  cost: mid
+  price: "US$150"
+  why: "For developers who build on AWS: 65 questions in 130 minutes on writing, deploying and debugging applications that use its services."
+  routes: [backend-engineer, full-stack-engineer, cloud-engineer]
+
+- id: aws-data-engineer-associate
+  title: "AWS Certified Data Engineer – Associate"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-data-engineer-associate/
+  group: data-ai
+  cost: mid
+  price: "US$150"
+  why: "65 questions in 130 minutes on building data pipelines and stores on AWS. Worth it if the data jobs you want are on AWS."
+  routes: [data-engineer, analytics-engineer]
+
+- id: aws-ai-practitioner
+  title: "AWS Certified AI Practitioner"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-ai-practitioner/
+  group: data-ai
+  cost: low
+  price: "US$100"
+  why: "The entry AWS exam on AI and generative AI: 65 questions in 90 minutes. Shows the vocabulary; for AI engineering jobs, projects matter more."
+  routes: [ai-engineer, ml-engineer, data-scientist, product-manager]
+
+- id: databricks-data-engineer-associate
+  title: "Databricks Certified Data Engineer Associate"
+  issuer: "Databricks"
+  url: https://www.databricks.com/learn/certification/data-engineer-associate
+  group: data-ai
+  cost: mid
+  price: "US$200"
+  why: "45 scored questions in 90 minutes on building pipelines on Databricks, valid for two years."
+  routes: [data-engineer, analytics-engineer]
+
+- id: gcp-data-engineer
+  title: "Google Cloud Professional Data Engineer"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/data-engineer
+  group: data-ai
+  cost: mid
+  price: "US$200 plus tax"
+  why: "A two-hour exam on designing data systems on Google Cloud. Google recommends three years of industry experience first, so it suits people already working with data."
+  routes: [data-engineer, ml-engineer]
+
+- id: gcp-associate-cloud-engineer
+  title: "Google Associate Cloud Engineer"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/cloud-engineer
+  group: cloud
+  cost: mid
+  price: "US$125 plus tax"
+  why: "A two-hour exam on deploying and running things on Google Cloud, valid for three years. Google suggests six months of hands-on use first."
+  routes: [cloud-engineer, devops-engineer, support-engineer]
+
+- id: google-it-support
+  title: "Google IT Support Professional Certificate"
+  issuer: "Google, on Coursera"
+  url: https://www.coursera.org/professional-certificates/google-it-support
+  group: systems
+  cost: mid
+  price: "Coursera subscription; six courses, about three months at ten hours a week. Financial aid can be requested"
+  why: "A beginner series on troubleshooting, networking, operating systems, administration and security. A common first step into IT support."
+  routes: [support-engineer, system-administrator]
