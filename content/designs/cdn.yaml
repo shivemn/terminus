@@ -1,0 +1,268 @@
+id: cdn
+title: Design a content delivery network
+like:
+- Cloudflare
+- Akamai
+- Netflix Open Connect
+level: core
+group: block
+summary: DNS or anycast sends each user to a nearby edge server, which answers from its cache. On a miss it asks a bigger
+  regional tier, and only that tier goes to the origin, so a popular file costs the origin one request instead of thousands.
+  Cache keys, expiry times and purges decide what's fresh. For video, files can be pushed to the edges overnight before
+  anyone asks for them.
+stops:
+- caching
+- networking
+- web-http
+- web-performance
+- scaling-load-balancing
+- distributed-systems
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Everywhere
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: dns
+    name: DNS or anycast
+    sub: Picks a nearby edge
+    kind: service
+    icon: globe
+    x: 110
+    y: 130
+    w: 170
+    stop: networking
+  - id: edge
+    name: Edge servers
+    sub: Hundreds of cities
+    kind: service
+    icon: cache
+    x: 380
+    y: 340
+    stop: caching
+  - id: upper
+    name: Regional tier
+    sub: A few big sites
+    kind: service
+    icon: server
+    x: 690
+    y: 340
+    stop: caching
+  - id: origin
+    name: Origin
+    sub: Customer's servers
+    kind: external
+    icon: cloud
+    x: 1000
+    y: 340
+  - id: ctrl
+    name: Control plane
+    sub: Config, purges
+    kind: service
+    icon: sync
+    x: 690
+    y: 130
+  - id: logs
+    name: Logs
+    sub: Hits, bytes, errors
+    kind: store
+    icon: chart
+    x: 690
+    y: 550
+    stop: observability
+  edges:
+  - id: u-dns
+    pts:
+    - - 110
+      - 307
+    - - 110
+      - 163
+    label:
+      text: which edge?
+      x: 124
+      y: 267
+      anchor: start
+    two: true
+  - id: u-edge
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: GET logo.png
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: edge-up
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: miss
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: up-origin
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: miss
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: ctrl-edge
+    pts:
+    - - 600
+      - 130
+    - - 420
+      - 130
+    - - 420
+      - 307
+    label:
+      text: purge, config
+      x: 510
+      y: 112
+      anchor: middle
+  - id: edge-logs
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 550
+    - - 600
+      - 550
+    label:
+      text: logs
+      x: 490
+      y: 532
+      anchor: middle
+flows:
+- id: hit
+  name: A cache hit
+  steps:
+  - text: The browser looks up the site and gets the address of a nearby edge.
+    edges:
+    - u-dns
+  - text: It asks that edge for logo.png.
+    edges:
+    - u-edge
+  - text: The edge has a fresh copy and answers in a few milliseconds.
+    edges:
+    - u-edge
+    nodes:
+    - edge
+  - text: The hit is logged.
+    edges:
+    - edge-logs
+- id: miss
+  name: A miss
+  steps:
+  - text: The edge has no copy, so it asks the regional tier.
+    edges:
+    - edge-up
+  - text: The regional tier has no copy either and fetches it from the origin, once, even if many edges ask at the same
+      moment.
+    edges:
+    - up-origin
+  - text: Both tiers keep the file for as long as its cache headers allow.
+    nodes:
+    - upper
+    - edge
+  - text: The user gets the file.
+    edges:
+    - u-edge
+- id: purge
+  name: A purge
+  steps:
+  - text: The site deploys a new logo and purges logo.png.
+    edges:
+    - ctrl-edge
+  - text: Every edge drops its copy within seconds.
+    nodes:
+    - edge
+  - text: The next request is a miss and fetches the new file.
+    edges:
+    - edge-up
+    - up-origin
+requirements:
+  features:
+  - Serve images, scripts and video from near the user
+  - Follow the origin's cache headers
+  - Purge a file everywhere in seconds
+  - Keep serving if the origin is down
+  qualities:
+  - Most requests answered at the edge
+  - Tens of milliseconds to the first byte
+  - An edge site can fail without users noticing
+numbers:
+  assumption: 'Our assumption: a site serving 50,000 requests a second worldwide, 20 TB a day, with 95% answered at the
+    edge.'
+  rows:
+  - what: Edge misses
+    size: 2,500 a second
+    how: 5% of 50,000.
+  - what: Origin requests
+    size: about 500 a second
+    how: If the regional tier answers four in five edge misses.
+  - what: Average bandwidth
+    size: about 1.9 Gbit/s
+    how: 20 TB × 8 bits ÷ 86,400 seconds; peaks run several times higher.
+  realScale:
+  - name: Netflix
+    text: Thousands of Open Connect Appliances, many inside internet providers' own networks, filled with the next day's
+      likely viewing during off-peak hours.
+    source: &id001
+      title: Open Connect overview
+      publisher: Netflix
+      year: current
+      url: https://openconnect.netflix.com/Open-Connect-Overview.pdf
+      verified: true
+decisions:
+- title: Tiered cache
+  text: Edges ask a regional tier first, so the origin sees one request per region, not one per city.
+- title: A careful cache key
+  text: Path plus only the query and headers that change the answer, or the hit ratio collapses.
+- title: Versioned file names
+  text: app.3f2a.js never changes, so it can be cached for a year and never purged.
+- title: Serve stale on errors
+  text: If the origin fails, an expired copy beats an error page.
+breaks:
+- what: A popular file expires everywhere at once.
+  fix: 'Collapse requests: one fetch per tier, everyone else waits for it.'
+- what: The origin goes down.
+  fix: Serve stale copies and retry the origin in the background.
+- what: One edge city is overloaded.
+  fix: Steer some users to the next-nearest edge through DNS or anycast.
+companies:
+- name: Cloudflare
+  text: 'Tiered Cache splits data centres into lower and upper tiers: a lower tier''s miss goes to an upper tier before
+    the origin, so fewer requests reach it. Smart Topology picks the single upper tier with the lowest latency to each
+    origin, measured by probing and recalculated hourly, with a second-best as fallback.'
+  links:
+  - title: Tiered Cache Smart Topology
+    publisher: Cloudflare
+    year: '2021'
+    url: https://blog.cloudflare.com/tiered-cache-smart-topology/
+    verified: true
+- name: Netflix
+  text: Open Connect is Netflix's own CDN. Its appliances sit in internet exchanges and, free of charge, inside internet
+    providers' networks. Netflix predicts what members will watch and fills appliances in off-peak windows. When someone
+    presses play, services in AWS pick suitable appliances by file availability, health and network proximity, and hand
+    the player their URLs.
+  links:
+  - *id001

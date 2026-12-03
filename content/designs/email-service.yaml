@@ -1,0 +1,310 @@
+id: email-service
+title: Design an email service
+like:
+- Gmail
+- Outlook
+- Fastmail
+level: advanced
+group: app
+summary: Mail from other servers arrives over SMTP at edge servers that check the sender, filter spam and viruses, and
+  hand each message to the recipient's mailbox store. Every mailbox lives on one primary store with replicas on other
+  machines and in another city, and users reach it through proxies that know which copy is primary. Outgoing mail goes
+  into a queue that retries for days. The hard parts are spam, getting your own mail delivered, and never losing a message
+  once it's accepted.
+stops:
+- networking
+- messaging
+- partitioning-replication
+- file-systems
+- elasticsearch
+- systems-security
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: senders
+    name: Other mail servers
+    sub: SMTP in
+    kind: external
+    icon: mail
+    x: 110
+    y: 130
+    w: 170
+  - id: mx
+    name: Inbound SMTP
+    sub: Spam, virus checks
+    kind: service
+    icon: shield
+    x: 380
+    y: 130
+    stop: systems-security
+  - id: store
+    name: Mail stores
+    sub: Primary and replicas
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: partitioning-replication
+  - id: offsite
+    name: Offsite replica
+    sub: Another city
+    kind: store
+    icon: box
+    x: 1000
+    y: 130
+  - id: search
+    name: Search index
+    sub: Per user
+    kind: store
+    icon: search
+    x: 1000
+    y: 340
+    stop: elasticsearch
+  - id: users
+    name: Users
+    sub: Web, apps, IMAP
+    kind: edge
+    icon: laptop
+    x: 110
+    y: 550
+    w: 170
+  - id: proxy
+    name: Proxies
+    sub: Route to primary
+    kind: service
+    icon: gateway
+    x: 380
+    y: 550
+    stop: scaling-load-balancing
+  - id: outq
+    name: Outbound queue
+    sub: Retries for days
+    kind: service
+    icon: queue
+    x: 690
+    y: 550
+    stop: messaging
+  - id: rcpt
+    name: Recipients' servers
+    sub: SMTP out
+    kind: external
+    icon: send
+    x: 1000
+    y: 550
+  edges:
+  - id: s-mx
+    pts:
+    - - 195
+      - 130
+    - - 290
+      - 130
+    label:
+      text: message
+      x: 242
+      y: 112
+      anchor: middle
+  - id: mx-store
+    pts:
+    - - 470
+      - 130
+    - - 640
+      - 130
+    - - 640
+      - 307
+    label:
+      text: deliver
+      x: 654
+      y: 187
+      anchor: start
+  - id: store-off
+    pts:
+    - - 740
+      - 307
+    - - 740
+      - 130
+    - - 910
+      - 130
+    label:
+      text: replicate
+      x: 754
+      y: 257
+      anchor: start
+  - id: store-search
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: index
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: u-proxy
+    pts:
+    - - 195
+      - 550
+    - - 290
+      - 550
+    label:
+      text: read, send
+      x: 242
+      y: 532
+      anchor: middle
+    two: true
+  - id: proxy-store
+    pts:
+    - - 380
+      - 517
+    - - 380
+      - 340
+    - - 600
+      - 340
+    label:
+      text: IMAP, web
+      x: 490
+      y: 322
+      anchor: middle
+    two: true
+  - id: proxy-outq
+    pts:
+    - - 470
+      - 550
+    - - 600
+      - 550
+    label:
+      text: send
+      x: 535
+      y: 532
+      anchor: middle
+  - id: outq-rcpt
+    pts:
+    - - 780
+      - 550
+    - - 910
+      - 550
+    label:
+      text: SMTP, retry
+      x: 845
+      y: 532
+      anchor: middle
+flows:
+- id: receive
+  name: Receiving a message
+  steps:
+  - text: Another server connects and offers a message.
+    edges:
+    - s-mx
+  - text: The edge checks the sender's authentication and reputation, and scans for spam and viruses.
+    nodes:
+    - mx
+  - text: It writes the message to the recipient's primary store and only then says OK.
+    edges:
+    - mx-store
+  - text: The primary copies it to a second machine and an offsite one, and it is indexed for search.
+    edges:
+    - store-off
+    - store-search
+- id: read
+  name: Reading and searching
+  steps:
+  - text: A user opens their inbox.
+    edges:
+    - u-proxy
+  - text: The proxy looks up which store is primary for this user and connects them there.
+    edges:
+    - proxy-store
+  - text: A search runs over that user's own index.
+    edges:
+    - store-search
+- id: send
+  name: Sending
+  steps:
+  - text: The user sends a message.
+    edges:
+    - u-proxy
+    - proxy-outq
+  - text: The queue delivers it; if the other side defers, it tries again later, for days.
+    edges:
+    - outq-rcpt
+  - text: A copy is saved to Sent.
+    edges:
+    - proxy-store
+- id: failover
+  name: A store machine fails
+  steps:
+  - text: The primary for a group of users stops.
+    nodes:
+    - store
+  - text: A replica is promoted and the proxies learn of it within a second.
+    edges:
+    - proxy-store
+  - text: Users see a short reconnect.
+    edges:
+    - u-proxy
+requirements:
+  features:
+  - Receive and send mail
+  - Folders, labels and search
+  - Web, mobile and IMAP access
+  - Spam and virus filtering
+  qualities:
+  - An accepted message is never lost
+  - Search in under a second
+  - A failed server means a reconnect, not an outage
+numbers:
+  assumption: 'Our assumption: 10 million mailboxes receiving 1 billion messages a day, averaging 75 KB.'
+  rows:
+  - what: Inbound messages
+    size: about 11,600 a second
+    how: 1 billion ÷ 86,400, before spam is rejected.
+  - what: New mail stored a day
+    size: about 75 TB
+    how: 1 billion × 75 KB, assuming none rejected; three copies make it 225 TB.
+  - what: Mailboxes per store
+    size: thousands
+    how: Shard by user so one mailbox lives in one place and can be moved whole.
+  realScale:
+  - name: Fastmail
+    text: 'Three copies by default: two machines in the main location and one offsite, in Philadelphia, St Louis or Amsterdam.'
+    source: &id002
+      title: Data resilience at Fastmail
+      publisher: Fastmail
+      year: '2026'
+      url: https://www.fastmail.com/blog/data-resilience-at-fastmail/
+      verified: true
+  - name: Fastmail
+    text: A planned failover to a replica usually shows users a reconnect of under 10 seconds, occasionally up to 30.
+    source: &id001
+      title: The Fastmail storage architecture
+      publisher: Fastmail
+      year: current
+      url: https://www.fastmail.help/hc/en-us/articles/1500000278242-The-Fastmail-storage-architecture
+      verified: true
+decisions:
+- title: Shard by mailbox
+  text: All of one user's mail on one store, so folders and search stay local.
+- title: Replicate in the mail server
+  text: Application-level replication can be checked folder by folder, unlike copying disk blocks.
+- title: Say OK only after a durable write
+  text: SMTP lets you accept a message only once it is safely stored.
+- title: Queue outgoing mail
+  text: Receiving servers defer and greylist; retry for days, then bounce.
+breaks:
+- what: A spam flood.
+  fix: Reject at the SMTP edge on sender reputation and authentication, before storing anything.
+- what: One huge mailbox.
+  fix: Move users between stores while they stay online.
+- what: A forced failover splits the brain.
+  fix: Planned failovers sync first; forced ones need a careful merge, which is why they are avoided.
+companies:
+- name: Fastmail
+  text: Each storage server runs many independent Cyrus IMAP instances ("slots"); three slots on different machines make
+    a "store", with one master replicating to the others. Proxies route each login to the master and re-read store status
+    every second, so a failover is a short reconnect. Replication checksums everything and delays deletes about a week,
+    and an in-house backup system copies each user every few hours.
+  links:
+  - *id001
+  - *id002

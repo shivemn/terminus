@@ -1,0 +1,288 @@
+id: load-balancer
+title: Design a load balancer
+like:
+- GitHub GLB
+- Meta Katran
+- AWS Elastic Load Balancing
+level: core
+group: block
+summary: One IP address is announced by several layer-4 balancers, and routers spread packets across them. Each L4 node
+  hashes a connection to the same proxy as every other L4 node would, so it keeps no per-connection state. Proxies end
+  TLS and route each HTTP request to a healthy app server, and replies go straight back to the user. The hard parts are
+  not breaking open connections when servers come and go, and surviving floods.
+stops:
+- scaling-load-balancing
+- networking
+- hash-tables
+- web-http
+- reliability-patterns
+- cloud-networking
+diagram:
+  width: 1240
+  height: 620
+  nodes:
+  - id: users
+    name: Clients
+    sub: One IP, many users
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: router
+    name: Edge routers
+    sub: BGP and ECMP
+    kind: service
+    icon: route
+    x: 370
+    y: 340
+    stop: networking
+  - id: l4
+    name: L4 balancers
+    sub: Hash, encapsulate
+    kind: service
+    icon: lb
+    x: 630
+    y: 340
+    stop: scaling-load-balancing
+  - id: l7
+    name: L7 proxies
+    sub: TLS, HTTP routing
+    kind: service
+    icon: gateway
+    x: 890
+    y: 340
+    stop: web-http
+  - id: apps
+    name: App servers
+    sub: Many pools
+    kind: service
+    icon: server
+    x: 1140
+    y: 340
+    w: 170
+  - id: ctrl
+    name: Control plane
+    sub: Proxy list, weights
+    kind: store
+    icon: file
+    x: 630
+    y: 130
+  - id: health
+    name: Health checker
+    sub: Probes every server
+    kind: service
+    icon: heartbeat
+    x: 1140
+    y: 130
+    w: 170
+    stop: reliability-patterns
+  edges:
+  - id: u-r
+    pts:
+    - - 195
+      - 340
+    - - 280
+      - 340
+    label:
+      text: SYN
+      x: 237
+      y: 322
+      anchor: middle
+  - id: r-l4
+    pts:
+    - - 460
+      - 340
+    - - 540
+      - 340
+    label:
+      text: ECMP
+      x: 500
+      y: 322
+      anchor: middle
+  - id: l4-l7
+    pts:
+    - - 720
+      - 340
+    - - 800
+      - 340
+    label:
+      text: tunnel
+      x: 760
+      y: 322
+      anchor: middle
+  - id: l7-app
+    pts:
+    - - 980
+      - 340
+    - - 1055
+      - 340
+    label:
+      text: request
+      x: 1017
+      y: 322
+      anchor: middle
+    two: true
+  - id: ctrl-l4
+    pts:
+    - - 630
+      - 163
+    - - 630
+      - 307
+    label:
+      text: hash table
+      x: 644
+      y: 210
+      anchor: start
+  - id: health-ctrl
+    pts:
+    - - 1055
+      - 130
+    - - 720
+      - 130
+    label:
+      text: who's healthy
+      x: 887
+      y: 112
+      anchor: middle
+  - id: health-app
+    pts:
+    - - 1140
+      - 163
+    - - 1140
+      - 307
+    label:
+      text: probe
+      x: 1154
+      y: 210
+      anchor: start
+  - id: dsr
+    pts:
+    - - 890
+      - 373
+    - - 890
+      - 540
+    - - 110
+      - 540
+    - - 110
+      - 373
+    label:
+      text: reply goes direct
+      x: 500
+      y: 522
+      anchor: middle
+flows:
+- id: connect
+  name: A new connection
+  steps:
+  - text: A browser opens a connection to the site's one IP address.
+    edges:
+    - u-r
+  - text: The router hashes the connection and sends it to one of the L4 nodes.
+    edges:
+    - r-l4
+  - text: That L4 node hashes the same addresses into its table, which names a proxy, and tunnels the packet there.
+    edges:
+    - ctrl-l4
+    - l4-l7
+  - text: The proxy ends TLS, reads the HTTP request and picks an app server with the fewest requests in flight.
+    edges:
+    - l7-app
+  - text: The reply goes straight back to the browser, skipping the L4 tier.
+    edges:
+    - dsr
+- id: drain
+  name: Draining a proxy
+  steps:
+  - text: An operator marks a proxy for maintenance.
+    nodes:
+    - ctrl
+  - text: The table is rewritten so new connections prefer another proxy.
+    edges:
+    - ctrl-l4
+  - text: A packet for an old connection that lands on the new proxy is passed on to the old one, which still knows it.
+    edges:
+    - l4-l7
+  - text: When no connections are left, the proxy is removed.
+    nodes:
+    - l7
+- id: fail
+  name: An app server fails
+  steps:
+  - text: Health checks to one app server start failing.
+    edges:
+    - health-app
+  - text: The checker tells the control plane, and proxies stop sending it requests.
+    edges:
+    - health-ctrl
+    - l7-app
+  - text: Users see nothing but a slightly slower request, retried on another server.
+    edges:
+    - dsr
+requirements:
+  features:
+  - One address for many servers
+  - Route by connection (L4) and by request (L7)
+  - Take unhealthy servers out automatically
+  - Drain a server without dropping its connections
+  qualities:
+  - Millions of packets a second per node
+  - No single box failure takes the site down
+  - Adding a server moves few connections
+numbers:
+  assumption: 'Our assumption: a site with 1 million open connections and 200,000 requests a second.'
+  rows:
+  - what: L4 nodes
+    size: a handful
+    how: Each forwards millions of packets a second; extra nodes are for failure and floods.
+  - what: L7 proxies
+    size: 20–40
+    how: Roughly 5,000–10,000 requests a second each, with TLS.
+  - what: Outbound vs inbound
+    size: mostly outbound
+    how: Responses are bigger than requests, which is why replies skip the L4 tier.
+  realScale:
+  - name: GitHub
+    text: Every director holds an identical forwarding table of 65k rows (about 512 KB), each naming a primary and a
+      secondary proxy.
+    source: &id001
+      title: 'GLB: GitHub''s open source load balancer'
+      publisher: GitHub
+      year: '2018'
+      url: https://github.blog/engineering/infrastructure/glb-director-open-source-load-balancer/
+      verified: true
+decisions:
+- title: Split L4 and L7
+  text: L4 moves packets fast and statelessly; L7 does TLS, retries and routing by path.
+- title: Hash, same on every node
+  text: Any L4 node sends a connection to the same proxy, so an L4 node can die without breaking it.
+- title: Direct server return
+  text: Replies go from proxy to user, so the L4 tier only carries the small inbound side.
+- title: Health checks drain, not kill
+  text: A failing server stops getting new connections while open ones finish.
+breaks:
+- what: A flood of fake connections.
+  fix: Stateless L4 nodes, SYN cookies and filtering at the network edge.
+- what: Changing the proxy set breaks hashed connections.
+  fix: Rendezvous or Maglev hashing moves few connections, and a second choice catches the rest.
+- what: One slow app server.
+  fix: L7 picks by fewest requests in flight, not round robin.
+companies:
+- name: GitHub
+  text: GLB Director is a stateless L4 tier in front of haproxy. Routers use ECMP to spread one IP over directors; each
+    director hashes a packet into an identical table built with rendezvous hashing, giving a primary and secondary proxy.
+    Packets go in GUE tunnels; a proxy that has no state for a packet forwards it to the secondary ("second chance"),
+    which makes draining safe. Replies use direct server return.
+  links:
+  - *id001
+- name: Meta
+  text: Katran is the L4 balancer at Meta's edge, an XDP and eBPF program that handles packets before the kernel does.
+    It picks backends with an extended Maglev hash, wraps packets in IP-in-IP, and backends reply directly. It can run
+    on the same hosts as the services, and switches spread traffic over Katran nodes with ECMP after ExaBGP announces
+    the addresses.
+  links:
+  - title: Open-sourcing Katran, a scalable network load balancer
+    publisher: Meta Engineering
+    year: '2018'
+    url: https://engineering.fb.com/2018/05/22/open-source/open-sourcing-katran-a-scalable-network-load-balancer/
+    verified: true

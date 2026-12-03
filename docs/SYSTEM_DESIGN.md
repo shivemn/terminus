@@ -24,7 +24,7 @@ You say where you're starting from and which job you want: "I'm a maths graduate
 
 Done so far:
 
-- 65 job routes carrying 334 job titles, and eight exams, over one shared graph: 159 concepts, 85 tools, 155 projects and 519 resources, plus a tools page with 96 tools on fourteen shelves, a practice page with 56 places to practise, 32 worked system designs, 34 certificates and 100 repos to read.
+- 65 job routes carrying 334 job titles, and eight exams, over one shared graph: 159 concepts, 85 tools, 155 projects and 519 resources, plus a tools page with 96 tools on fourteen shelves, a practice page with 56 places to practise, 42 worked system designs, 34 certificates and 100 repos to read.
 - For every stop, a pick to read, a pick to watch (YouTube, NPTEL, OCW or Coursera) and, where there's a good one, a pick to practise with.
 - A panel that opens on any stop, in the list or on the map, with those picks and what the stop needs and leads to.
 - Ten backgrounds, from CS or IT, maths, electronics, electrical, other engineering and science graduates to commerce, economics, any other degree or none, and starting from any job you already do.

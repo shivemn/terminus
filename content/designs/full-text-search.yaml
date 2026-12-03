@@ -1,0 +1,283 @@
+id: full-text-search
+title: Design full-text search
+like:
+- X (Twitter) search
+- LinkedIn search
+- Elasticsearch
+level: core
+group: block
+summary: 'Every new post is split into terms and added to an inverted index: for each term, the list of posts that contain
+  it, newest first. The index is split into shards, a query goes to all of them at once, and a broker merges the best
+  results from each. Recent posts sit in a small live index that''s searchable within a second; the rest sits in bigger
+  indexes rebuilt in batch. The hard parts are freshness, ranking, and not letting the slowest shard slow every query.'
+stops:
+- elasticsearch
+- hash-tables
+- partitioning-replication
+- messaging
+- caching
+- trees-heaps
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: users
+    name: Users
+    sub: Search box
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Search API
+    sub: Parse, rewrite
+    kind: service
+    icon: search
+    x: 380
+    y: 340
+    stop: rest-apis
+  - id: broker
+    name: Broker
+    sub: Fan out, merge
+    kind: service
+    icon: arrows
+    x: 690
+    y: 340
+    stop: partitioning-replication
+  - id: live
+    name: Live shards
+    sub: Recent, in memory
+    kind: store
+    icon: database
+    x: 1000
+    y: 340
+    stop: elasticsearch
+  - id: base
+    name: Base index
+    sub: Older, rebuilt in batch
+    kind: store
+    icon: folder
+    x: 1000
+    y: 550
+  - id: posts
+    name: New posts
+    sub: Event stream
+    kind: external
+    icon: queue
+    x: 690
+    y: 130
+    stop: messaging
+  - id: indexer
+    name: Indexer
+    sub: Split into terms
+    kind: service
+    icon: filter
+    x: 1000
+    y: 130
+  - id: cache
+    name: Result cache
+    sub: Hot queries
+    kind: store
+    icon: cache
+    x: 380
+    y: 550
+    stop: caching
+  edges:
+  - id: u-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: q=world cup
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: api-broker
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    two: true
+  - id: broker-live
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: top 20 each
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: broker-base
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 550
+    - - 910
+      - 550
+    label:
+      text: older posts
+      x: 800
+      y: 532
+      anchor: middle
+    two: true
+  - id: api-cache
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 517
+    label:
+      text: seen it?
+      x: 394
+      y: 420
+      anchor: start
+    two: true
+  - id: posts-idx
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: new post
+      x: 845
+      y: 112
+      anchor: middle
+  - id: idx-live
+    pts:
+    - - 1000
+      - 163
+    - - 1000
+      - 307
+    label:
+      text: add terms
+      x: 1014
+      y: 210
+      anchor: start
+flows:
+- id: index
+  name: A post becomes searchable
+  steps:
+  - text: Someone posts. The post arrives on the event stream.
+    edges:
+    - posts-idx
+  - text: 'The indexer splits it into terms and normalises them: lower case, accents removed.'
+    nodes:
+    - indexer
+  - text: Each term's list gets the post's ID, newest at the front. Fields that arrive later are added in a second update.
+    edges:
+    - idx-live
+  - text: About a second after posting, it shows up in results.
+    nodes:
+    - live
+- id: query
+  name: A search
+  steps:
+  - text: A user searches for "world cup".
+    edges:
+    - u-api
+  - text: The API checks whether the same query was answered a moment ago.
+    edges:
+    - api-cache
+  - text: It is not, so the broker sends it to every shard at once.
+    edges:
+    - api-broker
+    - broker-live
+    - broker-base
+  - text: Each shard walks its lists for both terms, scores the matches and returns its best 20.
+    nodes:
+    - live
+    - base
+  - text: The broker merges them into one ranked page.
+    edges:
+    - broker-live
+    - u-api
+- id: slow
+  name: A shard is slow
+  steps:
+  - text: One live shard has not answered by the deadline.
+    edges:
+    - broker-live
+  - text: The broker asks its replica instead, or returns what it has, marked partial.
+    edges:
+    - broker-live
+    - u-api
+requirements:
+  features:
+  - Search posts by words, newest or most relevant first
+  - Filter by author, date or type
+  - New posts searchable almost at once
+  qualities:
+  - Results in under 200 ms
+  - New posts searchable within seconds
+  - A lost shard means fewer results, not an error
+numbers:
+  assumption: 'Our assumption: 500 million new posts a day, about 30 terms each, and 10,000 searches a second.'
+  rows:
+  - what: New postings a day
+    size: 15 billion
+    how: 500 million posts × 30 terms.
+  - what: A week in memory
+    size: about 400 GB
+    how: '105 billion postings × ~4 bytes, compressed: spread over tens of shards with replicas.'
+  - what: Shard requests
+    size: 10,000 × shards a second
+    how: Every query fans out to every shard, which is why tail latency matters.
+  realScale:
+  - name: X (Twitter)
+    text: Indexing latency was about 15 seconds until mid-2019 and about one second after the redesign.
+    source: &id001
+      title: Reducing search indexing latency to one second
+      publisher: X (Twitter) Engineering
+      year: '2020'
+      url: https://blog.x.com/engineering/en_us/topics/infrastructure/2020/reducing-search-indexing-latency-to-one-second
+      verified: true
+  - name: LinkedIn
+    text: Over 300 million members searchable in 2014; the new member search was over twice as fast on about a third
+      of the hardware.
+    source: &id002
+      title: Did you mean "Galene"?
+      publisher: LinkedIn Engineering
+      year: '2014'
+      url: https://engineering.linkedin.com/search/did-you-mean-galene
+      verified: true
+decisions:
+- title: Inverted index
+  text: Term → list of documents, so a query reads a few short lists instead of every post.
+- title: Newest documents first
+  text: Document IDs ordered by time let a search stop early once it has enough recent matches.
+- title: Base index plus live segment
+  text: A big index rebuilt offline, plus a small in-memory one for what changed since.
+- title: Shard by document
+  text: Each shard holds whole documents, so any shard can answer its part of any query.
+breaks:
+- what: One slow shard.
+  fix: 'Replicas for every shard and a deadline: send the request to a second replica if the first is slow.'
+- what: A breaking-news spike in the same query.
+  fix: Cache results for a few seconds; everyone asking gets the same answer.
+- what: Changing how text is indexed.
+  fix: Build the new index offline next to the old one and switch over.
+companies:
+- name: X (Twitter)
+  text: Search used to wait for fields like expanded URLs and sorted posts in a buffer before indexing, which cost about
+    15 seconds. Now most fields are indexed at once and the rest added later, posting lists are skip lists that accept
+    out-of-order inserts, and document IDs run from new to old so recent posts are searched first. A "published pointer"
+    keeps half-indexed posts hidden.
+  links:
+  - *id001
+- name: LinkedIn
+  text: Galene keeps Lucene only for the index itself. A federator rewrites a query and sends it to verticals such as
+    people and jobs; each vertical's broker fans out to searchers, one per shard, and merges. A base index is built weekly
+    on Hadoop, a live in-memory segment takes updates, and snapshots are flushed every few hours. A static rank lets
+    retrieval stop early.
+  links:
+  - *id002

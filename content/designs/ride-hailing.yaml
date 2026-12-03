@@ -1,0 +1,270 @@
+id: ride-hailing
+title: Design ride hailing
+like:
+- Uber
+- Ola
+- Rapido
+level: advanced
+group: app
+summary: Driver apps send their location every few seconds to a location service that keeps it in memory, split by map
+  cell. A ride request asks the cells around the pickup for free drivers, a matcher ranks them by real driving time,
+  and offers the trip to one driver at a time with a short timeout. The trip itself is a state machine in a durable database.
+  Prices rise in cells where riders outnumber drivers. The hard parts are the constant stream of location updates and
+  never giving one driver two trips.
+stops:
+- distributed-systems
+- partitioning-replication
+- hash-tables
+- messaging
+- graph-algorithms
+- sql
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: rider
+    name: Rider app
+    sub: Request, track
+    kind: edge
+    icon: phone
+    x: 110
+    y: 130
+    w: 170
+  - id: driver
+    name: Driver app
+    sub: Location every 4 s
+    kind: edge
+    icon: phone
+    x: 110
+    y: 550
+    w: 170
+  - id: gw
+    name: Gateway
+    sub: Open connections
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: match
+    name: Matcher
+    sub: Rank, lock, offer
+    kind: service
+    icon: route
+    x: 690
+    y: 340
+    stop: graph-algorithms
+  - id: loc
+    name: Location service
+    sub: In memory, by cell
+    kind: service
+    icon: pin
+    x: 690
+    y: 550
+    stop: partitioning-replication
+  - id: price
+    name: Pricing
+    sub: Demand vs supply per cell
+    kind: service
+    icon: chart
+    x: 690
+    y: 130
+  - id: trips
+    name: Trip store
+    sub: State machine
+    kind: store
+    icon: database
+    x: 1000
+    y: 340
+    stop: sql
+  edges:
+  - id: r-gw
+    pts:
+    - - 195
+      - 130
+    - - 350
+      - 130
+    - - 350
+      - 307
+    label:
+      text: request, updates
+      x: 336
+      y: 232
+      anchor: end
+    two: true
+  - id: d-gw
+    pts:
+    - - 195
+      - 550
+    - - 350
+      - 550
+    - - 350
+      - 373
+    label:
+      text: location, offers
+      x: 336
+      y: 470
+      anchor: end
+    two: true
+  - id: gw-loc
+    pts:
+    - - 410
+      - 373
+    - - 410
+      - 520
+    - - 600
+      - 520
+    label:
+      text: write location
+      x: 505
+      y: 502
+      anchor: middle
+  - id: gw-match
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: find a driver
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: match-loc
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: free drivers near pickup
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+  - id: price-match
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: price for cell
+      x: 704
+      y: 210
+      anchor: start
+    two: true
+  - id: match-trips
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: create, assign
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+flows:
+- id: location
+  name: Drivers moving
+  steps:
+  - text: Every four seconds a driver's app sends its position.
+    edges:
+    - d-gw
+  - text: The gateway passes it to the server that owns that map cell.
+    edges:
+    - gw-loc
+  - text: That server overwrites the driver's last position in memory. Nothing is written to disk.
+    nodes:
+    - loc
+- id: request
+  name: A ride request
+  steps:
+  - text: A rider asks for a ride and sees a price for their cell.
+    edges:
+    - r-gw
+    - gw-match
+    - price-match
+  - text: The matcher asks for free drivers in the pickup cell and the rings of cells around it.
+    edges:
+    - match-loc
+  - text: It ranks them by driving time to the pickup, not straight-line distance.
+    nodes:
+    - match
+  - text: It locks the best driver and offers the trip, with 15 seconds to accept.
+    edges:
+    - gw-match
+    - d-gw
+  - text: The driver accepts; the trip is saved as accepted and both apps start showing each other.
+    edges:
+    - match-trips
+    - r-gw
+- id: decline
+  name: The driver says no
+  steps:
+  - text: The offer times out.
+    edges:
+    - d-gw
+  - text: The lock is released and the next driver is offered the trip.
+    edges:
+    - match-loc
+    - gw-match
+requirements:
+  features:
+  - Request a ride and see a price first
+  - Match with a nearby driver in seconds
+  - Both sides see each other move
+  - Trip, fare and payment records
+  qualities:
+  - Matches in a few seconds
+  - Never one driver on two trips
+  - A failed server loses no trips
+numbers:
+  assumption: 'Our assumption: one big city with 100,000 drivers online at peak, each sending a location every 4 seconds,
+    and 2,000 requests a minute.'
+  rows:
+  - what: Location updates
+    size: 25,000 a second
+    how: 100,000 ÷ 4.
+  - what: Live locations in memory
+    size: about 10 MB
+    how: 100,000 × ~100 bytes. Small; it is split up for throughput and failover, not size.
+  - what: Trip writes
+    size: a few hundred a second
+    how: Each trip changes state about ten times, far fewer than location updates.
+decisions:
+- title: Locations in memory, not a database
+  text: A location is stale in seconds; overwrite it in memory and rebuild from the next update.
+- title: Cells, not distances
+  text: Bucket the map into hexagons so "drivers near here" is a few cell lookups.
+- title: Offer to one driver at a time
+  text: Lock the driver while the offer is open, so two riders can't get the same one.
+- title: Trips are a state machine
+  text: 'Requested, accepted, arrived, started, finished: each move written durably.'
+breaks:
+- what: A location server dies.
+  fix: Its cells move to other servers; drivers' next updates, seconds later, fill them in again.
+- what: New Year's Eve.
+  fix: Scale up ahead of time, and let surge prices balance riders and drivers.
+- what: GPS jumps across the road.
+  fix: Snap locations to the road network before computing arrival times.
+companies:
+- name: Uber
+  text: Geospatial, the first layer of matching, tracks every online driver's location to find candidates for a request;
+    a database would be useless for data that stale, so workers keep it in memory. Ringpop spreads that work with a consistent-hash
+    ring, SWIM membership and request forwarding. H3 buckets the world into hexagons (equal distance to every neighbour)
+    at 16 resolutions; surge is calculated per hexagon from supply and demand.
+  links:
+  - title: How Ringpop from Uber Engineering helps distribute your application
+    publisher: Uber Engineering
+    year: '2016'
+    url: https://www.uber.com/en-US/blog/ringpop-open-source-nodejs-library/
+    verified: true
+  - title: 'H3: Uber''s hexagonal hierarchical spatial index'
+    publisher: Uber Engineering
+    year: '2018'
+    url: https://www.uber.com/us/en/blog/h3/
+    verified: true

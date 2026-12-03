@@ -1,0 +1,244 @@
+id: trending-top-k
+title: Design trending topics (top K)
+like:
+- X Trends
+- YouTube Trending
+- Google Trends
+level: advanced
+group: app
+summary: Every post or view becomes an event on a stream. Workers count each topic in short windows, per country, using
+  an approximate sketch so a few megabytes can stand in for millions of exact counters. A topic trends when its count
+  jumps well above its usual level, not merely when it is big. A ranker filters spam and unsafe topics and stores a short
+  list per place, so reading trends is a cache lookup. The hard parts are counting billions of events cheaply and telling
+  a spike from steady popularity.
+stops:
+- messaging
+- hash-tables
+- trees-heaps
+- statistics
+- time-series
+- caching
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: apps
+    name: Apps
+    sub: Posts, views
+    kind: edge
+    icon: phone
+    x: 110
+    y: 340
+    w: 170
+  - id: stream
+    name: Event stream
+    sub: Partitioned by topic
+    kind: service
+    icon: queue
+    x: 380
+    y: 340
+    stop: messaging
+  - id: count
+    name: Counters
+    sub: Windows, sketches
+    kind: service
+    icon: counter
+    x: 690
+    y: 340
+    stop: hash-tables
+  - id: base
+    name: Baselines
+    sub: Usual level per hour
+    kind: store
+    icon: database
+    x: 690
+    y: 550
+    stop: time-series
+  - id: rank
+    name: Ranker
+    sub: Score, filter
+    kind: service
+    icon: filter
+    x: 1000
+    y: 340
+    stop: statistics
+  - id: cache
+    name: Trends cache
+    sub: Top 30 per place
+    kind: store
+    icon: cache
+    x: 1000
+    y: 130
+    stop: caching
+  - id: readers
+    name: Readers
+    sub: Explore tab
+    kind: edge
+    icon: users
+    x: 690
+    y: 130
+  edges:
+  - id: a-s
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: event
+      x: 242
+      y: 322
+      anchor: middle
+  - id: s-c
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: by topic
+      x: 535
+      y: 322
+      anchor: middle
+  - id: c-b
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: compare
+      x: 704
+      y: 420
+      anchor: start
+    two: true
+  - id: c-r
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: candidates
+      x: 845
+      y: 322
+      anchor: middle
+  - id: r-cache
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: top list
+      x: 1014
+      y: 267
+      anchor: start
+  - id: readers-cache
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: what's trending?
+      x: 845
+      y: 112
+      anchor: middle
+    two: true
+flows:
+- id: count
+  name: Counting
+  steps:
+  - text: 'Someone posts with #IndvAus.'
+    edges:
+    - a-s
+  - text: 'The stream routes it by topic, so one worker owns #IndvAus.'
+    edges:
+    - s-c
+  - text: The worker adds one to the topic in this minute's sketch and keeps the biggest topics in a small heap.
+    nodes:
+    - count
+  - text: Every 30 seconds it sends its heaviest topics on as candidates.
+    edges:
+    - c-r
+- id: decide
+  name: Deciding what trends
+  steps:
+  - text: For each candidate, the last 15 minutes are compared with the usual level for this hour.
+    edges:
+    - c-b
+  - text: '#IndvAus is ten times its usual level; a common word at its usual level scores nothing.'
+    nodes:
+    - rank
+  - text: Spam, blocked and unsafe topics are removed, and the top 30 per country stored.
+    edges:
+    - r-cache
+- id: read
+  name: Reading trends
+  steps:
+  - text: A reader opens Explore.
+    edges:
+    - readers-cache
+  - text: The list for their country comes straight from the cache.
+    edges:
+    - readers-cache
+requirements:
+  features:
+  - Top topics now, per country and worldwide
+  - Refresh every minute
+  - Leave out spam and unsafe topics
+  qualities:
+  - Handles hundreds of thousands of events a second
+  - A spike shows within a few minutes
+  - Reading trends is instant
+numbers:
+  assumption: 'Our assumption: 500 million posts and 20 billion views a day, trends per country, refreshed every minute.'
+  rows:
+  - what: Events
+    size: about 240,000 a second
+    how: 20.5 billion ÷ 86,400, several times that at peak.
+  - what: One sketch
+    size: about 2 MB
+    how: 4 rows × 100,000 counters × 4 bytes, per window per region.
+  - what: Trend lists
+    size: tiny
+    how: 'About 200 places × 30 topics: kept in a cache.'
+  realScale:
+  - name: X (Twitter)
+    text: 'Many billions of events a day in 2014: about 500 million Tweets a day, viewed tens of billions of times.'
+    source: &id001
+      title: TSAR, a TimeSeries AggregatoR
+      publisher: X (Twitter) Engineering
+      year: '2014'
+      url: https://blog.x.com/engineering/en_us/a/2014/tsar-a-timeseries-aggregator
+      verified: true
+decisions:
+- title: Approximate counts
+  text: A count-min sketch over-counts a little but never misses a big topic, in fixed memory.
+- title: Partition by topic
+  text: Events for one topic go to one worker, so its count is in one place.
+- title: Velocity, not volume
+  text: Compare the last 15 minutes with the usual level for that hour, so "weather" doesn't trend daily.
+- title: Fast now, exact later
+  text: Streaming counts serve the product; a batch job recounts later and corrects them.
+breaks:
+- what: One topic swamps its worker.
+  fix: Count locally on every worker first, then merge the partial counts.
+- what: A spam campaign pushes a tag.
+  fix: Ignore posts from new, low-credibility accounts and cap any one account's weight.
+- what: Events arrive late.
+  fix: Count by the time the event happened and let windows accept stragglers for a while.
+companies:
+- name: X (Twitter)
+  text: Trends start from phrases in posts; counts over several durations are tracked in real time and turned into a
+    "trendy" score by statistical algorithms. Candidates are fetched by location and interests, posts from low-credibility
+    accounts are left out, and two models rank what's shown. Counting at this scale used TSAR, which processes every
+    event in real time and again in batch.
+  links:
+  - title: Trends recommendations
+    publisher: X Help Center
+    year: current
+    url: https://help.x.com/en/resources/recommender-systems/trends-recommendations
+    verified: true
+  - *id001

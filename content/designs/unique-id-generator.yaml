@@ -1,0 +1,240 @@
+id: unique-id-generator
+title: Design a unique ID generator
+like:
+- X (Twitter) Snowflake
+- Discord
+level: starter
+group: block
+summary: 'Every app server makes its own IDs with no network call. An ID is 64 bits: milliseconds since a chosen start
+  date, a worker number, and a counter that resets every millisecond. IDs sort roughly by time, fit in a database bigint
+  and never collide, as long as no two servers share a worker number and no clock runs backwards. The hard parts are
+  handing out worker numbers safely and what to do when a clock jumps.'
+stops:
+- distributed-systems
+- concurrency
+- database-internals
+- sql
+- reliability-patterns
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: client
+    name: Clients
+    sub: Post, sign up, send
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: app
+    name: App servers
+    sub: Each makes IDs
+    kind: service
+    icon: server
+    x: 380
+    y: 340
+    stop: concurrency
+  - id: coord
+    name: Coordinator
+    sub: ZooKeeper or etcd
+    kind: service
+    icon: key
+    x: 380
+    y: 130
+    stop: distributed-systems
+  - id: ntp
+    name: Time source
+    sub: NTP, slewed
+    kind: external
+    icon: clock
+    x: 380
+    y: 550
+  - id: db
+    name: Database
+    sub: Rows keyed by ID
+    kind: store
+    icon: database
+    x: 690
+    y: 340
+    stop: database-internals
+  - id: feed
+    name: Feeds and lists
+    sub: Sort by ID
+    kind: service
+    icon: arrows
+    x: 1000
+    y: 340
+  edges:
+  - id: c-app
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: new post
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: app-coord
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 163
+    label:
+      text: worker number, once
+      x: 394
+      y: 267
+      anchor: start
+    two: true
+  - id: ntp-app
+    pts:
+    - - 380
+      - 517
+    - - 380
+      - 373
+    label:
+      text: clock
+      x: 394
+      y: 477
+      anchor: start
+  - id: app-db
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: insert with ID
+      x: 535
+      y: 322
+      anchor: middle
+  - id: db-feed
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: newest first
+      x: 845
+      y: 322
+      anchor: middle
+flows:
+- id: make
+  name: Making an ID
+  steps:
+  - text: A user posts a message.
+    edges:
+    - c-app
+  - text: The server reads its clock in milliseconds.
+    nodes:
+    - app
+  - text: 'Same millisecond as its last ID: add one to the counter. A new millisecond: reset the counter to zero.'
+    nodes:
+    - app
+  - text: It packs time, worker number and counter into 64 bits. No other machine was asked.
+    nodes:
+    - app
+  - text: The row is written with that ID as its key.
+    edges:
+    - app-db
+  - text: A feed lists newest first by sorting on the ID alone.
+    edges:
+    - db-feed
+- id: start
+  name: A server starts
+  steps:
+  - text: On start-up the server asks the coordinator for a free worker number, as a lease.
+    edges:
+    - app-coord
+  - text: It renews the lease in the background. If it can't, it stops making IDs rather than risk a duplicate.
+    edges:
+    - app-coord
+    nodes:
+    - app
+- id: clock
+  name: The clock jumps back
+  steps:
+  - text: A time sync moves the clock back 5 ms.
+    edges:
+    - ntp-app
+  - text: The server sees a time earlier than its last ID's and waits until the clock passes it.
+    nodes:
+    - app
+  - text: Writes resume with IDs still in order.
+    edges:
+    - app-db
+requirements:
+  features:
+  - A unique ID for every new row, on any server
+  - IDs fit in 64 bits
+  - IDs sort roughly by creation time
+  - No network call to make an ID
+  qualities:
+  - Thousands of IDs a millisecond on each server
+  - Keeps working while the coordinator is down
+  - Never a duplicate, even after restarts
+numbers:
+  assumption: 'Our assumption: 1,000 app servers making 100,000 IDs a second at peak, with a 41-bit time, 10-bit worker
+    and 12-bit counter.'
+  rows:
+  - what: Time bits
+    size: '41'
+    how: 2^41 milliseconds is about 69 years from your chosen start date.
+  - what: Worker numbers
+    size: 1,024
+    how: 10 bits. Enough for 1,000 servers, so many systems split them 5 + 5 into data centre and machine.
+  - what: IDs per worker per millisecond
+    size: 4,096
+    how: A 12-bit counter. At 4,097 in one millisecond, wait for the next one.
+  realScale:
+  - name: X (Twitter)
+    text: Snowflake had to make tens of thousands of IDs a second, highly available, so it was built without coordination
+      per ID.
+    source: &id001
+      title: Announcing Snowflake
+      publisher: X (Twitter) Engineering
+      year: '2010'
+      url: https://blog.x.com/engineering/en_us/a/2010/announcing-snowflake
+      verified: true
+  - name: Discord
+    text: 42 bits of milliseconds since the first second of 2015, 5 bits of worker, 5 bits of process and a 12-bit increment.
+    source: &id002
+      title: 'API reference: Snowflakes'
+      publisher: Discord
+      year: current
+      url: https://docs.discord.com/developers/reference.md
+      verified: true
+decisions:
+- title: Time first
+  text: IDs sort by time, so inserts land at the end of the index and feeds can page by ID.
+- title: Coordinate once, not per ID
+  text: Only worker numbers are handed out, at start-up. Making an ID is local arithmetic.
+- title: 64 bits, not UUIDs
+  text: Half the size of a UUID, and sequential, where random UUIDs scatter inserts across a B-tree.
+- title: Strings in JSON
+  text: JavaScript numbers lose precision above 2^53, so APIs send IDs as strings.
+breaks:
+- what: A clock steps backwards.
+  fix: Refuse to make IDs, or wait, until the clock passes the last timestamp used. Alert if it is more than a few milliseconds.
+- what: Two servers end up with one worker number.
+  fix: Hold the number as a lease and stop making IDs the moment the lease can't be renewed.
+- what: One server needs more than 4,096 IDs a millisecond.
+  fix: Give it several worker numbers, or take bits from time it will never use.
+companies:
+- name: X (Twitter)
+  text: Built Snowflake when moving tweets from MySQL to Cassandra and sharded MySQL, neither of which makes IDs. An
+    ID is a timestamp, a worker number and a per-thread sequence; ZooKeeper assigns worker numbers at start-up. Generating
+    IDs through ZooKeeper itself was rejected as too slow and a risk to availability. IDs are k-sorted, aiming for k
+    under a second.
+  links:
+  - *id001
+- name: Discord
+  text: Uses the same Snowflake idea for users, messages and servers, with a 2015 start date and separate worker and
+    process fields. IDs go out as strings in the HTTP API so languages without 64-bit integers don't overflow.
+  links:
+  - *id002

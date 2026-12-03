@@ -1,0 +1,296 @@
+id: object-storage
+title: Design object storage
+like:
+- Amazon S3
+- Dropbox Magic Pocket
+- Google Cloud Storage
+level: advanced
+group: block
+summary: A PUT goes to a front end that writes the object's pieces to storage machines in more than one zone and records
+  where they live in a metadata index. New data is copied whole; once a volume is full and sealed, it is erasure coded,
+  which survives the same failures for far less disk. Background jobs check every piece and rebuild lost ones. The hard
+  parts are durability across millions of disks, and keeping any one disk from becoming a hotspot.
+stops:
+- file-systems
+- partitioning-replication
+- distributed-systems
+- database-internals
+- reliability-patterns
+- hash-tables
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: client
+    name: Clients
+    sub: PUT, GET by key
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: fe
+    name: Front ends
+    sub: Auth, split, place
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: rest-apis
+  - id: meta
+    name: Metadata index
+    sub: Key → pieces
+    kind: store
+    icon: database
+    x: 380
+    y: 130
+    stop: database-internals
+  - id: placer
+    name: Placement
+    sub: Volumes, health
+    kind: service
+    icon: server
+    x: 690
+    y: 130
+    stop: partitioning-replication
+  - id: za
+    name: Storage, zone A
+    sub: Disks full of pieces
+    kind: store
+    icon: box
+    x: 690
+    y: 340
+    stop: file-systems
+  - id: zb
+    name: Storage, zone B
+    sub: Another building
+    kind: store
+    icon: box
+    x: 690
+    y: 550
+  - id: repair
+    name: Repair and scrub
+    sub: Check, rebuild
+    kind: service
+    icon: sync
+    x: 1000
+    y: 340
+    stop: reliability-patterns
+  edges:
+  - id: c-fe
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: PUT photo.jpg
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: fe-meta
+    pts:
+    - - 380
+      - 307
+    - - 380
+      - 163
+    label:
+      text: where it lives
+      x: 394
+      y: 267
+      anchor: start
+    two: true
+  - id: fe-za
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: write pieces
+      x: 535
+      y: 322
+      anchor: middle
+    two: true
+  - id: fe-zb
+    pts:
+    - - 380
+      - 373
+    - - 380
+      - 550
+    - - 600
+      - 550
+    label:
+      text: copy to zone B
+      x: 490
+      y: 532
+      anchor: middle
+  - id: placer-za
+    pts:
+    - - 690
+      - 163
+    - - 690
+      - 307
+    label:
+      text: volume map
+      x: 704
+      y: 210
+      anchor: start
+  - id: meta-placer
+    pts:
+    - - 470
+      - 130
+    - - 600
+      - 130
+    label:
+      text: pick a volume
+      x: 535
+      y: 112
+      anchor: middle
+  - id: repair-za
+    pts:
+    - - 910
+      - 340
+    - - 780
+      - 340
+    label:
+      text: check, rebuild
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: repair-zb
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 550
+    - - 780
+      - 550
+    label:
+      text: check, rebuild
+      x: 890
+      y: 532
+      anchor: middle
+    two: true
+flows:
+- id: put
+  name: Storing an object
+  steps:
+  - text: A client uploads photo.jpg.
+    edges:
+    - c-fe
+  - text: The front end asks which open volume should take it.
+    edges:
+    - fe-meta
+    - meta-placer
+  - text: It writes the pieces to machines in zone A and a copy to zone B, and waits for both.
+    edges:
+    - fe-za
+    - fe-zb
+  - text: Only then does it record the key and the pieces' locations, and say OK.
+    edges:
+    - fe-meta
+    - c-fe
+- id: get
+  name: Reading it back
+  steps:
+  - text: A client asks for photo.jpg.
+    edges:
+    - c-fe
+  - text: The front end looks up where the pieces are.
+    edges:
+    - fe-meta
+  - text: It reads them from the least busy machines, reconstructing from parity if one is slow.
+    edges:
+    - fe-za
+  - text: The bytes stream back.
+    edges:
+    - c-fe
+- id: repair
+  name: A disk dies
+  steps:
+  - text: A storage machine stops answering.
+    nodes:
+    - za
+  - text: After a few minutes repair treats its pieces as lost.
+    edges:
+    - repair-za
+  - text: Many machines each rebuild a few pieces from the surviving copies and parity.
+    edges:
+    - repair-za
+    - repair-zb
+  - text: The placement map is updated to the new locations.
+    edges:
+    - placer-za
+requirements:
+  features:
+  - PUT, GET, DELETE and LIST by key
+  - Objects from bytes to terabytes, uploaded in parts
+  - Versions and metadata per object
+  qualities:
+  - Data survives disk, machine and whole-zone failures
+  - Cheap per gigabyte
+  - Reads stay fast when some disks are busy
+numbers:
+  assumption: 'Our assumption: 10 PB of photos and files in 2 billion objects, with 20,000 reads a second.'
+  rows:
+  - what: Raw disk, three copies
+    size: 30 PB
+    how: 10 PB × 3.
+  - what: Raw disk, erasure coded
+    size: about 14 PB
+    how: 'With 10 data and 4 parity pieces: 1.4 times the data instead of 3.'
+  - what: Metadata
+    size: about 400 GB
+    how: '2 billion objects × ~200 bytes: a sharded database, not the disks themselves.'
+  realScale:
+  - name: Amazon S3
+    text: Since 1956, hard drive capacity has grown about 7.2 million times but seeks only about 150 times; a drive manages
+      about 120 random operations a second, so S3 spreads each customer's data over very many disks.
+    source: &id001
+      title: Building and operating a pretty big storage system called S3
+      publisher: All Things Distributed (Amazon)
+      year: '2023'
+      url: https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html
+      verified: true
+  - name: Dropbox
+    text: Each Magic Pocket cell holds about 50 PB raw, on storage machines of over 1 PB each.
+    source: &id002
+      title: Inside the Magic Pocket
+      publisher: Dropbox
+      year: '2016'
+      url: https://dropbox.tech/infrastructure/inside-the-magic-pocket
+      verified: true
+decisions:
+- title: Never change a piece
+  text: Immutable pieces make caching, repair and moving data simple. A change is a new object.
+- title: Metadata apart from data
+  text: A database knows where pieces are; storage machines only store and check them.
+- title: Copy first, erasure code later
+  text: Fresh writes are copied for speed; sealed volumes are re-encoded to save disk.
+- title: Spread everything thin
+  text: Many customers on every disk and every customer on many disks, so no one burst finds a hot disk.
+breaks:
+- what: A disk dies every few minutes at this size.
+  fix: Repair automatically, with many machines each rebuilding a little in parallel.
+- what: A rack loses power.
+  fix: Place each object's pieces across racks and zones, never two on one rack.
+- what: Bits rot silently.
+  fix: Checksum every piece and scrub all disks in the background.
+companies:
+- name: Amazon S3
+  text: Built on millions of hard drives and hundreds of microservices. Objects are erasure coded into data and parity
+    shards and can be read from any k of them, which also lets S3 read around busy disks. Spreading data widely manages
+    "heat". Engineers changing anything that could affect durability go through a durability review, a threat model for
+    data loss.
+  links:
+  - *id001
+- name: Dropbox
+  text: Magic Pocket stores encrypted blocks of up to 4 MB, keyed by hash, never changed once written, in at least two
+    zones. A sharded MySQL Block Index maps each block to a cell; inside a cell, 1 GB buckets map to volumes on storage
+    machines. New blocks are replicated and later erasure coded once volumes close. Repair starts when a machine has
+    been offline 15 minutes.
+  links:
+  - *id002

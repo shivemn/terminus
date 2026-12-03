@@ -1,0 +1,301 @@
+id: payment-gateway
+title: Design a payment gateway
+like:
+- Razorpay
+- Stripe
+- Cashfree
+level: core
+group: app
+summary: A merchant creates an order, the customer pays on the gateway's checkout, and the gateway sends the card or
+  UPI request to the right bank or network, recording every step in a ledger. Each API call carries an idempotency key,
+  so a retry after a timeout returns the first result instead of charging twice. Results reach the merchant by webhook,
+  retried until acknowledged, and a daily reconciliation matches the ledger against the banks' settlement files. The
+  hard parts are payments whose outcome is unknown, and money that must always add up.
+stops:
+- api-styles
+- reliability-patterns
+- sql
+- messaging
+- cryptography
+- authentication
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: cust
+    name: Customer
+    sub: Checkout page
+    kind: edge
+    icon: card
+    x: 110
+    y: 130
+    w: 170
+  - id: merchant
+    name: Merchant server
+    sub: Orders, webhooks
+    kind: edge
+    icon: cart
+    x: 110
+    y: 340
+    w: 170
+  - id: api
+    name: Payments API
+    sub: Idempotency keys
+    kind: service
+    icon: gateway
+    x: 380
+    y: 340
+    stop: api-styles
+  - id: router
+    name: Payment router
+    sub: Pick bank or network
+    kind: service
+    icon: route
+    x: 690
+    y: 340
+    stop: reliability-patterns
+  - id: banks
+    name: Banks, networks
+    sub: Cards, UPI, net banking
+    kind: external
+    icon: bank
+    x: 1000
+    y: 340
+  - id: ledger
+    name: Ledger
+    sub: Double entry
+    kind: store
+    icon: database
+    x: 690
+    y: 550
+    stop: sql
+  - id: hooks
+    name: Webhook sender
+    sub: Retry with backoff
+    kind: service
+    icon: send
+    x: 380
+    y: 550
+    stop: messaging
+  - id: recon
+    name: Reconciliation
+    sub: Match settlement files
+    kind: service
+    icon: scale
+    x: 1000
+    y: 550
+  edges:
+  - id: m-api
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: order, refund
+      x: 242
+      y: 322
+      anchor: middle
+    two: true
+  - id: c-api
+    pts:
+    - - 195
+      - 130
+    - - 380
+      - 130
+    - - 380
+      - 307
+    label:
+      text: pay
+      x: 287
+      y: 112
+      anchor: middle
+    two: true
+  - id: api-router
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    two: true
+  - id: router-banks
+    pts:
+    - - 780
+      - 340
+    - - 910
+      - 340
+    label:
+      text: authorise
+      x: 845
+      y: 322
+      anchor: middle
+    two: true
+  - id: router-ledger
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: record
+      x: 704
+      y: 420
+      anchor: start
+  - id: ledger-hooks
+    pts:
+    - - 600
+      - 550
+    - - 470
+      - 550
+    label:
+      text: event
+      x: 535
+      y: 532
+      anchor: middle
+  - id: hooks-m
+    pts:
+    - - 290
+      - 550
+    - - 110
+      - 550
+    - - 110
+      - 373
+    label:
+      text: payment.captured
+      x: 200
+      y: 532
+      anchor: middle
+  - id: banks-recon
+    pts:
+    - - 1000
+      - 373
+    - - 1000
+      - 517
+    label:
+      text: settlement file
+      x: 1014
+      y: 420
+      anchor: start
+  - id: recon-ledger
+    pts:
+    - - 910
+      - 550
+    - - 780
+      - 550
+    label:
+      text: match
+      x: 845
+      y: 532
+      anchor: middle
+flows:
+- id: pay
+  name: A payment
+  steps:
+  - text: The merchant creates an order for ₹1,499 with its own receipt number.
+    edges:
+    - m-api
+  - text: The customer pays by UPI on the checkout page.
+    edges:
+    - c-api
+  - text: The router picks the route with the best success rate right now.
+    edges:
+    - api-router
+  - text: The bank approves.
+    edges:
+    - router-banks
+  - text: The ledger records it, and the payment moves to captured.
+    edges:
+    - router-ledger
+  - text: A webhook tells the merchant, retried until it answers 200.
+    edges:
+    - ledger-hooks
+    - hooks-m
+- id: timeout
+  name: The bank times out
+  steps:
+  - text: The bank doesn't answer in time.
+    edges:
+    - router-banks
+  - text: The payment is marked pending, not failed.
+    edges:
+    - router-ledger
+  - text: 'The customer''s app retries: the API sees a payment already in progress on this order and won''t start a second.'
+    edges:
+    - c-api
+    nodes:
+    - api
+  - text: The bank's late answer, or a status check, settles it as captured or failed.
+    edges:
+    - router-banks
+    - router-ledger
+- id: recon
+  name: End of day
+  steps:
+  - text: Each bank sends a settlement file.
+    edges:
+    - banks-recon
+  - text: Every line is matched against the ledger.
+    edges:
+    - recon-ledger
+  - text: Anything that doesn't match is flagged for a person to fix with a new ledger entry.
+    nodes:
+    - recon
+requirements:
+  features:
+  - Orders, payments, captures and refunds
+  - Cards, UPI, net banking and wallets
+  - Webhooks to the merchant
+  - Daily settlement and reconciliation
+  qualities:
+  - Never charge twice
+  - Every rupee traceable in a ledger
+  - Keeps taking payments when one bank is down
+numbers:
+  assumption: 'Our assumption: 10 million payments a day, peaking at 1,000 a second in a sale.'
+  rows:
+  - what: Ledger entries
+    size: about 40 million a day
+    how: 'Around four entries per payment: authorise, capture, fee, settlement.'
+  - what: Idempotency keys
+    size: about 10 million a day
+    how: Kept for at least a day so late retries still match.
+  - what: Webhooks
+    size: tens of millions a day
+    how: Several events per payment, each retried until the merchant says 200.
+decisions:
+- title: Idempotency keys
+  text: The server stores the first response for each key and returns it to any retry.
+- title: Payments are state machines
+  text: 'Created, authorised, captured, refunded, failed: moves are one-way and recorded.'
+- title: An append-only ledger
+  text: Double-entry rows are never edited; corrections are new rows.
+- title: Unknown is a state
+  text: A bank timeout means pending, not failed, until the bank or reconciliation says which.
+breaks:
+- what: One bank or network is failing.
+  fix: Route new payments by each route's live success rate.
+- what: The same webhook arrives twice, or out of order.
+  fix: Merchants key handlers on the event ID and accept events in any order.
+- what: A retry storm after an outage.
+  fix: Clients back off exponentially with random jitter.
+companies:
+- name: Stripe
+  text: Every POST accepts an Idempotency-Key header; a retry with the same key gets the original result, so a lost response
+    never means a second charge. The post separates failures before, during and after the server's work, and asks clients
+    to retry with exponential backoff and jitter to avoid a thundering herd.
+  links:
+  - title: Designing robust and predictable APIs with idempotency
+    publisher: Stripe
+    year: '2017'
+    url: https://stripe.com/blog/idempotency
+    verified: true
+- name: Razorpay
+  text: 'Its integration guide says: retry order creation with the same receipt; if creating a payment times out, fetch
+    the order''s payments before retrying, because a paid order can''t take a second payment; send refunds with an X-Refund-Idempotency
+    key; and ignore repeated webhooks by their event ID, handling events in whatever order they arrive.'
+  links:
+  - title: Retries and idempotency
+    publisher: Razorpay Docs
+    year: current
+    url: https://razorpay.com/docs/payments/payment-gateway/s2s-integration/test-s2s/best-practices/retries-and-idempotency.md
+    verified: true

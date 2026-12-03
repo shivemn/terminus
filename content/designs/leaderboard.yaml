@@ -1,0 +1,250 @@
+id: leaderboard
+title: Design a game leaderboard
+like:
+- Mobile game leaderboards
+- Fantasy contest ranks
+- Coding contest standings
+level: starter
+group: app
+summary: Each finished match adds to the player's score in a Redis sorted set, which keeps players ordered by score,
+  so the top 100 and any one player's rank are logarithmic lookups. The durable record of every match lives in a database,
+  and the sorted set can be rebuilt from it. Each season gets its own set, which expires. The hard parts are ties, a
+  set that outgrows one machine, and showing a rank among millions instantly.
+stops:
+- redis
+- trees-heaps
+- sql
+- caching
+- messaging
+- hash-tables
+diagram:
+  width: 1110
+  height: 620
+  nodes:
+  - id: players
+    name: Players
+    sub: Finish matches
+    kind: edge
+    icon: users
+    x: 110
+    y: 340
+    w: 170
+  - id: game
+    name: Game servers
+    sub: Decide each result
+    kind: service
+    icon: server
+    x: 380
+    y: 340
+  - id: score
+    name: Score service
+    sub: Validate, update
+    kind: service
+    icon: trophy
+    x: 690
+    y: 340
+  - id: zset
+    name: Sorted sets
+    sub: Redis, per season
+    kind: store
+    icon: cache
+    x: 690
+    y: 130
+    stop: redis
+  - id: db
+    name: Scores database
+    sub: Every match
+    kind: store
+    icon: database
+    x: 690
+    y: 550
+    stop: sql
+  - id: board
+    name: Leaderboard API
+    sub: Top 100, my rank
+    kind: service
+    icon: star
+    x: 1000
+    y: 130
+  - id: apps
+    name: Player apps
+    sub: Open the board
+    kind: edge
+    icon: phone
+    x: 1000
+    y: 340
+    w: 170
+  edges:
+  - id: p-g
+    pts:
+    - - 195
+      - 340
+    - - 290
+      - 340
+    label:
+      text: play
+      x: 242
+      y: 322
+      anchor: middle
+  - id: g-s
+    pts:
+    - - 470
+      - 340
+    - - 600
+      - 340
+    label:
+      text: result
+      x: 535
+      y: 322
+      anchor: middle
+  - id: s-z
+    pts:
+    - - 690
+      - 307
+    - - 690
+      - 163
+    label:
+      text: ZINCRBY
+      x: 704
+      y: 267
+      anchor: start
+  - id: s-db
+    pts:
+    - - 690
+      - 373
+    - - 690
+      - 517
+    label:
+      text: append match
+      x: 704
+      y: 420
+      anchor: start
+  - id: z-board
+    pts:
+    - - 780
+      - 130
+    - - 910
+      - 130
+    label:
+      text: top, rank
+      x: 845
+      y: 112
+      anchor: middle
+    two: true
+  - id: apps-board
+    pts:
+    - - 1000
+      - 307
+    - - 1000
+      - 163
+    label:
+      text: show board
+      x: 1014
+      y: 267
+      anchor: start
+    two: true
+flows:
+- id: score
+  name: A match ends
+  steps:
+  - text: A player wins a match.
+    edges:
+    - p-g
+  - text: The game server, not the player's app, reports the result.
+    edges:
+    - g-s
+  - text: The match is written to the database first.
+    edges:
+    - s-db
+  - text: Then the player's score in this season's sorted set goes up by 30, atomically.
+    edges:
+    - s-z
+- id: read
+  name: Opening the leaderboard
+  steps:
+  - text: A player opens the board.
+    edges:
+    - apps-board
+  - text: The top 100 is one range read, newest scores included.
+    edges:
+    - z-board
+  - text: Their own rank is one more lookup, about 26 steps among 50 million players.
+    edges:
+    - z-board
+- id: rebuild
+  name: Redis is lost
+  steps:
+  - text: The Redis node fails and its replica was behind.
+    nodes:
+    - zset
+  - text: A job replays this season's matches from the database into a new sorted set.
+    edges:
+    - s-db
+    - s-z
+  - text: Reads switch to it.
+    edges:
+    - z-board
+requirements:
+  features:
+  - Top 100 for this season
+  - My rank and score, and the players around me
+  - Scores update after every match
+  - A new season every month
+  qualities:
+  - Rank shows in milliseconds
+  - Scores are never lost
+  - Cheaters can't post scores
+numbers:
+  assumption: 'Our assumption: 50 million players and 5 million matches an hour at peak.'
+  rows:
+  - what: Score updates
+    size: about 1,400 a second
+    how: 5 million ÷ 3,600.
+  - what: Sorted set memory
+    size: about 5 GB a season
+    how: '50 million × ~100 bytes: one machine, with a replica.'
+  - what: Steps to find a rank
+    size: about 26
+    how: log2 of 50 million, in a skip list.
+  realScale:
+  - name: AWS
+    text: In their demo with 22 million users, a player lookup averaged about 350 ms from Redis against about 9.5 seconds
+      from MySQL; a rank query on 50 million rows took about 35 seconds in SQL.
+    source: &id001
+      title: Build a real-time gaming leaderboard with Amazon ElastiCache for Redis
+      publisher: AWS Database Blog
+      year: 2019, updated 2024
+      url: https://aws.amazon.com/blogs/database/building-a-real-time-gaming-leaderboard-with-amazon-elasticache-for-redis
+      verified: true
+decisions:
+- title: A sorted set
+  text: Kept in score order on every write, so reading ranks never sorts anything.
+- title: The database is the truth
+  text: Every match is written durably; the sorted set is a fast copy that can be rebuilt.
+- title: One set per season
+  text: leaderboard:2026-12 with an expiry, instead of resetting millions of scores.
+- title: Break ties on purpose
+  text: Fold time into the score so whoever got there first ranks higher.
+breaks:
+- what: The set outgrows one machine.
+  fix: Split by region or league, or keep exact ranks for the top and score buckets for the long tail.
+- what: Faked scores.
+  fix: Only game servers can post scores, after checking the match.
+- what: Everyone loads the top 100 at the end of a season.
+  fix: Cache the top 100 for a second or two.
+companies:
+- name: AWS
+  text: 'Its reference design keeps the leaderboard in an ElastiCache for Redis sorted set: ZADD to set scores, ZREVRANGE
+    for the top 10, ZREVRANK and ZSCORE for one player, while user details stay in MySQL. It points out that ranks in
+    a sorted set cost time proportional to the log of the number of players, where the SQL rank query is quadratic.'
+  links:
+  - *id001
+- name: Redis
+  text: Redis's own tutorial builds a leaderboard on sorted sets with ZADD and ZINCRBY to change scores atomically, and
+    ZREVRANGE and ZREVRANK to read the top and a member's position.
+  links:
+  - title: How to build a real-time leaderboard app using Redis
+    publisher: Redis
+    year: '2026'
+    url: https://redis.io/tutorials/howtos/leaderboard/
+    verified: true
