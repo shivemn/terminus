@@ -52,7 +52,7 @@
 
 - id: enterprise
   title: Enterprise platforms
-  tools: [sap-basics, sap-abap, cobol, rpa-uipath]
+  tools: [sap-basics, sap-abap, cobol, rpa-uipath, pega]
 
 - id: hardware-games-web3
   title: Chips, electronics, games and blockchain

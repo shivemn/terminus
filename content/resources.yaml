@@ -4425,3 +4425,43 @@
   free: true
   medium: read
   note: Cheat sheets for dplyr, ggplot2, tidyr and more.
+
+# Financial crime: AML and KYC
+- id: fatf-recommendations
+  title: The FATF Recommendations
+  author: Financial Action Task Force
+  type: book
+  url: https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html
+  free: true
+  medium: read
+  short: FATF
+  note: The global standard against money laundering, updated several times a year. The PDF is on the page; the amendment history at the end says what changed.
+
+- id: rbi-kyc-direction
+  title: Master Direction – Know Your Customer (KYC) Direction, 2016
+  author: Reserve Bank of India
+  type: book
+  url: https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566
+  free: true
+  medium: read
+  short: RBI KYC
+  note: The KYC rules Indian banks and NBFCs follow, kept up to date on the page with a PDF. It's legal text, so read it next to the FATF Recommendations.
+
+- id: ibm-amlsim
+  title: AMLSim
+  author: IBM Research
+  type: site
+  url: https://github.com/IBM/AMLSim
+  free: true
+  medium: practice
+  note: Synthetic bank transactions with known money laundering patterns planted in them. The sample folder has ready-made datasets, so you don't need to run the simulator.
+
+# Pega
+- id: pega-system-architect
+  title: System Architect mission
+  author: Pega Academy
+  type: course
+  url: https://academy.pega.com/node/96211
+  free: true
+  medium: read
+  note: Pega's own beginner path, about 35 hours of modules and hands-on challenges. Missions on Pega Academy are free with an account; the certification exam is paid.

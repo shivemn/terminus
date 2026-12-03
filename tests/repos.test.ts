@@ -24,5 +24,6 @@ describe('repos', () => {
     const r = repos[0]!;
     expect(startUrl(r, 'src/')).toBe(`https://github.com/${r.repo}/tree/HEAD/src`);
     expect(startUrl(r, 'README.md')).toBe(`https://github.com/${r.repo}/blob/HEAD/README.md`);
+    expect(startUrl(r, 'SQL Injection/README.md')).toBe(`https://github.com/${r.repo}/blob/HEAD/SQL%20Injection/README.md`);
   });
 });

@@ -10,7 +10,7 @@ const topicCount = shelves.reduce((n, s) => n + s.topics.length, 0);
 const name = (repo: string) => repo.split('/')[1];
 ---
 
-<Base title="Repos" description={`${repoCount} of GitHub's most-starred repos that teach something, with what each one teaches and the files to start reading.`} wide>
+<Base title="Repos" description={`${repoCount} GitHub repos that teach something, most of them among the most-starred, with what each one teaches and the files to start reading.`} wide>
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Repos</span></h1>
@@ -22,7 +22,7 @@ const name = (repo: string) => repo.split('/')[1];
     <dl class="k-glance">
       <div><dt>Repos</dt><dd class="k-big num">{repoCount}</dd></div>
       <div><dt>Topics</dt><dd class="k-big num">{topicCount}</dd></div>
-      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories in December 2026, keeping the ones that teach. Each one opened and checked.</dd></div>
+      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories in December 2026, keeping the ones that teach, plus a few smaller ones that teach one idea best. Each one opened and checked.</dd></div>
       <div><dt>Explain any</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
     </dl>
   </header>

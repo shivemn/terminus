@@ -593,3 +593,89 @@
       locator: The chapters on panel data and instrumental variables
       role: alternative
       verified: true
+
+- id: aml-kyc
+  title: Anti-money laundering and KYC
+  area: finance
+  summary: How banks check who their customers are, watch transactions for money laundering and report what looks suspicious, under FATF's standards and RBI's KYC rules.
+  hours: 30
+  recommends: [financial-markets]
+  covers:
+    - topic: How money is laundered
+      detail: Placement, layering and integration, and the patterns each leaves in transactions.
+    - topic: Customer due diligence
+      detail: Identifying customers and who really owns or controls them, and how much checking each one needs.
+    - topic: A risk-based approach
+      detail: Rating customers, products and countries by risk, and checking the risky ones harder.
+    - topic: Politically exposed persons and sanctions
+      detail: Why some customers need extra checks, and screening names against lists.
+    - topic: Transaction monitoring
+      detail: Rules and alerts for unusual activity, and investigating an alert.
+    - topic: Reporting
+      detail: Suspicious transaction reports to FIU-IND, record keeping, and why the customer mustn't be told.
+    - topic: Indian rules
+      detail: RBI's KYC Direction, from customer acceptance to periodic updating.
+  resources:
+    - resource: fatf-recommendations
+      locator: "Recommendation 1, then Section D, Preventive measures: Recommendations 10–21 (due diligence, record keeping, politically exposed persons, payment transparency, suspicious transaction reports)"
+      why: "The standard every country's AML rules are built on, short enough to read the parts that matter."
+      verified: true
+    - resource: rbi-kyc-direction
+      locator: "Chapters III–VIII: customer acceptance, risk management, identification, due diligence, record management and reporting to FIU-IND"
+      role: alternative
+      why: "How India puts those standards into rules for banks."
+      verified: true
+
+- id: project-transaction-monitoring
+  title: 'Project: flag suspicious transactions with rules'
+  area: finance
+  kind: project
+  summary: Monitoring rules written over synthetic bank transactions, and measured against the laundering accounts hidden in them.
+  hours: 20
+  requires: [aml-kyc, sql]
+  recommends: [spreadsheets]
+  brief:
+    build: Take one of AMLSim's sample datasets, load the accounts and transactions into a database, and write SQL rules for patterns like many accounts paying into one (fan-in). Then check your alerts against the accounts the simulator marked as laundering.
+    shows:
+      - Each rule in plain words, then in SQL, with the threshold you picked and why
+      - How many alerts each rule raises, and how many are real laundering accounts
+      - Three alerts investigated the way an analyst would, written up as a short case note
+      - What a missed laundering account looked like, and why the rules missed it
+    stretch:
+      - A risk score per account that combines the rules
+      - The same rules on a second sample with a different pattern
+    present: A short report with the rules, a table of hits and misses, and the case notes.
+  resources:
+    - resource: ibm-amlsim
+      locator: The sample folder (accounts in nodes.csv with an isFraud label, and transactions.csv)
+      role: primary
+      verified: true
+    - resource: fatf-recommendations
+      locator: Recommendation 20, Reporting of suspicious transactions, and its interpretive note
+      role: alternative
+      verified: true
+
+- id: project-aml-detection-model
+  title: 'Project: catch laundering rings with graphs and a model'
+  area: finance
+  kind: project
+  summary: Laundering patterns found by treating transactions as a graph, then a model that ranks accounts by risk, compared with simple rules.
+  hours: 35
+  requires: [project-transaction-monitoring, machine-learning]
+  recommends: [graph-algorithms, pandas]
+  brief:
+    build: Use AMLSim's labelled samples to build features from the transaction graph (money in and out, number of counterparties, cycles) and train a model that ranks accounts by laundering risk. Compare it with your rules from the earlier project.
+    shows:
+      - Graph features and why each could signal laundering
+      - Precision and recall at the number of alerts a team could actually review
+      - A comparison with rules on the same data, both its catches and its misses
+      - Which features drive the model's top alerts, explained in words
+    stretch:
+      - A sample with cycles as well as fan-in patterns
+      - A one-page note on how you'd explain a flagged account to a regulator
+    present: A notebook and a short write-up a compliance manager could follow.
+  resources:
+    - resource: ibm-amlsim
+      locator: The sample folder; 20K_fanin200cycle200 mixes fan-in and cycle patterns
+      role: primary
+      verified: true

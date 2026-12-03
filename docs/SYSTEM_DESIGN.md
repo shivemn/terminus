@@ -24,10 +24,10 @@ You say where you're starting from and which job you want: "I'm a maths graduate
 
 Done so far:
 
-- Forty-one roles and five exams, over one shared graph: 108 concepts, 67 tools, 16 projects and 324 resources, plus a tools page with 78 of them on twelve shelves and a practice page with 43 places to practise.
+- 65 job routes carrying 334 job titles, and eight exams, over one shared graph: 159 concepts, 85 tools, 155 projects and 519 resources, plus a tools page with 96 tools on fourteen shelves, a practice page with 56 places to practise, 32 worked system designs, 34 certificates and 100 repos to read.
 - For every stop, a pick to read, a pick to watch (YouTube, NPTEL, OCW or Coursera) and, where there's a good one, a pick to practise with.
 - A panel that opens on any stop, in the list or on the map, with those picks and what the stop needs and leads to.
-- Four backgrounds: maths graduate, engineering graduate (not CS), CS or IT graduate, and starting from zero.
+- Ten backgrounds, from CS or IT, maths, electronics, electrical, other engineering and science graduates to commerce, economics, any other degree or none, and starting from any job you already do.
 - A planner with a background picker, tiers, progress, "why is this here?", skipping and progress by area.
 - A map view of the route, drawn by a layout algorithm in `src/lib/layout.ts`.
 - Search over concepts and the resources behind them.
@@ -181,7 +181,7 @@ Not everyone wants a whole job. Someone already working may only need Redis, or 
 
 ## 6b1. Repos
 
-`/repos` is a reading list of code, built like the tools list: shelves, then topics, then a page per topic (`/repos/llm-inside`). The repos come from GitHub's most-starred repositories, keeping only the ones that teach something; each is in `content/repos.yaml` with what reading it gives you, the files to start at, its kind (code, guide or list), language, licence and the month someone opened it and checked the paths. `first` names the stops to know before reading, and the build fails on an unknown one. `src/lib/repos.ts` builds the GitHub links (a start path ending in / opens as a folder) and decides when to offer "Explain it with Plumb": only for code in a language Plumb reads (Python, Java, JavaScript, TypeScript). For other code the page says which language Plumb can't read yet, and guides and lists get no Plumb button at all. The monthly link check covers each repo and every start path, so a renamed file shows up.
+`/repos` is a reading list of code, built like the tools list: shelves, then topics, then a page per topic (`/repos/llm-inside`). The repos come mostly from GitHub's most-starred repositories, keeping only the ones that teach something, plus a few smaller ones that teach one idea best; each is in `content/repos.yaml` with what reading it gives you, the files to start at, its kind (code, guide or list), language, licence and the month someone opened it and checked the paths. `first` names the stops to know before reading, and the build fails on an unknown one. `src/lib/repos.ts` builds the GitHub links (a start path ending in / opens as a folder, and each path segment is URL-encoded, since some paths have spaces) and decides when to offer "Explain it with Plumb": only for code in a language Plumb reads (Python, Java, JavaScript, TypeScript). For other code the page says which language Plumb can't read yet, and guides and lists get no Plumb button at all. The monthly link check covers each repo and every start path, so a renamed file shows up.
 
 ## 6b2. Job titles
 

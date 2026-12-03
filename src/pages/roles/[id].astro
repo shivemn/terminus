@@ -151,6 +151,7 @@ const SIB = 6;
             <p class="k-note job-source">
               Summarised in our own words from {posting.listings} {evidence?.region.startsWith('Global') ? '' : 'entry-level '}listings on {posting.source}, {monthName(posting.collected)}.
               {' '}{posting.method}
+              {evidence && evidence.postings !== posting.listings && ` This is a separate sample from the ${evidence.postings} listings the route was checked against.`}
             </p>
             <div class="k-two">
               <div class="k-box">

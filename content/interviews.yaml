@@ -7,7 +7,7 @@
 - id: it-services
   title: IT services fresher drives
   who: "TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini and HCL hiring graduates in large batches, on campus or off it."
-  routes: [software-engineer, qa-engineer, support-engineer, salesforce-developer, servicenow-developer, sap-consultant, mainframe-developer, rpa-developer]
+  routes: [software-engineer, qa-engineer, support-engineer, salesforce-developer, servicenow-developer, sap-consultant, mainframe-developer, rpa-developer, pega-developer]
   rounds:
     - name: Online test
       what: "Aptitude (arithmetic, reasoning, English), and for most tech roles one or two coding problems. TCS's National Qualifier Test is the best known; a score lasts two years."
@@ -78,7 +78,7 @@
 - id: data-science-ml
   title: Data science and machine learning
   who: "Data scientist and ML engineer roles at product companies, AI startups and research labs."
-  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician]
+  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer]
   rounds:
     - name: Coding and SQL
       what: "Python with pandas or NumPy, an easy-to-medium algorithm, and SQL."
@@ -96,7 +96,7 @@
 - id: infrastructure
   title: DevOps, cloud and systems
   who: "DevOps, SRE, cloud and system administration roles, at services firms, product companies and managed-service providers."
-  routes: [devops-engineer, platform-engineer, cloud-engineer, system-administrator, database-administrator]
+  routes: [devops-engineer, platform-engineer, cloud-engineer, system-administrator, database-administrator, solutions-architect]
   rounds:
     - name: Linux and networking
       what: "Commands, processes, permissions, DNS and HTTP, and 'what happens when you type a URL'."

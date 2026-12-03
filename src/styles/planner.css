@@ -6,7 +6,7 @@
   margin-top: 30px;
 }
 
-.controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: end; }
+.controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: start; }
 .control { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; }
 .control-label { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.05rem; color: var(--ink-2); }
 .control select {

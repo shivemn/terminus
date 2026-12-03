@@ -1,6 +1,6 @@
 # Certificates worth having, per route: free ones, and paid ones recruiters
 # actually ask for. Prices and terms are as each issuer's official page showed
-# them in November 2026; they change, so the page says to check before paying.
+# them in November or December 2026; they change, so the page says to check before paying.
 #
 # cost: free | low (under about ₹10,000) | mid (about ₹10,000–30,000) | high (more)
 # routes: job routes this certificate helps with (titles follow their route).
@@ -294,3 +294,53 @@
   price: "Free training, with a free account"
   why: "A well-known starting point for digital marketing, and a common line on fresher marketing resumes."
   routes: [digital-marketing-executive, marketing-analyst]
+
+- id: servicenow-csa
+  title: ServiceNow Certified System Administrator (CSA)
+  issuer: ServiceNow
+  url: https://www.servicenow.com/community/training-and-certifications/now-learning-blog-upcoming-certification-exam-pricing-changes/ba-p/2290898
+  group: platforms
+  cost: mid
+  price: "US$300 exam; the on-demand course is free"
+  why: "The first ServiceNow certificate, and the one ServiceNow admin and developer postings ask for. Finishing the free on-demand course unlocks the exam."
+  routes: [servicenow-developer, support-engineer]
+
+- id: sap-certification
+  title: SAP Certified Associate
+  issuer: SAP
+  url: https://www.sap.com/training-certification/sap-certification.html
+  group: enterprise
+  cost: mid
+  price: "US$276 for two exam attempts; the self-paced prep on SAP Learning is free"
+  why: "Pick the associate exam for your module (FICO, MM, SD, ABAP and so on). Freshers with one stand out in SAP consulting interviews; the free learning journeys cover the syllabus."
+  routes: [sap-consultant]
+
+- id: dbt-analytics-engineering
+  title: dbt Analytics Engineering Certification
+  issuer: dbt Labs
+  url: https://www.getdbt.com/certifications/analytics-engineer-certification-exam
+  group: data-ai
+  cost: mid
+  price: "US$200; valid for two years"
+  why: "dbt's own exam on building, testing and documenting models. dbt Labs suggests six months of hands-on dbt first, so take it after a real project."
+  routes: [analytics-engineer, data-engineer]
+
+- id: azure-dba-associate
+  title: Microsoft Certified Azure Database Administrator Associate (DP-300)
+  issuer: Microsoft
+  url: https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/
+  group: cloud
+  cost: low
+  price: "Priced by country; about ₹4,900 in India"
+  why: "The database administrator certificate for SQL Server and Azure SQL. Microsoft's free Learn modules cover the whole exam."
+  routes: [database-administrator]
+
+- id: aws-ml-engineer-associate
+  title: AWS Certified Machine Learning Engineer – Associate
+  issuer: Amazon Web Services
+  url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+  group: data-ai
+  cost: mid
+  price: "US$150"
+  why: "Covers putting models into production on AWS: data preparation, training, deployment and monitoring. AWS aims it at people with about a year of ML experience."
+  routes: [mlops-engineer, ml-engineer]

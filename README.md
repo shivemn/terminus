@@ -16,21 +16,26 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 
 ## What's here
 
-- **184 job titles on 41 routes, and five exams:**
-  - Software: software engineer, backend, frontend, full-stack, Android, iOS, QA/SDET, embedded, Salesforce, ServiceNow.
-  - Data and ML: data analyst, data scientist, data engineer, analytics engineer, BI developer, product analyst, ML engineer, MLOps engineer, deep learning engineer, AI/LLM engineer.
+- **334 job titles on 65 job routes, and eight exams.** A title like Java developer or SOC analyst is a route plus the skills that title adds. The routes, by line:
+  - Software: software engineer, backend, frontend, full-stack, Android, iOS, QA/SDET, embedded, game, blockchain, Salesforce, ServiceNow.
+  - Data and ML: data analyst, data scientist, data engineer, analytics engineer, BI developer, product analyst, operations research analyst, ML engineer, MLOps engineer, deep learning engineer, AI/LLM engineer, agentic AI engineer, inference engineer.
   - Infrastructure and security: DevOps/SRE, platform engineer, cloud engineer, solutions architect, system administrator, database administrator, application support, security analyst, security engineer, penetration tester.
-  - Finance, economics and quant: quant researcher, quant developer, risk analyst, financial analyst, economist, statistician.
+  - Finance, economics and quant: quant researcher, quant developer, risk analyst, financial analyst, KYC and AML analyst, actuarial analyst, economist, statistician.
   - Product, design and delivery: product manager, UI/UX designer, business analyst, technical writer, scrum master.
-  - Exams: GATE CS, GATE DA, GATE ST, IIT JAM MS and UGC NET CS, each mapped from its official syllabus.
+  - Enterprise IT: SAP consultant, mainframe developer, RPA developer, Pega developer.
+  - Electronics and electrical: VLSI, analog design, electrical, power electronics, automation, robotics and telecom engineers.
+  - Business: management consultant, marketing analyst, digital marketing, HR analyst, operations analyst, sales operations analyst.
+  - Exams: GATE CS, DA, ST, MA, EC and EE, IIT JAM MS and UGC NET CS, each mapped from its official syllabus.
 - **A network map** on the home page: every job is a terminus, each family of jobs is a line, and the stops that lines share are interchanges where one career can change to another.
 - **Switching jobs.** Start from "Already working as" a job you have, and the route leaves out everything that job already covers.
 - **What the job looks like** on every job role: live searches on Naukri, LinkedIn and Indeed, and for five roles a summary of real entry-level listings.
-- **A practice page** with 43 free places to practise, grouped by skill, each listing the stops it tests.
-- **A tools page** with 78 tools on twelve shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira and Salesforce. Each tool page has the three picks and the route to it from your background.
-- **A repos page** with 50 of GitHub's most-starred repositories that teach something, grouped into 18 topics: study plans, algorithms, system design, languages, AI, and famous codebases like Linux, CPython and Redis. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
-- **Eight starting points, nothing assumed:** CS or IT, maths or stats, engineering or science graduates; commerce, economics or any other degree; or no degree yet. Until you pick one, the route starts from the very beginning.
-- **One shared graph** of 108 concepts, 67 tools and 16 projects, linked to 324 resources, almost all of them free.
+- **A practice page** with 56 free places to practise in fourteen groups, each listing the stops it tests.
+- **A tools page** with 96 tools on fourteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP and Pega. Each tool page has the three picks and the route to it from your background.
+- **A repos page** with 100 GitHub repositories that teach something, most of them among the most-starred, grouped into 27 topics: study plans and small projects, algorithms, system design, languages, security, AI from scratch to production, and famous codebases from Linux, CPython and SQLite to Kubernetes, VS Code and React. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
+- **A designs page** with 32 worked system designs, from a URL shortener to UPI payments, each drawn as a diagram whose request flows you can follow step by step.
+- **A certifications page** with 34 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
+- **Ten starting points, nothing assumed:** CS or IT, maths or stats, electronics, electrical, other engineering or science graduates; commerce, economics or any other degree; or no degree yet. Or start from a job you already do. Until you pick one, the route starts from the very beginning.
+- **One shared graph** of 159 concepts, 85 tools and 155 projects, linked to 519 resources, all but three of them free.
 - **Read, watch, practise.** Each stop has one pick of each. Open a stop to see them, along with why it's on your route and what it leads to.
 - **Ticking off progress.** What you finish counts for every role. Each stop can say why it's there, and you can skip what you already know.
 - **A map of the route,** drawn by a layout algorithm written for this project.

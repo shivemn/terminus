@@ -12,7 +12,7 @@ export const githubUrl = (r: Repo) => `https://github.com/${r.repo}`;
 
 /** A start path on GitHub. A path ending in / is a folder. */
 export const startUrl = (r: Repo, path: string) =>
-  `${githubUrl(r)}/${path.endsWith('/') ? 'tree' : 'blob'}/HEAD/${path.replace(/\/$/, '')}`;
+  `${githubUrl(r)}/${path.endsWith('/') ? 'tree' : 'blob'}/HEAD/${path.replace(/\/$/, '').split('/').map(encodeURIComponent).join('/')}`;
 
 /**
  * Whether to offer "Explain it with Plumb". Only code is worth explaining, and

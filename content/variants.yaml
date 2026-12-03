@@ -1388,3 +1388,49 @@
   extends: sales-operations-analyst
   adds: [web-analytics, marketing-fundamentals]
   summary: "Runs the tools and data behind marketing, like campaign tracking, lead scoring and reports."
+
+# Finance: financial crime
+- id: kyc-analyst
+  title: "KYC analyst"
+  extends: kyc-aml-analyst
+  summary: "Verifies customers' identity and ownership documents when they open an account, and keeps their KYC records up to date."
+- id: transaction-monitoring-analyst
+  title: "Transaction monitoring analyst"
+  extends: kyc-aml-analyst
+  adds: [statistics]
+  summary: "Reviews the alerts a bank's monitoring system raises, investigates the accounts behind them and decides which to escalate."
+- id: credit-analyst
+  title: "Credit analyst"
+  extends: risk-analyst
+  adds: [corporate-finance]
+  summary: "Studies a borrower's financial statements and repayment record and recommends whether to lend, how much and on what terms."
+
+# Enterprise: Pega
+- id: pega-system-architect
+  title: "Pega system architect"
+  extends: pega-developer
+  adds: [java]
+  summary: "Pega's own name for a developer who configures applications on its platform. The first Pega certification, Certified Pega System Architect, uses the same name."
+
+# AI and ML
+- id: ai-agent-developer
+  title: "AI agent developer"
+  extends: agentic-ai-engineer
+  summary: "Builds LLM-powered agents that plan, call tools and APIs, and finish multi-step tasks, with checks on what they do."
+- id: ml-platform-engineer
+  title: "ML platform engineer"
+  extends: mlops-engineer
+  adds: [kubernetes]
+  summary: "Builds the shared platform data scientists use to train, deploy and monitor models, instead of shipping one model at a time."
+
+# Infrastructure
+- id: cloud-support-associate
+  title: "Cloud support associate"
+  extends: cloud-engineer
+  summary: "Helps a cloud provider's customers fix problems with their setups, from networking and permissions to servers that won't start."
+
+# Finance: quant
+- id: low-latency-developer
+  title: "Low-latency C++ developer"
+  extends: quant-developer
+  summary: "Writes trading and market-data systems in C++ where every microsecond counts, tuning memory, threads and the network path."

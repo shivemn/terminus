@@ -845,6 +845,17 @@
     note: "UiPath or another RPA tool is in every listing; SQL is in 52%. C# (43%) moved up from extras to the first year, and Excel (30%) down from the hiring list. 15 of the 23 listings allow up to 2 years."
   search: RPA developer
 
+- id: pega-developer
+  title: Pega developer
+  family: enterprise
+  summary: Builds workflow and case-management applications on Pega's low-code platform, where each request moves through stages, screens, approvals and deadlines. Pega's certification path starts at System Architect.
+  projects: {beginner: project-process-map, intermediate: project-pega-case-app, advanced: project-pega-integrated-app}
+  tiers:
+    hire: [pega, business-processes, sql, oop-design, project-pega-case-app]
+    firstYear: [java, rest-apis, testing-debugging, agile-scrum]
+    extra: [javascript, git]
+  search: pega developer
+
 - id: vlsi-engineer
   title: VLSI design engineer
   family: hardware
@@ -909,6 +920,17 @@
     firstYear: [loss-models, r-lang, sql]
     extra: [linear-models, time-series, programming-basics, latex]
   search: actuarial analyst
+
+- id: kyc-aml-analyst
+  title: KYC and AML analyst
+  family: finance
+  summary: Checks who a bank's customers are and investigates transactions that look like money laundering, then writes up what should be reported. Banks, fintechs and the firms that run their operations hire for it.
+  projects: {beginner: project-excel-dashboard, intermediate: project-transaction-monitoring, advanced: project-aml-detection-model}
+  tiers:
+    hire: [aml-kyc, financial-markets, spreadsheets, sql, project-transaction-monitoring]
+    firstYear: [accounting, statistics, data-visualization, risk-management]
+    extra: [pandas, machine-learning]
+  search: KYC AML analyst
 
 - id: analog-design-engineer
   title: Analog design engineer

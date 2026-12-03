@@ -398,3 +398,82 @@
       locator: The advanced developer courses
       role: alternative
       verified: true
+
+- id: pega
+  title: Pega Platform
+  area: enterprise
+  kind: tool
+  summary: Building case-management apps on Pega's low-code platform, from a case's stages and steps to its data, screens, approvals and deadlines.
+  hours: 35
+  requires: [business-processes]
+  recommends: [oop-design]
+  covers:
+    - topic: Case life cycles
+      detail: Stages, processes and steps, and how work moves through them.
+    - topic: Data model
+      detail: Fields, data objects and relationships, and data pages that fetch data.
+    - topic: Views and portals
+      detail: Building screens and guiding users through them.
+    - topic: Routing and approvals
+      detail: Assigning work, cascading approvals, deadlines and escalation.
+    - topic: Decisions and automation
+      detail: Decision tables and trees, conditions, and automation steps.
+    - topic: Rules and reuse
+      detail: How everything is a rule, and how rules are shared across applications.
+    - topic: Testing and debugging
+      detail: Unit tests, finding errors and tracking development.
+  resources:
+    - resource: pega-system-architect
+      locator: "The whole mission: 48 modules and 18 challenges, from Low-code defined to Using Insights"
+      why: "Pega's own path to the Certified System Architect exam, with a hands-on challenge after each block."
+      verified: true
+
+- id: project-pega-case-app
+  title: 'Project: build a case management app in Pega'
+  area: enterprise
+  kind: project
+  summary: A real request, like a leave or loan application, built as a Pega case type with stages, screens, an approval and a deadline.
+  hours: 20
+  requires: [pega]
+  recommends: [project-process-map]
+  brief:
+    build: Pick a request people actually make, such as a leave application or a small loan, and build it as a case type in Pega, working through the System Architect mission's challenges as you go.
+    shows:
+      - The case life cycle drawn first, then built as stages and steps
+      - A data model with at least one related data object
+      - An approval that routes to the right person, with a deadline and an escalation
+      - A decision table doing real work, like picking the approver
+    stretch:
+      - A child case, such as a document check that runs alongside
+      - Unit tests for the decision rules
+    present: A short demo video and a document with the life cycle, data model and rules you built.
+  resources:
+    - resource: pega-system-architect
+      locator: The challenges, from Building a Case Life Cycle to Using Decision tables and Decision trees
+      role: primary
+      verified: true
+
+- id: project-pega-integrated-app
+  title: 'Project: a Pega app that works with other systems'
+  area: enterprise
+  kind: project
+  summary: A Pega case that pulls data in through data pages, saves to a system of record, checks its inputs, and is tested and debugged like a real release.
+  hours: 30
+  requires: [project-pega-case-app, rest-apis]
+  recommends: [testing-debugging]
+  brief:
+    build: Extend your case app so it reads reference data through a data page, writes the finished case to a system of record, and validates what users enter. Then test it, break it on purpose and fix it.
+    shows:
+      - A data page sourcing data the case uses, and where that data lives
+      - Saving the case to a system of record
+      - Validation rules for bad input, with clear messages
+      - Unit tests, and one bug traced and fixed with the debugging tools
+    stretch:
+      - Personas and access control, so each role sees only its work
+      - A report on cases built with Insights
+    present: A demo video and a release note listing what changed, how it was tested and what's still open.
+  resources:
+    - resource: pega-system-architect
+      locator: Accessing sourced data in a Case, Saving data to a system of record, Validating data, and Testing Pega Platform applications
+      role: primary
+      verified: true

@@ -2,6 +2,7 @@
 // first time someone focuses it.
 import type { SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
+import { plumbFor } from '../lib/repos';
 
 export function GET() {
   const c = content();
@@ -54,7 +55,7 @@ export function GET() {
         title: t.title,
         area: '',
         summary: t.summary,
-        sources: `${t.repos.map((r) => r.repo.replace('/', ' ')).join(' ')} ${sh.title} github repo source code`,
+        sources: `${t.repos.map((r) => r.repo.replace('/', ' ')).join(' ')} ${sh.title} github repo source code${t.repos.some((r) => 'href' in (plumbFor(r) ?? {})) ? ' plumb' : ''}`,
         href: `/repos/${t.id}`,
         label: 'Repos',
       });
