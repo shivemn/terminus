@@ -410,6 +410,44 @@ export const designSchema = z.object({
 });
 export type Design = z.infer<typeof designSchema>;
 
+/**
+ * Repos worth reading, by shelf and topic. See content/repos.yaml.
+ * kind: code (software to read), guide (a course, book or study plan kept as a
+ * repo) or list (a curated list of links). A start path ending in / is a folder.
+ */
+export const REPO_KINDS = ['code', 'guide', 'list'] as const;
+const repoSchema = z.object({
+  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name'),
+  kind: z.enum(REPO_KINDS),
+  language: z.string().min(1),
+  licence: z.string().min(1),
+  learn: z.string().min(1),
+  start: z.array(z.object({ path: z.string().min(1), note: z.string().default('') })).min(1),
+  note: z.string().optional(),
+  /** The month someone opened it and checked the paths, as YYYY-MM. */
+  checked: z.string().regex(/^\d{4}-\d{2}$/),
+});
+export const repoShelfSchema = z.object({
+  id,
+  title: z.string().min(1),
+  note: z.string().min(1),
+  topics: z
+    .array(
+      z.object({
+        id,
+        title: z.string().min(1),
+        summary: z.string().min(1),
+        /** Stops to know before reading, by id. */
+        first: z.array(id).default([]),
+        repos: z.array(repoSchema).min(1),
+      }),
+    )
+    .min(1),
+});
+export type RepoShelf = z.infer<typeof repoShelfSchema>;
+export type RepoTopic = RepoShelf['topics'][number];
+export type Repo = RepoTopic['repos'][number];
+
 export interface Content {
   areas: Area[];
   families: Family[];
@@ -424,4 +462,5 @@ export interface Content {
   certifications: Certification[];
   startups: Startups;
   designs: Design[];
+  repoShelves: RepoShelf[];
 }

@@ -1,5 +1,5 @@
 /**
- * `npm run check-links` tries every resource and certificate URL and lists
+ * `npm run check-links` tries every resource, certificate and repo URL and lists
  * the ones that fail. It needs the open internet: run it on your own machine,
  * or let the monthly GitHub workflow (.github/workflows/link-check.yml) run it.
  *
@@ -14,6 +14,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { loadContent } from '../src/lib/content';
+import { githubUrl, startUrl } from '../src/lib/repos';
 
 const c = loadContent();
 const targets = [
@@ -24,6 +25,15 @@ const targets = [
     ...d.numbers.realScale.map((r) => ({ id: `design ${d.id}: ${r.name} figure`, url: r.source.url })),
     ...d.others.map((o) => ({ id: `design ${d.id}: ${o.publisher}`, url: o.url })),
   ]),
+  // Each repo, and each file it says to start reading at, so a renamed path shows up.
+  ...c.repoShelves.flatMap((s) =>
+    s.topics.flatMap((t) =>
+      t.repos.flatMap((r) => [
+        { id: `repo ${r.repo}`, url: githubUrl(r) },
+        ...r.start.map((x) => ({ id: `repo ${r.repo}: ${x.path}`, url: startUrl(r, x.path) })),
+      ]),
+    ),
+  ),
 ];
 const urls = [...new Map(targets.map((r) => [r.url, r])).values()];
 const TIMEOUT = 15_000;

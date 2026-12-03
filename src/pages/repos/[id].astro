@@ -1,0 +1,142 @@
+---
+// One topic in the Repos section: its repos, shortest way in first, each with
+// what reading it gives you, the files to open first, and a way to have Plumb
+// explain it.
+import Base from '../../layouts/Base.astro';
+import { content } from '../../lib/site';
+import { KIND_LABEL, githubUrl, monthName, plumbFor, startUrl } from '../../lib/repos';
+
+export function getStaticPaths() {
+  return content().repoShelves.flatMap((s) => s.topics.map((t) => ({ params: { id: t.id } })));
+}
+
+const c = content();
+const shelf = c.repoShelves.find((s) => s.topics.some((t) => t.id === Astro.params.id))!;
+const topic = shelf.topics.find((t) => t.id === Astro.params.id)!;
+const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
+const stop = (id: string) => {
+  const x = c.concepts.find((k) => k.id === id)!;
+  return { id, title: x.title, area: x.area, href: tools.has(id) ? `/tools/${id}` : `/concepts/${id}` };
+};
+const first = topic.first.map(stop);
+const siblings = shelf.topics.filter((t) => t.id !== topic.id);
+const n = topic.repos.length;
+---
+
+<Base title={topic.title} description={`${topic.summary} ${n} ${n === 1 ? 'repo' : 'repos'} to read, with where to start.`} wide>
+  <header class="k-head">
+    <div class="k-head-id">
+      <p class="k-crumbs"><a href="/repos">Repos</a> / {shelf.title}</p>
+      <h1><span class="board">{topic.title}</span></h1>
+      <p class="k-lede">{topic.summary}</p>
+    </div>
+    <dl class="k-glance">
+      <div><dt>Repos</dt><dd class="k-big num">{n}</dd></div>
+      <div>
+        <dt>Know first</dt>
+        <dd>{first.length ? <ul class="k-tiles">{first.map((s) => <li><a class="k-tile" data-area={s.area} style="--c: var(--line)" href={s.href}>{s.title}</a></li>)}</ul> : <span class="quiet">Nothing. You can start here.</span>}</dd>
+      </div>
+      {siblings.length > 0 && (
+        <div><dt>On this shelf</dt><dd><ul class="k-tiles">{siblings.map((t) => <li><a class="k-tile" href={`/repos/${t.id}`}>{t.title}</a></li>)}</ul></dd></div>
+      )}
+    </dl>
+  </header>
+
+  <section class="k-sec" aria-labelledby="repos">
+    <p class="k-label"><span class="k-n">01</span>The repos</p>
+    <h2 id="repos" class="k-h2">{n === 1 ? 'Where to start reading.' : `${n} repos, and where to start in each.`}</h2>
+    {topic.repos.map((r) => {
+      const [owner, name] = r.repo.split('/');
+      const plumb = plumbFor(r);
+      return (
+        <article class="repo">
+          <div class="repo-main">
+            <p class="owner">{owner} /</p>
+            <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name}</a></h3>
+            <p class="learn">{r.learn}</p>
+            <div>
+              <p class="start-label">Start reading at</p>
+              <ol class="start">
+                {r.start.map((x) => (
+                  <li>
+                    <a class="file" href={startUrl(r, x.path)} rel="noopener">{x.path}</a>
+                    {x.note && <span class="file-note">{x.note}</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            {r.note && <p class="note">{r.note}</p>}
+          </div>
+          <div class="repo-side">
+            <dl class="facts">
+              <div><dt>Kind</dt><dd>{KIND_LABEL[r.kind]}</dd></div>
+              <div><dt>Language</dt><dd><span class="k-tag">{r.language}</span></dd></div>
+              <div><dt>Licence</dt><dd>{r.licence}</dd></div>
+              <div><dt>Checked</dt><dd>{monthName(r.checked)}</dd></div>
+            </dl>
+            <div class="buttons">
+              <a class="go" href={githubUrl(r)} rel="noopener">Open on GitHub <span aria-hidden="true">&nearr;</span></a>
+              {plumb && 'href' in plumb && (
+                <a class="go plumb" href={plumb.href} rel="noopener">Explain it with Plumb <span aria-hidden="true">&nearr;</span></a>
+              )}
+              {plumb && 'unsupported' in plumb && (
+                <p class="go off">Plumb can't read {plumb.unsupported} yet <small>It reads Python, Java, JavaScript and TypeScript</small></p>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+    <p class="k-note plumb-note">
+      <a href="https://shivemn.github.io/Plumb/">Plumb</a> explains a repo's layout, what runs and how to contribute, with every
+      claim linked to the file it came from. The first report for a repo can take a minute while its server wakes up.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .repo {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 22px;
+    border: 3px solid var(--ink); background: var(--paper); transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .repo:hover, .repo:focus-within { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--yellow); }
+  .repo-main { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px; border-right: 1.5px solid var(--ink); min-width: 0; }
+  .repo-side { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; background: color-mix(in srgb, var(--yellow) 12%, var(--paper)); min-width: 0; }
+  .owner { font-size: 0.9rem; color: var(--ink-2); }
+  .repo-name { font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 700; line-height: 0.95; overflow-wrap: anywhere; }
+  .repo-name a { text-decoration: none; }
+  .repo-name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.1em; }
+  .learn { font-size: 1.08rem; line-height: 1.5; max-width: 62ch; }
+  .start-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+  .start { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .start li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .file {
+    display: inline-block; max-width: 100%; padding: 3px 9px 2px; border: 1.5px solid var(--ink); background: var(--ground);
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere;
+    text-decoration: none; transition: background-color 0.15s ease;
+  }
+  .file:hover { background: var(--yellow); color: #000; }
+  .file-note { font-size: 0.85rem; color: var(--ink-2); }
+  .note { padding: 8px 12px; border-left: 5px solid var(--yellow); background: var(--platform); font-size: 0.9rem; color: var(--ink-2); max-width: 70ch; }
+  .facts { margin: 0; display: grid; gap: 6px; }
+  .facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.9rem; }
+  .facts dt { color: var(--ink-2); }
+  .facts dd { margin: 0; }
+  .buttons { display: grid; gap: 8px; margin-top: auto; }
+  .go {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px 8px; border: 2.5px solid var(--ink);
+    background: var(--paper); color: var(--ink); text-decoration: none;
+    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.25rem; line-height: 1;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  a.go:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .go.plumb { background: #111; color: var(--yellow); border-color: #111; }
+  .go.off { flex-wrap: wrap; border-style: dashed; color: var(--ink-3); background: transparent; }
+  .go.off small { font-family: var(--text); font-weight: 600; font-size: 0.75rem; }
+  .plumb-note { margin-top: 28px; font-size: 0.92rem; }
+  @media (max-width: 760px) {
+    .repo { grid-template-columns: minmax(0, 1fr); }
+    .repo-main { border-right: 0; border-bottom: 1.5px solid var(--ink); padding: 18px 16px; }
+    .repo-side { padding: 16px; }
+  }
+</style>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3 December 2026
+
+- **A Repos section.** A new menu item after Tools, built the same way: shelves, topics, and a page per topic. It holds 50 repositories picked from GitHub's most-starred, keeping the ones that teach: study plans, algorithms in code, system design, languages, AI courses and model code, and famous codebases from Linux and CPython to Redis, Flask and React. Each repo says what reading it gives you, the files to start at (each one checked to exist), its kind, language and licence, and when it was checked. Code in Python, Java, JavaScript or TypeScript gets an "Explain it with Plumb" button; other code says which language Plumb can't read yet. Topics show in search, and the monthly link check covers every repo and start path.
+
 ## 28 November 2026
 
 - **Every page is built from the same kit as the home and tool pages.** All roles, each role page, Tools, each stop, Practice, Certifications, Designs, each design, How routes are checked and the not-found page now open with the yellow sign and an at-a-glance card, use a row of chips to jump between sections, and number their sections like the home page. Lists became cards that lift on hover, with a coloured bar for their line or area; short lists of jobs and topics became small tiles. Role pages put what the job looks like, real openings, and interviews and certificates in their own boxes, with the skills from listings as yellow bars. Stop pages now use the tool page layout. The shared styles are the k- classes in global.css, and the topic boxes, learn tiles and role tiles are components the tool and stop pages share.

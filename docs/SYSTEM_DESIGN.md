@@ -179,6 +179,10 @@ Hours are honest but a bare total ("464 hours") reads like a sentence. The plann
 
 Not everyone wants a whole job. Someone already working may only need Redis, or Power BI, or Go. `/tools` lists everything on the shelves in `content/tool-groups.yaml`, with hours, which of the three picks exist, and what comes first. Each tool page (`/tools/redis`) shows the picks, then the same planner as a role page, with the tool as its only target. There's no new engine code: a tool is a role with one target and one tier. The planner takes `goal="tool"` to change its wording, and it shares the same saved progress, so finishing Java on a role page counts on the Spring Boot page too. Search results for tools open the tool page.
 
+## 6b1. Repos
+
+`/repos` is a reading list of code, built like the tools list: shelves, then topics, then a page per topic (`/repos/llm-inside`). The repos come from GitHub's most-starred repositories, keeping only the ones that teach something; each is in `content/repos.yaml` with what reading it gives you, the files to start at, its kind (code, guide or list), language, licence and the month someone opened it and checked the paths. `first` names the stops to know before reading, and the build fails on an unknown one. `src/lib/repos.ts` builds the GitHub links (a start path ending in / opens as a folder) and decides when to offer "Explain it with Plumb": only for code in a language Plumb reads (Python, Java, JavaScript, TypeScript). For other code the page says which language Plumb can't read yet, and guides and lists get no Plumb button at all. The monthly link check covers each repo and every start path, so a renamed file shows up.
+
 ## 6b2. Job titles
 
 `content/variants.yaml` holds job titles that are a route plus a few skills. `expandVariants` in `src/lib/content.ts` turns each into a role with `variantOf` set: the route's tiers minus `drops`, with `adds` on the hiring list, and problems reported for an unknown route or a drop the route doesn't have. Everything downstream treats them as roles, except the network map and "Already working as", which use routes only so they stay readable. Job-site links come from `src/lib/jobs.ts`: a title uses its route's startup pages and its own salary page, and when the salary page is for a nearby title the link says whose it is.
@@ -332,7 +336,8 @@ src/lib/schema.ts        content contract (zod)
 src/lib/content.ts       loads and cross-checks content at build time
 src/components/          RolePlanner, StopPanel, RouteMap (React), Search (plain TS)
 src/lib/stops.ts         what a stop's panel shows; also builds /stops.json
-src/pages/               home, /roles, /roles/[id], /tools, /tools/[id], /concepts/[id], /search.json, /stops.json, 404
+src/pages/               home, /roles, /roles/[id], /tools, /tools/[id], /repos, /repos/[id], /concepts/[id], /search.json, /stops.json, 404
+src/lib/repos.ts         GitHub and Plumb links for /repos
 research/postings/       tagged job postings per role (the evidence)
 scripts/role-evidence.ts npm run evidence
 src/styles/              tokens, route, planner, map

@@ -21,6 +21,7 @@ import {
   interviewSchema,
   certificationSchema,
   designSchema,
+  repoShelfSchema,
   variantSchema,
   type Role,
   type Variant,
@@ -180,6 +181,12 @@ export function checkContent(c: Content): string[] {
     for (const l of links) if (!l.verified) problems.push(`designs: "${d.id}" links "${l.title}" without verified: true. Open it and check it first`);
   }
   dupes('certification', (c.certifications ?? []).map((x) => x.id));
+  const repoTopics = (c.repoShelves ?? []).flatMap((s) => s.topics);
+  dupes('repo shelf', (c.repoShelves ?? []).map((s) => s.id));
+  dupes('repo topic', repoTopics.map((t) => t.id));
+  dupes('repo', repoTopics.flatMap((t) => t.repos.map((r) => r.repo.toLowerCase())));
+  for (const t of repoTopics)
+    for (const s of t.first) if (!conceptIds.has(s)) problems.push(`repos.yaml: "${t.id}" names unknown stop "${s}"`);
   for (const cert of c.certifications ?? [])
     for (const r of cert.routes) if (!roleIds.has(r)) problems.push(`certifications.yaml: "${cert.id}" names unknown route "${r}"`);
   const kinds = new Set(Object.keys(c.startups?.kinds ?? {}));
@@ -251,6 +258,7 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
       .filter((f) => f.endsWith('.yaml'))
       .sort()
       .flatMap((f) => parseList(designSchema, [readYaml(join(root, 'designs', f))], `designs/${f}`, problems)),
+    repoShelves: parseList(repoShelfSchema, readYaml(join(root, 'repos.yaml')), 'repos.yaml', problems),
     jobSites: parseOne(z.record(z.string(), jobSitesSchema), readYaml(join(root, 'job-sites.yaml')), 'job-sites.yaml', problems) ?? {},
     startups: parseOne(startupsSchema, JSON.parse(readFileSync(join(root, 'startups', 'yc-india.json'), 'utf8')), 'startups/yc-india.json', problems)!,
   };

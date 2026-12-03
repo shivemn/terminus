@@ -1,0 +1,587 @@
+# Repos worth reading: picked from GitHub's most-starred repositories (checked
+# December 2026), keeping only the ones that teach something. Each repo was
+# opened: the "learn" line says what reading it gives you, and every path in
+# "start" was checked to exist. A path ending in / is a folder.
+#
+# kind: code (software to read), guide (a course, book or study plan kept as a
+#   repo) or list (a curated list of links). Plumb explains code repos in
+#   Python, Java, JavaScript and TypeScript; see src/lib/repos.ts.
+# first: stops to know before reading, by id.
+
+- id: study-plans
+  title: Study plans
+  note: Whole curricula kept as repos, written by people who taught themselves.
+  topics:
+    - id: cs-degree
+      title: A computer science degree, free
+      summary: Study plans that cover what a CS degree does, using free courses and books, in the order to take them.
+      first: []
+      repos:
+        - repo: ossu/computer-science
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: A full undergraduate CS curriculum built from free university courses, from intro programming through systems, theory and electives, with how long each part takes.
+          start:
+            - path: README.md
+              note: the curriculum, top to bottom
+          checked: 2026-12
+        - repo: jwasham/coding-interview-university
+          kind: guide
+          language: Markdown
+          licence: CC BY-SA 4.0
+          learn: The study plan one self-taught engineer used to get hired at Amazon, from data structures and algorithms to system design, with a video or article for each topic.
+          start:
+            - path: README.md
+              note: start at "Don't feel you aren't smart enough"
+          checked: 2026-12
+        - repo: mtdvio/every-programmer-should-know
+          kind: list
+          language: Markdown
+          licence: CC BY 4.0
+          learn: The short articles, talks and papers that come up again and again, from how floating point and Unicode work to latency numbers and distributed systems.
+          start:
+            - path: README.md
+          note: The top of the README carries a sponsored quiz link; the list starts below it.
+          checked: 2026-12
+        - repo: nilbuild/developer-roadmap
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: The source of roadmap.sh, a map of what to learn for each kind of developer, with a short write-up behind every node.
+          start:
+            - path: roadmaps/backend/content/
+              note: one Markdown file per topic on the backend map
+          checked: 2026-12
+    - id: build-to-learn
+      title: Learn by building
+      summary: Tutorials that have you build a real thing, from a database or a Git clone to a whole website.
+      first: [programming-basics]
+      repos:
+        - repo: codecrafters-io/build-your-own-x
+          kind: list
+          language: Markdown
+          licence: No licence stated
+          learn: Step-by-step guides to rebuilding the tools you use, such as Git, Redis, a database, a shell, an interpreter or a neural network, so you understand them from the inside.
+          start:
+            - path: README.md
+              note: pick a technology, then a language
+          checked: 2026-12
+        - repo: practical-tutorials/project-based-learning
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: Tutorials where you build an application from scratch, grouped by language, from a chat server in Go to a search engine in Python.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: freeCodeCamp/freeCodeCamp
+          kind: code
+          language: TypeScript
+          licence: BSD-3-Clause
+          learn: The free web development curriculum and the platform that runs it. The challenges themselves are plain Markdown files you can read.
+          start:
+            - path: curriculum/challenges/english/
+              note: the lessons, as files
+          checked: 2026-12
+        - repo: microsoft/Web-Dev-For-Beginners
+          kind: guide
+          language: JavaScript
+          licence: MIT
+          learn: A 12-week, 24-lesson course in HTML, CSS and JavaScript, built around small projects like a terrarium, a typing game and a browser extension.
+          start:
+            - path: 1-getting-started-lessons/
+            - path: 2-js-basics/
+          checked: 2026-12
+    - id: reading-lists
+      title: Books and papers
+      summary: The best free books and the papers worth reading, collected and kept up to date by large communities.
+      first: []
+      repos:
+        - repo: EbookFoundation/free-programming-books
+          kind: list
+          language: Markdown
+          licence: CC BY 4.0
+          learn: Free programming books, courses and podcasts, sorted by subject and by language, with a search page of its own.
+          start:
+            - path: books/free-programming-books-subjects.md
+              note: by subject
+          checked: 2026-12
+        - repo: papers-we-love/papers-we-love
+          kind: list
+          language: Markdown
+          licence: No licence stated
+          learn: Academic computer science papers the community thinks everyone should read, grouped by topic, with the paper itself in the repo where its licence allows.
+          start:
+            - path: distributed_systems/
+              note: a good first folder
+          checked: 2026-12
+
+- id: algorithms
+  title: Algorithms and interviews
+  note: Algorithms written out in code you can run, and what interviews ask.
+  topics:
+    - id: algorithms-in-code
+      title: Algorithms, in code you can run
+      summary: Every classic data structure and algorithm, implemented and explained, so you can read one next to the theory.
+      first: [programming-basics]
+      repos:
+        - repo: TheAlgorithms/Python
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Hundreds of algorithms written plainly in Python, one per file, from sorting and graphs to dynamic programming and cryptography.
+          start:
+            - path: sorts/quick_sort.py
+            - path: graphs/dijkstra.py
+          note: Written for learning; the repo itself says the standard library is faster.
+          checked: 2026-12
+        - repo: trekhleb/javascript-algorithms
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: Data structures and algorithms in JavaScript, each with its own README explaining the idea, its complexity and links for more.
+          start:
+            - path: src/data-structures/linked-list/README.md
+            - path: src/algorithms/
+          checked: 2026-12
+        - repo: krahets/hello-algo
+          kind: guide
+          language: Python
+          licence: Its own licence
+          learn: A data structures and algorithms book with animated diagrams and runnable code in a dozen languages. The English edition is in its own folder.
+          start:
+            - path: en/docs/
+              note: the book
+            - path: en/codes/python/
+              note: its code
+          checked: 2026-12
+    - id: interviews
+      title: Interview preparation
+      summary: What technical interviews ask and how to prepare, from people who run them.
+      first: [algorithm-practice]
+      repos:
+        - repo: yangshun/tech-interview-handbook
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: How to prepare for coding interviews without grinding hundreds of problems, from the author of Blind 75, with study plans, patterns and behavioural rounds.
+          start:
+            - path: apps/website/contents/
+              note: the handbook, as Markdown
+          checked: 2026-12
+        - repo: bregman-arie/devops-exercises
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: More than two thousand questions and exercises on Linux, networking, Docker, Kubernetes, cloud and Git, with answers.
+          start:
+            - path: topics/
+          note: The author says most of these aren't real interview questions; use them to check what you know.
+          checked: 2026-12
+    - id: design-patterns
+      title: Design patterns
+      summary: The patterns behind well-structured code, each as a small working program.
+      first: [java, oop-design]
+      repos:
+        - repo: iluwatar/java-design-patterns
+          kind: code
+          language: Java
+          licence: Its own licence
+          learn: Over a hundred design patterns, each as a small runnable Java project with a README on when to use it and when not to.
+          start:
+            - path: singleton/
+            - path: observer/
+          checked: 2026-12
+
+- id: system-design
+  title: System design
+  note: How large systems are put together, and one real product's design in code.
+  topics:
+    - id: large-systems
+      title: Designing large systems
+      summary: How to scale a system from one server to millions of users, and how to talk about it in an interview.
+      first: [web-http]
+      repos:
+        - repo: donnemartin/system-design-primer
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: The building blocks of large systems, such as load balancers, caches, databases, queues and consistency, with worked designs and how to approach a design interview.
+          start:
+            - path: README.md
+              note: read "How to approach a system design interview question"
+            - path: solutions/system_design/
+              note: worked designs
+          checked: 2026-12
+        - repo: ByteByteGoHq/system-design-101
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: Short explanations of how real systems work, from HTTP and DNS to Kafka and payments, each with one clear diagram.
+          start:
+            - path: data/guides/
+          checked: 2026-12
+        - repo: binhnguyennus/awesome-scalability
+          kind: list
+          language: Markdown
+          licence: MIT
+          learn: Engineering blog posts from companies that scaled, organised by problem, such as when your system is slow, when it goes down or when you're in a design interview.
+          start:
+            - path: README.md
+          checked: 2026-12
+    - id: real-product-code
+      title: A real product's design, in code
+      summary: Production systems you can read, to see how the ideas look once they ship.
+      first: [system-design]
+      repos:
+        - repo: twitter/the-algorithm
+          kind: code
+          language: Scala
+          licence: AGPL-3.0
+          learn: The services and models behind X's For You timeline, from finding candidate posts to ranking and filtering them.
+          start:
+            - path: README.md
+              note: the architecture table
+            - path: home-mixer/README.md
+          checked: 2026-12
+        - repo: realworld-apps/realworld
+          kind: code
+          language: TypeScript
+          licence: Its own licence
+          learn: The spec for one Medium-style app that has been built in dozens of frontends and backends, so you can compare the same features across stacks.
+          start:
+            - path: specs/api/
+              note: the API every version follows
+          checked: 2026-12
+
+- id: craft
+  title: Languages and craft
+  note: Going deep into a language, and writing code other people can read.
+  topics:
+    - id: javascript-deep
+      title: JavaScript, in depth
+      summary: How JavaScript really works, and the habits that keep JavaScript and Node code clean.
+      first: [javascript]
+      repos:
+        - repo: getify/You-Dont-Know-JS
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: A book series on the parts of JavaScript most people skip, such as scope, closures, objects and types, free to read in the repo.
+          start:
+            - path: get-started/README.md
+            - path: scope-closures/README.md
+          checked: 2026-12
+        - repo: airbnb/javascript
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: A widely used JavaScript style guide where most rules come with the reason for them.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: ryanmcdermott/clean-code-javascript
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: The ideas from the book Clean Code applied to JavaScript, as short bad and good examples side by side.
+          start:
+            - path: README.md
+          checked: 2026-12
+        - repo: goldbergyoni/nodebestpractices
+          kind: guide
+          language: Markdown
+          licence: CC BY-SA 4.0
+          learn: Best practices for Node.js apps, covering project structure, errors, testing, security and running in production, each with the reason behind it.
+          start:
+            - path: README.md
+            - path: sections/
+              note: the long version of each practice
+          checked: 2026-12
+    - id: command-line
+      title: The command line
+      summary: Getting fluent in the shell, the tool every other tool runs in.
+      first: [shell-tools]
+      repos:
+        - repo: jlevy/the-art-of-command-line
+          kind: guide
+          language: Markdown
+          licence: Its own licence
+          learn: One page of the command-line habits experienced engineers rely on, from basics to processing text, debugging and one-liners.
+          start:
+            - path: README.md
+          checked: 2026-12
+
+- id: ai
+  title: AI and machine learning
+  note: Free courses kept as repos, and the code inside real models.
+  topics:
+    - id: ai-courses
+      title: Courses, as repos
+      summary: Complete courses with lessons, notebooks and quizzes, free to clone and work through.
+      first: [programming-basics]
+      repos:
+        - repo: microsoft/ML-For-Beginners
+          kind: guide
+          language: Python
+          licence: MIT
+          learn: A 12-week course in classic machine learning, such as regression, classification, clustering, NLP and time series, with notebooks and quizzes.
+          start:
+            - path: 1-Introduction/
+            - path: 2-Regression/
+          checked: 2026-12
+        - repo: microsoft/generative-ai-for-beginners
+          kind: guide
+          language: Python
+          licence: MIT
+          learn: 21 lessons on building apps with generative AI, from prompting to retrieval, agents and fine-tuning.
+          start:
+            - path: 01-introduction-to-genai/
+          checked: 2026-12
+        - repo: microsoft/ai-agents-for-beginners
+          kind: guide
+          language: Python
+          licence: MIT
+          learn: A course on AI agents, covering what they are, how they use tools, how they plan and how to build ones you can trust.
+          start:
+            - path: 01-intro-to-ai-agents/
+          checked: 2026-12
+        - repo: mlabonne/llm-course
+          kind: guide
+          language: Markdown
+          licence: Apache 2.0
+          learn: A roadmap for language models in three parts, the maths and basics, how LLMs are trained, and how to build apps on them, with notebooks you can run.
+          start:
+            - path: README.md
+          checked: 2026-12
+    - id: llm-inside
+      title: Inside a language model
+      summary: The code inside real models, from one built step by step to the libraries that run them in production.
+      first: [neural-networks, transformers]
+      repos:
+        - repo: rasbt/LLMs-from-scratch
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: A GPT-like model built one notebook at a time, from tokenising text to attention, pretraining and fine-tuning. It is the code for Sebastian Raschka's book.
+          start:
+            - path: ch03/01_main-chapter-code/ch03.ipynb
+              note: attention
+            - path: ch04/01_main-chapter-code/ch04.ipynb
+              note: the whole model
+          checked: 2026-12
+        - repo: huggingface/transformers
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: How real models are written. Each model sits in one file you can read, such as GPT-2 in about 1,100 lines and Llama in about 500.
+          start:
+            - path: src/transformers/models/gpt2/modeling_gpt2.py
+            - path: src/transformers/models/llama/modeling_llama.py
+          checked: 2026-12
+        - repo: openai/whisper
+          kind: code
+          language: Python
+          licence: MIT
+          learn: A complete speech recognition model you can read in an afternoon, the whole network in one file of about 350 lines.
+          start:
+            - path: whisper/model.py
+            - path: whisper/decoding.py
+          checked: 2026-12
+        - repo: ggml-org/llama.cpp
+          kind: code
+          language: C++
+          licence: MIT
+          learn: How a language model runs fast on an ordinary laptop, with no Python, from loading the weights to sampling each token.
+          start:
+            - path: examples/simple/simple.cpp
+              note: about 240 lines, the whole loop
+            - path: src/llama-sampler.cpp
+          checked: 2026-12
+    - id: using-llms
+      title: Using LLMs well
+      summary: Prompting and building on model APIs, with tested examples.
+      first: [llm-basics]
+      repos:
+        - repo: dair-ai/Prompt-Engineering-Guide
+          kind: guide
+          language: Markdown
+          licence: MIT
+          learn: Prompting techniques explained with examples, such as few-shot, chain of thought and retrieval, with the papers they come from.
+          start:
+            - path: guides/
+          checked: 2026-12
+        - repo: openai/openai-cookbook
+          kind: guide
+          language: Python
+          licence: MIT
+          learn: Working examples of common tasks with a model API, such as embeddings and search, function calling, evaluation and fine-tuning.
+          start:
+            - path: examples/
+          checked: 2026-12
+
+- id: real-code
+  title: Real software, worth reading
+  note: Famous codebases, with the files to open first so you don't get lost.
+  topics:
+    - id: runtimes
+      title: Operating systems and language runtimes
+      summary: The code under everything else. Start with the files that run the most important loop.
+      first: [c-and-memory, os-processes-memory]
+      repos:
+        - repo: torvalds/linux
+          kind: code
+          language: C
+          licence: GPL-2.0
+          learn: How an operating system starts, creates processes and decides what runs next, in the kernel that runs most of the world's servers.
+          start:
+            - path: init/main.c
+              note: what happens at boot
+            - path: kernel/fork.c
+              note: how a process is made
+            - path: kernel/sched/core.c
+              note: the scheduler
+          checked: 2026-12
+        - repo: python/cpython
+          kind: code
+          language: C
+          licence: PSF
+          learn: How Python itself works, from the loop that runs bytecode to how lists and dicts are stored. Its own internal docs explain the code.
+          start:
+            - path: InternalDocs/README.md
+              note: the guide to the code
+            - path: Objects/listobject.c
+            - path: Python/ceval.c
+          checked: 2026-12
+        - repo: golang/go
+          kind: code
+          language: Go
+          licence: BSD-3-Clause
+          learn: How Go schedules goroutines and passes values through channels, in the runtime that's written mostly in Go itself.
+          start:
+            - path: src/runtime/HACKING.md
+              note: the runtime's own guide
+            - path: src/runtime/chan.go
+            - path: src/runtime/proc.go
+          checked: 2026-12
+    - id: servers
+      title: Databases and servers
+      summary: Small enough to read, used everywhere.
+      first: [c-and-memory, networking]
+      repos:
+        - repo: redis/redis
+          kind: code
+          language: C
+          licence: Its own licence
+          learn: How a single-threaded server handles many clients at once with an event loop, and how its data structures are built.
+          start:
+            - path: src/ae.c
+              note: the event loop, about 550 lines
+            - path: src/dict.c
+            - path: src/t_string.c
+          checked: 2026-12
+        - repo: caddyserver/caddy
+          kind: code
+          language: Go
+          licence: Apache-2.0
+          learn: How a modern web server is put together, from modules and config to serving HTTP and getting certificates automatically.
+          start:
+            - path: caddy.go
+            - path: modules/caddyhttp/server.go
+          checked: 2026-12
+    - id: web-frameworks
+      title: Web frameworks
+      summary: What actually happens between a request arriving and your code running.
+      first: [web-http]
+      repos:
+        - repo: pallets/flask
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          learn: A whole web framework you can read in a few sittings, showing how a request is routed to your function and what the app and request contexts are.
+          start:
+            - path: src/flask/app.py
+            - path: src/flask/ctx.py
+          checked: 2026-12
+        - repo: fastapi/fastapi
+          kind: code
+          language: Python
+          licence: MIT
+          learn: How type hints become request validation and API docs, and how dependency injection is resolved for each request.
+          start:
+            - path: fastapi/routing.py
+            - path: fastapi/dependencies/utils.py
+          checked: 2026-12
+        - repo: django/django
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          learn: How a full framework handles a request through its middleware, and how the ORM turns Python into SQL.
+          start:
+            - path: django/core/handlers/base.py
+            - path: django/db/models/query.py
+          checked: 2026-12
+        - repo: spring-projects/spring-boot
+          kind: code
+          language: Java
+          licence: Apache-2.0
+          learn: What happens when a Spring Boot app starts, from finding its configuration to auto-configuring the beans you didn't write.
+          start:
+            - path: core/spring-boot/src/main/java/org/springframework/boot/SpringApplication.java
+          checked: 2026-12
+        - repo: react/react
+          kind: code
+          language: JavaScript
+          licence: MIT
+          learn: How React decides what to re-render, through the reconciler's work loop and the hooks you call every day.
+          start:
+            - path: packages/react/src/ReactHooks.js
+            - path: packages/react-reconciler/src/ReactFiberWorkLoop.js
+          checked: 2026-12
+    - id: small-tools
+      title: Small tools, read end to end
+      summary: Tools small enough to understand completely, each built around one clever idea.
+      first: [programming-basics]
+      repos:
+        - repo: junegunn/fzf
+          kind: code
+          language: Go
+          licence: MIT
+          learn: How fuzzy matching and scoring work, in the matcher behind a tool many developers use all day.
+          start:
+            - path: src/algo/algo.go
+          checked: 2026-12
+        - repo: 3b1b/manim
+          kind: code
+          language: Python
+          licence: MIT
+          learn: The engine behind 3Blue1Brown's maths videos, showing how shapes and animations are described in code and rendered.
+          start:
+            - path: manimlib/mobject/
+            - path: manimlib/animation/
+          note: This is 3Blue1Brown's own version; the community fork, Manim Community, is a separate project.
+          checked: 2026-12
+    - id: history
+      title: History you can read
+      summary: Code that changed things, preserved and open.
+      first: []
+      repos:
+        - repo: chrislgarry/Apollo-11
+          kind: code
+          language: Assembly
+          licence: Public domain
+          learn: The guidance computer code that flew the Moon landing, in assembly, with the original programmers' comments.
+          start:
+            - path: Luminary099/BURN_BABY_BURN--MASTER_IGNITION_ROUTINE.agc
+              note: the lunar module's engine ignition
+          checked: 2026-12
+        - repo: bitcoin/bitcoin
+          kind: code
+          language: C++
+          licence: MIT
+          learn: How a block is checked before it joins the chain, in the reference implementation of Bitcoin.
+          start:
+            - path: src/validation.cpp
+            - path: src/consensus/
+          checked: 2026-12

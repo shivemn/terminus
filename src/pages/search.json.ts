@@ -46,5 +46,18 @@ export function GET() {
       label: 'Design',
     });
   }
+  // Repo topics, so "linux kernel" or "build your own" finds the repos to read.
+  for (const sh of c.repoShelves)
+    for (const t of sh.topics) {
+      docs.push({
+        id: `repos-${t.id}`,
+        title: t.title,
+        area: '',
+        summary: t.summary,
+        sources: `${t.repos.map((r) => r.repo.replace('/', ' ')).join(' ')} ${sh.title} github repo source code`,
+        href: `/repos/${t.id}`,
+        label: 'Repos',
+      });
+    }
   return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json' } });
 }

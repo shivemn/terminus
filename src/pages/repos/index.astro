@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import { content, listOf } from '../../lib/site';
+
+const c = content();
+const shelves = c.repoShelves;
+const title = (id: string) => c.concepts.find((x) => x.id === id)!.title;
+const repoCount = shelves.reduce((n, s) => n + s.topics.reduce((m, t) => m + t.repos.length, 0), 0);
+const topicCount = shelves.reduce((n, s) => n + s.topics.length, 0);
+const name = (repo: string) => repo.split('/')[1];
+---
+
+<Base title="Repos" description={`${repoCount} of GitHub's most-starred repos that teach something, with what each one teaches and the files to start reading.`} wide>
+  <header class="k-head">
+    <div class="k-head-id">
+      <h1><span class="board">Repos</span></h1>
+      <p class="k-lede">
+        Code that teaches. Repos that rebuild a big idea, lay out a whole study plan, or let you read how famous software
+        really works, with the files to open first so a big codebase doesn't swallow you.
+      </p>
+    </div>
+    <dl class="k-glance">
+      <div><dt>Repos</dt><dd class="k-big num">{repoCount}</dd></div>
+      <div><dt>Topics</dt><dd class="k-big num">{topicCount}</dd></div>
+      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories in December 2026, keeping the ones that teach. Each one opened and checked.</dd></div>
+      <div><dt>Explain any</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
+    </dl>
+  </header>
+
+  <nav class="k-chips" aria-label="Shelves">
+    {shelves.map((s) => <a class="k-chip" href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
+  </nav>
+
+  {
+    shelves.map((s, si) => (
+      <section class="k-sec" id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
+        <p class="k-label"><span class="k-n">{String(si + 1).padStart(2, '0')}</span><span id={`shelf-${s.id}-title`}>{s.title}</span></p>
+        <p class="k-note">{s.note}</p>
+        <ul class="k-grid">
+          {s.topics.map((t) => (
+            <li>
+              <div class="k-card">
+                <div class="k-card-top">
+                  <a class="k-card-t" href={`/repos/${t.id}`}>{t.title}</a>
+                  <span class="k-tag num">{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
+                </div>
+                <p class="k-card-s">{t.summary}</p>
+                <p class="names">{t.repos.map((r) => name(r.repo)).join(' · ')}</p>
+                <p class="k-card-f">{t.first.length ? `After ${listOf(t.first.map(title))}` : 'No prerequisites'}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .k-sec:first-of-type { margin-top: 48px; }
+  .names { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; }
+</style>
