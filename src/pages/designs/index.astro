@@ -59,7 +59,7 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
                 <p class="k-card-s">{first(d.summary)}</p>
                 <p class="k-card-f">
-                  <span class="k-tag">{levelTitle[d.level]}</span>
+                  {g.block && <span class="k-tag">{levelTitle[d.level]}</span>}
                   <span>{d.flows.length} flows to follow, {d.companies.length} {d.companies.length === 1 ? 'company' : 'companies'} compared</span>
                 </p>
               </div>

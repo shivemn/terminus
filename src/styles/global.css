@@ -369,6 +369,12 @@ select { color-scheme: inherit; }
 }
 .colophon-inner p { max-width: 62ch; }
 .colophon nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; }
+.colophon-id { display: grid; gap: 6px; }
+.colophon-id .wordmark, .scrolled .colophon-id .wordmark { margin-bottom: 6px; font-size: 1.6rem; justify-self: start; color: var(--ink); }
+.scrolled .colophon-id .wordmark svg { transform: none; }
+.colophon-line { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; line-height: 1.2; color: var(--ink); }
+.colophon nav { align-items: center; align-self: flex-start; }
+.colophon .gh { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Small shared pieces */
 .area-chip {
