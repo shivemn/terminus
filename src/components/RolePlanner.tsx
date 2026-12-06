@@ -11,6 +11,7 @@ import { coaches, duration, hourRange } from '../lib/coaches';
 import { decodeProgress, mergeProgress, type Progress } from '../lib/progress';
 import { CalendarExport, ClosestJobs, ProgressLink } from './PlannerTools';
 import { midSentence } from '../lib/text';
+import { withBase } from '../lib/base';
 
 // The map pulls in the layout code, so it only loads when someone opens it.
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -340,7 +341,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
         {role.projects && level && goal === 'role' && (
           <p className="level-note">
             {LEVELS.find((l) => l.id === level)!.hint} Your project:{' '}
-            <a href={`/concepts/${role.projects[level]}`}>{index.get(role.projects[level])?.title.replace(/^Project: /, '')}</a>.
+            <a href={withBase(`/concepts/${role.projects[level]}`)}>{index.get(role.projects[level])?.title.replace(/^Project: /, '')}</a>.
           </p>
         )}
         {!background && loaded && (
@@ -577,7 +578,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
           pace={pace}
           goal={role.title}
           roleId={role.id}
-          routePath={goal === 'tool' ? `/tools/${role.id}` : `/roles/${role.id}`}
+          routePath={goal === 'tool' ? withBase(`/tools/${role.id}`) : withBase(`/roles/${role.id}`)}
         />
         <ProgressLink progress={{ background: me.background, known: me.known, done: me.done, pace: me.pace }} />
 

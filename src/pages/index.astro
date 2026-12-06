@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import LinesExplorer from '../components/LinesExplorer.astro';
 import HeroRide from '../components/HeroRide.astro';
@@ -88,7 +89,7 @@ const stop = {
     pick('read', 'Read', 'Open the book'),
     pick('watch', 'Watch', 'Start watching'),
     pick('practice', 'Practise', 'Start practising'),
-    { kind: 'Build', title: project.title.replace(/^Project: (.)/, (_, x: string) => x.toUpperCase()), meta: `About ${project.hours} hours \u00b7 ${project.summary}`, href: `/concepts/${project.id}`, cta: 'See the project brief', build: true },
+    { kind: 'Build', title: project.title.replace(/^Project: (.)/, (_, x: string) => x.toUpperCase()), meta: `About ${project.hours} hours \u00b7 ${project.summary}`, href: withBase(`/concepts/${project.id}`), cta: 'See the project brief', build: true },
   ],
 };
 
@@ -112,7 +113,7 @@ const stats = [
         Say where you're starting and which job you want. Terminus works out every topic in between, leaves out what
         you already know, and puts the rest in order, like stops on a line.
       </p>
-      <form class="ticket" action="/roles" method="get" data-picker data-reveal style="--delay: 0.14s">
+      <form class="ticket" action={withBase('/roles')} method="get" data-picker data-reveal style="--delay: 0.14s">
         <div class="ticket-main">
           <div class="ticket-row">
             <label class="ticket-label" id="ticket-from" for="ticket-from-select">From</label>
@@ -153,7 +154,7 @@ const stats = [
       </ul>
       <p class="intro-more" data-reveal style="--delay: 0.24s">
         <a href="#lines">Or explore all {lineWord} lines</a> <span aria-hidden="true">&darr;</span>
-        <span class="quiet"> &middot; Or learn just one tool: <a href="/tools">any of {toolCount}</a></span>
+        <span class="quiet"> &middot; Or learn just one tool: <a href={withBase('/tools')}>any of {toolCount}</a></span>
       </p>
       <div class="welcome" data-welcome hidden>
         <h2>Welcome back. The jobs closest to where you are:</h2>
@@ -184,9 +185,9 @@ const stats = [
       Not sure which line fits? <button type="button" class="link-button" data-plan-start>Start with what you know</button> and the route works it out.
     </p>
     <p class="exams-line quiet">
-      <a href="/roles">All {jobs.length} job titles</a>, grouped by route. Studying for an exam instead?{' '}
+      <a href={withBase('/roles')}>All {jobs.length} job titles</a>, grouped by route. Studying for an exam instead?{' '}
       {exams.map((r, i) => (
-        <>{i > 0 && ', '}<a href={`/roles/${r.id}`}>{r.title}</a></>
+        <>{i > 0 && ', '}<a href={withBase(`/roles/${r.id}`)}>{r.title}</a></>
       ))}
       .
     </p>
@@ -217,7 +218,7 @@ const stats = [
           {stop.after && <li>After {stop.after}</li>}
           <li>Every link checked</li>
         </ul>
-        <a class="stop-open" href={`/concepts/${stop.id}`}>Open this stop <span aria-hidden="true">&rarr;</span></a>
+        <a class="stop-open" href={withBase(`/concepts/${stop.id}`)}>Open this stop <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="tiles">
         {stop.tiles.map((t, i) => (
@@ -319,7 +320,7 @@ const stats = [
         </dl>
         <p class="stats-foot">
           <span class="faint">Counted from Terminus's own content files every time the site is built. Concepts: {counts.concepts}, tools: {counts.tools}, projects: {counts.projects}.</span>
-          <a href="/method">How routes are checked <span aria-hidden="true">&rarr;</span></a>
+          <a href={withBase('/method')}>How routes are checked <span aria-hidden="true">&rarr;</span></a>
         </p>
       </div>
     </div>
@@ -338,6 +339,7 @@ const stats = [
 </Base>
 
 <script>
+  import { withBase } from '../lib/base';
   import { planPath, withPrerequisites, type ConceptNode } from '../lib/graph';
   import { duration } from '../lib/coaches';
   import { closestJobs, type JobTarget } from '../lib/closest';
@@ -362,7 +364,7 @@ const stats = [
     e.preventDefault();
     if (!roleSelect.value) return rolePicker.open();
     const from = fromSelect.value;
-    location.href = `/roles/${roleSelect.value}${from ? `?from=${from}` : ''}`;
+    location.href = withBase(`/roles/${roleSelect.value}${from ? `?from=${from}` : ''}`);
   });
   // Picking a job with no starting point yet: ask where they're starting from next.
   roleSelect.addEventListener('change', () => { if (!fromSelect.value) setTimeout(() => fromPicker.button.classList.add('nudge'), 300); });
@@ -450,7 +452,7 @@ const stats = [
     }
     const have = new Set([...(me.known ?? []), ...(me.done ?? []), ...(me.background ? data.backgrounds[me.background]?.knows ?? [] : [])]);
     if (have.size === 0) return;
-    const routes: JobTarget[] = await fetch('/routes.json').then((r) => r.json()).catch(() => []);
+    const routes: JobTarget[] = await fetch(withBase('/routes.json')).then((r) => r.json()).catch(() => []);
     const near = closestJobs(indexConcepts(data.nodes), routes, have, 3);
     if (near.length === 0) return;
     const box = document.querySelector<HTMLElement>('[data-welcome]')!;
@@ -458,7 +460,7 @@ const stats = [
     for (const j of near) {
       const li = document.createElement('li');
       const a = document.createElement('a');
-      a.href = `/roles/${j.id}`;
+      a.href = withBase(`/roles/${j.id}`);
       a.textContent = j.title;
       const span = document.createElement('span');
       span.className = 'quiet';

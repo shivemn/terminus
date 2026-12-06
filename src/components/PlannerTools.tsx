@@ -1,3 +1,4 @@
+import { withBase } from '../lib/base';
 /**
  * The planner's side tools: the jobs closest to where you are, your route
  * as a calendar, and a link that carries your progress to another device.
@@ -12,7 +13,7 @@ import type { Index } from '../lib/graph';
 /** Routes are fetched once per visit and shared by every planner on the page. */
 let routesPromise: Promise<JobTarget[]> | undefined;
 function loadRoutes(): Promise<JobTarget[]> {
-  routesPromise ??= fetch('/routes.json')
+  routesPromise ??= fetch(withBase('/routes.json'))
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => []);
   return routesPromise;
@@ -41,7 +42,7 @@ export function ClosestJobs({ index, have, exclude, pace }: { index: Index; have
         <ol className="closest">
           {list.map((j) => (
             <li key={j.id}>
-              <a href={`/roles/${j.id}`}>{j.title}</a>
+              <a href={withBase(`/roles/${j.id}`)}>{j.title}</a>
               <span className="quiet small">
                 {j.stops === 0
                   ? ' Its hiring list is all behind you.'
@@ -83,7 +84,7 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
     const ics = toIcs(sessions, {
       goal,
       id: roleId,
-      stopUrl: `${location.origin}/concepts/`,
+      stopUrl: `${location.origin}${withBase('/concepts/')}`,
       routeUrl: `${location.origin}${routePath}`,
     });
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));

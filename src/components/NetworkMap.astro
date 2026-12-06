@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // The home page network map. Lines are families, stations are the stops
 // most of a family's roles need, interchanges are stops lines share, and
 // every job is a terminus at the end of its line. Drawn at build time; a
@@ -154,7 +155,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
 
     {/* Termini: one per job. */}
     {termini.flat().map((t) => (
-      <a class="terminus" href={`/roles/${t.id}`} data-role={t.id} data-line={t.line}>
+      <a class="terminus" href={withBase(`/roles/${t.id}`)} data-role={t.id} data-line={t.line}>
         <path class="line" data-line={t.line} d={`M${t.x - LINE_W / 2} ${t.y}H${t.x + 16}`} stroke-width={LINE_W} />
         <rect class="bar" x={t.x + 15} y={t.y - 11} width="7" height="22" />
         <text x={t.x + 31} y={t.y + 6}>
@@ -188,7 +189,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       <h3>Change here to</h3>
       <ul class="card-changes" data-card-changes></ul>
       <div class="card-actions">
-        <a class="btn card-go" data-card-go href="/roles" data-board-from="#netmap-card-board">See the route</a>
+        <a class="btn card-go" data-card-go href={withBase('/roles')} data-board-from="#netmap-card-board">See the route</a>
         {!chips && <button type="button" class="text-button" data-card-show-line>Show its line</button>}
       </div>
     </aside>
@@ -204,6 +205,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
 </figure>
 
 <script>
+  import { withBase } from '../lib/base';
   interface CardData {
     lines: Record<string, string>;
     stations: Array<{ id: string; title: string; lines: string[]; roles: string[] }>;
@@ -364,7 +366,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       );
       if (changes.size === 0) cl.append(el('li', 'is-none', 'None here: this job shares no stations with other lines on the map.'));
       const go = card.querySelector<HTMLAnchorElement>('[data-card-go]')!;
-      go.href = `/roles/${role}${fromParam}`;
+      go.href = withBase(`/roles/${role}${fromParam}`);
       card.classList.add('open');
       card.setAttribute('aria-hidden', 'false');
       termini.forEach((t) => t.classList.toggle('picked', t === trigger));

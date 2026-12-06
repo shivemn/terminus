@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { content, listOf } from '../../lib/site';
 
@@ -41,7 +42,7 @@ const name = (repo: string) => repo.split('/')[1];
             <li>
               <div class="k-card">
                 <div class="k-card-top">
-                  <a class="k-card-t" href={`/repos/${t.id}`}>{t.title}</a>
+                  <a class="k-card-t" href={withBase(`/repos/${t.id}`)}>{t.title}</a>
                   <span class="k-tag num">{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
                 </div>
                 <p class="k-card-s">{t.summary}</p>

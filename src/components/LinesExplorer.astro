@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // "Where could you go?" on the home page. One chip per line (a family of
 // jobs), a search box, and three views of the same jobs:
 //   - All lines on the map: the whole network, with its interchanges.
@@ -151,7 +152,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       <dl class="lx-facts" data-lx-facts></dl>
       <p class="lp-kicker">Its hiring list</p>
       <ul class="lx-hire" data-lx-hire></ul>
-      <a class="lx-go" data-lx-go href="/roles" data-board-from="#lx-board">Plan my route <span aria-hidden="true">&rarr;</span></a>
+      <a class="lx-go" data-lx-go href={withBase('/roles')} data-board-from="#lx-board">Plan my route <span aria-hidden="true">&rarr;</span></a>
       <p class="lx-note faint" data-lx-note>Pick where you're starting from in the ticket at the top to see your own route.</p>
     </aside>
   </div>
@@ -162,7 +163,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
         <p class="lx-all-h">Every job, on one page</p>
         <p class="quiet">All {jobCount} job titles are on the All roles page, grouped by route. Here, pick a line above to see just its jobs, or search to find one.</p>
       </div>
-      <a class="lx-tile lx-all-go" href="/roles">See all roles<span class="lx-ar" aria-hidden="true">&rarr;</span></a>
+      <a class="lx-tile lx-all-go" href={withBase('/roles')}>See all roles<span class="lx-ar" aria-hidden="true">&rarr;</span></a>
     </div>
     {list.map((l) => (
       <section class="lx-fam" data-lx-fam={l.id} data-line={l.id} hidden>
@@ -170,7 +171,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
         <ul class="lx-tiles">
           {l.rows.map((r) => (
             <li data-lx-row data-title={r.title.toLowerCase()} data-variant={r.route ? undefined : ''} hidden={!r.route}>
-              <a class="lx-tile" href={`/roles/${r.id}`} data-lx-open={r.route ? r.id : undefined} title={r.route ? undefined : `On the ${r.of} route`}>
+              <a class="lx-tile" href={withBase(`/roles/${r.id}`)} data-lx-open={r.route ? r.id : undefined} title={r.route ? undefined : `On the ${r.of} route`}>
                 {r.title}<span class="lx-ar" aria-hidden="true">&rarr;</span>
               </a>
             </li>
@@ -195,6 +196,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 </script>
 
 <script>
+  import { withBase } from '../lib/base';
   import { planPath, type ConceptNode } from '../lib/graph';
   import { duration } from '../lib/coaches';
   import { midSentence } from '../lib/text';
@@ -332,7 +334,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
           return li;
         }),
       );
-      $<HTMLAnchorElement>('[data-lx-go]').href = `/roles/${role}${fromId ? `?from=${encodeURIComponent(fromId)}` : ''}`;
+      $<HTMLAnchorElement>('[data-lx-go]').href = withBase(`/roles/${role}${fromId ? `?from=${encodeURIComponent(fromId)}` : ''}`);
       $('[data-lx-note]').hidden = known.size > 0;
       for (const st of $$(`[data-lp] [data-stop]`)) st.classList.toggle('passed', known.has(st.dataset.stop!));
       if (animate && motion()) {

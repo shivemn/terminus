@@ -23,6 +23,7 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
 </div>
 
 <script>
+  import { withBase } from '../lib/base';
   import { search, type SearchDoc } from '../lib/search';
 
   const root = document.querySelector<HTMLElement>('.search')!;
@@ -35,7 +36,7 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
   let active = -1;
 
   const load = () =>
-    (loading ??= fetch('/search.json')
+    (loading ??= fetch(withBase('/search.json'))
       .then((r) => r.json())
       .then((d: SearchDoc[]) => { docs = d; })
       .catch(() => { loading = null; }));
@@ -75,7 +76,7 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
       const li = document.createElement('li');
       if (doc.area) li.dataset.area = doc.area;
       const a = document.createElement('a');
-      a.href = doc.href ?? `/${doc.tool ? 'tools' : 'concepts'}/${doc.id}`;
+      a.href = doc.href ?? withBase(`/${doc.tool ? 'tools' : 'concepts'}/${doc.id}`);
       a.id = `search-hit-${i}`;
       a.setAttribute('role', 'option');
       const t = document.createElement('span');

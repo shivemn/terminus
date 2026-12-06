@@ -72,13 +72,12 @@ npm run check-sections               # which unchecked chapter references look r
 
 ## Deploying
 
-It's a static site, so there's no server or database to run. It's hosted on Cloudflare Pages:
+It's a static site, so there's no server or database to run. It's published in two places from the same code:
 
-- Build command: `npm run build`
-- Output folder: `dist`
-- Node version: whatever `.nvmrc` says.
+- **GitHub Pages**, at https://shivemn.github.io/terminus/. `.github/workflows/pages.yml` builds and publishes it on every push to `main`. In the repo's settings, Pages has to be set to deploy from GitHub Actions.
+- **Cloudflare Pages**, at https://terminus-317.pages.dev. Build command `npm run build`, output folder `dist`, Node version from `.nvmrc`. Every other branch gets its own preview URL, and `public/_headers` sets the caching (GitHub Pages ignores that file).
 
-Every push to `main` deploys, and every other branch gets its own preview URL. `public/_headers` sets the caching. If the site ever moves to a custom domain, change `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`.
+The site can be served from any path. `SITE_URL` and `BASE_PATH` set where it lives (they default to the Cloudflare address at the root), and every internal link goes through `withBase` in `src/lib/base.ts`, so a new link to a page or file on the site should too. `robots.txt` is generated from the same settings. If the site moves to a custom domain, change the default `site` in `astro.config.mjs`.
 
 Before a release, run `npm run check-links` on your own machine. It tries every resource URL and lists the ones to look at. `npm run check-sections` does the same for chapter and lecture references that nobody has checked yet, and says which ones need a person.
 

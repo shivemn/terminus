@@ -3,12 +3,13 @@
 // practice). Details for every stop come from /stops.json, fetched once.
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import type { Source, StopDetail } from '../lib/stops';
+import { withBase } from '../lib/base';
 
 type Medium = 'read' | 'watch' | 'practice';
 
 let cache: Promise<Record<string, StopDetail>> | null = null;
 const loadStops = () =>
-  (cache ??= fetch('/stops.json').then((r) => {
+  (cache ??= fetch(withBase('/stops.json')).then((r) => {
     if (!r.ok) throw new Error(`stops.json: ${r.status}`);
     return r.json();
   }));
@@ -213,7 +214,7 @@ export default function StopPanel(props: Props) {
 
             <div className="panel-actions">
               {!props.isTarget && <button className="text-button" onClick={props.onSkip}>Skip it, I know this</button>}
-              <a className="text-button" href={`/concepts/${stop.id}`}>Full page</a>
+              <a className="text-button" href={withBase(`/concepts/${stop.id}`)}>Full page</a>
             </div>
           </div>
         )}

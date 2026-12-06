@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
 
@@ -59,14 +60,14 @@ const SHOWN = 5;
             return (
               <li data-route data-text={[r.title, r.summary, ...titles.map((t) => t.title)].join(' ').toLowerCase()}>
                 <div class="k-card" style="--c: var(--family)">
-                  <a class="k-card-t" href={`/roles/${r.id}`}>{r.title}</a>
+                  <a class="k-card-t" href={withBase(`/roles/${r.id}`)}>{r.title}</a>
                   <p class="k-card-s">{r.summary}</p>
                   {titles.length > 0 && (
                     <ul class="k-tiles" data-titles>
                       <li class="k-tiles-label">Also posted as</li>
                       {titles.map((t, i) => (
                         <li data-extra={i >= SHOWN ? '' : undefined} hidden={i >= SHOWN}>
-                          <a class="k-tile" href={`/roles/${t.id}`} data-title={t.title.toLowerCase()} style="--c: var(--family)">{t.title}</a>
+                          <a class="k-tile" href={withBase(`/roles/${t.id}`)} data-title={t.title.toLowerCase()} style="--c: var(--family)">{t.title}</a>
                         </li>
                       ))}
                       {titles.length > SHOWN && (
@@ -95,7 +96,7 @@ const SHOWN = 5;
     ))
   }
   <p class="none" data-none hidden>
-    No job matches that. Try a shorter word, or <a href="/tools">look for a tool</a> instead.
+    No job matches that. Try a shorter word, or <a href={withBase('/tools')}>look for a tool</a> instead.
   </p>
 </Base>
 

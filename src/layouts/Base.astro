@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 import '@fontsource/mukta/latin-400.css';
 import '@fontsource/mukta/latin-600.css';
 import '@fontsource/mukta/latin-700.css';
@@ -15,14 +16,14 @@ const { title, description = 'A study plan that starts from what you already kno
 const path = Astro.url.pathname;
 const fullTitle = title === 'Terminus' ? 'Terminus: a study plan that starts from what you know' : `${title} | Terminus`;
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
-const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
+const ogImage = Astro.site ? new URL(withBase('/og.png'), Astro.site).href : withBase('/og.png');
 const NAV = [
-  { href: '/roles', title: 'All roles' },
-  { href: '/tools', title: 'Tools' },
-  { href: '/repos', title: 'Repos' },
-  { href: '/practice', title: 'Practice' },
-  { href: '/designs', title: 'Designs' },
-  { href: '/certifications', title: 'Certifications' },
+  { href: withBase('/roles'), title: 'All roles' },
+  { href: withBase('/tools'), title: 'Tools' },
+  { href: withBase('/repos'), title: 'Repos' },
+  { href: withBase('/practice'), title: 'Practice' },
+  { href: withBase('/designs'), title: 'Designs' },
+  { href: withBase('/certifications'), title: 'Certifications' },
 ];
 ---
 
@@ -43,7 +44,7 @@ const NAV = [
       // Animations only for people who haven't asked their system for less motion.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <title>{fullTitle}</title>
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -58,7 +59,7 @@ const NAV = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="masthead-inner">
-        <a href="/" class="wordmark" aria-label="Terminus home">
+        <a href={withBase('/')} class="wordmark" aria-label="Terminus home">
           <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true">
             <path d="M5 12H40" stroke="currentColor" stroke-width="4" />
             <circle cx="7" cy="12" r="4.5" fill="var(--paper)" stroke="currentColor" stroke-width="2.5" />
@@ -87,7 +88,7 @@ const NAV = [
     <footer class="colophon">
       <div class="colophon-inner">
         <div class="colophon-id">
-          <a href="/" class="wordmark" aria-label="Terminus home">
+          <a href={withBase('/')} class="wordmark" aria-label="Terminus home">
             <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true">
               <path d="M5 12H40" stroke="currentColor" stroke-width="4" />
               <circle cx="7" cy="12" r="4.5" fill="var(--platform)" stroke="currentColor" stroke-width="2.5" />
@@ -100,7 +101,7 @@ const NAV = [
           <p>Found a dead link, or know something better? <a href="https://github.com/shivemn/terminus/issues">Tell us on GitHub</a>.</p>
         </div>
         <nav aria-label="Footer">
-          <a href="/method">How routes are checked</a>
+          <a href={withBase('/method')}>How routes are checked</a>
           <a class="gh" href="https://github.com/shivemn/terminus">
             <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
             GitHub
@@ -108,7 +109,7 @@ const NAV = [
         </nav>
       </div>
     </footer>
-    <script is:inline>
+    <script is:inline define:vars={{ BASE: withBase('') }}>
       (() => {
         const root = document.documentElement;
         const motion = () => root.classList.contains('motion');
@@ -194,7 +195,7 @@ const NAV = [
         // Going to a role: its name carries over into the yellow board on the role page.
         const roleLink = /^\/roles\/[^/?#]+/;
         document.addEventListener('click', (e) => {
-          const a = e.target.closest && e.target.closest('a[href^="/roles/"]');
+          const a = e.target.closest && e.target.closest(`a[href^="${BASE}/roles/"]`);
           if (!a || !(a instanceof HTMLElement) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
           document.querySelectorAll('[data-vt-board]').forEach((el) => { el.style.viewTransitionName = ''; el.removeAttribute('data-vt-board'); });
           const label = (a.dataset.boardFrom && document.querySelector(a.dataset.boardFrom)) || a.querySelector('[data-board-name]') || a;
@@ -206,9 +207,9 @@ const NAV = [
           if (!e.viewTransition) return;
           try {
             const from = new URL(navigation.activation.from.url);
-            const m = from.pathname.match(roleLink);
-            if (!m || location.pathname.startsWith('/roles/')) return;
-            const a = document.querySelector(`a[href^="${m[0]}"]:not([href*="#"])`);
+            const m = from.pathname.slice(BASE.length).match(roleLink);
+            if (!m || location.pathname.startsWith(`${BASE}/roles/`)) return;
+            const a = document.querySelector(`a[href^="${BASE}${m[0]}"]:not([href*="#"])`);
             if (!(a instanceof HTMLElement)) return;
             const label = a.querySelector('[data-board-name]') || a;
             label.style.viewTransitionName = 'role-board';

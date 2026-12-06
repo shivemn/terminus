@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 // One topic in the Repos section: its repos, shortest way in first, each with
 // what reading it gives you, the files to open first, and a way to have Plumb
 // explain it.
@@ -16,7 +17,7 @@ const topic = shelf.topics.find((t) => t.id === Astro.params.id)!;
 const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
 const stop = (id: string) => {
   const x = c.concepts.find((k) => k.id === id)!;
-  return { id, title: x.title, area: x.area, href: tools.has(id) ? `/tools/${id}` : `/concepts/${id}` };
+  return { id, title: x.title, area: x.area, href: tools.has(id) ? withBase(`/tools/${id}`) : withBase(`/concepts/${id}`) };
 };
 const first = topic.first.map(stop);
 const siblings = shelf.topics.filter((t) => t.id !== topic.id);
@@ -26,7 +27,7 @@ const n = topic.repos.length;
 <Base title={topic.title} description={`${topic.summary} ${n} ${n === 1 ? 'repo' : 'repos'} to read, with where to start.`} wide>
   <header class="k-head">
     <div class="k-head-id">
-      <p class="k-crumbs"><a href="/repos">Repos</a> / {shelf.title}</p>
+      <p class="k-crumbs"><a href={withBase('/repos')}>Repos</a> / {shelf.title}</p>
       <h1><span class="board">{topic.title}</span></h1>
       <p class="k-lede">{topic.summary}</p>
     </div>
@@ -37,7 +38,7 @@ const n = topic.repos.length;
         <dd>{first.length ? <ul class="k-tiles">{first.map((s) => <li><a class="k-tile" data-area={s.area} style="--c: var(--line)" href={s.href}>{s.title}</a></li>)}</ul> : <span class="quiet">Nothing. You can start here.</span>}</dd>
       </div>
       {siblings.length > 0 && (
-        <div><dt>On this shelf</dt><dd><ul class="k-tiles">{siblings.map((t) => <li><a class="k-tile" href={`/repos/${t.id}`}>{t.title}</a></li>)}</ul></dd></div>
+        <div><dt>On this shelf</dt><dd><ul class="k-tiles">{siblings.map((t) => <li><a class="k-tile" href={withBase(`/repos/${t.id}`)}>{t.title}</a></li>)}</ul></dd></div>
       )}
     </dl>
   </header>

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
 import { MEDIA, TIERS } from '../../lib/schema';
@@ -38,7 +39,7 @@ const kindLabel = concept.kind === 'tool' ? 'Tool' : concept.kind === 'project' 
 const detail = stopDetails(c).find((d) => d.id === concept.id)!;
 const shelf = c.toolGroups.find((g) => g.tools.includes(concept.id));
 const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
-const hrefOf = (id: string) => (tools.has(id) ? `/tools/${id}` : `/concepts/${id}`);
+const hrefOf = (id: string) => (tools.has(id) ? withBase(`/tools/${id}`) : withBase(`/concepts/${id}`));
 // Sections are numbered like the home page, skipping any a stop doesn't have.
 let k = 0;
 const num = () => String(++k).padStart(2, '0');
@@ -53,9 +54,9 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
         <p class="k-crumbs"><span class="area-chip">{area.title}</span>{kindLabel && <span class="kind">{kindLabel}</span>}</p>
         <h1><span class="board">{concept.title}</span></h1>
         <p class="k-lede">{concept.summary}</p>
-        {shelf && <p><a href={`/tools/${concept.id}`}>Learning just this? See your route to it</a></p>}
+        {shelf && <p><a href={withBase(`/tools/${concept.id}`)}>Learning just this? See your route to it</a></p>}
         {concept.kind === 'project' && (
-          <p class="quiet">When it works, put it online: the <a href="/tools#shelf-hosting">hosting shelf</a> lists free places for sites, APIs and databases.</p>
+          <p class="quiet">When it works, put it online: the <a href={withBase('/tools#shelf-hosting')}>hosting shelf</a> lists free places for sites, APIs and databases.</p>
         )}
       </div>
       <dl class="k-glance">
@@ -132,7 +133,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
           {designs.map((d) => (
             <li>
               <div class="k-card">
-                <a class="k-card-t" href={`/designs/${d.id}`}>{shortTitle(d)}</a>
+                <a class="k-card-t" href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a>
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
               </div>
             </li>
@@ -157,7 +158,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
         <div class="lane">
           <h3>Learn first</h3>
           {before.length === 0 ? <p class="quiet">Nothing. You can start here.</p> : (
-            <ul>{before.map((x) => <li data-area={x.area}><a href={`/concepts/${x.id}`}>{x.title}</a></li>)}</ul>
+            <ul>{before.map((x) => <li data-area={x.area}><a href={withBase(`/concepts/${x.id}`)}>{x.title}</a></li>)}</ul>
           )}
         </div>
         <div class="lane this" data-area={concept.area}>
@@ -167,7 +168,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
         <div class="lane">
           <h3>Opens up</h3>
           {after.length === 0 ? <p class="quiet">Nothing else on the map yet.</p> : (
-            <ul>{after.map((x) => <li data-area={x.area}><a href={`/concepts/${x.id}`}>{x.title}</a></li>)}</ul>
+            <ul>{after.map((x) => <li data-area={x.area}><a href={withBase(`/concepts/${x.id}`)}>{x.title}</a></li>)}</ul>
           )}
         </div>
       </div>

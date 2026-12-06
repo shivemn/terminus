@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import MediaIcon from '../../components/MediaIcon.astro';
 import { content, listOf } from '../../lib/site';
@@ -59,7 +60,7 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
             <li data-area={t.area}>
               <div class="k-card" style="--c: var(--line)">
                 <div class="k-card-top">
-                  <a class="k-card-t" href={`/tools/${t.id}`}>{t.title}</a>
+                  <a class="k-card-t" href={withBase(`/tools/${t.id}`)}>{t.title}</a>
                   <span class="k-tag num">{t.hours} h</span>
                 </div>
                 <p class="k-card-s tool-summary">{t.summary}</p>

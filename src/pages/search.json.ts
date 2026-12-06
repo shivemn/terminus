@@ -3,6 +3,7 @@
 import type { SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
 import { plumbFor } from '../lib/repos';
+import { withBase } from '../lib/base';
 
 export function GET() {
   const c = content();
@@ -31,7 +32,7 @@ export function GET() {
       area: '',
       summary: r.summary,
       sources: `${r.search ?? ''} ${r.variantOf ? title.get(r.variantOf) : ''} ${family.get(r.family) ?? ''} job role career`,
-      href: `/roles/${r.id}`,
+      href: withBase(`/roles/${r.id}`),
       label: r.kind === 'exam' ? 'Exam' : 'Job',
     });
   }
@@ -43,7 +44,7 @@ export function GET() {
       area: '',
       summary: d.summary,
       sources: `${d.like.join(' ')} system design case study`,
-      href: `/designs/${d.id}`,
+      href: withBase(`/designs/${d.id}`),
       label: 'Design',
     });
   }
@@ -56,7 +57,7 @@ export function GET() {
         area: '',
         summary: t.summary,
         sources: `${t.repos.map((r) => r.repo.replace('/', ' ')).join(' ')} ${sh.title} github repo source code${t.repos.some((r) => 'href' in (plumbFor(r) ?? {})) ? ' plumb' : ''}`,
-        href: `/repos/${t.id}`,
+        href: withBase(`/repos/${t.id}`),
         label: 'Repos',
       });
     }

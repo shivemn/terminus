@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/base';
 // How routes are checked: the short, public version of docs/ROLES.md. Every
 // number on this page is counted from the content at build time.
 import Base from '../layouts/Base.astro';
@@ -89,7 +90,7 @@ const REPO = 'https://github.com/shivemn/terminus';
       </div>
     </section>
 
-    <p class="back"><a class="btn" href="/#start">Plan my route <span aria-hidden="true">&rarr;</span></a></p>
+    <p class="back"><a class="btn" href={withBase('/#start')}>Plan my route <span aria-hidden="true">&rarr;</span></a></p>
   </article>
 </Base>
 

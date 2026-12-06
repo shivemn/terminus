@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
@@ -27,7 +28,7 @@ const inRoles = c.roles.flatMap((r) =>
 
 // Topics link to their tool page when they're a tool, otherwise to their stop.
 const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
-const link = (id: string) => ({ id, title: byId.get(id)!.title, href: tools.has(id) ? `/tools/${id}` : `/concepts/${id}` });
+const link = (id: string) => ({ id, title: byId.get(id)!.title, href: tools.has(id) ? withBase(`/tools/${id}`) : withBase(`/concepts/${id}`) });
 const builds = tool.requires.map(link);
 const leads = detail.unlocks.map(link);
 
@@ -52,7 +53,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
   <article data-area={tool.area}>
     <header class="tool-head">
       <div class="tool-id">
-        <p class="crumbs quiet"><a href="/tools">Tools</a> / {shelf.title}</p>
+        <p class="crumbs quiet"><a href={withBase('/tools')}>Tools</a> / {shelf.title}</p>
         <h1><span class="board">{tool.title}</span></h1>
         <p class="tool-lede">{tool.summary}</p>
       </div>
@@ -117,7 +118,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
     )}
 
     <p class="map-link">
-      <a class="map-btn" href={`/concepts/${tool.id}`}>{tool.title} on the map <span aria-hidden="true">&rarr;</span></a>
+      <a class="map-btn" href={withBase(`/concepts/${tool.id}`)}>{tool.title} on the map <span aria-hidden="true">&rarr;</span></a>
       <span class="quiet">What it needs, and what it leads to.</span>
     </p>
   </article>

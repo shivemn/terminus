@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://terminus-317.pages.dev/sitemap-index.xml

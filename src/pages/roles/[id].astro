@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import RolePlanner from '../../components/RolePlanner';
 import { content, jobStarts, listOf, plannerNodes } from '../../lib/site';
@@ -54,18 +55,18 @@ const SIB = 6;
 <Base title={role.title} description={role.summary} wide>
   <header class="k-head role-head">
     <div class="k-head-id">
-      <p class="k-crumbs"><a href="/roles">Roles</a> / {family.title}</p>
+      <p class="k-crumbs"><a href={withBase('/roles')}>Roles</a> / {family.title}</p>
       <h1><span class="board">{role.title}</span></h1>
       <p class="k-lede">{role.summary}</p>
       {base && (
         <p class="route-of">
-          The route is <a href={`/roles/${base.id}`}>{base.title}</a>
+          The route is <a href={withBase(`/roles/${base.id}`)}>{base.title}</a>
           {added.length > 0 ? `, with ${listOf(added)} on the hiring list` : ''}{removed.length > 0 ? ` instead of ${listOf(removed)}` : ''}.
         </p>
       )}
     </div>
     <dl class="k-glance" data-family={role.family}>
-      <div><dt>Line</dt><dd><a class="k-tile" href={`/roles#${family.id}`} style="--c: var(--family)">{family.title}</a></dd></div>
+      <div><dt>Line</dt><dd><a class="k-tile" href={withBase(`/roles#${family.id}`)} style="--c: var(--family)">{family.title}</a></dd></div>
       <div>
         <dt>{isJob ? 'Hiring list' : 'Syllabus'}</dt>
         <dd class="k-big"><span class="num">{role.tiers.hire.length}</span> {isJob ? 'stops' : 'topics'}</dd>
@@ -87,8 +88,8 @@ const SIB = 6;
           <dt>{base ? 'Other titles on this route' : 'Also posted as'}</dt>
           <dd>
             <ul class="k-tiles">
-              {siblings.slice(0, SIB).map((r) => <li><a class="k-tile" href={`/roles/${r.id}`} style="--c: var(--family)">{r.title}</a></li>)}
-              {siblings.length > SIB && <li class="more-sib"><a href={`/roles#${family.id}`}>and {siblings.length - SIB} more</a></li>}
+              {siblings.slice(0, SIB).map((r) => <li><a class="k-tile" href={withBase(`/roles/${r.id}`)} style="--c: var(--family)">{r.title}</a></li>)}
+              {siblings.length > SIB && <li class="more-sib"><a href={withBase(`/roles#${family.id}`)}>and {siblings.length - SIB} more</a></li>}
             </ul>
           </dd>
         </div>
@@ -100,7 +101,7 @@ const SIB = 6;
         <p class="evidence">
           {base && !role.evidence ? (
             <>
-              Its route, <a href={`/roles/${base.id}`}>{base.title}</a>, was checked against {evidence.postings}{' '}
+              Its route, <a href={withBase(`/roles/${base.id}`)}>{base.title}</a>, was checked against {evidence.postings}{' '}
               {evidence.region.startsWith('Global') ? "listings on companies' own job boards worldwide" : 'entry-level Naukri listings'} in {monthName(evidence.collected)}.
             </>
           ) : (
@@ -238,11 +239,11 @@ const SIB = 6;
               {loop ? (
                 <>
                   Usually {loop.rounds.length} rounds: {loop.rounds.map((r) => r.name.charAt(0).toLowerCase() + r.name.slice(1)).join(', then ')}.{' '}
-                  <a href={`/practice#interview-${loop.id}`}>What each round tests and where to practise it</a>{' '}
+                  <a href={withBase(`/practice#interview-${loop.id}`)}>What each round tests and where to practise it</a>{' '}
                   <span class="quiet">({loop.title})</span>.
                 </>
               ) : (
-                <>See <a href="/practice#interviews">how interviews go</a> for each kind of job, and where to practise.</>
+                <>See <a href={withBase('/practice#interviews')}>how interviews go</a> for each kind of job, and where to practise.</>
               )}
             </p>
             <p class="small">
@@ -261,7 +262,7 @@ const SIB = 6;
                   </li>
                 ))}
               </ul>
-              <p class="small">None of these replaces showing your work. <a href="/certifications">All certifications, and why each one counts</a>.</p>
+              <p class="small">None of these replaces showing your work. <a href={withBase('/certifications')}>All certifications, and why each one counts</a>.</p>
             </div>
           )}
         </div>
@@ -274,7 +275,7 @@ const SIB = 6;
       {counts.map((t) => (
         <>
           <h2>{t.title}</h2>
-          <ul>{role.tiers[t.id].map((id) => <li><a href={`/concepts/${id}`}>{c.concepts.find((x) => x.id === id)!.title}</a></li>)}</ul>
+          <ul>{role.tiers[t.id].map((id) => <li><a href={withBase(`/concepts/${id}`)}>{c.concepts.find((x) => x.id === id)!.title}</a></li>)}</ul>
         </>
       ))}
     </section>
