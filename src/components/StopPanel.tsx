@@ -1,18 +1,28 @@
 // The panel that slides in when you open a stop: what it is, why it's on your
 // route, and the three things to learn it from (a book, a video course, and
-// practice). Details for every stop come from /stops.json, fetched once.
-import { useEffect, useRef, useState, type ReactElement } from 'react';
+// practice). Fetch details only when a stop is opened.
+import { useLayoutEffect, useEffect, useRef, useState, type ReactElement } from 'react';
 import type { Source, StopDetail } from '../lib/stops';
-import { withBase } from '../lib/base';
+import { dataUrl, withBase } from '../lib/base';
 
 type Medium = 'read' | 'watch' | 'practice';
 
-let cache: Promise<Record<string, StopDetail>> | null = null;
-const loadStops = () =>
-  (cache ??= fetch(withBase('/stops.json')).then((r) => {
-    if (!r.ok) throw new Error(`stops.json: ${r.status}`);
-    return r.json();
-  }));
+const cache = new Map<string, Promise<StopDetail>>();
+function loadStop(id: string) {
+  const cached = cache.get(id);
+  if (cached) return cached;
+  const request = fetch(dataUrl(`/stops/${id}.json`)).then(async response => {
+    if (!response.ok) throw new Error(String(response.status));
+    const detail: StopDetail = await response.json();
+    if (detail.id !== id) throw new Error('Unexpected stop');
+    return detail;
+  }).catch(error => {
+    cache.delete(id);
+    throw error;
+  });
+  cache.set(id, request);
+  return request;
+}
 
 const ICONS: Record<Medium, ReactElement> = {
   read: (
@@ -88,40 +98,57 @@ function Pick({ medium, source, stopTitle }: { medium: Medium; source?: Source; 
 
 export default function StopPanel(props: Props) {
   const { id, onClose } = props;
-  const [stops, setStops] = useState<Record<string, StopDetail> | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [detail, setDetail] = useState<StopDetail>();
+  const [failed, setFailed] = useState<string>();
+  const [attempt, retry] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const stop = detail?.id === id ? detail : undefined;
 
   useEffect(() => {
-    loadStops().then(setStops, () => setFailed(true));
-  }, []);
+    let active = true;
+    setFailed(undefined);
+    loadStop(id).then(result => { if (active) setDetail(result); }, () => { if (active) setFailed(id); });
+    return () => { active = false; };
+  }, [id, attempt]);
 
-  const bodyRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
     bodyRef.current?.scrollTo({ top: 0 });
+  }, [id]);
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowRight' && props.onNext && !(e.target as HTMLElement).closest('input, textarea, select')) props.onNext();
+      if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+      if (e.key === 'ArrowRight' && props.onNext && !(e.target as HTMLElement).closest('input, textarea, select')) props.onNext();
       else if (e.key === 'ArrowLeft' && props.onPrev && !(e.target as HTMLElement).closest('input, textarea, select')) props.onPrev();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [id, onClose, props.onNext, props.onPrev]);
 
-  const stop = stops?.[id];
-
   return (
-    <>
-      <div className="panel-backdrop" onClick={onClose} />
-      <aside className="panel" role="dialog" aria-labelledby="panel-title" data-area={stop?.area}>
+      <dialog className="panel" ref={dialog} aria-label={props.titleOf(id)} data-area={stop?.area}
+        onCancel={e => { e.preventDefault(); onClose(); }}
+        onClick={e => { if (e.target === e.currentTarget && e.clientX < e.currentTarget.getBoundingClientRect().left) onClose(); }}>
         <div className="panel-body" ref={bodyRef}>
         <button ref={closeRef} className="panel-close" onClick={onClose} aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
 
         {!stop ? (
-          <p className="quiet panel-loading">{failed ? 'Couldn’t load this stop. Check your connection and try again.' : 'Loading…'}</p>
+          <div className="quiet panel-loading" role="status">
+            {failed === id ? <>
+              <p>Couldn’t load this stop.</p>
+              <button className="text-button" onClick={() => retry(n => n + 1)}>Retry</button>{' '}
+              <a href={withBase(`/concepts/${id}`)}>Full page</a>
+            </> : 'Loading…'}
+          </div>
         ) : (
           <div className="panel-content" key={id}>
             <p className="panel-chips">
@@ -234,7 +261,6 @@ export default function StopPanel(props: Props) {
             </button>
           </div>
         )}
-      </aside>
-    </>
+      </dialog>
   );
 }

@@ -48,8 +48,7 @@ const loops = c.interviews.map((l) => ({
     <div class="k-head-id">
       <h1><span class="board">Practice</span></h1>
       <p class="k-lede">
-        Reading and watching tell you that you've seen something. Practice tells you whether you can do it. These {count} places
-        are free (a few need a free account), and each one lists the stops it tests, so you know when to use it.
+        Find exercises for the topics on your route. All {count} resources are free to use, though some require an account.
       </p>
     </div>
     <dl class="k-glance">
@@ -70,7 +69,7 @@ const loops = c.interviews.map((l) => ({
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`practice-${g.id}-title`}>{g.title}</span></p>
         <ul class="k-grid">
           {g.items.map((r) => (
-            <li>
+            <li id={`resource-${r.id}`}>
               <div class="k-card">
                 <a class="k-card-t" href={r.url} rel="noopener">{r.title} <span class="ext" aria-hidden="true">&nearr;</span></a>
                 <p class="k-card-m">{r.author}</p>
@@ -93,11 +92,9 @@ const loops = c.interviews.map((l) => ({
 
   <section class="k-sec interviews" id="interviews" aria-labelledby="interviews-title">
     <p class="k-label"><span class="k-n">{String(groups.length + 1).padStart(2, '0')}</span>Interviews</p>
-    <h2 id="interviews-title" class="k-h2">How each kind of interview goes.</h2>
+    <h2 id="interviews-title" class="k-h2">Interview preparation by role</h2>
     <p class="k-note interviews-lede">
-      How interviews usually go for each kind of job, round by round, in our own words, with free places to practise each
-      round. For the questions people were actually asked, each job links to Glassdoor and AmbitionBox, where candidates post
-      them after their interviews. Those pages stay current on their own.
+      Choose a role to see what each interview round typically tests and where to practise. For examples from past candidates, follow the Glassdoor and AmbitionBox links on the role page.
     </p>
     <nav class="k-chips" aria-label="Kinds of interview">
       {loops.map((l) => <a class="k-chip" href={`#interview-${l.id}`}><i></i>{l.title}</a>)}

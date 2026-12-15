@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { nextMonday, studySessions, toIcs } from '../src/lib/calendar';
-import { decodeProgress, encodeProgress, mergeProgress } from '../src/lib/progress';
+import { cleanProgress, stopFromHash, decodeProgress, encodeProgress, mergeProgress } from '../src/lib/progress';
 import { closestJobs } from '../src/lib/closest';
 import { indexConcepts } from '../src/lib/graph';
 import { loadContent } from '../src/lib/content';
@@ -88,5 +88,33 @@ describe('closest jobs', () => {
     const have = new Set(c.concepts.map((x) => x.id).filter((id) => analyst.tiers.hire.includes(id)));
     const [first] = closestJobs(index, jobs, have);
     expect(first!.hours).toBe(0);
+  });
+});
+
+describe('saved progress and deep links', () => {
+  it('removes invalid fields, duplicates and conflicting completion states', () => {
+    expect(cleanProgress({ background: {}, known: ['a', 'a', 0, '??'], done: ['b', 'a', 'b'], pace: 11 }))
+      .toEqual({ known: ['a'], done: ['b'], background: undefined, pace: undefined });
+    expect(cleanProgress({ known: 'invalid', done: null }).known).toEqual([]);
+    expect(decodeProgress('t1.' + btoa('{"k":42}'))).toBeUndefined();
+    expect(decodeProgress('t1.' + 'A'.repeat(65536))).toBeUndefined();
+  });
+  it('accepts valid stops and ignores malformed hashes and transfer links', () => {
+    expect(stopFromHash('#linear%2Dalgebra')).toBe('linear-algebra');
+    for (const hash of ['#%ZZ', '#', '#progress=t1.abc', '#../foo']) expect(stopFromHash(hash)).toBeNull();
+  });
+});
+
+describe('weekly planning', () => {
+  it.each([5, 10, 15, 20, 40])('keeps the selected %i hours over every week', pace => {
+    for (const days of [[1,3,5], [6,0], [1,2,3,4,5], [0,1,2,3,4,5,6]]) {
+      const sessions = studySessions([{id:'a', title:'A', hours:2*pace}], {
+        from: monday, days, hoursPerWeek: pace, startHour: 10,
+      });
+      for (const offset of [0, days.length]) {
+        const hours = sessions.slice(offset, offset + days.length).reduce((n, s) => n + s.hours, 0);
+        expect(hours).toBe(pace);
+      }
+    }
   });
 });

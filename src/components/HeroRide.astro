@@ -94,6 +94,7 @@ const rides = EXAMPLES.map(({ from, to }) => {
     more: number;
     behind: number;
     time: string;
+    pace: number;
   }
 
   const ride = document.querySelector<HTMLElement>('[data-ride]');
@@ -200,8 +201,8 @@ const rides = EXAMPLES.map(({ from, to }) => {
         'p',
         'run-foot',
         r.behind > 0
-          ? `${r.behind} ${r.behind === 1 ? 'stop is' : 'stops are'} already behind you. The rest takes ${r.time} at 10 hours a week.`
-          : `From the very beginning: ${r.time} at 10 hours a week. Pick where you're starting from and what you know is left out.`,
+          ? `${r.behind} ${r.behind === 1 ? 'stop is' : 'stops are'} already behind you. The rest takes ${r.time} at ${r.pace} hours a week.`
+          : `From the very beginning: ${r.time} at ${r.pace} hours a week. Pick where you're starting from and what you know is left out.`,
       );
       run.append(head, line, foot);
       return run;
@@ -212,8 +213,7 @@ const rides = EXAMPLES.map(({ from, to }) => {
       runs.slice(examples).forEach((x) => x.remove());
       runs = runs.slice(0, examples);
       if (!r) {
-        own = false;
-        show(0, !paused);
+        example(0);
         return;
       }
       const run = build(r);
@@ -224,13 +224,17 @@ const rides = EXAMPLES.map(({ from, to }) => {
       show(examples, !still);
     });
 
-    picks.forEach((p, i) => p.addEventListener('click', () => { own = false; show(i, !paused); }));
+    function example(i: number) {
+      own = false;
+      document.querySelector<HTMLElement>('[data-ride-label]')!.textContent = 'Example route';
+      pause.textContent = paused ? 'Play' : 'Pause';
+      show(i, !paused);
+    }
+    picks.forEach((p, i) => p.addEventListener('click', () => example(i)));
     pause.addEventListener('click', () => {
       if (own) {
-        own = false;
         paused = false;
-        pause.textContent = 'Pause';
-        show(0, !still);
+        example(0);
         return;
       }
       paused = !paused;

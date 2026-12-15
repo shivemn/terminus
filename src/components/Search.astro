@@ -23,7 +23,7 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
 </div>
 
 <script>
-  import { withBase } from '../lib/base';
+  import { dataUrl, withBase } from '../lib/base';
   import { search, type SearchDoc } from '../lib/search';
 
   const root = document.querySelector<HTMLElement>('.search')!;
@@ -35,11 +35,15 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
   let loading: Promise<void> | null = null;
   let active = -1;
 
-  const load = () =>
-    (loading ??= fetch(withBase('/search.json'))
-      .then((r) => r.json())
-      .then((d: SearchDoc[]) => { docs = d; })
-      .catch(() => { loading = null; }));
+  let revision = 0;
+  function load() {
+    return loading ??= fetch(dataUrl('/search.json')).then(async response => {
+      if (!response.ok) throw new Error(String(response.status));
+      const result = await response.json();
+      if (!Array.isArray(result)) throw new Error('Invalid search data');
+      docs = result;
+    }).finally(() => { loading = null; });
+  }
 
   const items = () => [...list.querySelectorAll<HTMLAnchorElement>('a')];
 
@@ -52,17 +56,40 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
   }
 
   function close() {
+    revision++;
+    input.removeAttribute('aria-activedescendant');
     list.hidden = true;
     input.setAttribute('aria-expanded', 'false');
     active = -1;
   }
 
-  function render() {
+  async function render() {
+    const request = ++revision;
     const q = input.value;
     if (!q.trim()) return close();
     if (!docs) {
-      load()?.then(render);
-      return;
+      try {
+        const pending = document.createElement('li');
+        pending.className = 'empty';
+        pending.setAttribute('role', 'status');
+        pending.textContent = 'Loading search…';
+        list.replaceChildren(pending);
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        await load();
+      } catch {
+        if (request !== revision || document.activeElement !== input) return;
+        const error = document.createElement('li');
+        error.className = 'empty';
+        error.setAttribute('role', 'status');
+        error.textContent = 'Search couldn’t load. Press Enter to try again.';
+        list.replaceChildren(error);
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        setActive(-1);
+        return;
+      }
+      if (request !== revision || document.activeElement !== input || !docs) return;
     }
     const hits = search(docs, q);
     list.replaceChildren();
@@ -94,19 +121,30 @@ const areaTitles = Object.fromEntries(content().areas.map((a) => [a.id, a.title]
     setActive(hits.length > 0 ? 0 : -1);
   }
 
-  input.addEventListener('focus', () => { load(); });
+  input.addEventListener('focus', () => {
+    if (input.value) void render();
+    else if (!docs) void load().catch(() => {});
+  });
+  root.addEventListener('focusout', e => {
+    if (!root.contains(e.relatedTarget as Node | null)) close();
+  });
+  list.addEventListener('mousedown', e => e.preventDefault());
   input.addEventListener('input', render);
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    if (e.key === 'Enter' && !docs) { e.preventDefault(); void render(); return; }
+    if (list.hidden && e.key !== 'Escape') return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); items()[active]?.scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); items()[active]?.scrollIntoView({ block: 'nearest' }); }
     else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); items()[active]?.click(); }
-    else if (e.key === 'Escape') { input.value = ''; close(); input.blur(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); input.value = ''; close(); input.blur(); }
   });
   document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) close(); });
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;
-    if (e.key === '/' && !t.closest('input, textarea, [contenteditable]')) {
+    if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && !document.querySelector('dialog[open]') && !t.closest('input, textarea, select, [contenteditable]')) {
       e.preventDefault();
+      const menu = document.querySelector<HTMLButtonElement>('#menu-toggle[aria-expanded="false"]');
+      if (menu?.getClientRects().length) menu.click();
       input.focus();
     }
   });

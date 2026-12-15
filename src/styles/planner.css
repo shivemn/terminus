@@ -85,14 +85,15 @@
 }
 
 /* The stop panel */
-.panel-backdrop {
-  position: fixed; inset: 0; z-index: 40;
+.panel:not([open]) { display: none; }
+.panel::backdrop {
   background: color-mix(in srgb, #000 38%, transparent);
   animation: fade 0.22s ease;
 }
 .panel {
   position: fixed; z-index: 41; top: 0; right: 0; bottom: 0;
-  width: min(500px, 100%);
+  margin: 0 0 0 auto; padding: 0; border: 0; color: var(--ink);
+  width: min(500px, 100%); height: 100%; max-width: none; max-height: none;
   display: flex; flex-direction: column;
   background: var(--paper);
   border-left: 3px solid var(--ink);

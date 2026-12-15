@@ -2,7 +2,7 @@
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import RolePlanner from '../../components/RolePlanner';
-import { content, jobStarts, listOf, plannerNodes } from '../../lib/site';
+import { content, listOf } from '../../lib/site';
 import { interviewLinks, jobLinks, loopFor, searchTerm, sitesFor, startupMatch } from '../../lib/jobs';
 import { BACKGROUND_GROUPS, TIERS } from '../../lib/schema';
 import { certificationsFor, fareText } from '../../lib/certifications';
@@ -72,7 +72,7 @@ const SIB = 6;
         <dd class="k-big"><span class="num">{role.tiers.hire.length}</span> {isJob ? 'stops' : 'topics'}</dd>
       </div>
       <div>
-        <dt>{evidence ? 'Checked against' : 'Status'}</dt>
+        <dt>{evidence ? (base && !role.evidence ? 'Base route checked against' : 'Checked against') : 'Status'}</dt>
         <dd>
           {evidence ? (
             <a class="k-big" href={listingsHref}><span class="num">{evidence.postings}</span> listings <small>{monthName(evidence.collected)}</small></a>
@@ -133,12 +133,9 @@ const SIB = 6;
     <RolePlanner
       client:load
       role={{ id: role.id, title: role.title, tiers: role.tiers, projects: role.projects }}
-      concepts={plannerNodes(c)}
       areas={c.areas}
       tiers={TIERS}
-      backgrounds={c.backgrounds}
       backgroundGroups={BACKGROUND_GROUPS}
-      jobs={jobStarts(c)}
     />
   </section>
 

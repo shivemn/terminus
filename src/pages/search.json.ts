@@ -2,7 +2,7 @@
 // first time someone focuses it.
 import type { SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
-import { plumbFor } from '../lib/repos';
+import { plumbFor, repoAnchor } from '../lib/repos';
 import { withBase } from '../lib/base';
 
 export function GET() {
@@ -48,9 +48,25 @@ export function GET() {
       label: 'Design',
     });
   }
+  for (const group of c.practiceGroups) {
+    for (const id of group.resources) {
+      const r = resources.get(id)!;
+      docs.push({ id: `resource-${id}`, title: r.title, area: '', summary: '',
+        sources: `${group.title} ${r.author} practice`, href: withBase(`/practice#resource-${id}`), label: 'Practice' });
+    }
+  }
+  for (const x of c.certifications) {
+    docs.push({ id: `certificate-${x.id}`, title: x.title, area: '', summary: '',
+      sources: `${x.issuer} ${x.id} ${x.cost} certification`, href: withBase(`/certifications#certificate-${x.id}`), label: 'Certification' });
+  }
   // Repo topics, so "linux kernel" or "build your own" finds the repos to read.
   for (const sh of c.repoShelves)
     for (const t of sh.topics) {
+      for (const r of t.repos) {
+        const anchor = repoAnchor(r.repo);
+        docs.push({ id: `${t.id}-${anchor}`, title: r.repo, area: '', summary: '',
+          sources: `${t.title} github repo`, href: withBase(`/repos/${t.id}#${anchor}`), label: 'Repo' });
+      }
       docs.push({
         id: `repos-${t.id}`,
         title: t.title,

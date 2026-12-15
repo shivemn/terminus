@@ -1,5 +1,4 @@
-// Everything the stop panel needs, for every concept. Fetched the first time
-// someone opens a stop on a role page, then cached by the browser.
+// Backward-compatible aggregate for existing clients. New panels fetch a single stop.
 import { content } from '../lib/site';
 import { stopDetails } from '../lib/stops';
 

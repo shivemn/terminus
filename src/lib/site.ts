@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // Small helpers shared by pages. Build time only.
 import { loadContent } from './content';
 import type { ConceptNode } from './graph';
@@ -32,6 +33,25 @@ export function title(c: Content, id: string): string {
  */
 export function jobStarts(c: Content): Array<{ id: string; title: string; knows: string[] }> {
   return c.roles
-    .filter((r) => r.kind !== 'exam' && !r.variantOf)
+    .filter((r) => r.kind !== 'exam')
     .map((r) => ({ id: `role:${r.id}`, title: r.title, knows: [...r.tiers.hire, ...r.tiers.firstYear] }));
+}
+
+// One Vite chunk shared by the home preview, role pages and tool pages.
+// Keep only the first-year and hire targets. Walk prerequisites on selection.
+export function plannerData(c: Content) {
+  return {
+    concepts: plannerNodes(c),
+    jobs: jobStarts(c),
+    backgrounds: c.backgrounds,
+    roles: Object.fromEntries(c.roles.map(r => [r.id, {
+      title: r.title, hire: r.tiers.hire, base: !r.variantOf && r.kind !== 'exam',
+    }])),
+  };
+}
+
+let version: string | undefined;
+/** Refresh cached JSON when the underlying content changes. */
+export function dataVersion() {
+  return version ??= createHash('sha256').update(JSON.stringify(content())).digest('hex').slice(0, 12);
 }

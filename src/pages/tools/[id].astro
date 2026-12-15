@@ -5,7 +5,7 @@ import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
 import RolePlanner from '../../components/RolePlanner';
-import { content, jobStarts, plannerNodes } from '../../lib/site';
+import { content } from '../../lib/site';
 import { BACKGROUND_GROUPS, MEDIA, TIERS } from '../../lib/schema';
 import { stopDetails } from '../../lib/stops';
 import '../../styles/route.css';
@@ -49,7 +49,7 @@ const tierGroups = TIERS.map((t) => ({ id: t.id, title: TIER_TITLE[t.id], roles:
 const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 ---
 
-<Base title={tool.title} description={`${tool.summary} Free books, videos and practice, and what to learn first.`} wide>
+<Base title={tool.title} description={`${tool.summary} Find learning resources and see what to learn first.`} wide>
   <article data-area={tool.area}>
     <header class="tool-head">
       <div class="tool-id">
@@ -99,12 +99,9 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
         client:visible
         goal="tool"
         role={{ id: `tool:${tool.id}`, title: tool.title, tiers: { hire: [tool.id], firstYear: [], extra: [] } }}
-        concepts={plannerNodes(c)}
         areas={c.areas}
         tiers={TIERS}
-        backgrounds={c.backgrounds}
         backgroundGroups={BACKGROUND_GROUPS}
-        jobs={jobStarts(c)}
       />
     </section>
 
@@ -122,6 +119,16 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
       <span class="quiet">What it needs, and what it leads to.</span>
     </p>
   </article>
+  <script>
+    // A shared stop or progress link should activate the below-fold planner immediately.
+    const revealPlan = () => {
+      if ((location.hash && !document.getElementById(location.hash.slice(1))) || new URLSearchParams(location.search).has('progress')) {
+        document.querySelector('.planner')?.scrollIntoView({ block: 'start' });
+      }
+    };
+    revealPlan();
+    window.addEventListener('hashchange', revealPlan);
+  </script>
 </Base>
 
 <style>

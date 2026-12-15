@@ -29,3 +29,5 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 
 export const KIND_LABEL = { code: 'Code to read', guide: 'Course or guide', list: 'Reading list' } as const;
+
+export const repoAnchor = (repo: string) => 'repo-' + repo.replace('/', '-');

@@ -5,10 +5,11 @@
 // What you know and what you've finished belong to you, not to one role, so
 // they're stored once and shared across every role page. The tier and view
 // you picked are stored per role.
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { indexConcepts, planPath, withPrerequisites, type ConceptNode, type PlanStep } from '../lib/graph';
+import { lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
+import { indexConcepts, planPath, withPrerequisites, type PlanStep } from '../lib/graph';
 import { coaches, duration, hourRange } from '../lib/coaches';
-import { decodeProgress, mergeProgress, type Progress } from '../lib/progress';
+import data from 'virtual:terminus-planner';
+import { cleanProgress, decodeProgress, mergeProgress, readProgress, stopFromHash, ME_KEY, RESUME_KEY, type Progress } from '../lib/progress';
 import { CalendarExport, ClosestJobs, ProgressLink } from './PlannerTools';
 import { midSentence } from '../lib/text';
 import { withBase } from '../lib/base';
@@ -29,25 +30,11 @@ const LEVELS: Array<{ id: Level; title: string; hint: string }> = [
 
 interface Props {
   role: { id: string; title: string; tiers: Record<TierId, string[]>; projects?: Record<Level, string> };
-  concepts: ConceptNode[];
   areas: Named[];
   tiers: Array<{ id: TierId; title: string }>;
-  backgrounds: Background[];
   backgroundGroups: Array<{ id: Background['group']; title: string }>;
-  /** Jobs you might be switching from, as "role:<id>", with what that job covers. */
-  jobs?: Array<{ id: string; title: string; knows: string[] }>;
   /** A job role (the default), or a single tool picked from the tools page. */
   goal?: 'role' | 'tool';
-}
-
-interface Me {
-  background?: string;
-  /** Things you said you already know. They leave every plan, along with anything only they needed. */
-  known: string[];
-  /** Things you've finished. They stay in the plan, ticked. */
-  done: string[];
-  /** Hours of study a week. Turns hours into weeks, months and coaches. */
-  pace?: number;
 }
 
 /** The study-time choices. 10 a week is the default: about an hour and a half a day. */
@@ -73,7 +60,7 @@ interface RoleState {
   view?: 'list' | 'map';
 }
 
-const ME_KEY = 'terminus:me';
+const { concepts, backgrounds, jobs } = data;
 
 function read<T>(key: string, fallback: T): T {
   try {
@@ -88,8 +75,9 @@ function read<T>(key: string, fallback: T): T {
 function write(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // storage unavailable: progress lasts for this visit only
+    return false;
   }
 }
 
@@ -104,15 +92,17 @@ const Tick = () => (
   </svg>
 );
 
-export default function RolePlanner({ role, concepts, areas, tiers, backgrounds, backgroundGroups, jobs = [], goal = 'role' }: Props) {
+export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal = 'role' }: Props) {
   const roleKey = `terminus:role:${role.id}`;
   const index = useMemo(() => indexConcepts(concepts), [concepts]);
   const areaTitle = useMemo(() => new Map(areas.map((a) => [a.id, a.title])), [areas]);
   const titleOf = (id: string) => index.get(id)?.title ?? id;
-  const usedTiers = tiers.filter((t) => role.tiers[t.id].length > 0);
+  const usedTiers = useMemo(() => tiers.filter(t => role.tiers[t.id].length > 0), [tiers, role]);
 
-  const [me, setMe] = useState<Me>({ known: [], done: [] });
+  const [me, setMe] = useState<Progress>({ known: [], done: [] });
   const [roleState, setRoleState] = useState<RoleState>({});
+  const [storageFailed, setStorageFailed] = useState(false);
+  const lastSaved = useRef<Progress | null>(null);
   const [loaded, setLoaded] = useState(false);
   /** Progress that arrived in a link from another device, waiting for a yes. */
   const [incoming, setIncoming] = useState<Progress | null>(null);
@@ -121,8 +111,8 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
 
   useEffect(() => {
     const fromHash = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      setPanel(index.has(id) ? id : null);
+      const id = stopFromHash(location.hash);
+      setPanel(id && index.has(id) ? id : null);
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
@@ -130,49 +120,82 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
   }, [index]);
 
   const openPanel = (id: string | null) => {
-    setPanel(id);
     const url = new URL(location.href);
+    // Back closes the panel. Browsing within it shouldn't add a history entry per stop.
+    if (!id && history.state?.terminusPanel) {
+      history.back();
+      return;
+    }
+    setPanel(id);
     url.hash = id ?? '';
-    history.replaceState(null, '', id ? url : url.pathname + url.search);
+    if (id && !panel) history.pushState({ terminusPanel: true }, '', url);
+    else history.replaceState(history.state, '', url);
   };
 
   // Read storage and the URL after the first render, so the server HTML and
   // the first client render match.
   useEffect(() => {
-    const m = read<Me>(ME_KEY, { known: [], done: [] });
+    const m = readProgress();
+    lastSaved.current = m;
     const r = read<RoleState>(roleKey, {});
     const params = new URLSearchParams(location.search);
     const from = params.get('from');
     const tier = params.get('tier');
     if (from && (backgrounds.some((b) => b.id === from) || jobs.some((j) => j.id === from))) m.background = from;
     if (tier && usedTiers.some((t) => t.id === tier)) r.tier = tier as TierId;
-    const code = params.get('progress');
+    const inHash = location.hash.startsWith('#progress=');
+    const code = inHash ? location.hash.slice(10) : params.get('progress');
     if (code) {
       const p = decodeProgress(code);
-      if (p) setIncoming(p);
+      if (p) {
+        const safe = cleanProgress(p);
+        safe.known = safe.known.filter(id => index.has(id));
+        safe.done = safe.done.filter(id => index.has(id));
+        if (!backgrounds.some(b => b.id === safe.background) && !jobs.some(j => j.id === safe.background)) safe.background = undefined;
+        if (safe.background || safe.pace || safe.known.length || safe.done.length) setIncoming(safe);
+      }
       const url = new URL(location.href);
       url.searchParams.delete('progress');
-      history.replaceState(null, '', url);
+      if (inHash) url.hash = '';
+      history.replaceState(history.state, '', url);
     }
     setMe(m);
+    if (!LEVELS.some(l => l.id === r.level)) delete r.level;
+    if (r.view !== 'map' && r.view !== 'list') delete r.view;
     setRoleState(r);
     setLoaded(true);
+    const refresh = (e: StorageEvent | PageTransitionEvent) => {
+      if ('key' in e ? e.key !== ME_KEY : !e.persisted) return;
+      const saved = readProgress();
+      lastSaved.current = saved;
+      setMe(saved);
+    };
+    window.addEventListener('storage', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.removeEventListener('storage', refresh);
+      window.removeEventListener('pageshow', refresh);
+    };
   }, [roleKey]);
 
   useEffect(() => {
     if (!loaded) return;
-    write(ME_KEY, me);
-    write(roleKey, roleState);
+    // A page view alone must never overwrite stored progress.
+    if (me !== lastSaved.current) {
+      if (!write(ME_KEY, me)) setStorageFailed(true);
+      else lastSaved.current = me;
+    }
+    if (!write(roleKey, roleState)) setStorageFailed(true);
     const url = new URL(location.href);
     if (background) url.searchParams.set('from', background.id);
     else url.searchParams.delete('from');
     if (tier !== 'hire') url.searchParams.set('tier', tier);
     else url.searchParams.delete('tier');
-    history.replaceState(null, '', url);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }, [me, roleState, loaded]);
 
   // Nothing is assumed: until you say where you're starting from, the route is the full one.
-  const switchingFrom = jobs.find((j) => j.id === me.background && j.id !== `role:${role.id}`);
+  const switchingFrom = jobs.find((j) => j.id === me.background);
   const background: Background | undefined = useMemo(() => {
     const b = backgrounds.find((x) => x.id === me.background);
     if (b || !switchingFrom) return b;
@@ -202,7 +225,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
       if (t.id === tier) break;
     }
     return m;
-  }, [role, tier, level]);
+  }, [role, tier, level, usedTiers]);
   const targets = useMemo(() => [...targetTier.keys()], [targetTier]);
 
   const known = useMemo(() => new Set([...(background?.knows ?? []), ...me.known]), [background, me.known]);
@@ -249,11 +272,28 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
     })
     .filter((a) => a.total > 0);
 
-  const toggleDone = (id: string) =>
-    setMe((m) => ({ ...m, done: m.done.includes(id) ? m.done.filter((x) => x !== id) : [...m.done, id] }));
+  // Remember actual study activity, not every role somebody browses.
+  const activity = useRef(false);
+  useEffect(() => {
+    if (!loaded || (!panel && !activity.current)) return;
+    activity.current = false;
+    const current = panel && order.has(panel) && !done.has(panel) ? panel : nextStop?.id;
+    if (current) write(RESUME_KEY, { role: role.id, stop: current, from: background?.id });
+    else {
+      try {
+        if (JSON.parse(localStorage.getItem(RESUME_KEY) ?? 'null')?.role === role.id) localStorage.removeItem(RESUME_KEY);
+      } catch { /* storage unavailable */ }
+    }
+  }, [loaded, panel, order, done, nextStop, role.id, background]);
+
+  const toggleDone = (id: string) => {
+    activity.current = true;
+    setMe((m) => ({ ...m, known: m.known.filter(x => x !== id), done: m.done.includes(id) ? m.done.filter((x) => x !== id) : [...m.done, id] }));
+  };
   const skip = (id: string) => {
+    activity.current = true;
     openPanel(null);
-    setMe((m) => ({ ...m, known: [...m.known, id], done: m.done.filter((x) => x !== id) }));
+    setMe((m) => ({ ...m, known: [...new Set([...m.known, id])], done: m.done.filter((x) => x !== id) }));
   };
   const unskip = (id: string) => setMe((m) => ({ ...m, known: m.known.filter((x) => x !== id) }));
   const setView = (v: 'list' | 'map') => setRoleState((r) => ({ ...r, view: v }));
@@ -266,8 +306,9 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
 
   return (
     <div className={view === 'map' ? 'planner is-map' : 'planner'}>
+      {storageFailed && <p role="alert">This browser blocked saving. Copy a progress link before leaving this page.</p>}
       {incoming && (
-        <div className="incoming" role="dialog" aria-label="Progress from another device">
+        <div className="incoming" role="region" aria-label="Progress from another device">
           <p>
             This link brings progress from another device: {incoming.done.length} {incoming.done.length === 1 ? 'stop' : 'stops'} done
             {incoming.known.length > 0 && `, ${incoming.known.length} skipped`}. Add it to this device? Nothing here is lost.
@@ -297,7 +338,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
               ))}
               {jobs.length > 0 && (
                 <optgroup label="Already working as">
-                  {jobs.filter((j) => j.id !== `role:${role.id}`).map((j) => (
+                  {jobs.map((j) => (
                     <option key={j.id} value={j.id}>{j.title}</option>
                   ))}
                 </optgroup>
@@ -411,9 +452,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
         ) : (
         <>
         <p className="hint faint">
-          Open a stop to see the book, the video course and the practice for it. Tick its circle when you've finished.
-          Longer than a YouTube course promises? The video is in here too; the rest of the time is practice, which is
-          what makes it stick.
+          Open a stop to see its resources. Tick the circle when you finish. Study times include practice.
         </p>
 
         <nav className="train" aria-label="Your train">
@@ -428,7 +467,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
                 title={`${weeksLabel(c.weeks)}: ${d} of ${c.stops.length} done`}
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById(`coach-${c.number}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  document.getElementById(`coach-${c.number}`)?.scrollIntoView({ behavior: 'auto', block: 'start' });
                 }}
               >
                 <span className="coach-fill" style={{ width: `${(d / c.stops.length) * 100}%` }} />
@@ -578,7 +617,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
           pace={pace}
           goal={role.title}
           roleId={role.id}
-          routePath={goal === 'tool' ? withBase(`/tools/${role.id}`) : withBase(`/roles/${role.id}`)}
+          routePath={goal === 'tool' ? withBase(`/tools/${role.id.slice(5)}`) : withBase(`/roles/${role.id}`)}
         />
         <ProgressLink progress={{ background: me.background, known: me.known, done: me.done, pace: me.pace }} />
 
@@ -587,6 +626,7 @@ export default function RolePlanner({ role, concepts, areas, tiers, backgrounds,
             className="text-button start-over"
             onClick={() => {
               if (confirm('Clear everything you have ticked and skipped? This affects every role and tool.')) {
+                try { localStorage.removeItem(RESUME_KEY); } catch { /* storage unavailable */ }
                 setMe((m) => ({ ...m, known: [], done: [] }));
               }
             }}

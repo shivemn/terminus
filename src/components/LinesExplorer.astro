@@ -44,18 +44,6 @@ const lines = net.lines.map((l) => {
   };
 });
 
-// Job titles that build on a route (Python developer on Backend engineer), for search.
-const variants = c.roles.filter((r) => r.variantOf && r.kind !== 'exam');
-const list = lines.map((l) => ({
-  ...l,
-  rows: l.jobs.flatMap((j) => {
-    return [
-      { id: j.id, title: j.title, route: true, of: '' },
-      ...variants.filter((v) => v.variantOf === j.id).map((v) => ({ id: v.id, title: v.title, route: false, of: j.title })),
-    ];
-  }),
-}));
-
 const cardData = {
   lines: Object.fromEntries(lines.map((l) => [l.id, { meets: l.meets, first: l.jobs[0]!.id }])),
   roles: Object.fromEntries(
@@ -165,13 +153,13 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       </div>
       <a class="lx-tile lx-all-go" href={withBase('/roles')}>See all roles<span class="lx-ar" aria-hidden="true">&rarr;</span></a>
     </div>
-    {list.map((l) => (
+    {lines.map((l) => (
       <section class="lx-fam" data-lx-fam={l.id} data-line={l.id} hidden>
         <h3 class="lx-fam-h">{l.full} <span class="lx-n num" data-lx-count>{l.jobs.length} {l.jobs.length === 1 ? 'job' : 'jobs'}</span></h3>
         <ul class="lx-tiles">
-          {l.rows.map((r) => (
-            <li data-lx-row data-title={r.title.toLowerCase()} data-variant={r.route ? undefined : ''} hidden={!r.route}>
-              <a class="lx-tile" href={withBase(`/roles/${r.id}`)} data-lx-open={r.route ? r.id : undefined} title={r.route ? undefined : `On the ${r.of} route`}>
+          {l.jobs.map((r) => (
+            <li data-lx-row data-title={r.title.toLowerCase()}>
+              <a class="lx-tile" href={withBase(`/roles/${r.id}`)} data-lx-open={r.id}>
                 {r.title}<span class="lx-ar" aria-hidden="true">&rarr;</span>
               </a>
             </li>
@@ -209,10 +197,30 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   const lx = document.querySelector<HTMLElement>('[data-lx]');
   if (lx) {
     const data: LxData = JSON.parse(document.getElementById('lx-data')!.textContent!);
-    const preview = document.getElementById('preview-data');
-    const nodes: ConceptNode[] = preview ? JSON.parse(preview.textContent!).nodes : [];
     const $ = <T extends Element = HTMLElement>(s: string) => lx.querySelector<T>(s)!;
     const $$ = <T extends Element = HTMLElement>(s: string) => [...lx.querySelectorAll<T>(s)];
+    let nodes: ConceptNode[] = [];
+    let loading = false;
+    let expanded = false;
+    // The ticket already contains every variant. Materialise extra rows only for a search.
+    function addVariants() {
+      expanded = true;
+      const parents = new Map($$<HTMLAnchorElement>('[data-lx-open]').map(a => [a.dataset.lxOpen, a]));
+      for (const option of document.querySelectorAll<HTMLOptionElement>('option[data-variant-of]')) {
+        const parent = parents.get(option.dataset.variantOf);
+        if (!parent) continue;
+        const row = parent.closest('li')!.cloneNode(true) as HTMLLIElement;
+        row.dataset.variant = '';
+        row.dataset.title = option.text.toLowerCase();
+        const link = row.querySelector('a')!;
+        delete link.dataset.lxOpen;
+        link.firstChild!.textContent = option.text;
+        link.title = `On the ${data.roles[option.dataset.variantOf!]!.t} route`;
+        link.href = withBase(`/roles/${option.value}${fromId ? '?from=' + encodeURIComponent(fromId) : ''}`);
+        parent.closest('ul')!.append(row);
+      }
+    }
+
     const panes = { map: $('[data-lx-pane="map"]'), line: $('[data-lx-pane="line"]'), list: $('[data-lx-pane="list"]') };
     const chips = $$<HTMLButtonElement>('[data-lx-chip]');
     const views = $$<HTMLButtonElement>('[data-lx-view]');
@@ -225,6 +233,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     let line: string | null = null;
     let role: string | null = null;
     let known = new Set<string>();
+    let pace = 10;
     let fromId = '';
     let fromLabel = '';
     let wanted = '';
@@ -232,12 +241,13 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 
     function render() {
       const query = q.value.trim().toLowerCase();
+      if (query && !expanded) addVariants();
       const showList = view === 'list' || query !== '';
       panes.map.hidden = showList || line !== null;
       panes.line.hidden = showList || line === null;
       panes.list.hidden = !showList;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.lxChip || null) === line)));
-      views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxView === view)));
+      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.lxChip || null) === (query ? null : line))));
+      views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxView === (showList ? 'list' : 'map'))));
       if (!panes.line.hidden) $$('[data-lp]').forEach((p) => (p.hidden = p.dataset.lp !== line));
       if (showList) {
         // All lines is the All roles page's job; here it's a pointer there. A line shows its
@@ -291,6 +301,13 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     const fmt = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
     function fill(animate = true) {
       if (!role) return;
+      if (!nodes.length && !loading) {
+        loading = true;
+        void import('virtual:terminus-planner').then(m => {
+          nodes = m.default.concepts;
+          fill(false);
+        }).catch(() => { loading = false; });
+      }
       const r = data.roles[role]!;
       $$<HTMLButtonElement>('[data-lx-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxRole === role)));
       $('[data-lx-title]').textContent = r.t;
@@ -303,10 +320,10 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
           const mine = planPath(nodes, hire, known);
           const behind = full.steps.length - mine.steps.length;
           facts.push([`From ${midSentence(fromLabel)}`, behind ? `${fmt(behind, 'stop', 'stops')} behind you` : 'Nothing behind you yet']);
-          facts.push(['The rest at 10 hours a week', mine.steps.length ? `${fmt(mine.steps.length, 'stop', 'stops')}, ${duration(mine.totalHours, 10)}` : 'Nothing left']);
+          facts.push([`The rest at ${pace} hours a week`, mine.steps.length ? `${fmt(mine.steps.length, 'stop', 'stops')}, ${duration(mine.totalHours, pace)}` : 'Nothing left']);
         } else {
           facts.push(['From the very beginning', fmt(full.steps.length, 'stop', 'stops')]);
-          facts.push(['At 10 hours a week', duration(full.totalHours, 10)]);
+          facts.push([`At ${pace} hours a week`, duration(full.totalHours, pace)]);
         }
       }
       facts.push(['Checked against', r.c ? `${r.c} listings` : 'Not yet (draft)']);
@@ -362,6 +379,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     }
 
     chips.forEach((c) => c.addEventListener('click', () => {
+      q.value = '';
       pickLine(c.dataset.lxChip || null);
     }));
     views.forEach((b) => b.addEventListener('click', () => {
@@ -400,10 +418,14 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 
     // The ticket says where you're starting and where you want to go.
     document.addEventListener('terminus:ticket', (e) => {
-      const d = (e as CustomEvent<{ known: string[]; fromId?: string; fromLabel?: string; to?: string }>).detail;
+      const d = (e as CustomEvent<{ known: string[]; pace?: number; fromId?: string; fromLabel?: string; to?: string }>).detail;
       known = new Set(d.known);
+      pace = d.pace ?? 10;
       fromId = d.fromId ?? '';
-      fromLabel = d.fromLabel ?? '';
+      for (const a of $$<HTMLAnchorElement>('[data-lx-row] a')) {
+        a.search = fromId ? '?from=' + encodeURIComponent(fromId) : '';
+      }
+      fromLabel = d.fromLabel || 'your saved progress';
       wanted = d.to ?? '';
       fill(false);
       for (const st of $$(`[data-lp] [data-stop]`)) st.classList.toggle('passed', known.has(st.dataset.stop!));

@@ -3,10 +3,10 @@ import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import LinesExplorer from '../components/LinesExplorer.astro';
 import HeroRide from '../components/HeroRide.astro';
-import { planPath, withPrerequisites } from '../lib/graph';
+import { planPath } from '../lib/graph';
 import { duration } from '../lib/coaches';
 import { BACKGROUND_GROUPS } from '../lib/schema';
-import { content, listOf, plannerNodes } from '../lib/site';
+import { content, listOf } from '../lib/site';
 import { stopDetails } from '../lib/stops';
 import { midSentence } from '../lib/text';
 import '../styles/picker.css';
@@ -15,19 +15,6 @@ import '../styles/route.css';
 const c = content();
 const jobs = c.roles.filter((r) => r.kind !== 'exam');
 const exams = c.roles.filter((r) => r.kind === 'exam');
-// Nothing is picked to start with. The preview plans in the browser as the
-// ticket changes; everything it needs is inlined below as JSON.
-const previewData = {
-  nodes: plannerNodes(c),
-  areas: Object.fromEntries(c.areas.map((a) => [a.id, a.title])),
-  backgrounds: Object.fromEntries([
-    ...c.backgrounds.map((b) => [b.id, { phrase: b.phrase, knows: b.knows }]),
-    // Switching jobs: everything up to that job's first year is behind you.
-    ...jobs.map((r) => [`role:${r.id}`, { job: r.title, knows: [...withPrerequisites(c.concepts, [...r.tiers.hire, ...r.tiers.firstYear])] }]),
-  ]),
-  roles: Object.fromEntries(c.roles.map((r) => [r.id, { title: r.title, hire: r.tiers.hire }])),
-};
-
 const toolCount = c.toolGroups.reduce((n, g) => n + g.tools.length, 0);
 // Every job title in the ticket, A to Z within each family; routes only in the phone list.
 const groups = c.families
@@ -97,7 +84,7 @@ const stop = {
 const checked = jobRoutes.filter((r) => r.evidence);
 const sections = c.concepts.flatMap((x) => x.resources);
 const stats = [
-  { n: checked.reduce((n, r) => n + r.evidence!.postings, 0), label: 'Entry-level job listings the routes were checked against' },
+  { n: checked.reduce((n, r) => n + r.evidence!.postings, 0), label: 'Job listings the routes were checked against' },
   { n: checked.length, of: jobRoutes.length, label: 'Job routes checked against those listings. The rest say "draft".' },
   { n: counts.resources, label: 'Free books, courses and practice sites picked' },
   { n: sections.filter((x) => x.verified).length, label: 'Chapter and lecture references opened and checked' },
@@ -107,18 +94,17 @@ const stats = [
 <Base title="Terminus" wide>
   <section class="intro" id="start" aria-labelledby="intro-heading">
     <div class="intro-text">
-      <p class="sec-label" data-reveal><span class="sec-n">01</span>A study plan built around you</p>
-      <h1 id="intro-heading" data-reveal style="--delay: 0.04s">Roadmaps are the same for everyone. This one <span class="mark">starts from you.</span></h1>
+      <p class="sec-label" data-reveal><span class="sec-n">01</span>Your study plan</p>
+      <h1 id="intro-heading" data-reveal style="--delay: 0.04s">What should you <span class="mark">learn next?</span></h1>
       <p class="lede" data-reveal style="--delay: 0.08s">
-        Say where you're starting and which job you want. Terminus works out every topic in between, leaves out what
-        you already know, and puts the rest in order, like stops on a line.
+        Choose your degree or current job, then the role or exam you’re aiming for. Terminus uses what you already know to build a study plan with free resources and a time estimate.
       </p>
       <form class="ticket" action={withBase('/roles')} method="get" data-picker data-reveal style="--delay: 0.14s">
         <div class="ticket-main">
           <div class="ticket-row">
             <label class="ticket-label" id="ticket-from" for="ticket-from-select">From</label>
             <select name="from" id="ticket-from-select" required>
-              <option value="" disabled selected>Your degree, or the job you do now</option>
+              <option value="" disabled selected>Degree or current job</option>
               {BACKGROUND_GROUPS.map((g) => (
                 <optgroup label={g.title}>
                   {c.backgrounds.filter((b) => b.group === g.id).map((b) => <option value={b.id}>{b.title}</option>)}
@@ -135,7 +121,7 @@ const stats = [
               <option value="" disabled selected>One of {jobs.length} jobs or {exams.length} exams</option>
               {groups.map(({ family, roles }) => (
                 <optgroup label={family.title}>
-                  {roles.map((r) => <option value={r.id}>{r.title}</option>)}
+                  {roles.map((r) => <option value={r.id} data-variant-of={r.variantOf}>{r.title}</option>)}
                 </optgroup>
               ))}
             </select>
@@ -157,7 +143,8 @@ const stats = [
         <span class="quiet"> &middot; Or learn just one tool: <a href={withBase('/tools')}>any of {toolCount}</a></span>
       </p>
       <div class="welcome" data-welcome hidden>
-        <h2>Welcome back. The jobs closest to where you are:</h2>
+        <a data-resume hidden></a>
+        <h2 hidden>Jobs closest to your progress</h2>
         <ol data-welcome-list></ol>
       </div>
     </div>
@@ -165,24 +152,21 @@ const stats = [
       <p class="ride-label" data-ride-label>Example route</p>
       <HeroRide />
     </div>
-    <script type="application/json" id="preview-data" set:html={JSON.stringify(previewData)} />
   </section>
 
   <section class="sec" id="lines" aria-labelledby="lines-heading">
     <div class="sechead">
       <p class="sec-label" data-reveal><span class="sec-n">02</span>Choose a direction</p>
       <div>
-        <h2 id="lines-heading" class="h2" data-reveal>Where could you go?</h2>
+        <h2 id="lines-heading" class="h2" data-reveal>Where your skills transfer</h2>
         <p class="lede2" data-reveal style="--delay: 0.06s">
-          {lineWord.charAt(0).toUpperCase() + lineWord.slice(1)} lines, one for each family of jobs. Pick a line to see its jobs and the stops they share. Where two
-          lines meet at a stop, those jobs ask for the same skills, so that's where you can change from one career to
-          the other.
+          Each line connects jobs that share a set of skills. Select a line to explore its roles, or look for a shared stop to see where your experience could help you switch careers.
         </p>
       </div>
     </div>
     <LinesExplorer />
     <p class="lines-foot">
-      Not sure which line fits? <button type="button" class="link-button" data-plan-start>Start with what you know</button> and the route works it out.
+      To narrow your options, <button type="button" class="link-button" data-plan-start>start with what you know</button>.
     </p>
     <p class="exams-line quiet">
       <a href={withBase('/roles')}>All {jobs.length} job titles</a>, grouped by route. Studying for an exam instead?{' '}
@@ -197,10 +181,9 @@ const stats = [
     <div class="sechead">
       <p class="sec-label" data-reveal><span class="sec-n">03</span>More than a checklist</p>
       <div>
-        <h2 id="stop-heading" class="h2" data-reveal>Every stop tells you exactly what to do.</h2>
+        <h2 id="stop-heading" class="h2" data-reveal>What to study at each stop</h2>
         <p class="lede2" data-reveal style="--delay: 0.06s">
-          Learn the idea, practise it, then use it in something you build. Every pick is free, and every chapter and
-          lecture it points to has been opened and checked.
+          Start with the suggested chapter, lesson or exercise. Each stop has at least one free resource. Paid alternatives are marked.
         </p>
       </div>
     </div>
@@ -216,7 +199,7 @@ const stats = [
         <ul class="stop-chips">
           <li>About {stop.hours} hours</li>
           {stop.after && <li>After {stop.after}</li>}
-          <li>Every link checked</li>
+          <li>Links checked monthly</li>
         </ul>
         <a class="stop-open" href={withBase(`/concepts/${stop.id}`)}>Open this stop <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -239,8 +222,8 @@ const stats = [
     <div class="sechead on-dark">
       <p class="sec-label" data-reveal><span class="sec-n">04</span>How it works</p>
       <div>
-        <h2 id="how-heading" class="h2" data-reveal>From a job title to a route you can follow.</h2>
-        <p class="lede2" data-reveal style="--delay: 0.06s">Every stop has a reason to be there. Here are the three steps, shown with one real route. Scroll through them, or pick one.</p>
+        <h2 id="how-heading" class="h2" data-reveal>From maths to data science</h2>
+        <p class="lede2" data-reveal style="--delay: 0.06s">See how a maths or statistics degree changes the study plan for a data scientist.</p>
       </div>
     </div>
     <div class="how-grid">
@@ -250,20 +233,16 @@ const stats = [
           <div class="step-body">
             <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><circle cx="8" cy="20" r="5" class="i-ink" /><path d="M13 20h22" class="i-yel" /><rect x="38" y="8" width="8" height="24" class="i-fill" /></svg>
             <p>
-              Every role lists what gets you hired, what the first year expects, and what's good to have, checked
-              against real entry-level listings where we have them. For {midSentence(explain.role)}s the hiring list
-              comes to {explain.total} stops, from the very first one.
+              We start with the skills a data scientist needs and trace each one back to its prerequisites. The full route has {explain.total} stops.
             </p>
           </div>
         </li>
         <li data-step-text="2">
-          <button type="button" class="step-head" data-go="2"><span class="step-n">2</span><span class="step-title">Strike off what you know</span></button>
+          <button type="button" class="step-head" data-go="2"><span class="step-n">2</span><span class="step-title">Skip familiar topics</span></button>
           <div class="step-body">
             <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><circle cx="8" cy="12" r="5" class="i-dim" /><path d="M17 12h30" class="i-dim" /><path d="M3 12h48" class="i-yel" /><circle cx="8" cy="30" r="5" class="i-ink" /><path d="M17 30h30" class="i-ink" /></svg>
             <p>
-              Every topic lists what you need to know before it. Terminus walks back from the job through those and
-              stops wherever your degree or your current job already covers the ground. A maths or statistics degree
-              covers {explain.skipped} of these stops, so they go.
+              A maths or statistics degree typically covers {explain.skipped} of those stops. Terminus leaves them out so you can spend that time on new material.
             </p>
           </div>
         </li>
@@ -272,9 +251,7 @@ const stats = [
           <div class="step-body">
             <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><path d="M8 4v32" class="i-yel" /><circle cx="8" cy="8" r="4" class="i-ink i-solid" /><circle cx="8" cy="20" r="4" class="i-ink i-solid" /><circle cx="8" cy="32" r="4" class="i-ink i-solid" /><path d="M20 8h26M20 20h20M20 32h24" class="i-dim" /></svg>
             <p>
-              What's left goes in prerequisite order, longest chains first, staying on one line at a time where it can.
-              Each stop comes with free picks to read, watch or practise, and a time estimate: {explain.left} stops,
-              {' '}{explain.time} at 10 hours a week.
+              Terminus puts the prerequisites first. At 10 hours a week, the remaining {explain.left} stops take {explain.time}.
             </p>
           </div>
         </li>
@@ -305,10 +282,9 @@ const stats = [
     <div class="sechead">
       <p class="sec-label" data-reveal><span class="sec-n">05</span>Built to be trusted</p>
       <div>
-        <h2 id="trust-heading" class="h2" data-reveal>Recommendations with reasons.</h2>
+        <h2 id="trust-heading" class="h2" data-reveal>How we check routes</h2>
         <p class="lede2" data-reveal style="--delay: 0.06s">
-          Routes come from real job listings, the prerequisites between topics, and free resources opened and checked
-          by hand. Here is how much of that is done so far.
+          We compare the skills on each route with published job listings. Routes awaiting review are marked as drafts.
         </p>
         <dl class="stats" data-stats data-reveal>
           {stats.map((x) => (
@@ -329,9 +305,9 @@ const stats = [
   <section class="band cta" aria-labelledby="cta-heading">
     <div class="cta-inner">
       <div>
-        <p class="sec-label" data-reveal><span class="sec-n">06</span>Learn without the guesswork</p>
-        <h2 id="cta-heading" class="h2" data-reveal>One route. Everything you need.</h2>
-        <p class="cta-lede" data-reveal>Free books, video courses and hands-on practice, picked for every stop and put in the order you need them.</p>
+        <p class="sec-label" data-reveal><span class="sec-n">06</span>Your next step</p>
+        <h2 id="cta-heading" class="h2" data-reveal>Where do you want to start?</h2>
+        <p class="cta-lede" data-reveal>Set a weekly study pace and add your sessions to your calendar. Your progress stays in this browser.</p>
       </div>
       <button type="button" class="cta-btn" data-plan-start data-reveal>Plan my route <span aria-hidden="true">&rarr;</span></button>
     </div>
@@ -340,17 +316,20 @@ const stats = [
 
 <script>
   import { withBase } from '../lib/base';
-  import { planPath, withPrerequisites, type ConceptNode } from '../lib/graph';
+  import { planPath, withPrerequisites } from '../lib/graph';
   import { duration } from '../lib/coaches';
-  import { closestJobs, type JobTarget } from '../lib/closest';
+  import { closestJobs } from '../lib/closest';
   import { indexConcepts } from '../lib/graph';
   import { enhanceSelect } from '../scripts/picker';
 
-  interface PreviewData {
-    nodes: ConceptNode[];
-    areas: Record<string, string>;
-    backgrounds: Record<string, { phrase?: string; job?: string; knows: string[] }>;
-    roles: Record<string, { title: string; hire: string[] }>;
+  import { readProgress, RESUME_KEY } from '../lib/progress';
+  const loadPlanner = () => import('virtual:terminus-planner').then(m => m.default);
+  type Data = Awaited<ReturnType<typeof loadPlanner>>;
+
+  function startingPoint(data: Data, id?: string) {
+    const job = data.jobs.find(j => j.id === id);
+    const degree = data.backgrounds.find(b => b.id === id);
+    return job ? withPrerequisites(data.concepts, job.knows) : new Set(degree?.knows ?? []);
   }
 
   const form = document.querySelector<HTMLFormElement>('[data-picker]')!;
@@ -360,8 +339,10 @@ const stats = [
   const rolePicker = enhanceSelect(roleSelect, { search: 'Type a job, like data or backend', labelId: 'ticket-to' });
 
   // Send the ticket straight to the role page; without JavaScript it falls back to the roles list.
+  form.noValidate = true;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!fromSelect.value) return fromPicker.open();
     if (!roleSelect.value) return rolePicker.open();
     const from = fromSelect.value;
     location.href = withBase(`/roles/${roleSelect.value}${from ? `?from=${from}` : ''}`);
@@ -370,7 +351,6 @@ const stats = [
   roleSelect.addEventListener('change', () => { if (!fromSelect.value) setTimeout(() => fromPicker.button.classList.add('nudge'), 300); });
   fromSelect.addEventListener('change', () => fromPicker.button.classList.remove('nudge'));
 
-  const data: PreviewData = JSON.parse(document.getElementById('preview-data')!.textContent!);
   const rideLabel = document.querySelector<HTMLElement>('[data-ride-label]')!;
   const motion = () => document.documentElement.classList.contains('motion');
 
@@ -398,65 +378,67 @@ const stats = [
     }, { threshold: 0.4 });
     io.observe(stats);
   }
-  const titles = new Map(data.nodes.map((n) => [n.id, n.title]));
-
-  // Re-plan whenever the ticket changes: the ride plays the visitor's own route, and the map greys out what's behind them.
-  function update() {
-    const fd = new FormData(form);
-    const from = String(fd.get('from') ?? '');
-    const bg = data.backgrounds[from];
-    const roleId = String(fd.get('role') ?? '');
+  async function update() {
+    const me = readProgress();
+    if (!fromSelect.value && !roleSelect.value && !me.known.length && !me.done.length && !me.background) return;
+    const data = await loadPlanner();
+    const from = fromSelect.value || me.background;
+    const label = [...fromSelect.options].find(o => o.value === from)?.textContent ?? '';
+    const known = new Set([...startingPoint(data, from), ...me.known]);
+    const covered = new Set([...known, ...me.done]);
+    const roleId = roleSelect.value;
+    document.dispatchEvent(new CustomEvent('terminus:ticket', { detail: {
+      known: [...covered], pace: me.pace, from: from?.startsWith('role:') ? from.slice(5) : undefined,
+      fromId: from, fromLabel: label, to: roleId || undefined,
+    } }));
     const role = data.roles[roleId];
-    document.dispatchEvent(
-      new CustomEvent('terminus:ticket', {
-        detail: {
-          known: [...withPrerequisites(data.nodes, bg?.knows ?? [])],
-          from: from.startsWith('role:') ? from.slice(5) : undefined,
-          fromId: from || undefined,
-          fromLabel: bg ? bg.job ?? fromSelect.selectedOptions[0]?.textContent ?? '' : '',
-          to: roleId || undefined,
-        },
-      }),
-    );
-    if (!role) return; // the ride waits for a job
+    if (!role) return;
+    const full = planPath(data.concepts, role.hire, new Set());
+    const mine = planPath(data.concepts, role.hire, known).steps.filter(s => !covered.has(s.id));
+    const left = new Set(mine.map(s => s.id));
+    const skipped = full.steps.filter(s => !left.has(s.id)).slice(0, 3);
+    const ahead = mine.slice(0, from ? 4 : 6);
     rideLabel.textContent = 'Your route';
-    const known = new Set(bg?.knows ?? []);
-    const full = planPath(data.nodes, role.hire, new Set());
-    const mine = planPath(data.nodes, role.hire, known);
-    const left = new Set(mine.steps.map((s) => s.id));
-    const skipped = full.steps.filter((s) => !left.has(s.id)).slice(0, 3).map((s) => s.id);
-    const ahead = mine.steps.slice(0, bg ? 4 : 6).map((s) => s.id);
-    const show = full.steps.filter((s) => skipped.includes(s.id) || ahead.includes(s.id));
-    document.dispatchEvent(
-      new CustomEvent('terminus:ride', {
-        detail: {
-          from: bg?.job ?? (bg ? fromSelect.selectedOptions[0]?.textContent ?? '' : 'The very beginning'),
-          covers: bg?.job ? 'Your job covers it' : 'Your degree covers it',
-          to: role.title,
-          stops: show.map((s) => ({ title: titles.get(s.id) ?? s.title, hours: s.hours, skip: !left.has(s.id) })),
-          more: mine.steps.length - ahead.length,
-          behind: full.steps.length - mine.steps.length,
-          time: duration(mine.totalHours, 10),
-        },
-      }),
-    );
+    document.dispatchEvent(new CustomEvent('terminus:ride', { detail: {
+      from: label || 'The very beginning',
+      covers: 'Already covered',
+      to: role.title,
+      stops: [...skipped, ...ahead].map(s => ({ title: s.title, hours: s.hours, skip: !left.has(s.id) })),
+      more: mine.length - ahead.length,
+      behind: full.steps.length - mine.length,
+      pace: me.pace ?? 10,
+      time: duration(mine.reduce((sum, s) => sum + s.hours, 0), me.pace ?? 10),
+    } }));
   }
 
-  // Someone coming back: their saved progress, and the jobs it puts them nearest to.
-  (async () => {
-    let me: { background?: string; known?: string[]; done?: string[]; pace?: number } = {};
-    try {
-      me = JSON.parse(localStorage.getItem('terminus:me') ?? localStorage.getItem('pregraph:me') ?? '{}') ?? {};
-    } catch {
-      return;
-    }
-    const have = new Set([...(me.known ?? []), ...(me.done ?? []), ...(me.background ? data.backgrounds[me.background]?.knows ?? [] : [])]);
-    if (have.size === 0) return;
-    const routes: JobTarget[] = await fetch(withBase('/routes.json')).then((r) => r.json()).catch(() => []);
-    const near = closestJobs(indexConcepts(data.nodes), routes, have, 3);
-    if (near.length === 0) return;
+  async function welcome() {
     const box = document.querySelector<HTMLElement>('[data-welcome]')!;
+    const resume = box.querySelector<HTMLAnchorElement>('[data-resume]')!;
     const ol = box.querySelector('[data-welcome-list]')!;
+    const heading = box.querySelector('h2')!;
+    box.hidden = resume.hidden = heading.hidden = true;
+    ol.replaceChildren();
+    const me = readProgress();
+    let last;
+    try { last = JSON.parse(localStorage.getItem(RESUME_KEY) ?? 'null'); } catch { return; }
+    if (!last && !me.background && !me.known.length && !me.done.length) return;
+    const data = await loadPlanner();
+    const index = indexConcepts(data.concepts);
+    const stop = index.get(last?.stop);
+    if (stop && typeof last.role === 'string' && !me.done.includes(stop.id) && !me.known.includes(stop.id)) {
+      const tool = last.role.startsWith('tool:') && index.get(last.role.slice(5));
+      const goal = tool || (Object.hasOwn(data.roles, last.role) && data.roles[last.role]);
+      if (goal) {
+        const path = tool ? `/tools/${tool.id}` : `/roles/${last.role}`;
+        resume.href = withBase(`${path}${last.from ? '?from=' + encodeURIComponent(last.from) : ''}#${stop.id}`);
+        resume.textContent = `Continue ${goal.title} at ${stop.title}`;
+        resume.hidden = box.hidden = false;
+      }
+    }
+    const have = new Set([...me.known, ...me.done, ...startingPoint(data, me.background)]);
+    if (!have.size) return;
+    const routes = Object.entries(data.roles).filter(([,r]) => r.base).map(([id,r]) => ({ id, ...r }));
+    const near = closestJobs(index, routes, have, 3);
     for (const j of near) {
       const li = document.createElement('li');
       const a = document.createElement('a');
@@ -464,15 +446,19 @@ const stats = [
       a.textContent = j.title;
       const span = document.createElement('span');
       span.className = 'quiet';
-      span.textContent = j.stops === 0 ? ': its hiring list is all behind you.' : `: ${j.stops} ${j.stops === 1 ? 'stop' : 'stops'} left, ${duration(j.hours, me.pace ?? 10)}.`;
+      span.textContent = j.stops === 0 ? ' · Hiring list complete' : ` · ${j.stops} ${j.stops === 1 ? 'stop' : 'stops'} left, ${duration(j.hours, me.pace ?? 10)}`;
       li.append(a, span);
       ol.append(li);
     }
-    box.hidden = false;
-  })();
+    if (near.length) box.hidden = heading.hidden = false;
+  }
 
-  form.addEventListener('change', update);
-  update(); // the browser may have kept the last choices on a back navigation
+  // Route links and native form navigation still work if the preview chunk fails.
+  const refresh = () => { void Promise.allSettled([update(), welcome()]); };
+  form.addEventListener('change', () => { void update().catch(() => {}); });
+  window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+  window.addEventListener('storage', refresh);
+  refresh();
 
   // "How the route is worked out": the card follows whichever step is in the middle of the screen.
   const explain = document.querySelector<HTMLElement>('[data-explain]');

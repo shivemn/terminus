@@ -39,12 +39,15 @@ const ID = /^[a-z0-9:-]+$/;
 /** Undefined for anything that isn't a code this site made. Never throws. */
 export function decodeProgress(code: string): Progress | undefined {
   try {
-    if (!code.startsWith(PREFIX)) return undefined;
+    if (!code.startsWith(PREFIX) || code.length > 65536) return undefined;
     const raw = JSON.parse(fromBase64Url(code.slice(PREFIX.length))) as Record<string, unknown>;
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+    if (['b', 'k', 'd'].some(key => raw[key] !== undefined && typeof raw[key] !== 'string')) return undefined;
     const list = (v: unknown) => (typeof v === 'string' && v ? v.split(',').filter((x) => ID.test(x)) : []);
     const out: Progress = { known: list(raw.k), done: list(raw.d) };
     if (typeof raw.b === 'string' && ID.test(raw.b)) out.background = raw.b;
     if (typeof raw.p === 'number' && raw.p > 0 && raw.p <= 80) out.pace = raw.p;
+    if (!out.background && !out.pace && !out.known.length && !out.done.length) return undefined;
     return out;
   } catch {
     return undefined;
@@ -61,4 +64,37 @@ export function mergeProgress(here: Progress, incoming: Progress): Progress {
     done,
     pace: incoming.pace ?? here.pace,
   };
+}
+
+export const ME_KEY = 'terminus:me';
+export const RESUME_KEY = 'terminus:resume';
+
+/** Storage and imported links can contain fields from other versions or a partial write. */
+export function cleanProgress(raw: unknown): Progress {
+  const p = raw && typeof raw === 'object' ? raw as Partial<Progress> : {};
+  const ids = (value: unknown) => Array.isArray(value)
+    ? [...new Set(value.filter((id): id is string => typeof id === 'string' && ID.test(id)))] : [];
+  const known = ids(p.known);
+  return {
+    background: typeof p.background === 'string' && ID.test(p.background) ? p.background : undefined,
+    pace: typeof p.pace === 'number' && [5, 10, 15, 20, 40].includes(p.pace) ? p.pace : undefined,
+    known, done: ids(p.done).filter(id => !known.includes(id)),
+  };
+}
+
+export function readProgress(): Progress {
+  try {
+    return cleanProgress(JSON.parse(localStorage.getItem(ME_KEY) ?? localStorage.getItem('pregraph:me') ?? 'null'));
+  } catch {
+    return { known: [], done: [] };
+  }
+}
+
+export function stopFromHash(hash: string): string | null {
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    return ID.test(id) ? id : null;
+  } catch {
+    return null;
+  }
 }

@@ -54,28 +54,32 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
   type Row = { li: HTMLLIElement; value: string; title: string; text: string; head: HTMLLIElement; at: number };
   const rows: Row[] = [];
   const heads: HTMLLIElement[] = [];
-  for (const group of select.querySelectorAll('optgroup')) {
-    const head = document.createElement('li');
-    head.className = 'picker-group';
-    head.setAttribute('role', 'presentation');
-    head.textContent = group.label;
-    list.append(head);
-    heads.push(head);
-    for (const o of group.querySelectorAll('option')) {
-      const li = document.createElement('li');
-      li.id = `${id}-${rows.length}`;
-      li.className = 'picker-option';
-      li.setAttribute('role', 'option');
-      li.textContent = o.textContent;
-      li.dataset.value = o.value;
-      list.append(li);
-      rows.push({ li, value: o.value, title: norm(o.textContent ?? ''), text: norm(`${o.textContent} ${group.label}`), head, at: rows.length });
+  function buildRows() {
+    for (const group of select.querySelectorAll('optgroup')) {
+      const head = document.createElement('li');
+      head.className = 'picker-group';
+      head.setAttribute('role', 'presentation');
+      head.textContent = group.label;
+      list.append(head);
+      heads.push(head);
+      for (const o of group.querySelectorAll('option')) {
+        const li = document.createElement('li');
+        li.id = `${id}-${rows.length}`;
+        li.className = 'picker-option';
+        li.setAttribute('role', 'option');
+        li.textContent = o.textContent;
+        li.dataset.value = o.value;
+        list.append(li);
+        rows.push({ li, value: o.value, title: norm(o.textContent ?? ''), text: norm(`${o.textContent} ${group.label}`), head, at: rows.length });
+      }
     }
   }
 
   select.classList.add('picker-native');
   select.tabIndex = -1;
   select.setAttribute('aria-hidden', 'true');
+  const label = document.getElementById(opts.labelId);
+  if (label instanceof HTMLLabelElement) label.htmlFor = button.id;
   select.after(wrap);
   wrap.append(button, pop);
 
@@ -96,8 +100,9 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
       input.removeAttribute('aria-activedescendant');
       return;
     }
+    shown[active]?.li.classList.remove('is-active');
     active = (i + shown.length) % shown.length;
-    shown.forEach((r, j) => r.li.classList.toggle('is-active', j === active));
+    shown[active]!.li.classList.add('is-active');
     const li = shown[active]!.li;
     input.setAttribute('aria-activedescendant', li.id);
     li.scrollIntoView({ block: 'nearest' });
@@ -136,6 +141,7 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
 
   const open = () => {
     if (!pop.hidden) return;
+    if (!rows.length) { buildRows(); sync(); }
     document.dispatchEvent(new CustomEvent('picker:open', { detail: wrap }));
     pop.hidden = false;
     wrap.classList.add('is-open');
@@ -147,6 +153,7 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
   const close = (focusButton = false) => {
     if (pop.hidden) return;
     pop.hidden = true;
+    input.removeAttribute('aria-activedescendant');
     wrap.classList.remove('is-open');
     button.setAttribute('aria-expanded', 'false');
     if (focusButton) button.focus();
@@ -155,7 +162,6 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
     if (!r) return;
     select.value = r.value;
     select.dispatchEvent(new Event('change', { bubbles: true }));
-    sync();
     close(true);
     wrap.classList.remove('just-picked');
     void wrap.offsetWidth;
@@ -169,7 +175,9 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
     else if (e.key === 'Enter') { e.preventDefault(); choose(shown[active]); }
     else if (e.key === 'Escape') { e.preventDefault(); close(true); }
-    else if (e.key === 'Tab') close();
+  });
+  wrap.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !wrap.contains(e.relatedTarget as Node)) close();
   });
   list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the search box
   list.addEventListener('click', (e) => {
@@ -180,7 +188,8 @@ export function enhanceSelect(select: HTMLSelectElement, opts: { search: string;
     const li = (e.target as HTMLElement).closest<HTMLLIElement>('.picker-option');
     const i = li ? shown.findIndex((r) => r.li === li) : -1;
     if (i >= 0 && i !== active) {
-      shown.forEach((r, j) => r.li.classList.toggle('is-active', j === i));
+      shown[active]?.li.classList.remove('is-active');
+      li!.classList.add('is-active');
       active = i;
       input.setAttribute('aria-activedescendant', li!.id);
     }

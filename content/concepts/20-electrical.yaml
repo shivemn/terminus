@@ -261,7 +261,7 @@
       locator: "The whole article"
       verified: true
     - resource: openplc-getting-started
-      locator: "Getting started, then your first project"
+      locator: "Basics 01 and 02 for the editor and runtime, then 03 for Arduino or 04 for Raspberry Pi and Modbus"
       verified: true
 
 - id: robotics
@@ -392,7 +392,7 @@
       role: primary
       verified: true
     - resource: openplc-getting-started
-      locator: Install the runtime and editor, then follow the first project
+      locator: "Basics 01 and 02 for the editor and runtime, then 03 for Arduino or 04 for Raspberry Pi and Modbus"
       role: alternative
       verified: true
 
@@ -607,7 +607,7 @@
     present: The exported programs and screenshots.
   resources:
     - resource: openplc-getting-started
-      locator: Install the editor and runtime, then the first project
+      locator: "Basics 01 and 02 for the editor and runtime, then 03 for Arduino or 04 for Raspberry Pi and Modbus"
       role: alternative
       verified: true
     - resource: control-com-openplc
@@ -637,7 +637,7 @@
     present: A demo video, the system architecture diagram and a functional design specification.
   resources:
     - resource: openplc-getting-started
-      locator: The runtime, the editor and Modbus setup
+      locator: "Basics 01 and 02 for the editor and runtime, then 03 for Arduino or 04 for Raspberry Pi and Modbus"
       role: primary
       verified: true
     - resource: wireshark-guide

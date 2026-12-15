@@ -176,7 +176,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       Pick a job to see its line and where you can change. Zoom in with + to read it closer, then drag to move around.
       <button type="button" data-hint-close>Got it</button>
     </p>
-    <aside class="netmap-card" data-card data-nodrag tabindex="-1" aria-labelledby="netmap-card-board" aria-hidden="true">
+    <aside class="netmap-card" data-card inert data-nodrag tabindex="-1" aria-labelledby="netmap-card-board" aria-hidden="true">
       <div class="card-top">
         <span class="card-line" data-card-line></span>
         <button type="button" class="card-close" data-card-close aria-label="Close">
@@ -336,7 +336,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       return e;
     };
     const list = (xs: string[]) => (xs.length <= 1 ? xs[0] ?? '' : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-    const openCard = (role: string, trigger: SVGAElement) => {
+    const openCard = (role: string, trigger: SVGAElement, focus = true) => {
       const r = data.roles[role]!;
       picked = role;
       pickedFrom = trigger;
@@ -367,21 +367,23 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       if (changes.size === 0) cl.append(el('li', 'is-none', 'None here: this job shares no stations with other lines on the map.'));
       const go = card.querySelector<HTMLAnchorElement>('[data-card-go]')!;
       go.href = withBase(`/roles/${role}${fromParam}`);
+      card.inert = false;
       card.classList.add('open');
       card.setAttribute('aria-hidden', 'false');
       termini.forEach((t) => t.classList.toggle('picked', t === trigger));
       rest();
-      card.focus({ preventScroll: true });
+      if (focus) card.focus({ preventScroll: true });
       closeHint();
     };
     const closeCard = (refocus = true) => {
       if (!picked) return;
       picked = null;
+      if (refocus) pickedFrom?.focus({ preventScroll: true });
+      card.inert = true;
       card.classList.remove('open');
       card.setAttribute('aria-hidden', 'true');
       termini.forEach((t) => t.classList.remove('picked'));
       rest();
-      if (refocus) pickedFrom?.focus({ preventScroll: true });
     };
     for (const t of termini) {
       t.addEventListener('click', (e) => {
@@ -426,8 +428,11 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       from = d.from;
       fromParam = d.fromId ? `?from=${encodeURIComponent(d.fromId)}` : '';
       for (const s of stations) s.classList.toggle('passed', known.has(s.dataset.id!));
-      for (const t of termini) t.classList.toggle('here', t.dataset.role === from);
-      if (picked && pickedFrom) openCard(picked, pickedFrom);
+      for (const t of termini) {
+        t.classList.toggle('here', t.dataset.role === from);
+        t.setAttribute('href', withBase(`/roles/${t.dataset.role}${fromParam}`));
+      }
+      if (picked && pickedFrom) openCard(picked, pickedFrom, false);
     });
   }
 </script>
@@ -563,6 +568,8 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   @media (prefers-reduced-motion: reduce) { .netmap :is(.st, .terminus, .line-head, .line, .bridge) { transition: none; } }
 
   .netmap-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 28px; margin-top: 22px; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+  @media (max-width: 760px) { .netmap-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .netmap-key { grid-template-columns: 1fr; } }
   .netmap-key span { display: grid; grid-template-columns: 46px 1fr; align-items: start; gap: 8px; }
   .netmap-key svg { height: 20px; width: auto; justify-self: center; margin-top: 1px; }
   .key-link { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5px; }

@@ -4,29 +4,19 @@ import { withBase } from '../lib/base';
  * as a calendar, and a link that carries your progress to another device.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { closestJobs, type JobTarget } from '../lib/closest';
+import data from 'virtual:terminus-planner';
+import { closestJobs } from '../lib/closest';
 import { nextMonday, studySessions, toIcs, type SessionStop } from '../lib/calendar';
 import { duration } from '../lib/coaches';
 import { encodeProgress, type Progress } from '../lib/progress';
 import type { Index } from '../lib/graph';
 
-/** Routes are fetched once per visit and shared by every planner on the page. */
-let routesPromise: Promise<JobTarget[]> | undefined;
-function loadRoutes(): Promise<JobTarget[]> {
-  routesPromise ??= fetch(withBase('/routes.json'))
-    .then((r) => (r.ok ? r.json() : []))
-    .catch(() => []);
-  return routesPromise;
-}
+const routes = Object.entries(data.roles).filter(([,r]) => r.base).map(([id,r]) => ({id,...r}));
 
 export function ClosestJobs({ index, have, exclude, pace }: { index: Index; have: Set<string>; exclude: string[]; pace: number }) {
-  const [routes, setRoutes] = useState<JobTarget[] | null>(null);
-  useEffect(() => {
-    if (have.size > 0) loadRoutes().then(setRoutes);
-  }, [have.size > 0]);
   const list = useMemo(
-    () => (routes ? closestJobs(index, routes.filter((r) => !exclude.includes(r.id)), have, 5) : []),
-    [routes, index, have, exclude.join()],
+    () => have.size ? closestJobs(index, routes.filter(r => !exclude.includes(r.id)), have, 5) : [],
+    [index, have, exclude.join()],
   );
 
   return (
@@ -34,8 +24,6 @@ export function ClosestJobs({ index, have, exclude, pace }: { index: Index; have
       <h2 className="side-heading">Closest jobs from where you are</h2>
       {have.size === 0 ? (
         <p className="quiet small">Tick off stops or pick your background, and the jobs you're nearest to show up here.</p>
-      ) : !routes ? (
-        <p className="quiet small">Working it out…</p>
       ) : list.length === 0 ? (
         <p className="quiet small">Nothing yet. Tick off a few stops and check again.</p>
       ) : (
@@ -69,15 +57,17 @@ const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padS
 export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops: SessionStop[]; pace: number; goal: string; roleId: string; routePath: string }) {
   const [daySet, setDaySet] = useState('weekdays');
   const [hour, setHour] = useState(19);
-  const [from, setFrom] = useState(() => isoDate(nextMonday(new Date())));
+  const [from, setFrom] = useState('');
+  const [expanded, setExpanded] = useState(false);
+  // The visitor's date may differ from the static build's date and time zone.
+  useEffect(() => setFrom(isoDate(nextMonday(new Date()))), []);
   const days = DAY_SETS.find((d) => d.id === daySet)!.days;
   const start = new Date(`${from}T00:00:00`);
   const valid = !Number.isNaN(start.getTime());
   const sessions = useMemo(
-    () => (valid ? studySessions(stops, { from: start, days, hoursPerWeek: pace, startHour: hour }) : []),
-    [stops, pace, daySet, hour, from],
+    () => (expanded && valid ? studySessions(stops, { from: start, days, hoursPerWeek: pace, startHour: hour }) : []),
+    [expanded, stops, pace, daySet, hour, from],
   );
-  const perDay = sessions[0]?.hours ?? 0;
   const last = sessions[sessions.length - 1];
 
   const download = () => {
@@ -98,7 +88,7 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
   };
 
   return (
-    <details className="side-tool">
+    <details className="side-tool" onToggle={e => setExpanded(e.currentTarget.open)}>
       <summary className="side-heading">Put it in your calendar</summary>
       <div className="side-tool-body">
       {stops.length === 0 ? (
@@ -125,7 +115,7 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
           </div>
           {valid && last && (
             <p className="quiet small">
-              {sessions.length} sessions of {perDay === 1 ? 'an hour' : `${perDay} hours`}, at your {pace} hours a week, ending
+              {sessions.length} study sessions at {pace} hours a week, ending
               around {last.start.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. Each one names
               its stop and links to it.
             </p>
@@ -147,13 +137,13 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
 export function ProgressLink({ progress }: { progress: Progress }) {
   const [link, setLink] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const empty = progress.known.length + progress.done.length === 0 && !progress.background;
+  const empty = progress.known.length + progress.done.length === 0 && !progress.background && !progress.pace;
+  useEffect(() => { setLink(null); setCopied(false); }, [progress.known, progress.done, progress.background, progress.pace]);
 
   const make = async () => {
     const url = new URL(location.href);
-    url.hash = '';
+    url.hash = 'progress=' + encodeProgress(progress);
     url.search = '';
-    url.searchParams.set('progress', encodeProgress(progress));
     const text = url.toString();
     setLink(text);
     try {
@@ -173,8 +163,7 @@ export function ProgressLink({ progress }: { progress: Progress }) {
       ) : (
         <>
           <p className="quiet small">
-            Your progress is saved in this browser only. Send yourself this link and open it on the other device: your ticks,
-            skips, background and study time come with it. No account needed.
+            Anyone with this link can read your progress. Open it on your other device to bring over your completed stops, skips, background and study time.
           </p>
           <button className="btn btn-small" onClick={make}>Copy a link with my progress</button>
           {link && (

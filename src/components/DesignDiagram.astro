@@ -216,6 +216,7 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
     }
 
     function show(flowId: string) {
+      for (const step of root.querySelectorAll('[data-step].active')) step.classList.remove('active');
       for (const s of root.querySelectorAll<HTMLElement>('[data-steps]')) s.hidden = s.dataset.steps !== flowId;
       for (const b of bar.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.flow === flowId));
       paint(flowId);
@@ -233,6 +234,9 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
         li.addEventListener('mouseenter', on);
         li.addEventListener('focus', on);
         li.addEventListener('click', on);
+        li.addEventListener('keydown', e => {
+          if (e.target === li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); on(); }
+        });
         li.addEventListener('mouseleave', off);
         li.addEventListener('blur', off);
       }

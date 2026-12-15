@@ -32,9 +32,19 @@ export interface StopDetail {
   covers?: Cover[];
 }
 
+const cached = new WeakMap<Content, StopDetail[]>();
+
 export function stopDetails(c: Content): StopDetail[] {
+  const existing = cached.get(c);
+  if (existing) return existing;
+  const unlocks = new Map<string, string[]>();
+  for (const x of c.concepts) for (const id of x.requires) {
+    const list = unlocks.get(id) ?? [];
+    list.push(x.id);
+    unlocks.set(id, list);
+  }
   const resources = new Map(c.resources.map((r) => [r.id, r]));
-  return c.concepts.map((x) => {
+  const details = c.concepts.map((x) => {
     const sources: Source[] = x.resources.map((s) => {
       const r = resources.get(s.resource)!;
       return {
@@ -62,13 +72,15 @@ export function stopDetails(c: Content): StopDetail[] {
       hours: x.hours,
       summary: x.summary,
       requires: x.requires,
-      unlocks: c.concepts.filter((y) => y.requires.includes(x.id)).map((y) => y.id),
+      unlocks: unlocks.get(x.id) ?? [],
       picks,
       others: sources.filter((_, i) => !picked.has(i)),
       ...(x.brief ? { brief: x.brief } : {}),
       ...(x.covers.length ? { covers: x.covers } : {}),
     };
   });
+  cached.set(c, details);
+  return details;
 }
 
 export const MEDIUM_LABEL: Record<Medium, { title: string; verb: string }> = {

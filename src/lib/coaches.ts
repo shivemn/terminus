@@ -54,6 +54,7 @@ export function coaches<T extends CoachStop>(steps: T[], hoursPerWeek: number): 
 
 /** "about 3 weeks", "about 5 months", "about 1 year and 2 months". */
 export function duration(hours: number, hoursPerWeek: number): string {
+  if (hours <= 0) return 'no study time';
   const weeks = hours / Math.max(1, hoursPerWeek);
   if (weeks < 1.5) return 'about a week';
   if (weeks < 9) return `about ${Math.round(weeks)} weeks`;

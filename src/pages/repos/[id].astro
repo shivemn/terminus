@@ -5,7 +5,7 @@ import { withBase } from '../../lib/base';
 // explain it.
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
-import { KIND_LABEL, githubUrl, monthName, plumbFor, startUrl } from '../../lib/repos';
+import { KIND_LABEL, githubUrl, monthName, plumbFor, repoAnchor, startUrl } from '../../lib/repos';
 
 export function getStaticPaths() {
   return content().repoShelves.flatMap((s) => s.topics.map((t) => ({ params: { id: t.id } })));
@@ -50,7 +50,7 @@ const n = topic.repos.length;
       const [owner, name] = r.repo.split('/');
       const plumb = plumbFor(r);
       return (
-        <article class="repo">
+        <article class="repo" id={repoAnchor(r.repo)}>
           <div class="repo-main">
             <p class="owner">{owner} /</p>
             <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name}</a></h3>

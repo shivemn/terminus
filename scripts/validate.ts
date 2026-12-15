@@ -1,5 +1,6 @@
 /** `npm run validate` — fails (exit 1) if content/ has any problem. Runs in CI and before every build. */
 import { loadContent, ContentError } from '../src/lib/content';
+import { PRICE_REVIEW_MONTH } from '../src/lib/certifications';
 import { MEDIA, picksFor } from '../src/lib/schema';
 
 try {
@@ -17,6 +18,13 @@ try {
   // Coverage of the three picks. Not an error: gaps are shown on the site as "not picked yet".
   const resources = new Map(c.resources.map((r) => [r.id, r]));
   const picks = c.concepts.map((x) => ({ id: x.id, kind: x.kind, p: picksFor(x, resources) }));
+  const missing = picks.filter(x => !MEDIA.some(m => x.p[m] !== undefined));
+  if (missing.length) throw new Error('No free resource for ' + missing.map(x => x.id).join(', '));
+  const [year, month] = PRICE_REVIEW_MONTH.split('-').map(Number);
+  const now = new Date();
+  if ((now.getUTCFullYear() - year!) * 12 + now.getUTCMonth() + 1 - month! >= 3) {
+    console.warn('::warning::Review certification fees and update the date after checking the issuers.');
+  }
   const line = MEDIA.map((m) => `${m} ${picks.filter((x) => x.p[m] !== undefined).length}/${c.concepts.length}`).join(', ');
   console.log(`  picks: ${line}`);
   console.log(`  tools page: ${c.toolGroups.reduce((n, g) => n + g.tools.length, 0)} tools on ${c.toolGroups.length} shelves`);

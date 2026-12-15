@@ -9,7 +9,7 @@
  * Two kinds of failure are usually false alarms, so they're listed separately:
  * - certificate problems: some university servers send an incomplete
  *   certificate chain. Browsers repair that themselves; Node doesn't.
- * - 403 / 429: the site blocks scripts but works fine in a browser.
+ * - 403 / 406 / 429: this request was refused. Verify manually in a browser.
  * Anything else is worth opening by hand.
  */
 import { writeFileSync } from 'node:fs';
@@ -51,8 +51,9 @@ async function check(url: string): Promise<Result> {
         signal: AbortSignal.timeout(TIMEOUT),
         headers: { 'User-Agent': 'Mozilla/5.0 (link check for Terminus)' },
       });
+      await res.body?.cancel();
       if (res.ok) return { kind: 'ok' };
-      last = [401, 403, 429].includes(res.status)
+      last = [401, 403, 406, 429].includes(res.status)
         ? { kind: 'blocked', detail: `HTTP ${res.status}` }
         : { kind: 'broken', detail: `HTTP ${res.status}` };
     } catch (err) {

@@ -23,8 +23,7 @@ const paid = certificationGroups(c.certifications.filter((x) => x.cost !== 'free
     <div class="k-head-id">
       <h1><span class="board">Certifications</span></h1>
       <p class="k-lede">
-        A certificate won't get you hired on its own; what you can show and explain does. But some are asked for by name in job
-        posts, and some are free and quick enough to be worth doing on the way. These are those.
+        Compare exam fees, see which roles each qualification supports and check the issuer’s requirements before you register.
       </p>
     </div>
     <dl class="k-glance">
@@ -45,7 +44,7 @@ const paid = certificationGroups(c.certifications.filter((x) => x.cost !== 'free
         {g.note && <p class="k-note">{g.note}</p>}
         <ul class="k-grid">
           {g.items.map((x) => (
-            <li>
+            <li id={`certificate-${x.id}`}>
               <div class="k-card">
                 <div class="k-card-top">
                   <a class="k-card-t" href={x.url} rel="noopener">{x.title}</a>

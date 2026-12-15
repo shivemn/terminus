@@ -3514,13 +3514,13 @@
   short: "6.334"
 
 - id: openplc-getting-started
-  title: "OpenPLC: Getting started"
-  author: OpenPLC Project
+  title: "OpenPLC Basics"
+  author: Autonomy Logic
   type: site
-  url: https://openplcproject.github.io/getting-started
+  url: https://autonomylogic.com/resources/videos
   free: true
   medium: practice
-  note: A free, open-source PLC you can program in ladder logic on a laptop, Raspberry Pi or Arduino.
+  note: Follow along with the editor and runtime installation, then program an Arduino or set up Modbus on a Raspberry Pi.
 
 - id: control-com-openplc
   title: "PLC Ladder Logic on an Arduino: Introduction to OpenPLC"

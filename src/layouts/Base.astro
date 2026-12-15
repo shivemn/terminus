@@ -1,8 +1,6 @@
 ---
+import { dataVersion } from '../lib/site';
 import { withBase } from '../lib/base';
-import '@fontsource/mukta/latin-400.css';
-import '@fontsource/mukta/latin-600.css';
-import '@fontsource/mukta/latin-700.css';
 import '../styles/global.css';
 import Search from '../components/Search.astro';
 
@@ -28,7 +26,7 @@ const NAV = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version={dataVersion()}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -97,8 +95,8 @@ const NAV = [
             </svg>
             Terminus
           </a>
-          <p class="colophon-line">Every stop between you and the job, free to ride.</p>
-          <p>Found a dead link, or know something better? <a href="https://github.com/shivemn/terminus/issues">Tell us on GitHub</a>.</p>
+          <p class="colophon-line">Free study plans for careers and exams.</p>
+          <p><a href="https://github.com/shivemn/terminus/issues">Report a broken link or suggest a resource</a> on GitHub.</p>
         </div>
         <nav aria-label="Footer">
           <a href={withBase('/method')}>How routes are checked</a>

@@ -1632,8 +1632,8 @@
           licence: MIT
           learn: 'Turns text like "A --> B" into flowcharts, sequence diagrams and more: a parser for each diagram type and a renderer to SVG.'
           start:
-            - path: packages/mermaid/src/diagrams/flowchart/
-            - path: packages/mermaid/src/diagrams/sequence/
+            - path: packages/diagram-flowchart/src/
+            - path: packages/diagram-sequence/src/
           checked: 2026-12
         - repo: apache/echarts
           kind: code
@@ -1719,8 +1719,8 @@
           licence: GPL-3.0, AGPL-3.0 and Apache 2.0
           learn: A multiplayer code editor in Rust from the makers of Atom and Tree-sitter, drawn by its own GPU-accelerated UI framework, GPUI.
           start:
-            - path: crates/gpui/
-              note: the UI framework
+            - path: crates/ui/
+              note: UI components built with GPUI
             - path: crates/editor/
             - path: crates/collab/
               note: collaboration

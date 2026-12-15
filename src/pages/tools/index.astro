@@ -30,20 +30,19 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
 <Base
   wide
   title="Tools"
-  description="Languages, databases, frameworks and cloud tools, each with a free book, a video course, somewhere to practise, and what to learn first."
+  description="Languages, databases, frameworks and cloud tools, with prerequisites, learning resources and study plans."
 >
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Tools</span></h1>
       <p class="k-lede">
-        Need one thing for your job, an interview or a project? Pick it from these {count}. Each one points to the free book
-        or guide, video course and practice we'd use, and works out what you need to learn first from what you already know.
+        Choose from {count} tools, languages and frameworks. Each guide lists the prerequisites, estimates study time and links to free resources.
       </p>
     </div>
     <dl class="k-glance">
       <div><dt>Tools</dt><dd class="k-big num">{count}</dd></div>
       <div><dt>Shelves</dt><dd class="k-big num">{shelves.length}</dd></div>
-      <div><dt>Each one has</dt><dd class="have-key">{MEDIA.map((m) => <span><MediaIcon medium={m} /> {LABEL[m]}</span>)}</dd></div>
+      <div><dt>Formats</dt><dd class="have-key">{MEDIA.map((m) => <span><MediaIcon medium={m} /> {LABEL[m]}</span>)}</dd></div>
     </dl>
   </header>
 
@@ -53,8 +52,8 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
 
   {
     shelves.map((s, si) => (
-      <section class="k-sec" aria-labelledby={`shelf-${s.id}`} id={`shelf-${s.id}`}>
-        <p class="k-label"><span class="k-n">{String(si + 1).padStart(2, '0')}</span>{s.title}</p>
+      <section class="k-sec" aria-labelledby={`shelf-${s.id}-title`} id={`shelf-${s.id}`}>
+        <p class="k-label" id={`shelf-${s.id}-title`}><span class="k-n">{String(si + 1).padStart(2, '0')}</span>{s.title}</p>
         <ul class="k-grid shelf">
           {s.items.map((t) => (
             <li data-area={t.area}>

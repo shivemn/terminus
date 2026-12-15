@@ -272,6 +272,10 @@ export function planPath(
     for (const id of neededConcepts(index, [g], known)) neededFor.get(id)?.push(g);
   }
 
+  const dependents = new Map<string, string[]>(order.map(id => [id, []]));
+  for (const id of order) {
+    for (const before of index.get(id)!.requires) dependents.get(before)?.push(id);
+  }
   const steps = order.map((id): PlanStep => {
     const c = index.get(id)!;
     return {
@@ -280,7 +284,7 @@ export function planPath(
       area: c.area,
       hours: c.hours,
       waitingOn: c.requires.filter((p) => needed.has(p)),
-      unlocks: order.filter((other) => index.get(other)!.requires.includes(id)),
+      unlocks: dependents.get(id)!,
       neededFor: neededFor.get(id)!,
     };
   });

@@ -25,17 +25,23 @@ export interface Hit {
 export const normalise = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+#]+/g, ' ').trim();
 
+const fields = new WeakMap<SearchDoc, { title: string; titleWords: string[]; sources: string; summary: string }>();
+
 /** Every word in the query has to match somewhere. Title matches count most. */
 export function search(docs: readonly SearchDoc[], query: string, limit = 8): Hit[] {
-  const words = normalise(query).split(' ').filter(Boolean);
+  const phrase = normalise(query);
+  const words = phrase.split(' ').filter(Boolean);
   if (words.length === 0) return [];
   const hits: Hit[] = [];
   for (const doc of docs) {
-    const title = normalise(doc.title);
-    const titleWords = title.split(' ');
-    const sources = normalise(doc.sources);
-    const summary = normalise(doc.summary);
-    let score = 0;
+    let row = fields.get(doc);
+    if (!row) {
+      const title = normalise(doc.title);
+      row = { title, titleWords: title.split(' '), sources: normalise(doc.sources), summary: normalise(doc.summary) };
+      fields.set(doc, row);
+    }
+    const { title, titleWords, sources, summary } = row;
+    let score = title === phrase ? 20 : 0;
     let all = true;
     for (const w of words) {
       if (titleWords.some((t) => t.startsWith(w))) score += 10;

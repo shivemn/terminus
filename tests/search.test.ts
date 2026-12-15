@@ -40,3 +40,9 @@ describe('search', () => {
     expect(search(docs, '   ')).toEqual([]);
   });
 });
+
+it('prioritises exact titles over longer matching names even after repeated searches', () => {
+  const entries = ['JavaScript', 'Java'].map(title => ({ id:title, title, area:'', summary:'', sources:'' }));
+  expect(search(entries, 'javascript')[0]?.doc.title).toBe('JavaScript');
+  expect(search(entries, 'JAVA')[0]?.doc.title).toBe('Java');
+});

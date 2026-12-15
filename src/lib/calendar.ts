@@ -35,9 +35,13 @@ export interface SessionOptions {
  * it needs, and a day can finish one stop and start the next.
  */
 export function studySessions(stops: SessionStop[], o: SessionOptions): Session[] {
-  const days = [...new Set(o.days)].filter((d) => d >= 0 && d <= 6);
+  const days = [...new Set(o.days)].filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
   if (days.length === 0 || stops.length === 0) return [];
-  const perDay = Math.max(0.5, Math.round((o.hoursPerWeek / days.length) * 2) / 2);
+  if (!Number.isFinite(o.hoursPerWeek) || o.hoursPerWeek <= 0 || !Number.isFinite(o.from.getTime())) return [];
+  // Divide the weekly half-hours across study days without rounding every day
+  // independently. For example, five hours over seven days must still total five.
+  const units = Math.max(1, Math.round(o.hoursPerWeek * 2));
+  let studyDay = 0;
 
   const queue = stops.map((s) => ({ ...s, left: Math.max(0, s.hours) })).filter((s) => s.left > 0);
   const out: Session[] = [];
@@ -45,6 +49,9 @@ export function studySessions(stops: SessionStop[], o: SessionOptions): Session[
   // A guard against bad input: no route is longer than twenty years.
   for (let guard = 0; queue.length > 0 && guard < 366 * 20; guard++, day.setDate(day.getDate() + 1)) {
     if (!days.includes(day.getDay())) continue;
+    const i = studyDay++ % days.length;
+    const perDay = (Math.ceil((i + 1) * units / days.length) - Math.ceil(i * units / days.length)) / 2;
+    if (!perDay) continue;
     let room = perDay;
     const worked: SessionStop[] = [];
     while (room > 0 && queue.length > 0) {
@@ -71,14 +78,15 @@ const stamp = (d: Date) =>
 const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
 /** Lines longer than 75 octets are folded onto continuation lines starting with a space. */
+const encoder = new TextEncoder();
 function fold(line: string): string {
-  const bytes = new TextEncoder().encode(line);
+  const bytes = encoder.encode(line);
   if (bytes.length <= 75) return line;
   const parts: string[] = [];
   let current = '';
   let size = 0;
   for (const ch of line) {
-    const n = new TextEncoder().encode(ch).length;
+    const n = encoder.encode(ch).length;
     if (size + n > (parts.length === 0 ? 75 : 74)) {
       parts.push(current);
       current = '';

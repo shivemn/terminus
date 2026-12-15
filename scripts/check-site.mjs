@@ -1,0 +1,378 @@
+// Run against the production build, in a fresh browser profile without touching personal progress.
+import { readFileSync, readdirSync } from 'node:fs';
+import { preview } from 'astro';
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { gzipSync } from 'node:zlib';
+
+const dist = process.env.CHECK_DIST || 'dist';
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const smokeOnly = process.argv.includes('--smoke');
+const port = base ? 4494 : smokeOnly ? 4492 : 4491;
+const server = await preview({ outDir: dist, server: { host: '127.0.0.1', port }, logLevel: 'error' });
+const origin = 'http://127.0.0.1:' + server.port;
+const url = path => origin + base + path;
+const files = readdirSync(dist, { recursive: true }).map(file => file.replaceAll('\\', '/'));
+const paths = files.filter(file => file.endsWith('.html')).map(file => '/' + file.replace(/index\.html$/, ''));
+const issues = new Set();
+const report = { pages: 0, buttons: 0, links: 0, flows: 0, steps: 0, planners: 0, checks: 0 };
+const anchors = new Map();
+const refs = new Map();
+const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || 'chrome', headless: true })
+  .catch(async error => { await server.stop(); throw error; });
+
+const makePage = async (width = 1280) => {
+  const p = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: 'reduce' });
+  p.setDefaultTimeout(15000);
+  p.on('pageerror', error => issues.add(p.url() + ' ' + error.message));
+  p.on('console', message => {
+    if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
+      issues.add(p.url() + ' ' + message.text().slice(0, 220));
+    }
+  });
+  return p;
+};
+async function crawl() {
+  let cursor = 0;
+  // Start with the most interactive templates to surface regressions early.
+  const priority = path => path === '/' ? 0 : /^\/(roles|tools)\//.test(path) ? 1 : 2;
+  paths.sort((a, b) => priority(a) - priority(b));
+  async function worker() {
+    const p = await makePage();
+    while (cursor < paths.length) {
+      const path = paths[cursor++];
+      try {
+        const response = await p.goto(url(path));
+        assert(response.ok() || (path==='/404.html' && response.status()===404),'HTTP '+response.status());
+        if (await p.locator('.planner').count()) {
+          await p.evaluate(() => document.querySelector('.planner').scrollIntoView());
+          await p.waitForSelector('astro-island:not([ssr])',{state:'attached'});
+          report.planners++;
+        }
+        const result = await p.evaluate(async () => {
+          const all = selector => Array.from(document.querySelectorAll(selector));
+          const errors = [];
+          const ids = all('[id]').map(el => el.id);
+          if (new Set(ids).size !== ids.length) {
+            errors.push('Duplicate IDs ' + ids.filter((id, i) => ids.indexOf(id) !== i).join(', '));
+          }
+          if (all('h1').length !== 1 || !document.title || !document.querySelector('meta[name="description"]')?.content) {
+            errors.push('Missing page heading or metadata');
+          }
+          for (const el of all('[aria-labelledby],[aria-controls],[aria-describedby],label[for]')) {
+            for (const attr of ['aria-labelledby', 'aria-controls', 'aria-describedby', 'for']) {
+              for (const id of el.getAttribute(attr)?.split(/\s+/) ?? []) {
+                if (!document.getElementById(id)) errors.push(attr + ' missing ' + id);
+              }
+            }
+          }
+          const buttons = all('button,[role=button]');
+          // React commits discrete click events at the next microtask. Test both
+          // directions of every station in this profile before moving on.
+          let checks = 0;
+          for (const button of all('.station')) {
+            const pressed = button.ariaPressed;
+            button.click();
+            await Promise.resolve();
+            if (button.ariaPressed === pressed) errors.push('Cannot mark ' + button.ariaLabel);
+            button.click();
+            await Promise.resolve();
+            if (button.ariaPressed !== pressed) errors.push('Cannot undo ' + button.ariaLabel);
+            // Yield to a browser task periodically. One uninterrupted series of
+            // synthetic clicks can exceed React's nested update guard on long routes.
+            if (++checks % 8 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+          }
+          for (const group of all('.controls .tabs')) {
+            const initial = group.querySelector('[aria-pressed=true]');
+            for (const button of group.querySelectorAll('button')) {
+              button.click();
+              await Promise.resolve();
+              if (button.ariaPressed !== 'true') errors.push('Inactive ' + button.innerText);
+            }
+            initial?.click();
+            await Promise.resolve();
+          }
+          for (const b of buttons) {
+            if (!b.textContent.trim() && !b.ariaLabel && !b.getAttribute('aria-labelledby')) {
+              errors.push('Unlabelled ' + b.outerHTML.slice(0, 90));
+            }
+          }
+          const links = all('a[href],link[rel=stylesheet],script[src],img[src]')
+            .map(a => a.getAttribute('href') ?? a.getAttribute('src'));
+          const flows = all('button[data-flow]');
+          let steps = 0;
+          for (const b of flows) {
+            b.click();
+            const active = document.querySelector('[data-steps]:not([hidden])');
+            if (b.ariaPressed !== 'true' || active?.dataset.steps !== b.dataset.flow) {
+              errors.push('Flow ' + b.dataset.flow);
+              continue;
+            }
+            for (const li of active.querySelectorAll('li[data-step]')) {
+              li.click();
+              if (!li.classList.contains('active') || !document.querySelector('.badges .badge')) {
+                errors.push('Step ' + li.dataset.step);
+              }
+              steps++;
+            }
+          }
+          for (const details of all('details')) {
+            const summary = details.querySelector(':scope > summary');
+            if (!summary) { errors.push('Missing summary'); continue; }
+            const open = details.open;
+            summary.click();
+            if (open === details.open) errors.push('Disclosure did not toggle');
+            summary.click();
+          }
+          return { ids, links, buttons: buttons.length, flows: flows.length, steps, checks, errors };
+        });
+        for (const width of [1280, 390]) {
+          if (width !== 1280) await p.setViewportSize({ width, height: 844 });
+          if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) {
+            issues.add(path + ' overflow ' + width);
+          }
+        }
+        await p.setViewportSize({ width: 1280, height: 850 });
+        report.pages++;
+        for (const key of ['buttons', 'flows', 'steps', 'checks']) report[key] += result[key];
+        report.links += result.links.length;
+        anchors.set(url(path).replace(/\/$/, ''), new Set(result.ids));
+        for (const link of result.links) {
+          const u = new URL(link, url(path));
+          if (u.origin === origin) refs.set(u.href, path);
+        }
+        for (const error of result.errors) issues.add(path + ' ' + error);
+      } catch (error) {
+        issues.add(path + ' ' + error.message.slice(0, 200));
+      }
+      if (report.pages % 100 === 0) console.log('Visited', report.pages, 'issues', issues.size);
+    }
+    await p.close();
+  }
+  await Promise.all(Array.from({ length: 4 }, worker));
+  for (const doc of JSON.parse(readFileSync(dist + '/search.json','utf8'))) {
+    const href = doc.href ?? base + '/' + (doc.tool ? 'tools' : 'concepts') + '/' + doc.id;
+    refs.set(new URL(href, origin).href, '/search.json');
+  }
+  const assets = new Set(files.map(file => url('/' + file)));
+  for (const [href, from] of refs) {
+    const u = new URL(href);
+    const key = u.origin + u.pathname.replace(/\/$/, '');
+    if (!anchors.has(key) && !assets.has(key)) issues.add(from + ' missing ' + href);
+    else if (u.hash && !anchors.get(key)?.has(decodeURIComponent(u.hash.slice(1)))) {
+      issues.add(from + ' missing fragment ' + href);
+    }
+  }
+  console.log(report, refs.size, 'unique internal references');
+}
+
+async function smoke() {
+  const p = await makePage();
+  const find = selector => p.locator(selector).first();
+  const click = selector => find(selector).click();
+  const visible = selector => find(selector).waitFor({ state: 'visible' });
+  const hidden = selector => find(selector).waitFor({ state: 'hidden' });
+  const hydrate = async page => {
+    await page.locator('.planner').evaluate(el => el.scrollIntoView());
+    await page.waitForSelector('astro-island:not([ssr])', { state: 'attached' });
+  };
+  // Keep the clipboard and all progress inside the disposable test profile.
+  await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } }));
+  await p.goto(url('/'));
+  for (const width of [320, 390, 640, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) issues.add('Home overflow at ' + width);
+  }
+  await click('#theme-toggle');
+  await p.waitForSelector('html[data-theme=dark]');
+  await click('#theme-toggle');
+  assert.equal(await p.locator('.picker-option').count(), 0);
+  await click('.ticket button[type=submit]');
+  await visible('.picker-search:visible');
+  await p.keyboard.press('Escape');
+  for (const [i, text] of ['CS or IT graduate', 'Backend engineer'].entries()) {
+    await p.locator('.picker-button').nth(i).click();
+    await find('.picker-search:visible').fill(text);
+    await p.keyboard.press('Enter');
+  }
+  await visible('[data-own]');
+  await click('[data-pick]');
+  assert.equal(await find('[data-ride-label]').textContent(), 'Example route');
+  await click('[data-pause]');
+  await click('[data-pause]');
+  await click('[data-hint-close]');
+  for (const action of ['in', 'out', 'fit']) await click(`[data-zoom="${action}"]`);
+  assert.equal(await find('[data-zoom-level]').innerText(), '100%');
+  await find('a.terminus').press('Enter');
+  await visible('[data-card].open');
+  await click('[data-card-close]');
+  await click('[data-lx-chip]:not([data-lx-chip=""])');
+  await click('[data-lx-role]:visible');
+  assert.match(await find('[data-lx-go]').getAttribute('href'), /from=cs-grad/);
+  await click('[data-lx-view=list]');
+  await find('[data-lx-q]').fill('python');
+  await visible('[data-variant] a:visible');
+  const missingTitles = await p.evaluate(() => {
+    const links = new Set(Array.from(document.querySelectorAll('[data-variant] a'), a => new URL(a.href).pathname.split('/').at(-1)));
+    return [...document.querySelectorAll('option[data-variant-of]')].filter(o => !links.has(o.value)).map(o => o.value);
+  });
+  assert.deepEqual(missingTitles, []);
+  assert.match(await find('[data-variant] a:visible').getAttribute('href'), /from=cs-grad/);
+  await click('[data-lx-view=map]');
+  await p.evaluate(() => {
+    for (const chip of document.querySelectorAll('[data-lx-chip]')) {
+      chip.click();
+      for (const role of document.querySelectorAll('[data-lp]:not([hidden]) [data-lx-role]')) {
+        role.click();
+        if (!document.querySelector('[data-lx-go]').href.includes('/roles/' + role.dataset.lxRole + '?from=')) throw new Error(role.dataset.lxRole);
+      }
+    }
+    for (const step of document.querySelectorAll('button[data-go]')) {
+      step.click();
+      if (document.querySelector('[data-explain]').dataset.step !== step.dataset.go) throw new Error('Explanation step failed');
+    }
+  });
+  await click('.ticket button[type=submit]');
+  await p.waitForURL(/roles\/backend-engineer\/?\?from=cs-grad/);
+  await hydrate(p);
+  console.log('Ticket, maps and navigation passed');
+  const bg = find('.controls select');
+  assert.equal(await bg.inputValue(), 'cs-grad');
+  await bg.selectOption('role:python-developer');
+  await bg.selectOption('');
+  await p.locator('.controls select').nth(1).selectOption('15');
+  for (const group of ['level', 'tier']) {
+    const buttons = p.locator(`[aria-labelledby=${group}-label] button`);
+    assert(await buttons.count() > 1);
+    for (const b of await buttons.all()) {
+      await b.click();
+      await p.waitForFunction(el => el.ariaPressed === 'true', await b.elementHandle());
+    }
+    await buttons.first().click();
+  }
+
+  await p.route('**/stops/*.json*', r => r.fulfill({ status: 503 }), { times: 1 });
+  await click('.summary-next button');
+  await visible('.panel-loading a');
+  await click('.panel-loading button');
+  await visible('#panel-title');
+  const first = await find('#panel-title').innerText();
+  await click('[aria-label="Next stop"]');
+  await p.waitForFunction(t => document.getElementById('panel-title')?.textContent && document.getElementById('panel-title').textContent !== t, first);
+  await click('[aria-label="Previous stop"]');
+  await click('.panel-done');
+  await visible('.panel-done.is-done');
+  await p.keyboard.press('Escape');
+  await hidden('dialog');
+  await visible('.station[aria-pressed=true]');
+  await click('.station[aria-pressed=true]');
+  await click('.skip-inline');
+  await click('.skipped button');
+  await click('.view-switch button:last-child');
+  await find('.map-stop').press('Enter');
+  await visible('#panel-title');
+  await p.goBack();
+  await hidden('dialog');
+  await click('.map-detail-tools button:last-child');
+  await click('.view-switch button:first-child');
+  await click('.station');
+  await visible('.station[aria-pressed=true]');
+  await click('summary:has-text("calendar")');
+  await find('input[type=date]').fill('2027-01-04');
+  const calendar = p.waitForEvent('download');
+  await click('button:has-text("Download calendar")');
+  const ics = readFileSync(await (await calendar).path(), 'utf8').replaceAll('\r\n ', '');
+  assert(ics.includes('DTSTART:20270104') && ics.includes(url('/roles/backend-engineer')));
+  await click('summary:has-text("another device")');
+  await click('button:has-text("Copy a link")');
+  const link = await find('.progress-link').inputValue();
+  assert(link.includes('#progress=t1.') && !new URL(link).search);
+  await p.goto(url('/'));
+  await click('[data-resume]');
+  await visible('#panel-title');
+  await click('.panel-close');
+  await visible('.station[aria-pressed=true]');
+  console.log('Planner, recovery, calendar, resume and progress export passed');
+
+  const other = await makePage(390);
+  await other.goto(link);
+  await hydrate(other);
+  await other.locator('.incoming .text-button').click();
+  assert.equal(await other.evaluate(() => localStorage.getItem('terminus:me')), null);
+  await other.goto(link.replace('#progress=', '?progress='));
+  await hydrate(other);
+  await other.locator('.incoming .btn').click();
+  await other.waitForSelector('.station[aria-pressed=true]');
+  other.once('dialog', d => d.accept());
+  await other.locator('.start-over').click();
+  await other.waitForSelector('.station[aria-pressed=true]', { state: 'hidden' });
+  await other.goto(url('/roles/'));
+  await other.locator('#role-filter').fill('python');
+  await other.reload();
+  assert.equal(await other.locator('#role-filter').inputValue(), 'python');
+  await other.locator('#role-filter').fill('');
+  await other.locator('[data-more]').evaluateAll(buttons => buttons.forEach(b => b.click()));
+  assert.equal(await other.locator('[data-extra][hidden]').count(), 0);
+  let attempts = 0;
+  await other.route('**/search.json*', route => {
+    attempts++;
+    return route.fulfill({status:503});
+  });
+  await other.locator('#role-filter').blur();
+  await other.keyboard.press('/');
+  await other.locator('#site-search').fill('oracle');
+  await other.waitForSelector('#search-results [role=status]:has-text("try again")');
+  assert(attempts <= 2);
+  await other.unroute('**/search.json*');
+  await other.keyboard.press('Enter');
+  await other.waitForSelector('#search-results a');
+  await other.keyboard.press('ArrowDown');
+  await other.keyboard.press('Escape');
+  assert.equal(await other.locator('#site-search').getAttribute('aria-activedescendant'), null);
+  await other.keyboard.press('Escape');
+  await other.waitForSelector('#menu-toggle[aria-expanded=false]');
+  await other.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Storage blocked'); } }));
+  await other.goto(url('/tools/kotlin/#kotlin'));
+  await other.waitForSelector('#panel-title');
+  await other.keyboard.press('Escape');
+  await other.goto(url('/tools/kotlin/#%ZZ'));
+  await hydrate(other);
+  await other.waitForSelector('.planner [role=alert]');
+  await other.locator('.stop-title').first().click();
+  await other.waitForSelector('#panel-title');
+  await other.close();
+  await p.close();
+  console.log('Progress import, filter, mobile search and blocked storage passed');
+}
+
+try {
+  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 95000 };
+  const allStops = JSON.parse(readFileSync(dist + '/stops.json', 'utf8'));
+  const sizes = Object.entries(allStops).map(([id, expected]) => {
+    const stop = readFileSync(dist + '/stops/' + id + '.json');
+    assert.deepEqual(JSON.parse(stop), expected, id);
+    return gzipSync(stop).length;
+  });
+  console.log(sizes.length, 'lessons, largest gzip', Math.max(...sizes));
+  assert(Math.max(...sizes) < 30000, 'Lesson payload over 30 kB compressed');
+  for(const f of ['index.html','roles/backend-engineer/index.html','tools/index.html','practice/index.html','search.json']){
+    const s=readFileSync(dist + '/' + f);
+    const size = gzipSync(s).length;
+    console.log(f, s.length, 'bytes, gzip', size);
+    if (budgets[f]) assert(size <= budgets[f], f + ' exceeds its gzip budget');
+  }
+  await smoke().catch(async error => {
+    console.error(error.message);
+    for (const [i, context] of browser.contexts().entries()) {
+      await context.pages()[0]?.screenshot({ path: `.astro/browser-failure-${i}.png`, timeout: 3000 }).catch(() => {});
+    }
+    throw error;
+  });
+  if (!smokeOnly) await crawl();
+} finally {
+  if (issues.size) console.error('Issues:', issues.size, [...issues].slice(0, 50));
+  await browser.close();
+  await server.stop();
+}
+assert.equal(issues.size, 0);
+console.log('Site checks passed');

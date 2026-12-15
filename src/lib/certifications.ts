@@ -41,3 +41,6 @@ export function certificationsFor(role: Pick<Role, 'id' | 'variantOf'>, list: re
   const route = role.variantOf ?? role.id;
   return list.filter((x) => x.routes.includes(route)).sort(byCost);
 }
+
+// Earliest issuer price check in the current catalogue. Refresh after reviewing the full list.
+export const PRICE_REVIEW_MONTH = '2026-11';

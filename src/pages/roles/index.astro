@@ -22,8 +22,7 @@ const SHOWN = 5;
     <div class="k-head-id">
       <h1><span class="board">All roles</span></h1>
       <p class="k-lede">
-        Titles that need the same skills share a route: a Java developer and a Spring Boot developer are both on the backend
-        route, with a little extra each. Every route is a draft until it has been checked against real job postings.
+        Search by job title or skill. Related roles share a core route, with extra topics for each specialism. For example, a Spring Boot developer starts with the backend engineering route.
       </p>
     </div>
     <dl class="k-glance">
@@ -107,7 +106,12 @@ const SHOWN = 5;
     const none = document.querySelector<HTMLElement>('[data-none]')!;
     const routes = [...document.querySelectorAll<HTMLElement>('[data-route]')];
     const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+    input.value = new URLSearchParams(location.search).get('q') ?? input.value;
     const apply = () => {
+      const url = new URL(location.href);
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
       for (const li of routes) {
@@ -120,7 +124,13 @@ const SHOWN = 5;
           chip.classList.toggle('hit', hit);
           // A folded-away title that matches comes out of hiding.
           const item = chip.parentElement!;
-          if ('extra' in item.dataset && hit) item.hidden = false;
+          if ('extra' in item.dataset && !li.hasAttribute('data-expanded')) item.hidden = !hit;
+        }
+        const more = li.querySelector<HTMLButtonElement>('[data-more]');
+        if (more) {
+          const remaining = li.querySelectorAll('[data-extra][hidden]').length;
+          more.textContent = `+${remaining} more`;
+          more.parentElement!.hidden = remaining === 0;
         }
       }
       for (const g of groups) g.hidden = !g.querySelector('[data-route]:not([hidden])');
@@ -128,11 +138,13 @@ const SHOWN = 5;
       count.textContent = words.length ? `${shown} ${shown === 1 ? 'route' : 'routes'} match` : '';
     };
     input.addEventListener('input', apply);
+    apply();
 
     // "+N more" opens the rest of a route's titles.
     for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-more]')) {
       btn.addEventListener('click', () => {
         const list = btn.closest('[data-titles]')!;
+        list.closest('[data-route]')!.setAttribute('data-expanded', '');
         list.querySelectorAll<HTMLElement>('[data-extra]').forEach((li) => (li.hidden = false));
         btn.parentElement!.remove();
       });

@@ -17,7 +17,18 @@ jobs:
       - run: npm ci
       - name: Validate content
         run: npm run validate
+      - name: Check types
+        run: npm run check
       - name: Test path engine
         run: npm test
       - name: Build site
         run: npx astro build
+      - name: Check production interactions and size budgets
+        run: npm run check-site -- --smoke
+      - name: Save browser failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-failures
+          path: .astro/browser-failure-*.png
+          if-no-files-found: ignore
