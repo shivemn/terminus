@@ -11,7 +11,7 @@
     "validate": "tsx scripts/validate.ts",
     "test": "vitest run",
     "check-site": "node scripts/check-site.mjs",
-    "check": "tsc --noEmit",
+    "check": "astro sync && tsc --noEmit",
     "evidence": "tsx scripts/role-evidence.ts",
     "check-links": "tsx scripts/check-links.ts",
     "check-sections": "tsx scripts/check-sections.ts"
