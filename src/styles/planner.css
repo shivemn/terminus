@@ -8,10 +8,10 @@
 
 .controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: start; }
 .control { display: grid; gap: 6px; justify-items: start; min-width: 0; max-width: 100%; }
-.control-label { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.05rem; color: var(--ink-2); }
+.control-label { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.05rem; color: var(--ink); }
 .control select {
   font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.1rem; color: var(--ink);
-  padding: 7px 38px 6px 12px; border: 2px solid var(--ink); border-radius: 0;
+  padding: 7px 38px 6px 12px; border: 2px solid var(--ink); border-radius: 0; box-shadow: var(--card-shadow);
   background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2374797f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;
   appearance: none;
   max-width: min(100%, calc(100vw - 32px));
@@ -24,13 +24,13 @@
 .ride-bar {
   position: sticky; top: var(--head-h, 64px); z-index: 10;
   margin: 22px -24px 0; padding: 12px 24px 12px;
-  background: var(--ground); border-bottom: 2px solid var(--ink);
+  background: var(--ground); border-bottom: 2px solid var(--rule);
 }
 .ride-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
 .ride-bar > .view-switch { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
 .summary { display: grid; gap: 4px; }
 .meter { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
-.meter-track { flex: 0 1 420px; height: 10px; border: 2px solid var(--ink); background: var(--paper); overflow: hidden; }
+.meter-track { flex: 0 1 420px; height: 10px; border: 2px solid var(--ink-2); background: var(--paper); overflow: hidden; }
 .meter-fill { display: block; height: 100%; background: var(--ink); transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .meter-text { font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
 @keyframes flash { 0% { background-color: var(--ink); color: var(--yellow); } 100% { background-color: var(--yellow); color: var(--on-yellow); } }
@@ -96,7 +96,7 @@
   width: min(500px, 100%); height: 100%; max-width: none; max-height: none;
   display: flex; flex-direction: column;
   background: var(--paper);
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--rule);
   box-shadow: -10px 0 0 -4px color-mix(in srgb, var(--yellow) 70%, transparent);
   animation: slide-in 0.36s cubic-bezier(0.2, 0.75, 0.2, 1);
 }
@@ -109,7 +109,7 @@
 .panel-chips { margin-right: 52px; }
 .panel-foot {
   flex: none; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: stretch;
-  padding: 12px 26px 14px; border-top: 3px solid var(--ink); background: var(--paper);
+  padding: 12px 26px 14px; border-top: 3px solid var(--rule); background: var(--paper);
 }
 .panel-step {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 2px;
@@ -118,12 +118,12 @@
   transition: background-color 0.15s ease;
 }
 .panel-step svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; margin-top: -2px; transition: transform 0.2s ease; }
-.panel-step:hover:not(:disabled) { background: var(--yellow); color: #000; }
+.panel-step:hover:not(:disabled) { background: var(--yellow); color: var(--on-yellow); }
 .panel-step:first-child:hover:not(:disabled) svg { transform: translateX(-3px); }
 .panel-step:last-child:hover:not(:disabled) svg { transform: translateX(3px); }
 .panel-step:disabled { opacity: 0.35; cursor: default; }
 .panel-done { margin: 0; text-align: center; }
-.panel-done.is-done { background: var(--yellow); color: #000; outline: 2px solid #000; outline-offset: -2px; }
+.panel-done.is-done { background: var(--yellow); color: var(--on-yellow); outline: 2px solid var(--on-yellow); outline-offset: -2px; }
 
 .panel-close {
   position: sticky; top: 0; float: right; z-index: 1;
@@ -169,8 +169,8 @@
 }
 
 /* No background picked yet: the select asks, and a note says the route is the full one. */
-.control select.unset { color: var(--ink-3); box-shadow: 5px 5px 0 var(--yellow); }
-/* The open list is drawn by the browser; set its colours so dark mode stays readable. */
+.control select.unset { color: var(--ink-3); }
+/* Match the native options list to the page colours. */
 .control select option, .control select optgroup { color: var(--ink); background: var(--paper); font-family: var(--text); }
 .control select optgroup { color: var(--ink-2); }
 .choose-bg {
@@ -185,23 +185,23 @@
 */
 .train {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px;
-  margin: 4px 0 26px; padding: 10px 0; border-bottom: 3px solid var(--ink);
+  margin: 4px 0 26px; padding: 10px 0; border-bottom: 3px solid var(--ink-2);
 }
 .engine {
   width: 38px; height: 26px; background: var(--ink);
   clip-path: polygon(0 0, 72% 0, 100% 45%, 100% 100%, 0 100%);
 }
 .coach-chip {
-  position: relative; width: 34px; height: 26px; border: 2.5px solid var(--ink); background: var(--paper);
+  position: relative; width: 34px; height: 26px; border: 2.5px solid var(--ink-2); background: var(--paper);
   display: grid; place-items: center; text-decoration: none; overflow: hidden;
 }
 .coach-chip:hover { outline: 2px solid var(--yellow); outline-offset: 1px; }
 .coach-fill { position: absolute; left: 0; bottom: 0; height: 5px; background: var(--ink); transition: width 0.35s ease; }
 .coach-num { position: relative; font-family: var(--sign); font-weight: 700; font-size: 0.95rem; line-height: 1; color: var(--ink); }
-.coach-chip.is-done { background: var(--yellow); border-color: #000; }
-.coach-chip.is-done .coach-num { color: #000; }
+.coach-chip.is-done { background: var(--yellow); border-color: var(--on-yellow); }
+.coach-chip.is-done .coach-num { color: var(--on-yellow); }
 .train-terminus {
-  margin-left: 8px; background: var(--yellow); color: var(--on-yellow); border: 2.5px solid #000;
+  margin-left: 8px; background: var(--yellow); color: var(--on-yellow); border: 2.5px solid var(--on-yellow);
   font-family: var(--sign); font-weight: 650; font-size: 1rem; line-height: 1; padding: 5px 9px 3px;
   text-transform: uppercase;
 }
@@ -222,7 +222,7 @@
 .coach-head h3::before { content: ''; width: 18px; height: 3px; background: var(--ink-2); margin-left: -28px; }
 .skip-inline { font-size: 0.92rem; }
 .coach-count { font-size: 0.88rem; color: var(--ink-3); font-weight: 600; }
-.coach[data-done='true'] .coach-head h3 { background: var(--yellow); color: #000; padding: 1px 8px 0; }
+.coach[data-done='true'] .coach-head h3 { background: var(--yellow); color: var(--on-yellow); padding: 1px 8px 0; }
 .coach[data-done='true'] .coach-head h3::before { background: var(--ink); }
 .coach .route { padding: 0; }
 /* Keep the line unbroken from the first coach to the last. */
@@ -234,7 +234,7 @@
 .terminus-end { margin-top: 26px; display: grid; gap: 10px; justify-items: start; }
 .terminus-board {
   display: inline-grid; gap: 2px; background: var(--yellow); color: var(--on-yellow);
-  border: 3px solid #000; outline: 1.5px solid #000; outline-offset: -8px;
+  border: 3px solid var(--on-yellow); outline: 1.5px solid var(--on-yellow); outline-offset: -8px;
   padding: 12px 20px 8px; font-family: var(--sign); font-weight: 650; font-size: 1.9rem; line-height: 1;
   text-transform: uppercase;
 }
@@ -242,7 +242,7 @@
 .terminus-end .route-end { padding-left: 0; }
 
 /* Side tools: closest jobs, then the calendar and progress link folded away. */
-.side-tool { border-top: 2px solid var(--ink); }
+.side-tool { border-top: 2px solid var(--ink-2); }
 .side-tool + .side-tool { border-top-width: 1px; border-top-color: var(--rule); }
 .side-tool > summary {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -271,12 +271,12 @@
 .progress-link { margin-top: 4px; font-size: 0.85rem; }
 .incoming {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
-  padding: 12px 16px; border: 3px solid var(--ink); background: var(--yellow); color: #000; margin-bottom: 18px;
+  padding: 12px 16px; border: 3px solid var(--ink); background: var(--yellow); color: var(--on-yellow); margin-bottom: 18px;
 }
 .incoming p { margin: 0; font-weight: 600; max-width: 70ch; }
 .incoming-actions { display: flex; align-items: center; gap: 14px; }
-.incoming .btn { background: #000; color: var(--yellow); border-color: #000; margin: 0; }
-.incoming .text-button { color: #000; }
+.incoming .btn { background: var(--on-yellow); color: var(--yellow); border-color: var(--on-yellow); margin: 0; }
+.incoming .text-button { color: var(--on-yellow); }
 
 /* Which project level you're building, under the controls. */
 .level-note { margin: 10px 0 0; color: var(--ink-2); font-size: 0.97rem; }

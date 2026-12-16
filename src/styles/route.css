@@ -45,15 +45,15 @@ button.station:hover { transform: scale(1.15); }
 }
 button.station:hover svg { opacity: 0.4; transform: none; }
 .stop[data-state='waiting'] .station { border-color: var(--ink-3); border-width: 3px; }
-.stop[data-state='done'] .station { background: var(--yellow); border-color: #000; }
-.stop[data-state='done'] .station svg { opacity: 1; transform: none; color: #000; }
+.stop[data-state='done'] .station { background: var(--yellow); border-color: var(--on-yellow); }
+.stop[data-state='done'] .station svg { opacity: 1; transform: none; color: var(--on-yellow); }
 /* Ready to start: a slow pulse on the next stop's station. */
-.stop[data-next] .station { box-shadow: 0 0 0 0 color-mix(in srgb, var(--yellow) 80%, transparent); }
+.stop[data-next] .station { background: var(--yellow); box-shadow: 0 0 0 0 color-mix(in srgb, var(--yellow) 80%, transparent); }
 .motion .stop[data-next] .station { animation: next-pulse 2.2s ease-out infinite; }
 @keyframes next-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--yellow) 85%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px transparent; } }
 .next-flag {
   display: inline-block; margin-left: 8px; padding: 1px 8px 0; vertical-align: 1px;
-  background: var(--yellow); color: #000; font-size: 0.8rem; font-weight: 700; line-height: 1.5;
+  background: var(--yellow); color: var(--on-yellow); font-size: 0.8rem; font-weight: 700; line-height: 1.5;
   animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 /* Stops ride in one after another when the route is drawn or redrawn. */
@@ -98,4 +98,4 @@ button.stop-title:hover, a.stop-title:hover { text-decoration: underline; text-d
 
 .route-end { padding-left: 56px; color: var(--ink-2); font-size: 0.95rem; }
 
-/* A finished station is yellow with a black tick in both themes. */
+/* A finished station is yellow with a black tick. */

@@ -5,6 +5,12 @@ import { content } from '../lib/site';
 import { interviewLinks, sitesFor } from '../lib/jobs';
 
 const c = content();
+const sectionAreas: Record<string, string> = {
+  coding: 'algorithms', data: 'data', ml: 'ai', web: 'web', systems: 'systems',
+  devops: 'infra', security: 'security', maths: 'foundations', finance: 'finance',
+  design: 'product', embedded: 'hardware', 'games-web3': 'games', mainframe: 'enterprise',
+  business: 'business', aptitude: 'theory',
+};
 const resources = new Map(c.resources.map((r) => [r.id, r]));
 const shelved = new Set(c.toolGroups.flatMap((g) => g.tools));
 const hrefOf = (id: string) => withBase(`/${shelved.has(id) ? 'tools' : 'concepts'}/${id}`);
@@ -59,13 +65,13 @@ const loops = c.interviews.map((l) => ({
   </header>
 
   <nav class="k-chips" aria-label="Groups">
-    {groups.map((g) => <a class="k-chip" href={`#practice-${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {groups.map((g) => <a class="k-chip" data-area={sectionAreas[g.id]} href={`#practice-${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
     <a class="k-chip on" href="#interviews"><i></i>Interviews <b>{loops.length}</b></a>
   </nav>
 
   {
     groups.map((g, gi) => (
-      <section class="k-sec" id={`practice-${g.id}`} aria-labelledby={`practice-${g.id}-title`}>
+      <section class="k-sec" data-area={sectionAreas[g.id]} id={`practice-${g.id}`} aria-labelledby={`practice-${g.id}-title`}>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`practice-${g.id}-title`}>{g.title}</span></p>
         <ul class="k-grid">
           {g.items.map((r) => (
@@ -97,7 +103,7 @@ const loops = c.interviews.map((l) => ({
       Choose a role to see what each interview round typically tests and where to practise. For examples from past candidates, follow the Glassdoor and AmbitionBox links on the role page.
     </p>
     <nav class="k-chips" aria-label="Kinds of interview">
-      {loops.map((l) => <a class="k-chip" href={`#interview-${l.id}`}><i></i>{l.title}</a>)}
+      {loops.map((l) => <a class="k-chip" data-family={roleById.get(l.routes[0])?.family} style="--c: var(--family)" href={`#interview-${l.id}`}><i></i>{l.title}</a>)}
     </nav>
     {loops.map((l) => (
       <article class="k-box loop" id={`interview-${l.id}`} aria-labelledby={`interview-${l.id}-title`}>
@@ -148,7 +154,7 @@ const loops = c.interviews.map((l) => ({
   .tests-label { font-family: var(--sign); font-stretch: 85%; font-weight: 700; color: var(--ink-2); margin-right: 2px; }
   .interviews-lede { max-width: 72ch; }
   .interviews .k-chips { margin-top: 18px; }
-  .loop { margin-top: 24px; scroll-margin-top: 80px; box-shadow: 8px 8px 0 var(--yellow); }
+  .loop { margin-top: 24px; scroll-margin-top: 80px; }
   .loop h3 { font-size: 1.7rem; }
   .loop > .quiet { max-width: 72ch; margin-top: 4px; }
   /* Rounds as stops on a line: across on a wide screen, down on a narrow one. */

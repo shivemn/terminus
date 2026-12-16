@@ -183,9 +183,17 @@ async function smoke() {
     await p.setViewportSize({ width, height: 850 });
     if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) issues.add('Home overflow at ' + width);
   }
-  await click('#theme-toggle');
-  await p.waitForSelector('html[data-theme=dark]');
-  await click('#theme-toggle');
+  // A legacy preference and a dark operating system must still yield the light UI.
+  const canvas = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  assert.equal(await canvas(), 'rgb(255, 255, 255)');
+  await p.evaluate(() => localStorage.setItem('theme', 'dark'));
+  await p.emulateMedia({ colorScheme: 'dark' });
+  await p.reload();
+  assert.equal(await p.locator('#theme-toggle, html[data-theme]').count(), 0);
+  const scheme = await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  assert.deepEqual(scheme.split(' ').sort(), ['light', 'only']);
+  assert.equal(await canvas(), 'rgb(255, 255, 255)');
+  await p.emulateMedia({ colorScheme: 'light' });
   assert.equal(await p.locator('.picker-option').count(), 0);
   await click('.ticket button[type=submit]');
   await visible('.picker-search:visible');

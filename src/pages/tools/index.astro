@@ -12,6 +12,14 @@ const details = new Map(stopDetails(c).map((d) => [d.id, d]));
 const HAVE = { read: 'something to read', watch: 'a video course', practice: 'somewhere to practise' } as const;
 const LABEL = { read: 'Read', watch: 'Watch', practice: 'Practise' } as const;
 
+// Shelves can contain tools from several areas. Use the shelf's subject for the marker.
+const shelfAreas: Record<string, string> = {
+  languages: 'programming', web: 'web', mobile: 'mobile', ml: 'ai',
+  databases: 'data', data: 'data', devops: 'infra', cloud: 'infra', hosting: 'infra',
+  testing: 'programming', security: 'security', workplace: 'workplace',
+  enterprise: 'enterprise', 'hardware-games-web3': 'hardware',
+};
+
 const shelves = c.toolGroups.map((g) => ({
   ...g,
   items: g.tools.map((id) => {
@@ -47,7 +55,7 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
   </header>
 
   <nav class="k-chips" aria-label="Shelves">
-    {shelves.map((s) => <a class="k-chip" href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.items.length}</b></a>)}
+    {shelves.map((s) => <a class="k-chip" data-area={shelfAreas[s.id] ?? s.items[0].area} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.items.length}</b></a>)}
   </nav>
 
   {

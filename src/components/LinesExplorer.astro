@@ -460,7 +460,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   }
   .lx-chip {
     flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 5px 16px 1px;
-    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    border: 2px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: var(--chip-shadow);
     font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.18rem; line-height: 1;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
   }
@@ -475,7 +475,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   /* One line: who it is, its stops and jobs, and the card for the job you pick. */
   .lx-line {
     position: relative; display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) minmax(0, 340px);
-    margin-top: 6px; min-height: 520px; border: 3px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--ink);
+    margin-top: 6px; min-height: 520px; border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow);
     animation: rise 0.3s ease;
   }
   .lx-line[hidden] { display: none; }
@@ -537,7 +537,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
   .lp-job:hover { transform: translateX(4px); }
-  .lp-job[aria-pressed='true'] { border-width: 3px; box-shadow: 6px 6px 0 var(--yellow); transform: translateX(4px); }
+  .lp-job[aria-pressed='true'] { border-width: 3px; box-shadow: var(--box-shadow); transform: translateX(4px); }
   .lp-jt { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.2rem; line-height: 1.05; }
   .lp-ja { font-size: 1.1rem; transition: transform 0.2s ease; }
   .lp-job:hover .lp-ja { transform: translateX(4px); }
@@ -565,11 +565,11 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   .lx-hire :global(li.passed) { border-color: var(--ink-3); color: var(--ink-3); background: transparent; text-decoration: line-through; }
   .lx-go {
     display: flex; justify-content: center; gap: 10px; margin-top: 6px; padding: 14px 18px 9px;
-    background: var(--yellow); color: #000; border: 3px solid #000; text-decoration: none;
+    background: var(--yellow); color: var(--on-yellow); border: 3px solid var(--on-yellow); text-decoration: none;
     font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.35rem; line-height: 1;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .lx-go:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .lx-go:hover { transform: translate(-2px, -2px); box-shadow: var(--box-shadow); }
   .lx-note { font-size: 0.82rem; text-align: center; }
   .lx-back { display: none; }
 
@@ -578,7 +578,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   .lx-list[hidden], .lx-list [hidden] { display: none; }
   .lx-all {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 26px 28px;
-    border: 3px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--yellow); animation: rise 0.35s ease both;
+    border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow); animation: rise 0.35s ease both;
   }
   .lx-all > div { flex: 1 1 420px; min-width: 0; }
   .lx-all-h { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.9rem; line-height: 1; }
@@ -613,8 +613,8 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     .lx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .lx-tile { min-height: 58px; padding: 7px 10px 3px 18px; font-size: 1.1rem; }
     .lx-tile:hover { padding-left: 24px; }
-    .lx-all { padding: 20px 18px; box-shadow: 5px 5px 0 var(--yellow); }
-    .lx-line { grid-template-columns: minmax(0, 1fr); box-shadow: 5px 5px 0 var(--ink); }
+    .lx-all { padding: 20px 18px; }
+    .lx-line { grid-template-columns: minmax(0, 1fr); }
     .lp-left { padding: 18px 16px; }
     .lp-mid { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 0; }
     .lp-rail::before { bottom: -14px; }

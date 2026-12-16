@@ -259,18 +259,18 @@ const rides = EXAMPLES.map(({ from, to }) => {
 
 <style is:global>
   /* Global, not scoped: the visitor's own route is built in the browser. */
-  .ride { --row: 44px; border: 3px solid var(--ink); background: var(--paper); }
+  .ride { --row: 44px; border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow); }
   .ticket-run { display: none; }
   .ticket-run[data-active] { display: block; }
 
-  .run-head { display: grid; grid-template-columns: 1fr 1fr; background: #000; color: var(--yellow); }
+  .run-head { display: grid; grid-template-columns: 1fr 1fr; background: var(--ink); color: var(--yellow); }
   .run-head > span { padding: 9px 16px 7px; font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.2rem; line-height: 1.15; }
   .run-to { border-left: 3px dashed var(--yellow); }
-  .run-label { display: block; font-size: 0.85rem; color: #fff; font-weight: 600; }
+  .run-label { display: block; font-size: 0.85rem; color: var(--paper); font-weight: 600; }
 
   .run-line { list-style: none; margin: 0; padding: 18px 18px 6px; position: relative; }
   .run-line::before {
-    content: ''; position: absolute; left: 32px; top: 40px; bottom: 28px; width: 5px; background: var(--ink-3);
+    content: ''; position: absolute; left: 32px; top: 40px; bottom: 28px; width: 5px; background: var(--ink);
   }
   .run-stop {
     position: relative; height: var(--row); display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px;
@@ -280,8 +280,8 @@ const rides = EXAMPLES.map(({ from, to }) => {
   [data-drawn] .run-stop, [data-final] .run-stop { opacity: 1; transform: none; }
   .run-dot { justify-self: center; width: 18px; height: 18px; border-radius: 50%; border: 4px solid var(--ink); background: var(--paper); z-index: 1; }
   .run-title { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .run-tag { font-size: 0.88rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
-  .run-more .run-title { font-family: var(--text); font-weight: 600; font-size: 0.95rem; color: var(--ink-2); }
+  .run-tag { font-size: 0.88rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .run-more .run-title { font-family: var(--text); font-weight: 600; font-size: 0.95rem; color: var(--ink); }
   .run-more .run-dot { border-style: dotted; }
 
   /* What the starting point covers. */
@@ -293,12 +293,12 @@ const rides = EXAMPLES.map(({ from, to }) => {
   .run-stop[data-skip] .run-title, .run-stop[data-skip] .run-dot { transition: color 0.4s, background 0.4s, border-color 0.4s; }
 
   .run-end { grid-template-columns: 34px 1fr; }
-  .run-bar { justify-self: center; width: 12px; height: 34px; background: var(--yellow); border: 3px solid #000; z-index: 1; }
+  .run-bar { justify-self: center; width: 12px; height: 34px; background: var(--yellow); border: 3px solid var(--ink); z-index: 1; }
   .run-board {
     justify-self: start; padding: 4px 12px 2px; border: 3px solid var(--ink); font-family: var(--sign); font-stretch: 88%;
     font-weight: 750; font-size: 1.3rem; text-transform: uppercase; transition: background 0.3s, color 0.3s;
   }
-  .run-end[data-arrived] .run-board { background: var(--yellow); color: #000; border-color: #000; }
+  .run-end[data-arrived] .run-board { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
 
   /* The train: a single coach riding the line. */
   .ride-train {
@@ -307,15 +307,15 @@ const rides = EXAMPLES.map(({ from, to }) => {
     opacity: 0;
   }
   [data-greyed] .ride-train, [data-final] .ride-train { opacity: 1; }
-  .ride-train span { width: 26px; height: 34px; background: var(--yellow); border: 3px solid #000; border-radius: 7px 7px 3px 3px; box-shadow: inset 0 9px 0 -4px #000; }
+  .ride-train span { width: 26px; height: 34px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 7px 7px 3px 3px; box-shadow: inset 0 9px 0 -4px var(--ink); }
 
   .run-foot { margin: 0; padding: 4px 18px 16px 70px; color: var(--ink-2); font-size: 0.95rem; min-height: 3em; }
 
   .run-controls { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 2px solid var(--ink); }
-  .run-pick { width: 26px; height: 8px; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
-  .run-pick[aria-pressed='true'] { background: var(--ink); }
+  .run-pick { width: 26px; height: 8px; border: 2px solid var(--ink-2); background: transparent; padding: 0; cursor: pointer; }
+  .run-pick[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); }
   .run-pause { margin-left: auto; font-size: 0.92rem; }
-  .run-yours { margin-right: 6px; font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1rem; background: var(--yellow); color: #000; padding: 2px 8px 0; }
+  .run-yours { margin-right: 6px; font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1rem; background: var(--yellow); color: var(--ink); padding: 2px 8px 0; }
   .run-yours[hidden] { display: none; }
   .run-yours:not([hidden]) ~ .run-pick { opacity: 0.45; }
   .ticket-run[data-own] { animation: rise 0.35s ease; }

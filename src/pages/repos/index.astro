@@ -4,6 +4,10 @@ import Base from '../../layouts/Base.astro';
 import { content, listOf } from '../../lib/site';
 
 const c = content();
+const sectionAreas: Record<string, string> = {
+  'study-plans': 'foundations', algorithms: 'algorithms', 'system-design': 'systems',
+  craft: 'programming', ai: 'ai', 'real-code': 'infra',
+};
 const shelves = c.repoShelves;
 const title = (id: string) => c.concepts.find((x) => x.id === id)!.title;
 const repoCount = shelves.reduce((n, s) => n + s.topics.reduce((m, t) => m + t.repos.length, 0), 0);
@@ -28,12 +32,12 @@ const name = (repo: string) => repo.split('/')[1];
   </header>
 
   <nav class="k-chips" aria-label="Shelves">
-    {shelves.map((s) => <a class="k-chip" href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
+    {shelves.map((s) => <a class="k-chip" data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
   </nav>
 
   {
     shelves.map((s, si) => (
-      <section class="k-sec" id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
+      <section class="k-sec" data-area={sectionAreas[s.id]} id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
         <p class="k-label"><span class="k-n">{String(si + 1).padStart(2, '0')}</span><span id={`shelf-${s.id}-title`}>{s.title}</span></p>
         <p class="k-note">{s.note}</p>
         <ul class="k-grid">

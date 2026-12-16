@@ -253,7 +253,7 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
   .flowbar button[aria-pressed='true'] { background: var(--yellow); color: var(--on-yellow); border-color: #000; }
   .dia-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
   @media (max-width: 1150px) { .dia-grid { grid-template-columns: minmax(0, 1fr); } }
-  .canvas { overflow-x: auto; border: 2px solid var(--rule); background: var(--paper); }
+  .canvas { overflow-x: auto; border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--card-shadow); }
   .canvas svg { display: block; width: 100%; min-width: 880px; height: auto; }
   .scroll-hint { display: none; font-size: 0.9rem; color: var(--ink-3); margin: 6px 0 0; }
   @media (max-width: 900px) { .scroll-hint { display: block; } }

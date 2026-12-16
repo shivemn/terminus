@@ -5,6 +5,9 @@ import { content } from '../../lib/site';
 import { LEVELS, START_WITH, shortTitle } from '../../lib/designs';
 
 const c = content();
+const sectionAreas: Record<string, string> = {
+  'level-starter': 'programming', 'level-core': 'systems', 'level-advanced': 'algorithms', blocks: 'infra',
+};
 const apps = c.designs.filter((d) => d.group === 'app');
 const blocks = c.designs.filter((d) => d.group === 'block');
 const groups = LEVELS.map((l) => ({ ...l, items: apps.filter((d) => d.level === l.id) })).filter((g) => g.items.length);
@@ -42,12 +45,12 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
   </header>
 
   <nav class="k-chips" aria-label="Levels">
-    {sections.map((g) => <a class="k-chip" href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {sections.map((g) => <a class="k-chip" data-area={sectionAreas[g.id]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
   </nav>
 
   {
     sections.map((g, gi) => (
-      <section class="k-sec" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <section class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`${g.id}-title`}>{g.title}</span></p>
         <p class="k-note">{g.note}</p>
         <ul class="k-grid">

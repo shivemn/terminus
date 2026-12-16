@@ -5,6 +5,11 @@ import { content } from '../lib/site';
 import { certificationGroups, costLabel } from '../lib/certifications';
 
 const c = content();
+const sectionAreas: Record<string, string> = {
+  'cert-cloud': 'infra', 'cert-systems': 'systems', 'cert-security': 'security',
+  'cert-data-ai': 'data', 'cert-software': 'programming', 'cert-enterprise': 'enterprise',
+  'cert-platforms': 'workplace', 'cert-finance': 'finance', 'cert-product': 'product',
+};
 const roleById = new Map(c.roles.map((r) => [r.id, r]));
 const withRoutes = (list: typeof c.certifications) =>
   list.map((x) => ({ ...x, jobs: x.routes.map((id) => ({ id, title: roleById.get(id)!.title, family: roleById.get(id)!.family })) }));
@@ -34,12 +39,12 @@ const paid = certificationGroups(c.certifications.filter((x) => x.cost !== 'free
   </header>
 
   <nav class="k-chips" aria-label="Sections">
-    {sections().map((g, i) => <a class:list={['k-chip', { on: i === 0 }]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {sections().map((g, i) => <a class:list={['k-chip', { on: i === 0 }]} data-area={sectionAreas[g.id]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
   </nav>
 
   {
     sections().map((g, gi) => (
-      <section class="k-sec" id={g.id} aria-labelledby={`${g.id}-title`}>
+      <section class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`${g.id}-title`}>{g.title}</span></p>
         {g.note && <p class="k-note">{g.note}</p>}
         <ul class="k-grid">

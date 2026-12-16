@@ -31,14 +31,9 @@ const NAV = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f1e3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
     <script is:inline>
-      // Apply a saved light or dark choice before the page paints. With no choice, the system setting decides.
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch {}
       // Animations only for people who haven't asked their system for less motion.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
@@ -62,7 +57,7 @@ const NAV = [
             <path d="M5 12H40" stroke="currentColor" stroke-width="4" />
             <circle cx="7" cy="12" r="4.5" fill="var(--paper)" stroke="currentColor" stroke-width="2.5" />
             <circle cx="22" cy="12" r="4.5" fill="var(--paper)" stroke="currentColor" stroke-width="2.5" />
-            <rect x="38" y="2" width="7" height="20" fill="var(--yellow)" stroke="#000" stroke-width="2.5" />
+            <rect x="38" y="2" width="7" height="20" fill="var(--yellow)" stroke="currentColor" stroke-width="2.5" />
           </svg>
           Terminus
         </a>
@@ -72,9 +67,6 @@ const NAV = [
           </nav>
           <Search />
         </div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <span class="theme-knob" aria-hidden="true"></span>
-        </button>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
           <span class="menu-icon" aria-hidden="true"></span>Menu
         </button>
@@ -91,7 +83,7 @@ const NAV = [
               <path d="M5 12H40" stroke="currentColor" stroke-width="4" />
               <circle cx="7" cy="12" r="4.5" fill="var(--platform)" stroke="currentColor" stroke-width="2.5" />
               <circle cx="22" cy="12" r="4.5" fill="var(--platform)" stroke="currentColor" stroke-width="2.5" />
-              <rect x="38" y="2" width="7" height="20" fill="var(--yellow)" stroke="#000" stroke-width="2.5" />
+              <rect x="38" y="2" width="7" height="20" fill="var(--yellow)" stroke="currentColor" stroke-width="2.5" />
             </svg>
             Terminus
           </a>
@@ -111,37 +103,6 @@ const NAV = [
       (() => {
         const root = document.documentElement;
         const motion = () => root.classList.contains('motion');
-
-        // Light and dark. The new theme spreads out from the switch where the browser can do it.
-        const btn = document.getElementById('theme-toggle');
-        const system = matchMedia('(prefers-color-scheme: dark)');
-        const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
-        const label = () => {
-          const text = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
-          btn.setAttribute('aria-label', text);
-          btn.title = text;
-        };
-        btn.addEventListener('click', () => {
-          const next = isDark() ? 'light' : 'dark';
-          const apply = () => {
-            root.dataset.theme = next;
-            try { localStorage.setItem('theme', next); } catch {}
-            label();
-          };
-          if (!motion() || !document.startViewTransition) return apply();
-          const r = btn.getBoundingClientRect();
-          const x = r.left + r.width / 2;
-          const y = r.top + r.height / 2;
-          root.style.setProperty('--tx', `${x}px`);
-          root.style.setProperty('--ty', `${y}px`);
-          root.style.setProperty('--tr', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-          root.classList.add('theme-vt');
-          const t = document.startViewTransition(apply);
-          const done = () => root.classList.remove('theme-vt');
-          t.finished.then(done, done);
-        });
-        system.addEventListener('change', label);
-        label();
 
         // The masthead tightens once the page has moved, and tells sticky bars how tall it is.
         const head = document.querySelector('.masthead');

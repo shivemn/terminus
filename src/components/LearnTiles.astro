@@ -69,7 +69,7 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
   /* Where to learn it: one framed card of tiles, like the stop on the home page. */
   .learn {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; margin-top: 22px;
-    border: 3px solid var(--ink); background: var(--ink); box-shadow: 10px 10px 0 var(--yellow);
+    border: 3px solid var(--ink); background: var(--ink); box-shadow: var(--box-shadow);
   }
   .ltile { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px 22px; background: var(--paper); min-width: 0; }
   .ltile:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -87,7 +87,7 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
   .others .flag { margin-left: 8px; }
   .report { font-size: 0.9rem; margin-top: 18px; }
   @media (max-width: 760px) {
-    .learn { grid-template-columns: minmax(0, 1fr); box-shadow: 6px 6px 0 var(--yellow); }
+    .learn { grid-template-columns: minmax(0, 1fr); }
     .ltile { padding: 18px 16px; }
   }
 </style>

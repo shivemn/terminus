@@ -28,9 +28,9 @@ const n = covers.length;
   .cover-grid { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .cov {
     position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px 18px 16px;
-    border: 2px solid var(--ink); background: var(--paper); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid var(--ink); background: var(--paper); transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: var(--card-shadow);
   }
-  .cov:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--yellow); }
+  .cov:hover { transform: translate(-3px, -3px); box-shadow: var(--box-shadow); }
   .cov-bar { position: absolute; left: -2px; right: -2px; top: -2px; height: 7px; background: var(--ink); transform-origin: left; transform: scaleX(var(--k)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.2s ease; }
   .cov:hover .cov-bar { transform: scaleX(1); background: var(--yellow); }
   .cov-n { font-family: var(--sign); font-weight: 720; font-size: 2.6rem; line-height: 0.8; color: var(--ink-3); transition: color 0.2s ease; }
