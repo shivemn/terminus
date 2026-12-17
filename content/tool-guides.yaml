@@ -1,0 +1,655 @@
+# Short lessons for the Tools catalogue. Each key matches a tool on a shelf.
+# Keep the first sentence self-contained. It also appears on the catalogue card.
+programming-basics:
+  intro: "Write small programs that turn input into useful results. A loop repeats an action and a function gives that action a name you can reuse."
+  exercise: "Count the words in “red blue red”. Print each word once with its count."
+  question: "Why use a dictionary here?"
+  answer: "Each word is a key with a count. The second red updates the first entry, leaving red at 2 and blue at 1."
+
+python-depth:
+  intro: "Process files without loading every row into memory. A Python generator produces the next value only when the caller asks for it."
+  exercise: "Write a generator that yields non-empty lines from a sample file. Ask for the first two, then collect the rest."
+  question: "Why does a second pass yield nothing?"
+  answer: "A generator remembers its position. Once exhausted, create a fresh generator to read the file again."
+
+java:
+  intro: "Model a lending library using Java classes and collections. A class defines the data and behaviour shared by objects such as books."
+  exercise: "Create two books with the same title but different IDs. Borrow one and print which copy remains."
+  question: "Why use the ID as the lookup key?"
+  answer: "Titles can repeat. A unique ID identifies the exact copy whose availability changed."
+
+javascript:
+  intro: "Build a page that reacts to typing and clicks. An event tells JavaScript what the user did so a function can update the page."
+  exercise: "Filter a list of cities as someone types. Restore the complete list when they clear the search."
+  question: "Why keep the original array?"
+  answer: "Filtering the previous result loses cities that should return when the search becomes less specific."
+
+typescript:
+  intro: "Catch mismatches between pieces of JavaScript before running them. A type describes the values a variable or function can accept."
+  exercise: "Model a request as loading, successful with data, or failed with a message. Display each state separately."
+  question: "Can a type declaration guarantee a response from a server is valid?"
+  answer: "Types help check your code during development. Inspect incoming values at runtime before relying on their shape."
+
+csharp:
+  intro: "Build a C# program that searches and groups records. LINQ lets you express those operations as queries over collections."
+  exercise: "Group three orders by customer and sum their amounts. Compare the totals with a hand calculation."
+  question: "How does grouping differ from sorting?"
+  answer: "Sorting puts records in order. Grouping collects related orders so you can calculate one total for each customer."
+
+go:
+  intro: "Coordinate several tasks in one Go program. A goroutine runs a function independently and a channel passes values between tasks."
+  exercise: "Have two workers count words in separate strings. Send both counts to one function that adds them."
+  question: "Can the receiver assume which worker finishes first?"
+  answer: "Their order can vary. Include an identifier with each result if the original order matters."
+
+cpp:
+  intro: "Build efficient C++ programs with explicit ownership of resources. A vector stores a sequence of values and manages its own storage."
+  exercise: "Write a function that finds the largest number in a vector without copying it. Test negative values and an empty vector."
+  question: "Why pass a constant reference?"
+  answer: "The function can read the existing vector without taking a copy or changing its elements through that reference."
+
+c-and-memory:
+  intro: "Understand how C stores data and how pointers refer to it. A pointer holds an address, while the value at that address has its own type and lifetime."
+  exercise: "Trace a function that swaps two integers using their addresses. Draw the values before and after the call."
+  question: "Why does swapping two ordinary integer parameters leave the caller unchanged?"
+  answer: "C passes copies of arguments. Writing through pointers to the original integers changes the caller’s values."
+
+rust:
+  intro: "Use ownership to manage the lifetime of data in Rust. Borrowing lets a function use a value while its owner keeps it."
+  exercise: "Write a function that accepts a borrowed string slice and counts its characters. Print the original string afterwards."
+  question: "Why can the caller still print the string?"
+  answer: "The function borrowed a view of the text. Ownership stayed with the caller."
+
+kotlin:
+  intro: "Handle missing values explicitly in Kotlin. A nullable type tells the compiler when a value might be absent."
+  exercise: "Show a user’s nickname or a fallback when it is missing. Test a name, an empty string and a null value."
+  question: "Does an empty string trigger the null fallback?"
+  answer: "An empty string is still a value. Add a blank-text check if it should also display the fallback."
+
+swift:
+  intro: "Build a small iOS view that changes when its data changes. Swift optionals represent a value that might be missing."
+  exercise: "Create a profile screen with an optional display name. Let the user change the name and reset it."
+  question: "What should the view show when the name is absent?"
+  answer: "Unwrap the optional safely or provide a default such as Guest. The screen should still work before a name is set."
+
+php:
+  intro: "Process a form submission and return a page with the result. PHP runs on the server and receives the submitted fields as input."
+  exercise: "Make a local form that accepts a quantity and shows a total. Check missing, negative and non-numeric inputs."
+  question: "Why validate on the server when the form already checks the field?"
+  answer: "The server can receive requests from other clients too. Every input must satisfy the same rules before calculation."
+
+r-lang:
+  intro: "Explore a dataset with R and make a chart that answers a question. A data frame stores observations in rows and variables in columns."
+  exercise: "Group six daily temperatures by city. Plot each city’s mean and include one missing reading."
+  question: "Should a missing temperature count as zero?"
+  answer: "Zero is an actual measurement. Exclude missing readings explicitly and show how many observations contributed."
+
+scala:
+  intro: "Transform records using small functions in Scala. An Option represents a result that may contain a value or be empty."
+  exercise: "Represent three products with optional prices. Calculate the sum of the known prices and count missing ones."
+  question: "Why keep the missing count?"
+  answer: "Two products with known prices and a third without one give a partial total. The count makes that limitation visible."
+
+matlab:
+  intro: "Use arrays to calculate and plot many values together. A vector represents a sequence such as samples taken over time."
+  exercise: "Plot a short vector of times against their squares. Compare the output with a loop that squares each value."
+  question: "Why use element-wise power for this plot?"
+  answer: "Each sample needs its own square. Matrix power is a different operation with different shape requirements."
+
+html-css:
+  intro: "Build a page that works on phones, desktops and keyboards. HTML gives content its meaning and CSS controls how it looks."
+  exercise: "Make a labelled sign-up form with a responsive two-column layout. Try tabbing through it at a narrow width."
+  question: "Why keep a label when there is a placeholder?"
+  answer: "The label stays visible after typing and gives the field an accessible name when correctly associated."
+
+react:
+  intro: "Build a searchable list from reusable components. React state holds information that can change and trigger an update to the screen."
+  exercise: "Display three books and a search box. Keep the query in state and filter the list during rendering."
+  question: "Does the filtered list need separate state?"
+  answer: "It can be calculated from the books and query. Storing a second copy introduces another value that could fall out of sync."
+
+angular:
+  intro: "Connect Angular components through services and forms. A service can hold logic or data shared across several screens."
+  exercise: "Create a task list and a summary component that display the same unfinished count. Toggle one task."
+  question: "Why put the task data in a shared service?"
+  answer: "Both components can read the same source. Independent copies would need extra work to keep their counts consistent."
+
+vue:
+  intro: "Build a Vue interface that updates as data changes. A computed value derives one result from other reactive values."
+  exercise: "Create a basket with quantities and prices. Display a total and update it when a quantity changes."
+  question: "Where should the total be calculated?"
+  answer: "A computed value can derive it from the basket, keeping the calculation in one place as items change."
+
+nextjs:
+  intro: "Build a site with separate pages for a list and its details. Next.js can render content on the server and run interactive controls in the browser."
+  exercise: "Create a small article index and an article page. Add a button that expands the article summary."
+  question: "Which part needs browser interaction?"
+  answer: "The expandable control needs client behaviour. The initial article can be rendered on the server and sent as HTML."
+
+spring-boot:
+  intro: "Create a Java web service with a clear separation between requests and business rules. A controller maps a web request to application code."
+  exercise: "Return a book by ID from a small collection. Add tests for an existing book and a missing one."
+  question: "Why handle a missing book separately from a server failure?"
+  answer: "A missing ID is an expected outcome, typically HTTP 404. An unexpected service failure needs a different response and investigation."
+
+nodejs:
+  intro: "Serve HTTP requests with Node.js and Express. Asynchronous work lets the program handle other requests while it waits for data."
+  exercise: "Build a local endpoint returning a list of books. Add a title filter and test an empty result."
+  question: "Does declaring a function async make a long calculation run in parallel?"
+  answer: "CPU work still runs on the current thread unless it is moved elsewhere. Awaiting input or output lets other work proceed."
+
+django:
+  intro: "Build a database-backed website in Python with Django. A model describes stored data and a view turns a request into a response."
+  exercise: "Create a reading list with a title and a finished flag. Show unfinished titles on a separate page."
+  question: "Why filter using a database query?"
+  answer: "The database can return just the matching rows, reducing how much data the app needs to load."
+
+fastapi:
+  intro: "Turn Python functions into an API with clearly described inputs. A request model defines which fields are expected and how to validate them."
+  exercise: "Create a local task endpoint that requires a title and a positive priority. Try a missing title and a negative priority."
+  question: "Does declaring priority as an integer ensure it is positive?"
+  answer: "Negative numbers are integers too. Add an explicit lower bound to express that rule."
+
+aspnet-core:
+  intro: "Build an HTTP API in C# with ASP.NET Core. Middleware handles shared work around requests, such as logging elapsed time."
+  exercise: "Create a local catalogue endpoint and a timing middleware. Compare a successful request and an unknown path."
+  question: "Why does middleware order matter?"
+  answer: "A component can finish a request before later components run. Place timing around the work you intend to measure."
+
+ruby-rails:
+  intro: "Build a small Ruby application with Rails conventions. A route connects a web address to the controller action that handles it."
+  exercise: "Create a notes list and a form for adding notes. Reject a blank title and display the reason beside the field."
+  question: "Why put the title rule on the model?"
+  answer: "Different controllers can save the same model. Keeping the rule with the model makes it apply consistently to those saves."
+
+android:
+  intro: "Build an Android screen that survives a change in orientation. UI state describes what the person currently sees or has entered."
+  exercise: "Create a counter and a reset action. Rotate the emulator after three taps and check the number."
+  question: "Why can a counter reset after rotation?"
+  answer: "Android may recreate the screen. Keep the value in a suitable state holder or saved state so it can be restored."
+
+flutter:
+  intro: "Compose a mobile interface from Flutter widgets. A widget describes how part of the screen should look for the current data."
+  exercise: "Create a shopping list with a checkbox for each item and a count of remaining items. Remove a completed item."
+  question: "How can you keep the right items checked after removal?"
+  answer: "Store the checked state with each item and give changing rows stable identities rather than relying on positions."
+
+react-native:
+  intro: "Build a mobile screen with React and native controls. A reusable row component can display a different item each time it is rendered."
+  exercise: "Create a contacts list and a details screen. Open one contact, go back and check the previous search."
+  question: "Where should the query live?"
+  answer: "Keep it in the list screen or shared navigation state that survives the trip to the details screen."
+
+pandas:
+  intro: "Clean and combine tabular data with pandas. A DataFrame is a labelled table that lets you select, transform and summarise rows."
+  exercise: "Join three orders to a customer table and calculate spending per city. Include an order with an unknown customer."
+  question: "Why can the total change after a join?"
+  answer: "An inner join can drop unmatched orders. Repeated customer IDs can multiply rows. Check unmatched IDs and key uniqueness before adding amounts."
+
+scikit-learn:
+  intro: "Evaluate a prediction model on examples it has never seen. A pipeline keeps preparation and prediction steps together."
+  exercise: "Split a small labelled dataset into training and test rows. Fit a scaler and classifier using the training rows and report test accuracy."
+  question: "Why split before learning the scaling values?"
+  answer: "Using test rows to set the scale lets information from the evaluation set influence training. Fit transformations only on training data."
+
+pytorch:
+  intro: "Train a small model by adjusting its parameters to reduce error. PyTorch records operations on tensors so it can compute gradients."
+  exercise: "Fit a straight line to a few pairs of numbers. Record the error before training and after several updates."
+  question: "Does calculating gradients change the weights?"
+  answer: "The backward pass computes gradients. An optimiser step uses them to change the weights."
+
+tensorflow:
+  intro: "Build a prediction model from layers with TensorFlow and Keras. Training adjusts the model to reduce a chosen measure of error."
+  exercise: "Train a small model on sample data. Plot training and validation error over several passes through the examples."
+  question: "What does falling training error alongside rising validation error suggest?"
+  answer: "The model may be fitting details unique to the training set. Compare an earlier checkpoint on held-out data."
+
+hugging-face:
+  intro: "Use a pretrained model for a text task and inspect its assumptions. A tokenizer converts text into the input units expected by a model."
+  exercise: "Compare a sample model’s documented task with three example sentences. Inspect how its tokenizer splits punctuation and unfamiliar words."
+  question: "Why keep the model and tokenizer paired?"
+  answer: "The model learned a particular mapping between text and numeric IDs. A different mapping can change the meaning of its input."
+
+sql:
+  intro: "Answer questions across several tables using SQL. A join connects rows that share a key, such as a customer ID."
+  exercise: "List every customer with an order count, including one customer with no orders. Use a left join and count order IDs."
+  question: "Why can counting every row return one for a customer with no orders?"
+  answer: "A left join keeps a row for that customer with missing order fields. Counting a non-null order ID ignores that empty match."
+
+redis:
+  intro: "Reduce repeated lookups with a fast store of keys and values. An expiry time limits how long a cached copy can be reused."
+  exercise: "Sketch a product lookup on the first visit, a second visit and a visit after expiry. Count the database reads."
+  question: "What if the price changes before expiry?"
+  answer: "The cache can serve the old price. Invalidate the entry on updates or choose a lifetime suited to the acceptable delay."
+
+mongodb:
+  intro: "Store related information in documents with MongoDB. A document can hold nested fields and lists as well as single values."
+  exercise: "Model a receipt with its line items and purchase-time prices. Then change the current price in a separate product record."
+  question: "Why keep a copy of the purchase price?"
+  answer: "The receipt records a past event. Looking up today’s price would change the meaning of an earlier purchase."
+
+elasticsearch:
+  intro: "Search text by looking up words in an index. An inverted index records which documents contain each term."
+  exercise: "Index three fictional article titles on paper. Compare matching both “blue” and “sky” with matching either word."
+  question: "Why can a phrase search return fewer results?"
+  answer: "A phrase also cares about word order and position. Two words can occur in the same title without forming that phrase."
+
+messaging:
+  intro: "Move work between services through messages. Kafka keeps ordered records within each partition and readers save their positions."
+  exercise: "Trace two consumers reading the same three order events at different speeds. Mark where each reader should resume."
+  question: "What if a reader finishes work but crashes before saving its position?"
+  answer: "It may read that event again. Recording an event ID with the result helps prevent duplicate effects."
+
+spreadsheets:
+  intro: "Turn rows of transactions into a summary that updates when the numbers change. A pivot table groups records and calculates totals for each group."
+  exercise: "Make six sales rows across two regions. Compare a pivot total with the sum of the original amount column."
+  question: "Why might a pivot count amounts instead of adding them?"
+  answer: "Some amounts may be stored as text. Check the underlying data types and the selected summary operation."
+
+bi-tools:
+  intro: "Build an interactive report in Power BI. A measure is a calculation evaluated for the current selection of rows."
+  exercise: "Show sales by region and add a month filter. Check the total against the source rows for one month."
+  question: "Why does the same measure show different numbers on two charts?"
+  answer: "Each chart supplies its own grouping and filters. The measure runs in that context."
+
+tableau:
+  intro: "Explore data visually in Tableau. Dimensions divide records into groups and measures supply the numbers to compare."
+  exercise: "Plot sales by city and add a region filter. Check how the chart changes when one city has several rows."
+  question: "Why might a city appear as a single bar?"
+  answer: "The view groups records by city and combines the sales values using the selected aggregation."
+
+sas:
+  intro: "Prepare a repeatable report in SAS. A DATA step reads and transforms observations, while a procedure analyses or summarises them."
+  exercise: "Create a small table of deliveries, derive a late flag and report counts by weekday."
+  question: "How can a missing delivery date distort the report?"
+  answer: "A missing date gives no evidence of timeliness. Count it separately so it does not silently become an on-time or late delivery."
+
+dbt:
+  intro: "Turn raw tables into tested SQL models with dbt. A model describes how to produce one dataset from others."
+  exercise: "Sketch a customers model and an orders model feeding a sales report. Add checks for missing and duplicate customer IDs."
+  question: "Why declare a reference to an upstream model?"
+  answer: "The reference makes the dependency explicit so the build can order models and show which reports depend on them."
+
+snowflake:
+  intro: "Analyse stored data with SQL in Snowflake. A virtual warehouse provides computing capacity for queries independently of the stored tables."
+  exercise: "Diagram a shared sales table used by two reporting teams. Compare sharing compute with assigning each team separate compute."
+  question: "Why separate the teams’ workloads?"
+  answer: "A large report is less likely to delay the other team’s queries, but each active warehouse can add cost."
+
+databricks:
+  intro: "Move from exploring a dataset in a notebook to running a repeatable job. A table gives the next step a named dataset to read."
+  exercise: "Sketch a daily job that reads new orders, cleans them and publishes a summary. Identify the data each step needs."
+  question: "What goes wrong if a job relies on a variable set manually yesterday?"
+  answer: "A fresh run may have no such value. Pass inputs explicitly or load them from a stored dataset."
+
+spark:
+  intro: "Process a large table in smaller pieces across workers. Spark calls these pieces partitions and can process many at once."
+  exercise: "Split twelve orders between three workers. Sum each customer’s purchases locally, then combine the partial totals."
+  question: "Why might the workers need to exchange data?"
+  answer: "Orders for the same customer can land on different workers. A shuffle moves related data together for the final calculation."
+
+orchestration:
+  intro: "Schedule data jobs in the order their inputs become available. A dependency describes which task must finish before another can begin."
+  exercise: "Draw two imports feeding one report. Let one import fail and decide which steps can still run."
+  question: "Should the report run after only one import succeeds?"
+  answer: "If the report promises complete data it should wait. A partial report needs an explicit missing-data notice."
+
+git:
+  intro: "Keep a history of changes and review exactly what will go into a commit. The staging area holds the version selected for the next snapshot."
+  exercise: "In a disposable practice repository, stage a small change and edit the same line again. Compare the staged and unstaged differences."
+  question: "Which version would enter a normal commit?"
+  answer: "The staged version. Later edits stay in the working copy until you stage them too."
+
+shell-tools:
+  intro: "Combine small command-line programs into a repeatable workflow. A pipe carries the output of one program to the next."
+  exercise: "Use a sample text file to filter lines containing “ready”, sort them and count repeated lines. Check the result by hand."
+  question: "Why sort before counting consecutive duplicates?"
+  answer: "Equal lines may start far apart. Sorting brings them together so adjacent groups represent all occurrences."
+
+linux-admin:
+  intro: "Understand how Linux services run and where they report problems. A service manager tracks a process and its startup behaviour."
+  exercise: "Read a fictional service log with a start, a missing-file error and an exit. Write a short incident timeline."
+  question: "Does a running process prove the service is working?"
+  answer: "It proves the process exists. A separate readiness check can show whether it can handle its intended work."
+
+docker:
+  intro: "Package an application and its dependencies into an image. A container is a running instance of that image with its own writable layer."
+  exercise: "Sketch two containers created from one image. Give one a persistent volume and mark which files should survive replacement."
+  question: "Will recreating a container restore files written only to its writable layer?"
+  answer: "A replacement starts from the image. Data that must survive needs storage outside the removed container."
+
+kubernetes:
+  intro: "Keep an application running across several machines. A controller compares the desired number of copies with the copies currently running."
+  exercise: "Draw a deployment of three replicas behind one service. Remove a replica from the drawing and trace how it is replaced."
+  question: "Can a newly started replica accept traffic immediately?"
+  answer: "It may still be loading data. A readiness check helps keep it out of normal service traffic until it can respond."
+
+ci-cd:
+  intro: "Check changes automatically and decide when to release them. Continuous integration runs checks as changes arrive. Continuous delivery keeps a tested build ready for release."
+  exercise: "Draw a pipeline with build, tests, a staging release and approval for production. Mark what happens after a failed test."
+  question: "Does continuous delivery require every change to go live automatically?"
+  answer: "A release can still need approval. Continuous deployment goes further by releasing passing changes automatically."
+
+jenkins:
+  intro: "Run repeatable builds using Jenkins. A pipeline describes the stages and an agent provides the machine that runs a stage."
+  exercise: "Sketch a pipeline that builds once, tests the result and saves a report even when tests fail."
+  question: "Why keep a report from a failed run?"
+  answer: "It records which checks failed and why. Without that evidence someone may need to reproduce the entire run."
+
+ansible:
+  intro: "Describe how several machines should be configured. An Ansible playbook groups tasks that bring hosts towards a desired state."
+  exercise: "Write a mock playbook plan for a training machine with one configuration file. Predict what a second unchanged run should report."
+  question: "Why aim for no changes on the second run?"
+  answer: "Repeatable configuration should leave an already correct machine alone. Unnecessary changes can restart services or erase useful state."
+
+nginx:
+  intro: "Trace a web request through Nginx to an application. A reverse proxy accepts the request and forwards it to an appropriate backend."
+  exercise: "Draw paths for a static image and an API request. Mark which one needs a response from the application."
+  question: "Can images still load if the application is unavailable?"
+  answer: "Yes, if Nginx serves those files directly. The API still depends on the application responding."
+
+observability:
+  intro: "Explain a slowdown using measurements, logs and traces. A trace connects the timed operations involved in one request."
+  exercise: "Sketch a 600 ms request with a 450 ms database call. Identify the metric that would reveal whether many users are affected."
+  question: "Why can a low average hide a bad experience?"
+  answer: "A small number of very slow requests can disappear in the average. Compare the distribution and a high percentile with the typical request."
+
+build-tools:
+  intro: "Compile, test and package Java projects consistently with Maven or Gradle. A dependency is a library or module the build needs."
+  exercise: "Map a project with an app module and a shared library. Identify which work must finish before the app can compile."
+  question: "Why pin dependency versions?"
+  answer: "The same source can behave differently with a different library version. Pinning versions makes that input predictable."
+
+vim:
+  intro: "Edit text efficiently by switching between navigation and typing. Vim gives the same keys different meanings in different modes."
+  exercise: "Use a practice file to move to a word, replace it, undo the edit and repeat the replacement."
+  question: "Why might pressing a letter move the cursor instead of entering text?"
+  answer: "Normal mode treats many letters as commands. Insert mode accepts text."
+
+regex:
+  intro: "Find patterns in text using regular expressions. A character class describes which characters can match at one position."
+  exercise: "Match product codes containing two uppercase letters followed by four digits. Test AB1234, AB12 and XAB1234."
+  question: "Why might XAB1234 pass a loose search?"
+  answer: "The valid pattern occurs inside the longer string. Require a full-string match when the whole value must be a code."
+
+powershell:
+  intro: "Work with structured data in PowerShell. A pipeline can pass objects with named properties from one command to another."
+  exercise: "Create three sample objects with name and size properties. Filter by size and sort the remaining objects numerically."
+  question: "Why format the output last?"
+  answer: "Formatting prepares data for display. Keep the original properties available while filtering and sorting."
+
+cloud-basics:
+  intro: "Choose how a small web application should run and store its data. A region is a geographic area where a provider operates infrastructure."
+  exercise: "Sketch a site with a web server, uploaded images and database records. Decide where each part should live if the server is replaced."
+  question: "Why keep uploads outside the web server?"
+  answer: "A replacement server can serve existing uploads from shared storage. It also lets several servers use the same files."
+
+aws:
+  intro: "Map a web application to compute, storage and permission controls in AWS. A role defines permissions a workload can use for a task."
+  exercise: "On paper, separate a public image gallery from the private originals. Specify the access the thumbnail job needs."
+  question: "Should the thumbnail job be able to delete the originals?"
+  answer: "Generating previews only needs access to read originals and write results. Extra permissions increase the impact of mistakes."
+
+azure:
+  intro: "Organise application resources and monitor them in Azure. A resource group collects resources that are managed together."
+  exercise: "Plan separate test and production resources for a sample service. Label each with an owner and a purpose."
+  question: "Why keep the temporary test environment separate?"
+  answer: "It can have its own permissions, budget and lifecycle, reducing accidental changes to production."
+
+gcp:
+  intro: "Plan an application and an analytics workload on Google Cloud. A project groups resources with their permissions and billing context."
+  exercise: "Sketch a reporting job that reads a sales dataset and writes a summary. List the resources needed by the job."
+  question: "Why distinguish the job’s identity from the person who wrote it?"
+  answer: "The job can run independently with limited permissions, even when its author changes teams."
+
+infrastructure-as-code:
+  intro: "Describe infrastructure in files that can be reviewed alongside application code. A plan previews the changes needed to reach the declared state."
+  exercise: "Compare two sample configurations where a database name changes. Review a fictional plan that proposes replacing the database."
+  question: "Why inspect the plan before applying a rename?"
+  answer: "Some changes can replace a resource. The plan helps catch unexpected data loss or downtime before anything changes."
+
+github-pages:
+  intro: "Publish a static site from a repository. A static build produces files that a browser can request directly."
+  exercise: "Build a small portfolio locally under a project subdirectory. Follow a link to a second page and check its images."
+  question: "Why can an image work at the domain root but break under a project path?"
+  answer: "A path starting with a slash resolves from the domain root. Generate links relative to the site’s configured base path."
+
+cloudflare:
+  intro: "Separate static pages from small request handlers on Cloudflare. Edge code runs near the visitor to handle work that depends on a request."
+  exercise: "Classify a shared logo, a public guide and a personalised greeting by what can be reused between visitors."
+  question: "Why keep a personalised greeting out of a shared cache?"
+  answer: "A later visitor could receive someone else’s content. Cache public assets separately from user-specific responses."
+
+vercel:
+  intro: "Review a web change before it reaches the main site. A preview deployment gives a proposed version its own address for testing."
+  exercise: "Write a preview checklist for a new page, including direct navigation, mobile layout and a harmless test dataset."
+  question: "Why can a preview behave differently from production?"
+  answer: "Each environment can have different settings and data. Check those differences before assuming the release will behave identically."
+
+netlify:
+  intro: "Turn a frontend repository into a deployable site. The build creates a directory of files for the host to publish."
+  exercise: "Build a two-page sample site locally. Identify the output directory and check that both pages work from that directory."
+  question: "What happens if the host publishes the source directory instead?"
+  answer: "Visitors may see missing pages or unprocessed source because the generated files live elsewhere."
+
+render:
+  intro: "Plan a hosted API and a background worker. The web service responds to incoming requests and the worker processes queued tasks."
+  exercise: "Draw an image upload that returns a receipt while a worker creates thumbnails. Sketch what the page shows during processing."
+  question: "Why give the upload a job ID?"
+  answer: "The client can check progress later without keeping the original request open or submitting the same image again."
+
+neon:
+  intro: "Experiment with PostgreSQL changes in a separate database branch. A branch gives a development task an isolated view of database state."
+  exercise: "Plan a schema change using fictional customer records. Compare which branch the application and the migration each target."
+  question: "Does merging application code automatically update another database branch?"
+  answer: "Code and database state change separately. Review and apply the schema migration to the intended environment."
+
+supabase:
+  intro: "Build an app around a PostgreSQL database, sign-in and file storage. A row policy controls which records a user may access."
+  exercise: "On paper, give two users one private note each. Write the expected results when either person opens their notes list."
+  question: "Why is hiding another user’s note in the interface insufficient?"
+  answer: "The data layer must enforce who can read the row. Filtering after delivery would already have exposed the data."
+
+firebase:
+  intro: "Keep an app updated when a document changes. A listener receives updates so the screen can refresh without repeated manual checks."
+  exercise: "Sketch a shopping list shared between two devices. Follow one edit while the other device is offline and then reconnects."
+  question: "Why show whether a change is still pending?"
+  answer: "The local view can update before the server confirms the write. A pending indicator helps users distinguish the two states."
+
+test-automation:
+  intro: "Choose which checks to automate at the function, API and interface levels. A test compares an observed result with a specific expectation."
+  exercise: "Split a discount feature into calculation tests, an API check and a browser checkout scenario."
+  question: "Where should you test ten different discount boundaries?"
+  answer: "Test the calculation directly for fast feedback. Use a smaller set of browser tests to verify the complete checkout."
+
+selenium:
+  intro: "Drive a browser to check a real user journey. A locator describes how the test finds an element on the page."
+  exercise: "In a local practice form, enter a name and wait for confirmation. Repeat with a longer simulated delay."
+  question: "Why wait for a visible result instead of a fixed number of seconds?"
+  answer: "The page may finish earlier or later. Waiting for an observable condition follows the behaviour the user needs."
+
+playwright:
+  intro: "Test a browser interaction with Playwright or Cypress. An assertion checks that the page reaches an expected state."
+  exercise: "Use a local task list to add an item, mark it complete and check the remaining count. Repeat with a slow update."
+  question: "Why check the remaining count after clicking?"
+  answer: "A click only shows that an interaction took place. The count confirms that the application handled it correctly."
+
+load-testing:
+  intro: "Interpret how a service behaves as traffic increases. Throughput counts completed work over time and latency measures how long each request takes."
+  exercise: "Plot a fictional test with 10, 20 and 40 users, where throughput levels off while response time doubles."
+  question: "What might the flat throughput indicate?"
+  answer: "Some resource may be saturated. Check queue lengths, errors and resource usage before deciding what to change."
+
+postman:
+  intro: "Explore a web API by organising requests and checking responses. A collection groups related requests so they can be repeated."
+  exercise: "Use a local mock catalogue to request an existing item and an unknown ID. Record expected status codes and fields."
+  question: "Why check the body as well as the status code?"
+  answer: "A successful status can still accompany the wrong item or an incomplete response."
+
+junit:
+  intro: "Check Java behaviour with small, repeatable tests. A parameterised test runs the same check against several inputs."
+  exercise: "Test a shipping rule that becomes free at ₹500. Try ₹499, ₹500 and ₹501."
+  question: "Which amount distinguishes “at least” from “more than”?"
+  answer: "Exactly ₹500 exercises the boundary where the two rules disagree."
+
+pytest:
+  intro: "Test Python code with small functions and reusable setup. A fixture supplies prepared inputs to tests that need them."
+  exercise: "Write tests for a word counter using empty text, repeated words and mixed case. Share sample inputs where useful."
+  question: "Why avoid a shared dictionary that each test changes?"
+  answer: "A later test could inherit an earlier test’s changes. Give each test a fresh object so the outcome is independent of order."
+
+wireshark:
+  intro: "Read a network conversation in a sample packet recording. A packet is one piece of data travelling between devices."
+  exercise: "Use a synthetic timeline with a request at 10 ms and a reply at 55 ms. Label the sender, receiver and elapsed time."
+  question: "Can the 45 ms gap be attributed entirely to the server?"
+  answer: "The gap includes travel and processing time. A recording at one location cannot separate every part of the delay."
+
+nmap:
+  intro: "Interpret an authorised network inventory report. A port identifies a communication endpoint, and its reported state depends on what the observer could confirm."
+  exercise: "Compare a fictional lab inventory with an approved service list. Mark entries as expected, missing or needing an owner’s review."
+  question: "Does a filtered result prove that a service is absent?"
+  answer: "The observation is inconclusive. Record the uncertainty and check the approved inventory with the system owner."
+
+burp-suite:
+  intro: "Understand the request and response views of a web proxy. A proxy sits between a browser and a service and shows how they communicate."
+  exercise: "Read a fictional, redacted example of a form submission. Identify the request method, response status and which fields should stay out of a report."
+  question: "Why remove cookies and personal details from a shared trace?"
+  answer: "A trace can contain private data and session information. Keep only the minimum evidence needed to explain the behaviour."
+
+splunk:
+  intro: "Turn application logs into a timeline and a report in Splunk. An event is a recorded occurrence with a timestamp and fields."
+  exercise: "Group a fictional set of events by service and hour. Compare error counts with total request counts."
+  question: "Does the service with the most errors always have the highest error rate?"
+  answer: "No. Divide errors by requests for each service so differences in traffic are taken into account."
+
+jira:
+  intro: "Track work from a request to completion in Jira. A workflow defines the stages an issue can move through."
+  exercise: "Create a sample board for three tasks. Give each an owner, an outcome and a clear condition for completion."
+  question: "Why distinguish “in review” from “done”?"
+  answer: "A task can be implemented while still awaiting feedback. Separate stages reveal what is waiting and who can move it forward."
+
+figma:
+  intro: "Build a reusable interface in Figma. A component is a shared design that can appear in several places as linked instances."
+  exercise: "Make one button component with short and long labels. Place instances on two frames and change the original padding."
+  question: "Why use an instance instead of copying the shapes?"
+  answer: "Linked instances can inherit updates from the main component while keeping supported local changes such as label text."
+
+salesforce:
+  intro: "Organise customer relationships in Salesforce. An object describes a kind of record and a field stores one property of that record."
+  exercise: "Model a fictional company, two contacts and one sales opportunity. Decide which information belongs to each record."
+  question: "Why link contacts to the company instead of copying the address everywhere?"
+  answer: "A shared company record provides one place to update the address, while each contact can keep separate details."
+
+servicenow:
+  intro: "Follow an IT request from submission to resolution in ServiceNow. Assignment rules send a record to the group responsible for the next action."
+  exercise: "Compare a fictional broken laptop with a request for a new laptop. Sketch the steps each should follow."
+  question: "Why route the two cases differently?"
+  answer: "Restoring a broken service and fulfilling a new request have different goals, approvals and measures of success."
+
+web-analytics:
+  intro: "Measure how visitors move through a website using events. A funnel counts how many people reach each stage of a journey."
+  exercise: "Start with 100 visitors, 40 product views and 10 purchases by distinct visitors in order. Calculate both conversion rates."
+  question: "Why can 10% and 25% both describe purchases?"
+  answer: "Ten of all 100 visitors purchased, while ten of the 40 viewers purchased. State the denominator whenever you report a conversion rate."
+
+latex:
+  intro: "Write a structured document that numbers sections, figures and references automatically. A label names a location that other parts of the document can reference."
+  exercise: "Make two figures and refer to the second by label. Add a new figure at the beginning and rebuild the document."
+  question: "Why use a reference instead of typing “Figure 2”?"
+  answer: "The reference follows the labelled figure as numbering changes. Hard-coded numbers can silently point to the wrong figure."
+
+sap-basics:
+  intro: "Follow a purchase through SAP S/4HANA. Master data describes persistent entities such as suppliers, while transactions record individual business events."
+  exercise: "Trace a fictional purchase order, receipt and invoice for ten chairs. Mark which details should match across the documents."
+  question: "What if the invoice lists ten chairs but only eight arrived?"
+  answer: "Flag the quantity difference for reconciliation. The order alone does not establish how many items were received."
+
+sap-abap:
+  intro: "Write ABAP logic for SAP business data. An internal table holds rows that a program can process in memory."
+  exercise: "Use three sample orders to calculate totals by supplier. List which fields the program needs to read."
+  question: "Why retrieve only the fields and rows the report uses?"
+  answer: "Smaller results reduce data movement and memory use. Filtering early also makes the report’s scope clearer."
+
+mainframe-zos:
+  intro: "Read how a batch job runs on z/OS. Job control language, or JCL, describes the programs to run and the datasets they use."
+  exercise: "Sketch a job that sorts a sample file before creating a report. Label each step’s input, output and return code."
+  question: "What should happen if the sort step fails?"
+  answer: "Check the return code and prevent a report that would depend on incomplete or invalid output."
+
+cobol:
+  intro: "Process structured business records with COBOL. A record layout describes where each field starts and how it represents a value."
+  exercise: "Draw three fixed-width records containing an ID and an amount in cents. Calculate the total and format it for display."
+  question: "Why define the decimal position explicitly?"
+  answer: "The same stored digits can represent different amounts depending on the implied decimal position."
+
+rpa-uipath:
+  intro: "Automate a repetitive office task with UiPath. A workflow connects actions, decisions and recovery steps."
+  exercise: "Plan a workflow that copies three fictional invoices into a spreadsheet. Have one invoice arrive without a reference number."
+  question: "Why send the incomplete invoice for review?"
+  answer: "Guessing a reference can create a wrong or duplicate record. Preserve the input and report which field needs attention."
+
+pega:
+  intro: "Model a request as a case in Pega. Stages describe its lifecycle and routing determines who receives the next assignment."
+  exercise: "Design a sample expense case with submission, approval and reimbursement. Add a path for missing receipts."
+  question: "Where should a request for correction send the case?"
+  answer: "Return it to the person who can supply the receipt, keeping its history so the reviewer can see what changed."
+
+verilog:
+  intro: "Describe digital circuits with Verilog. Combinational logic depends on current inputs, while sequential logic remembers state across clock cycles."
+  exercise: "Simulate a two-bit counter with reset. Write the expected sequence for five clock edges and compare it with the waveform."
+  question: "What follows binary 11 when a two-bit counter increments?"
+  answer: "It wraps to 00 because the register retains only two bits. A wider result would be needed to keep the carry."
+
+design-verification:
+  intro: "Check a circuit against its intended behaviour using SystemVerilog and UVM. A testbench provides inputs and observes the outputs in simulation."
+  exercise: "Write a test plan for a two-entry queue. Include empty reads, full writes and a reset between operations."
+  question: "Can a coverage report alone prove the output is correct?"
+  answer: "Coverage shows what was exercised. Assertions or a reference model must also check the observed results."
+
+microcontrollers:
+  intro: "Understand how a small processor reads inputs and controls outputs. A timer provides regular events without making the program count instructions."
+  exercise: "In a simulator, toggle a virtual indicator every 500 ms. Draw its state over two seconds."
+  question: "How often does a complete on-off cycle repeat?"
+  answer: "Two changes take one second, so a full cycle repeats once per second."
+
+rtos:
+  intro: "Coordinate time-sensitive tasks with a real-time operating system. A scheduler decides which ready task runs next."
+  exercise: "Sketch a simulated sensor task sending a reading every ten milliseconds to a slower display task. Track the queue as readings arrive."
+  question: "What happens when readings arrive faster than the display can process them?"
+  answer: "A bounded queue eventually fills. Decide whether to retain every reading or display only the newest one."
+
+embedded-linux:
+  intro: "Trace how a Linux device starts from bootloader to application. The kernel manages hardware and the root filesystem supplies programs and configuration."
+  exercise: "Label a fictional boot log with bootloader, kernel, filesystem and application stages. Identify the last successful stage."
+  question: "The kernel starts but the root filesystem cannot be mounted. Did the application run?"
+  answer: "The normal application startup has not been reached. Locate the failure between kernel startup and access to the required files."
+
+pcb-design:
+  intro: "Turn a circuit drawing into a board layout. A footprint describes the pads and physical outline for a component."
+  exercise: "In a layout editor, place two virtual components and compare their pad numbers with the schematic. Run the editor’s design-rule checks."
+  question: "Does a clean layout check prove the footprint matches the part?"
+  answer: "It checks the configured layout rules. The part dimensions and pad numbering still need a separate comparison."
+
+plc-scada:
+  intro: "Distinguish control logic from monitoring in an industrial system. A PLC executes control logic and a SCADA display shows operating data."
+  exercise: "Use a paper simulation of a box counter. Trace a virtual input staying active across three scans and record what the display would show."
+  question: "How can one box be counted three times?"
+  answer: "Counting every active scan repeats the same event. In this simulation, count the change from inactive to active."
+
+ros:
+  intro: "Connect simulated robot components using ROS 2. A node performs a task and a topic carries messages between nodes."
+  exercise: "Draw a simulated position publisher with a map viewer and a logger as subscribers. Label the units in the messages."
+  question: "Why include a timestamp with each position?"
+  answer: "A delayed message can describe an older position. The timestamp helps consumers interpret the reading in the right order."
+
+game-engines:
+  intro: "Build a small interactive scene in Unity or Godot. A scene groups the objects and behaviours needed for part of a game."
+  exercise: "Create an original scene with a moving square and three collectible stars. Show the score and reset it on restart."
+  question: "Why scale movement by elapsed time?"
+  answer: "Fixed movement per frame makes faster devices move the square further each second. Elapsed time keeps the speed consistent."
+
+solidity:
+  intro: "Model shared rules with a Solidity smart contract. Contract state stores values that later calls can read or change."
+  exercise: "In a local simulation, create a poll with two options and one vote per address. Test an invalid option and a repeat vote."
+  question: "Does one vote per address guarantee one vote per person?"
+  answer: "A person may control several addresses. The rule limits each address and cannot establish a participant’s identity."

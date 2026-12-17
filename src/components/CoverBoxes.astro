@@ -4,20 +4,22 @@
 import type { Concept } from '../lib/schema';
 
 interface Props {
+  track?: boolean;
   covers: Concept['covers'];
 }
-const { covers } = Astro.props;
+const { covers, track } = Astro.props;
 const n = covers.length;
 ---
 
 <ol class="cover-grid">
   {covers.map((x, i) => (
-    <li data-reveal style={`--delay:${Math.min(i, 8) * 0.05}s`}>
+    <li data-topic={track ? x.topic : undefined} data-reveal style={`--delay:${Math.min(i, 8) * 0.05}s`}>
       <div class="cov" style={`--k:${((i + 1) / n).toFixed(3)}`}>
         <span class="cov-bar" aria-hidden="true"></span>
         <span class="cov-n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
         <b class="cov-t">{x.topic}</b>
         <span class="cov-d">{x.detail}</span>
+        {track && <button type="button" data-enhance hidden class="text-button" aria-label={'Check off ' + x.topic}>Check off</button>}
       </div>
     </li>
   ))}
@@ -48,4 +50,9 @@ const n = covers.length;
     .cov-t { margin: 0; flex: 1 1 60%; }
     .cov-d { flex-basis: 100%; }
   }
+  .cov button { align-self: flex-start; min-height: 38px; margin-top: auto; }
+  .cov button[aria-pressed=true] { font-weight: 700; }
+  li.current .cov { outline: 2px solid var(--ink); outline-offset: 3px; }
+  li.current .cov-bar { background: var(--yellow); transform: scaleX(1); }
+  li[data-topic] { scroll-margin-top: 180px; }
 </style>

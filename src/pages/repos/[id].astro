@@ -3,9 +3,12 @@ import { withBase } from '../../lib/base';
 // One topic in the Repos section: its repos, shortest way in first, each with
 // what reading it gives you, the files to open first, and a way to have Plumb
 // explain it.
+import Catalogue from '../../components/Catalogue.astro';
+import StudyActions from '../../components/StudyActions.astro';
+import { reading } from '../../lib/reading';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
-import { KIND_LABEL, githubUrl, monthName, plumbFor, repoAnchor, startUrl } from '../../lib/repos';
+import { KIND_LABEL, repoTerms, githubUrl, monthName, plumbFor, repoAnchor, startUrl } from '../../lib/repos';
 
 export function getStaticPaths() {
   return content().repoShelves.flatMap((s) => s.topics.map((t) => ({ params: { id: t.id } })));
@@ -22,6 +25,9 @@ const stop = (id: string) => {
 const first = topic.first.map(stop);
 const siblings = shelf.topics.filter((t) => t.id !== topic.id);
 const n = topic.repos.length;
+const drill = reading[topic.id];
+const languages = [...new Set(topic.repos.map(r => r.language))].sort();
+const kinds = Object.fromEntries(topic.repos.map(r => [r.kind, KIND_LABEL[r.kind]]));
 ---
 
 <Base title={topic.title} description={`${topic.summary} ${n} ${n === 1 ? 'repo' : 'repos'} to read, with where to start.`} wide>
@@ -46,11 +52,17 @@ const n = topic.repos.length;
   <section class="k-sec" aria-labelledby="repos">
     <p class="k-label"><span class="k-n">01</span>The repos</p>
     <h2 id="repos" class="k-h2">{n === 1 ? 'Where to start reading.' : `${n} repos, and where to start in each.`}</h2>
+    <div class="study-task reading">
+      <strong>Reading exercise</strong>
+      <p>{drill.question}</p>
+      <details><summary>Check your reasoning</summary><p>{drill.answer}</p></details>
+    </div>
+    <Catalogue kind="repos" unit="repos" placeholder="Find a repository or file" types={kinds} languages={languages} />
     {topic.repos.map((r) => {
       const [owner, name] = r.repo.split('/');
       const plumb = plumbFor(r);
       return (
-        <article class="repo" id={repoAnchor(r.repo)}>
+        <article class="repo" data-entry={r.repo} data-type={r.kind} data-text={repoTerms(topic, r)} data-language={r.language} id={repoAnchor(r.repo)}>
           <div class="repo-main">
             <p class="owner">{owner} /</p>
             <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name}</a></h3>
@@ -75,6 +87,7 @@ const n = topic.repos.length;
               <div><dt>Licence</dt><dd>{r.licence}</dd></div>
               <div><dt>Checked</dt><dd>{monthName(r.checked)}</dd></div>
             </dl>
+            <StudyActions id={r.repo} name={r.repo} activity="read" />
             <div class="buttons">
               <a class="go" href={githubUrl(r)} rel="noopener">Open on GitHub <span aria-hidden="true">&nearr;</span></a>
               {plumb && 'href' in plumb && (
@@ -89,13 +102,15 @@ const n = topic.repos.length;
       );
     })}
     <p class="k-note plumb-note">
-      <a href="https://shivemn.github.io/Plumb/">Plumb</a> explains a repo's layout, what runs and how to contribute, with every
-      claim linked to the file it came from. The first report for a repo can take a minute while its server wakes up.
+      <a href="https://shivemn.github.io/Plumb/">Plumb</a> can explain Python, Java, JavaScript and TypeScript projects. Check the linked files against the current branch, as paths can change after review.
     </p>
   </section>
 </Base>
 
 <style>
+  .reading { margin-top: 18px; padding-left: 16px; border-left: 4px solid var(--yellow); max-width: 78ch; }
+  .repo[hidden] { display: none; }
+  .file, .file-note, .repo-side { overflow-wrap: anywhere; }
   .repo {
     display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 22px;
     border: 3px solid var(--ink); background: var(--paper); transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: var(--card-shadow);

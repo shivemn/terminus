@@ -1,5 +1,7 @@
 ---
 import { withBase } from '../../lib/base';
+import Catalogue from '../../components/Catalogue.astro';
+import { KIND_LABEL, repoAnchor, repoTerms } from '../../lib/repos';
 import Base from '../../layouts/Base.astro';
 import { content, listOf } from '../../lib/site';
 
@@ -12,44 +14,52 @@ const shelves = c.repoShelves;
 const title = (id: string) => c.concepts.find((x) => x.id === id)!.title;
 const repoCount = shelves.reduce((n, s) => n + s.topics.reduce((m, t) => m + t.repos.length, 0), 0);
 const topicCount = shelves.reduce((n, s) => n + s.topics.length, 0);
+const languages = [...new Set(shelves.flatMap(s => s.topics.flatMap(t => t.repos.map(r => r.language))))].sort();
 const name = (repo: string) => repo.split('/')[1];
 ---
 
-<Base title="Repos" description={`${repoCount} GitHub repos that teach something, most of them among the most-starred, with what each one teaches and the files to start reading.`} wide>
+<Base title="Repos" description={`${repoCount} GitHub repositories with reading exercises, prerequisites and suggested starting files.`} wide>
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Repos</span></h1>
       <p class="k-lede">
-        Explore how software works by reading its source code. Each entry explains what you can learn from the project and where to start reading.
+        Pick a topic or jump straight to a repository. Start with the suggested files, try the reading exercise and mark what you’ve read.
       </p>
     </div>
     <dl class="k-glance">
       <div><dt>Repos</dt><dd class="k-big num">{repoCount}</dd></div>
       <div><dt>Topics</dt><dd class="k-big num">{topicCount}</dd></div>
-      <div><dt>Picked from</dt><dd class="k-card-m">GitHub's most-starred repositories of all time (stars checked December 2026), keeping the ones that teach, plus a few smaller ones that teach one idea best. Each one opened and checked.</dd></div>
-      <div><dt>Explain any</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
+      <div><dt>Where to start</dt><dd><a href={withBase("/repos/start-small")}>Small projects</a> · <a href={withBase("/repos/cs-degree")}>Study plans</a></dd></div>
+      <div><dt>Explore code</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
     </dl>
   </header>
 
+  <Catalogue kind="repos" unit="repos" placeholder="Search a repo, topic or file" types={KIND_LABEL} languages={languages} />
   <nav class="k-chips" aria-label="Shelves">
-    {shelves.map((s) => <a class="k-chip" data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
+    {shelves.map((s) => <a class="k-chip" data-jump={'shelf-' + s.id} data-total={s.topics.reduce((n, t) => n + t.repos.length, 0)} data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
   </nav>
 
   {
     shelves.map((s, si) => (
-      <section class="k-sec" data-area={sectionAreas[s.id]} id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
+      <section class="k-sec" data-section data-area={sectionAreas[s.id]} id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
         <p class="k-label"><span class="k-n">{String(si + 1).padStart(2, '0')}</span><span id={`shelf-${s.id}-title`}>{s.title}</span></p>
         <p class="k-note">{s.note}</p>
         <ul class="k-grid">
           {s.topics.map((t) => (
-            <li>
+            <li data-cluster>
               <div class="k-card">
                 <div class="k-card-top">
                   <a class="k-card-t" href={withBase(`/repos/${t.id}`)}>{t.title}</a>
-                  <span class="k-tag num">{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
+                  <span class="k-tag num" data-total>{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
                 </div>
                 <p class="k-card-s">{t.summary}</p>
-                <p class="names">{t.repos.map((r) => name(r.repo)).join(' · ')}</p>
+                <ul class="names">
+                  {t.repos.map(r => (
+                    <li data-entry={r.repo} data-language={r.language} data-type={r.kind} data-text={repoTerms(t, r)}>
+                      <a href={withBase('/repos/' + t.id + '#' + repoAnchor(r.repo))} title={r.repo}>{name(r.repo)}</a>
+                    </li>
+                  ))}
+                </ul>
                 <p class="k-card-f">{t.first.length ? `After ${listOf(t.first.map(title))}` : 'No prerequisites'}</p>
               </div>
             </li>
@@ -62,5 +72,6 @@ const name = (repo: string) => repo.split('/')[1];
 
 <style>
   .k-sec:first-of-type { margin-top: 48px; }
-  .names { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .names { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .names a { display: inline-block; padding-block: 4px; }
 </style>

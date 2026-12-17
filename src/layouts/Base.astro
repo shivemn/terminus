@@ -49,6 +49,38 @@ const NAV = [
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <div class="canvas-light" aria-hidden="true"></div>
+    <script>
+      const light = document.querySelector<HTMLElement>('.canvas-light')!;
+      const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+      let frame = 0, x = 0, y = 0;
+      const paint = () => {
+        light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+        light.classList.add('active');
+        frame = 0;
+      };
+      const hide = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        light.classList.remove('active');
+      };
+      function move(e: PointerEvent) {
+        if (e.pointerType !== 'mouse') return hide();
+        x = e.clientX;
+        y = e.clientY;
+        if (!frame) frame = requestAnimationFrame(paint);
+      }
+      function syncMotion() {
+        hide();
+        if (motion.matches) window.addEventListener('pointermove', move, { passive: true });
+        else window.removeEventListener('pointermove', move);
+      }
+      motion.addEventListener('change', syncMotion);
+      document.addEventListener('pointerleave', hide);
+      window.addEventListener('blur', hide);
+      window.addEventListener('pagehide', hide);
+      syncMotion();
+    </script>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="masthead-inner">

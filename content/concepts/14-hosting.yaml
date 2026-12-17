@@ -66,11 +66,11 @@
     - topic: Frameworks
       detail: Next.js and other frameworks out of the box.
     - topic: Serverless and edge functions
-      detail: Back-end code without servers.
+      detail: Run a request handler while the provider manages the underlying servers.
     - topic: Environment variables
       detail: Secrets per environment.
     - topic: Limits
-      detail: What the free plan allows.
+      detail: Check current usage limits and project eligibility before choosing a plan.
   resources:
     - resource: vercel-start
       locator: "Getting started with Vercel"
@@ -131,7 +131,7 @@
   requires: [sql]
   covers:
     - topic: Serverless Postgres
-      detail: A Postgres database that scales to zero.
+      detail: How suspending idle compute affects the first query after a pause.
     - topic: Branching
       detail: Copies of a database for development and previews.
     - topic: Connecting

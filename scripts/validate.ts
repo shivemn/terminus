@@ -8,11 +8,12 @@ try {
   const sections = c.concepts.reduce((n, x) => n + x.resources.length, 0);
   const unverified = c.concepts.reduce((n, x) => n + x.resources.filter((s) => !s.verified).length, 0);
   const kinds = (k: string) => c.concepts.filter((x) => x.kind === k).length;
-  const drafts = c.roles.filter((r) => !r.evidence).length;
+  const routes = c.roles.filter(r => r.kind === 'role' && !r.variantOf);
+  const drafts = routes.filter(r => !r.evidence).length;
   console.log(
     `✓ content OK: ${kinds('concept')} concepts, ${kinds('tool')} tools, ${kinds('project')} projects, ` +
       `${c.resources.length} resources, ${sections} resource sections (${unverified} not yet verified), ` +
-      `${c.roles.length} roles (${drafts} still drafts without job-posting evidence)`,
+      `${c.roles.length} titles (${drafts} of ${routes.length} base job routes still drafts)`,
   );
 
   // Coverage of the three picks. Not an error: gaps are shown on the site as "not picked yet".

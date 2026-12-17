@@ -35,7 +35,7 @@
   tools: [cloud-basics, aws, azure, gcp, infrastructure-as-code]
 
 - id: hosting
-  title: Hosting and deployment (free tiers)
+  title: Hosting and deployment
   tools: [github-pages, cloudflare, vercel, netlify, render, neon, supabase, firebase]
 
 - id: testing

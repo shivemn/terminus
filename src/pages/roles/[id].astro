@@ -1,6 +1,9 @@
 ---
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
+import Catalogue from '../../components/Catalogue.astro';
+import StudyActions from '../../components/StudyActions.astro';
+import { examDrills } from '../../lib/exams';
 import RolePlanner from '../../components/RolePlanner';
 import { content, listOf } from '../../lib/site';
 import { interviewLinks, jobLinks, loopFor, searchTerm, sitesFor, startupMatch } from '../../lib/jobs';
@@ -50,6 +53,15 @@ const nOpen = isJob ? '03' : '';
 const nAsk = isJob ? '04' : '';
 const listingsHref = `https://github.com/shivemn/terminus/blob/main/research/postings/${base && !role.evidence ? base.id : role.id}.csv`;
 const SIB = 6;
+const project = c.concepts.find(x => x.id === role.projects?.beginner);
+const exam = examDrills[role.id];
+const practiceIds = new Set(c.practiceGroups.flatMap(group => group.resources));
+const practice = role.tiers.hire.flatMap(id => {
+  const topic = c.concepts.find(x => x.id === id)!;
+  const ref = topic.resources.find(x => practiceIds.has(x.resource));
+  return ref ? [{ topic, resource: c.resources.find(x => x.id === ref.resource)! }] : [];
+}).slice(0, 3);
+const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base?.id ?? role.id));
 ---
 
 <Base title={role.title} description={role.summary} wide>
@@ -77,7 +89,7 @@ const SIB = 6;
           {evidence ? (
             <a class="k-big" href={listingsHref}><span class="num">{evidence.postings}</span> listings <small>{monthName(evidence.collected)}</small></a>
           ) : role.kind === 'exam' ? (
-            <span class="k-tag quiet">Official syllabus</span>
+            <span class="k-tag quiet">Syllabus guide</span>
           ) : (
             <span class="k-tag quiet">Draft</span>
           )}
@@ -117,14 +129,39 @@ const SIB = 6;
       ) : (
         <p class="evidence draft">
           {role.kind === 'exam'
-            ? 'Mapped from the published syllabus as we read it.'
+            ? 'Use this study guide alongside the current exam syllabus. Check the exam organiser’s notice for changes.'
             : posting
-              ? 'Draft. The route is our judgement, checked against real listings below.'
-              : 'Draft. This route is our judgement and hasn’t been checked against real job postings yet.'}{' '}
+              ? 'Draft route. The job description below draws on a separate sample of listings.'
+              : 'Draft route. We haven’t compared this topic list with job postings yet.'}{' '}
           <a href="https://github.com/shivemn/terminus/blob/main/docs/ROLES.md">How roles get checked</a>
         </p>
       )
     }
+
+  <Catalogue kind="roles" />
+  <div class="role-actions">
+    <StudyActions id={role.id} name={role.title} />
+    <a href={withBase('/roles?status=saved')} data-saved-link hidden>Saved titles</a>
+  </div>
+  <details class="study-task starter">
+    <summary>{isJob ? 'Try a beginner project' : 'Try a sample question'}</summary>
+    {project?.brief && <>
+      <p><a href={withBase('/concepts/' + project.id)}>{project.title}</a></p>
+      <p>{project.brief.build}</p>
+      <details><summary>What should the result demonstrate?</summary>
+        <ul>{project.brief.shows.map(item => <li>{item}</li>)}</ul>
+      </details>
+    </>}
+    {exam && <>
+      <p>{exam.question}</p>
+      <details><summary>Show the reasoning</summary><p>{exam.answer}</p></details>
+    </>}
+    {practice.length > 0 && <>
+      <strong>Practise a core topic</strong>
+      <ul>{practice.map(({ topic, resource }) => <li>{topic.title} · <a href={withBase('/practice#resource-' + resource.id)}>{resource.title}</a></li>)}</ul>
+    </>}
+    <p class="quiet">This example is optional. Your plan below takes your background and progress into account.</p>
+  </details>
 
   <section class="k-sec route-sec" aria-labelledby="route-title">
     <p class="k-label"><span class="k-n">{nRoute}</span>Your route</p>
@@ -162,7 +199,7 @@ const SIB = 6;
               </div>
               <div class="k-box y">
                 <h3 class="k-box-t">What the listings ask for</h3>
-                <p class="quiet small">Out of the {posting.tagged} listings that named skills. Listings show only a few tags, so the real numbers are higher.</p>
+                <p class="quiet small">Out of the {posting.tagged} listings that named skills. A missing tag does not tell us whether the employer requires that skill.</p>
                 <ul class="asks">
                   {posting.asks.map((a) => (
                     <li>
@@ -228,29 +265,30 @@ const SIB = 6;
     isJob && (
       <section class="k-sec" id="interviews" aria-labelledby="interviews-title">
         <p class="k-label"><span class="k-n">{nAsk}</span>Interviews and certificates</p>
-        <h2 id="interviews-title" class="k-h2">What they'll ask, and what helps.</h2>
+        <h2 id="interviews-title" class="k-h2">Interview practice and relevant certificates.</h2>
         <div class="k-two">
           <div class="k-box interview-note">
             <h4>Interviews</h4>
             <p>
               {loop ? (
                 <>
-                  Usually {loop.rounds.length} rounds: {loop.rounds.map((r) => r.name.charAt(0).toLowerCase() + r.name.slice(1)).join(', then ')}.{' '}
+                  One possible sequence is {loop.rounds.map((r) => r.name).join(' → ')}.{' '}
                   <a href={withBase(`/practice#interview-${loop.id}`)}>What each round tests and where to practise it</a>{' '}
                   <span class="quiet">({loop.title})</span>.
+                  {otherLoops.map(l => <>{' '}<a href={withBase('/practice#interview-' + l.id)}>{l.title}</a>.</>)}
                 </>
               ) : (
                 <>See <a href={withBase('/practice#interviews')}>how interviews go</a> for each kind of job, and where to practise.</>
               )}
             </p>
             <p class="small">
-              Questions people were asked for this job:{' '}
+              Look for candidate reports on{' '}
               {asked.map((x, i) => <>{i > 0 && ', '}<a href={x.url} rel="noopener" target="_blank">{x.name}</a></>)}.
             </p>
           </div>
           {certs.length > 0 && (
             <div class="k-box interview-note cert-note">
-              <h4>Certificates worth having</h4>
+              <h4>Related certificates</h4>
               <ul>
                 {certs.map((x) => (
                   <li>
@@ -280,6 +318,8 @@ const SIB = 6;
 </Base>
 
 <style>
+  .role-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .starter { margin-top: 14px; border-left: 4px solid var(--yellow); padding-left: 14px; max-width: 84ch; }
   /* The job's name carries over from the link you came from into this board. */
   .role-head h1 .board { view-transition-name: role-board; }
   .route-of { font-weight: 600; }

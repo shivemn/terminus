@@ -112,7 +112,7 @@
 - id: ci-cd
   title: CI and CD
   area: infra
-  summary: Building, testing and deploying automatically on every change.
+  summary: Build and test changes automatically, prepare a release and decide when it should go live.
   hours: 8
   kind: tool
   requires: [git, testing-debugging]
@@ -124,7 +124,7 @@
     - topic: Secrets
       detail: Storing credentials safely in CI.
     - topic: Continuous delivery
-      detail: Deploying automatically to environments.
+      detail: Keep each passing build ready for release. Continuous deployment also automates the decision to release it.
     - topic: Deployment strategies
       detail: Rolling, blue-green and canary deployments.
     - topic: Rollbacks

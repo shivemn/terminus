@@ -341,7 +341,7 @@
 - id: java
   title: Java
   area: programming
-  summary: A typed, compiled language and still the most common choice for backend jobs in India.
+  summary: Use Java to model data with classes, work with collections and handle failures in a backend service.
   hours: 30
   requires: [programming-basics]
   recommends: [oop-design]
@@ -476,7 +476,7 @@
   title: C++
   area: programming
   kind: tool
-  summary: C with classes, templates and a large standard library. Used where speed matters, from trading systems to games to competitive programming.
+  summary: C++ combines low-level control over memory with reusable types, containers and algorithms. Practise managing resources and measuring performance.
   hours: 40
   requires: [programming-basics]
   recommends: [c-and-memory, oop-design]
@@ -492,7 +492,7 @@
     - topic: Templates
       detail: Generic functions and classes.
     - topic: Move semantics
-      detail: Moving instead of copying, and why it's fast.
+      detail: When moving can transfer ownership of existing storage and when it costs as much as copying.
     - topic: Modern C++
       detail: auto, lambdas, range-based for and what C++17 and C++20 added.
     - topic: Performance
@@ -633,7 +633,7 @@
 - id: python-depth
   title: Python in depth
   area: programming
-  summary: 'The parts of Python that separate scripts from software: generators, decorators, context managers, type hints, Pydantic, asyncio and packaging.'
+  summary: Learn how Python programs process large inputs, manage resources and handle concurrent tasks. Practise type hints, validation and packaging.
   hours: 25
   requires: [programming-basics]
   recommends: [oop-design, testing-debugging]

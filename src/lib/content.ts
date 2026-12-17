@@ -16,6 +16,7 @@ import {
   resourceSchema,
   roleSchema,
   toolGroupSchema,
+  toolGuideSchema,
   practiceGroupSchema,
   jobSitesSchema,
   interviewSchema,
@@ -29,6 +30,9 @@ import {
   type Content,
 } from './schema';
 import { START_WITH, designStops, diagramProblems } from './designs';
+import { examDrills } from './exams';
+import { reading } from './reading';
+import { repoAnchor } from './repos';
 import { findCycle } from './graph';
 
 export class ContentError extends Error {
@@ -116,6 +120,10 @@ export function checkContent(c: Content): string[] {
   }
   const familyIds = new Set(c.families.map((f) => f.id));
   for (const r of c.roles) {
+    if (r.kind === 'exam' && !examDrills[r.id]) problems.push('Missing exam question for ' + r.id);
+    if (r.posting && (r.posting.tagged > r.posting.listings || r.posting.asks.some(a => a.listings > r.posting!.tagged))) {
+      problems.push('Invalid listing counts for ' + r.id);
+    }
     if (!familyIds.has(r.family)) problems.push(`Role "${r.id}" is in unknown family "${r.family}"`);
     const seen = new Set<string>();
     for (const t of [...r.tiers.hire, ...r.tiers.firstYear, ...r.tiers.extra]) {
@@ -141,14 +149,28 @@ export function checkContent(c: Content): string[] {
       }
     }
   }
+  const tools = new Set(c.toolGroups.flatMap(g => g.tools));
+  for (const id of Object.keys(c.toolGuides)) {
+    if (!tools.has(id)) problems.push('Guide for unknown tool ' + id);
+  }
   for (const g of c.toolGroups) {
     for (const t of g.tools) {
+      if (!c.toolGuides[t]) problems.push('Missing tool guide for ' + t);
+      const topics = c.concepts.find(x => x.id === t)?.covers ?? [];
+      if (!topics.length || topics.some(x => !x.topic.trim() || !x.detail.trim())) problems.push('Incomplete topics for ' + t);
+      dupes('topic on ' + t, topics.map(x => x.topic.trim().toLowerCase()));
       if (!conceptIds.has(t)) problems.push(`Tool group "${g.id}" refers to unknown concept "${t}"`);
     }
   }
   dupes('practice group', c.practiceGroups.map((g) => g.id));
   dupes('resource (on the practice page)', c.practiceGroups.flatMap((g) => g.resources));
+  const grouped = new Set(c.practiceGroups.flatMap(g => g.resources));
+  for (const resource of c.resources) {
+    if (resource.medium === 'practice' && !grouped.has(resource.id)) problems.push('Missing practice entry for ' + resource.id);
+  }
   for (const g of c.practiceGroups) {
+    for (const id of Object.keys(g.drills)) if (!g.resources.includes(id)) problems.push('Unused exercise for ' + id);
+    for (const id of g.resources) if (!g.drills[id]) problems.push('Missing exercise for ' + id);
     for (const r of g.resources) {
       const res = resourceById.get(r);
       if (!res) problems.push(`Practice group "${g.id}" refers to unknown resource "${r}"`);
@@ -158,7 +180,10 @@ export function checkContent(c: Content): string[] {
   const roleIds = new Set(c.roles.map((r) => r.id));
   const resourceIds = new Set(c.resources.map((r) => r.id));
   const stopIds = new Set(c.concepts.map((x) => x.id));
+  dupes('interview', (c.interviews ?? []).map(x => x.id));
   for (const loop of c.interviews ?? []) {
+    dupes(loop.id + ' interview route', loop.routes);
+    dupes(loop.id + ' revision topic', loop.revise);
     for (const r of loop.routes) if (!roleIds.has(r)) problems.push(`interviews.yaml: "${loop.id}" names unknown route "${r}"`);
     for (const id of loop.revise) if (!stopIds.has(id)) problems.push(`interviews.yaml: "${loop.id}" revises unknown stop "${id}"`);
     for (const round of loop.rounds)
@@ -191,8 +216,13 @@ export function checkContent(c: Content): string[] {
   dupes('repo shelf', (c.repoShelves ?? []).map((s) => s.id));
   dupes('repo topic', repoTopics.map((t) => t.id));
   dupes('repo', repoTopics.flatMap((t) => t.repos.map((r) => r.repo.toLowerCase())));
-  for (const t of repoTopics)
+  for (const t of repoTopics) {
+    if (!reading[t.id]?.question.trim() || !reading[t.id]?.answer.trim()) problems.push('Missing reading exercise for ' + t.id);
+    dupes(t.id + ' repository anchor', t.repos.map(r => repoAnchor(r.repo)));
+    dupes(t.id + ' prerequisite', t.first);
+    for (const repo of t.repos) dupes(repo.repo + ' starting path', repo.start.map(s => s.path));
     for (const s of t.first) if (!conceptIds.has(s)) problems.push(`repos.yaml: "${t.id}" names unknown stop "${s}"`);
+  }
   for (const cert of c.certifications ?? [])
     for (const r of cert.routes) if (!roleIds.has(r)) problems.push(`certifications.yaml: "${cert.id}" names unknown route "${r}"`);
   const kinds = new Set(Object.keys(c.startups?.kinds ?? {}));
@@ -256,6 +286,7 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
     backgrounds: parseList(backgroundSchema, readYaml(join(root, 'backgrounds.yaml')), 'backgrounds.yaml', problems),
     families: parseList(familySchema, readYaml(join(root, 'families.yaml')), 'families.yaml', problems),
     roles: [],
+    toolGuides: parseOne(z.record(z.string(), toolGuideSchema), readYaml(join(root, 'tool-guides.yaml')), 'tool-guides.yaml', problems) ?? {},
     toolGroups: parseList(toolGroupSchema, readYaml(join(root, 'tool-groups.yaml')), 'tool-groups.yaml', problems),
     practiceGroups: parseList(practiceGroupSchema, readYaml(join(root, 'practice-groups.yaml')), 'practice-groups.yaml', problems),
     interviews: parseList(interviewSchema, readYaml(join(root, 'interviews.yaml')), 'interviews.yaml', problems),

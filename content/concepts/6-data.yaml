@@ -1,7 +1,7 @@
 - id: sql
   title: SQL
   area: data
-  summary: Querying, joining and aggregating tables. The most useful language you'll learn in a weekend.
+  summary: Use SQL to filter rows, combine tables and calculate totals. Check how missing values and repeated keys affect the answer.
   hours: 10
   recommends: [discrete-math]
   covers:

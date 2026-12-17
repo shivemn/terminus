@@ -108,7 +108,7 @@
   title: R
   area: data
   kind: tool
-  summary: The statistics language. Data cleaning, models and charts, with the tidyverse doing most of the work.
+  summary: Use R and the tidyverse to clean tables, explore distributions, fit models and explain results with charts.
   hours: 20
   recommends: [statistics]
   covers:
@@ -1134,7 +1134,7 @@
   title: "Amazon Web Services (AWS)"
   area: infra
   kind: tool
-  summary: "The cloud Indian job posts name most. Its core services (compute, storage, networking, databases and identity) and what they cost."
+  summary: Map an application to AWS services for compute, storage, networking, databases and identity. Identify what drives the cost.
   hours: 25
   requires: [cloud-basics]
   covers:
@@ -1161,7 +1161,7 @@
   title: "Playwright and Cypress"
   area: programming
   kind: tool
-  summary: "The newer browser-testing tools: end-to-end tests that wait for the page by themselves, run in parallel, and leave a trace to debug failures."
+  summary: Test a user journey in Playwright or Cypress. Wait for observable results, run tests in parallel and collect evidence when a check fails.
   hours: 15
   requires: [javascript, testing-debugging]
   covers:

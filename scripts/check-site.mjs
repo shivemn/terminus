@@ -166,6 +166,34 @@ async function crawl() {
   console.log(report, refs.size, 'unique internal references');
 }
 
+async function checkTools() {
+  const p = await makePage(390);
+  await p.goto(url('/tools/'));
+  const filters = p.locator('.tool-filters');
+  await filters.waitFor();
+  await filters.locator('[name=q]').fill('golang');
+  assert.equal(await p.locator('[data-tool]:visible').count(), 1);
+  await p.locator('[data-tool=go] [data-bookmark]').click();
+  await filters.locator('[type=reset]').click();
+  await filters.locator('[name=status]').selectOption('saved');
+  assert.equal(await p.locator('[data-tool]:visible').count(), 1);
+  await p.locator('[data-tool=go] .k-card-t').click();
+  await p.locator('[data-bookmark][aria-pressed=true]').waitFor();
+  await p.locator('.tracker [data-next]').click();
+  await p.locator('.tracker [data-next]').click();
+  await p.locator('[data-topic] button').nth(1).press('Enter');
+  await p.reload();
+  await p.locator('[data-topic] button[aria-current=step][aria-pressed=true]').waitFor();
+  await p.locator('[data-previous]').click();
+  assert.equal(await p.locator('[data-topic] button').first().getAttribute('aria-current'), 'step');
+  await p.locator('[data-complete]').click();
+  assert(await p.evaluate(() => JSON.parse(localStorage.getItem('terminus:me')).done.includes('go')));
+  await p.goto(url('/tools/?status=done'));
+  await filters.waitFor();
+  assert.equal(await p.locator('[data-tool]:visible').count(), 1);
+  await p.close();
+}
+
 async function checkDesigns() {
   const p = await makePage(390);
   await p.goto(url('/designs/'));
@@ -219,8 +247,81 @@ async function checkDesigns() {
   console.log('Design filters, bookmarks, step controls, progress and HTML fallback passed');
 }
 
+async function checkCatalogues() {
+  const p = await makePage(390);
+  const open = async path => {
+    await p.goto(url(path));
+    await p.locator('[data-catalogue] form:visible').waitFor();
+  };
+  const status = p.locator('[data-catalogue] [name=status]');
+  const search = p.locator('[data-catalogue] [name=q]');
+  const entries = p.locator('[data-entry]:visible');
+  const press = async (id, list) => p.locator('[data-id="' + id + '"][data-list="' + list + '"]').click();
+  await open('/practice/');
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.reload();
+  await p.locator('[data-catalogue] form:visible').waitFor();
+  await p.mouse.move(115, 320);
+  await p.waitForFunction(() => document.querySelector('.canvas-light.active')?.style.transform.includes('115px'));
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.locator('.canvas-light').waitFor({ state: 'hidden' });
+  await search.fill('SQLBolt');
+  assert.equal(await entries.count(), 1);
+  await entries.locator('.study-task > summary').click();
+  await entries.locator('details details summary').click();
+  await press('sqlbolt', 'saved');
+  await press('sqlbolt', 'done');
+  await status.selectOption('done');
+  await p.reload();
+  await entries.first().waitFor();
+  assert.equal(await entries.count(), 1);
+  await status.selectOption('todo');
+  assert.equal(await entries.count(), 0);
+  await p.locator('[data-catalogue] [type=reset]').click();
+  await p.waitForFunction(() => document.querySelectorAll('[data-entry]:not([hidden])').length > 80);
+  await open('/repos/');
+  await search.fill('ossu');
+  await p.locator('[data-entry="ossu/computer-science"] a').click();
+  await p.waitForURL(/cs-degree\/?#repo-ossu-computer-science/);
+  await press('ossu/computer-science', 'saved');
+  await press('ossu/computer-science', 'done');
+  await open('/repos/?status=saved');
+  assert.equal(await entries.count(), 1);
+  await status.selectOption('done');
+  assert.equal(await entries.count(), 1);
+  await p.locator('[name=language]').selectOption('Python');
+  assert.equal(await entries.count(), 0);
+  await open('/roles/');
+  await p.locator('.compare summary').click();
+  await p.locator('.pair select').first().selectOption('backend-engineer');
+  await p.locator('.pair select').last().selectOption('python-developer');
+  await p.locator('.comparison a').last().click();
+  await p.waitForURL(/roles\/python-developer\/?$/);
+  await press('python-developer', 'saved');
+  await p.locator('.starter > summary').click();
+  await p.locator('.starter details summary').click();
+  await open('/roles/?status=saved');
+  assert.equal(await entries.count(), 1);
+  assert.equal(await entries.first().getAttribute('data-entry'), 'python-developer');
+  await status.selectOption('');
+  await p.locator('[name=type]').selectOption('exam');
+  assert.equal(await entries.count(), 8);
+  await search.fill('Discrete maths');
+  assert(await p.locator('[data-entry="gate-cs"] [data-match]').isVisible());
+  await p.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await open('/practice/');
+  await press('sqlbolt', 'done');
+  assert(await p.locator('[data-storage]').isVisible());
+  await status.selectOption('done');
+  assert.equal(await entries.count(), 1);
+  await p.close();
+  console.log('Practice, Repos and All roles filters, saved items, exercises and comparisons passed');
+}
+
 async function smoke() {
+  await checkCatalogues();
   await checkDesigns();
+  await checkTools();
   const p = await makePage();
   const find = selector => p.locator(selector).first();
   const click = selector => find(selector).click();

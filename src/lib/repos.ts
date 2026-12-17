@@ -2,7 +2,7 @@
  * Links for the Repos section. Kept apart from the pages so the rules about
  * Plumb live in one place.
  */
-import type { Repo } from './schema';
+import type { Repo, RepoTopic } from './schema';
 
 export const PLUMB = 'https://shivemn.github.io/Plumb/';
 /** The languages Plumb can read today (see its README). */
@@ -31,3 +31,8 @@ export const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} 
 export const KIND_LABEL = { code: 'Code to read', guide: 'Course or guide', list: 'Reading list' } as const;
 
 export const repoAnchor = (repo: string) => 'repo-' + repo.replace('/', '-');
+
+export function repoTerms(topic: RepoTopic, repo: Repo) {
+  return [topic.title, topic.summary, repo.repo, repo.language, KIND_LABEL[repo.kind], repo.learn,
+    ...repo.start.flatMap(file => [file.path, file.note])].join(' ');
+}

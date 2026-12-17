@@ -1,0 +1,76 @@
+---
+interface Props {
+  kind: 'roles' | 'practice' | 'repos';
+  unit?: string;
+  placeholder?: string;
+  types?: Record<string, string>;
+  languages?: string[];
+}
+const { kind, unit, placeholder, types, languages } = Astro.props;
+---
+<div data-catalogue={kind} data-unit={unit}>
+  {unit && (
+    <form hidden role="search" aria-label={'Filter ' + unit}>
+      <input type="search" id={kind === 'roles' ? 'role-filter' : undefined} name="q" placeholder={placeholder} aria-label={placeholder} autocomplete="off" />
+      {types && <select name="type" aria-label="Filter by type">
+        <option value="">{kind === 'practice' ? 'All groups' : 'All types'}</option>
+        {Object.entries(types).map(([id, title]) => <option value={id}>{title}</option>)}
+      </select>}
+      {languages && <select name="language" aria-label="Language">
+        <option value="">All languages</option>
+        {languages.map(language => <option>{language}</option>)}
+      </select>}
+      <select name="status" aria-label="My activity">
+        <option value="">All activity</option>
+        <option value="saved">Saved</option>
+        {kind !== 'roles' && <>
+          <option value="todo">{kind === 'practice' ? 'Not tried' : 'Unread'}</option>
+          <option value="done">{kind === 'practice' ? 'Practised' : 'Read'}</option>
+        </>}
+      </select>
+      <button type="reset">Reset</button>
+      <output aria-live="polite"></output>
+    </form>
+  )}
+  <p class="quiet" role="status" data-storage hidden>Storage is blocked. Changes will last only on this page.</p>
+</div>
+<script>
+  import { catalogue } from '../lib/catalogue';
+  catalogue();
+</script>
+<style is:global>
+  main [data-entry][hidden], main [data-section][hidden], main [data-cluster][hidden],
+  main [data-jump][hidden], main [data-more][hidden], main [data-titles][hidden],
+  main [data-list][hidden], main [data-catalogue] [hidden] { display: none; }
+  [data-catalogue] form { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 12px; align-items: center; }
+  [data-catalogue] :is(input,select,button), .study-action, .compare select {
+    border: 2px solid var(--ink); color: var(--ink); background: var(--paper);
+    padding: 8px 12px; min-height: 44px; min-width: 0; max-width: 100%; font: inherit; font-size: 1rem;
+  }
+  [data-catalogue] input { flex: 2 1 320px; }
+  [data-catalogue] select { flex: 1 1 138px; }
+  @media (max-width: 600px) {
+    [data-catalogue] form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-catalogue] :is(input,output) { grid-column: 1 / -1; }
+    [data-catalogue]:not([data-catalogue="repos"]) output { grid-row: 3; grid-column: 1; }
+    [data-catalogue] button { justify-self: end; }
+  }
+  [data-entry], .repo { scroll-margin-top: 86px; }
+  [data-catalogue] select { text-overflow: ellipsis; }
+  [data-catalogue] button, .study-action { font-weight: 650; cursor: pointer; box-shadow: var(--chip-shadow); }
+  [data-catalogue] button:hover, .study-action:hover { background: var(--tint); }
+  [data-catalogue] output, [data-storage] { flex: 1 0 100%; font-size: .92rem; color: var(--ink-2); }
+  [data-catalogue] + .k-chips { margin-top: 14px; }
+  .study-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .study-action { font-size: .92rem; padding: 6px 12px; }
+  .study-action[aria-pressed=true] { background: var(--yellow); }
+  .study-task summary, .compare summary { cursor: pointer; font-weight: 700; padding-block: 8px; }
+  .study-task { font-size: .98rem; }
+  .study-task p { margin-bottom: 8px; }
+  .study-task [open] p { border-left: 4px solid var(--yellow); padding-left: 12px; }
+  [data-match] { display: block; font-size: .86rem; color: var(--ink-2); }
+  [data-match][hidden] { display: none; }
+  [data-entry].pinned > a::after { content: ' ★'; }
+  [data-entry].marked > a::after { content: ' ✓'; }
+  [data-entry].marked.pinned > a::after { content: ' ★ ✓'; }
+</style>

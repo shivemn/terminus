@@ -4,60 +4,363 @@
 
 - id: coding
   title: Coding and algorithms
-  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide]
+  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide, python-packaging-guide, gradle-tutorial]
+  drills:
+    python-packaging-guide:
+      question: "What is the difference between installing a package and importing it?"
+      answer: "Installation makes the distribution available in an environment. An import loads a module into a running program."
+    gradle-tutorial:
+      question: "Compare a build task with a dependency."
+      answer: "A task performs work such as compiling a file. A dependency can supply a library the compiler needs."
+    leetcode-150:
+      question: "Find two distinct positions that sum to 6 in [3, 3]."
+      answer: "Use both positions. Check for the missing value before recording the current index so a single 3 cannot match itself."
+    neetcode-150:
+      question: "Decide whether “listen” and “silent” are anagrams. Would adding another t change the result?"
+      answer: "The letter counts match at first. A second t breaks the match even though the set of letters stays the same."
+    grind75:
+      question: "Trace a queue built from two stacks. Add A and B, remove one item, then add C."
+      answer: "A leaves first. B must leave before C, so refill the output stack only when it is empty."
+    cses-problemset:
+      question: "Find the missing number from 1 through 5 given 2, 3, 1, 5."
+      answer: "The expected sum is 15 and the observed sum is 11. The difference is 4."
+    codeforces:
+      question: "Can six sweets be split into two positive even piles? What about two sweets?"
+      answer: "Six allows 2 + 4. Two has no valid split. Even totals must also be at least four."
+    exercism:
+      question: "Write a function that reverses a list without changing its input."
+      answer: "Try an empty list and [1, 2, 2]. The second result is [2, 2, 1] and the original still starts with 1."
+    project-euler:
+      question: "Add the positive multiples of 3 or 5 below 16."
+      answer: "3 + 5 + 6 + 9 + 10 + 12 + 15 = 60. Count 15 once."
+    rustlings:
+      question: "A function only reads a String. How can its caller keep using the value afterwards?"
+      answer: "Accept a borrowed &str and pass a reference. Reading the text does not require taking ownership."
+    type-challenges:
+      question: "Make a type that picks only the name field from a user with name and age."
+      answer: "The result keeps the original type of name. Reading age through that type should fail the type check."
+    go-by-example:
+      question: "Predict what happens when a function changes the first element of a nonempty Go slice."
+      answer: "The slice header is copied but the underlying array is shared. The caller sees the changed element."
+    regexone:
+      question: "Match exactly three ASCII digits. Test 042, 42 and x042."
+      answer: "Use ^[0-9]{3}$ for a single line. The anchors rule out the extra letter and the count rules out 42."
+    codewars:
+      question: "Write a function to count vowels in “Aerial”."
+      answer: "After converting to lowercase, a, e, i and a give four. Count repeated letters separately."
+    advent-of-code:
+      question: "Count increases between adjacent readings in 4, 4, 6, 2, 7."
+      answer: "There are two increases, from 4 to 6 and 2 to 7. The first reading has no predecessor."
+    usaco-guide:
+      question: "Use prefix sums to total positions 2 through 4 of [3, 1, 4, 2], counting from 1."
+      answer: "Subtract the first prefix total, 3, from the fourth, 10. The answer is 7."
 
 - id: data
   title: SQL and data
   resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql]
+  drills:
+    sqlbolt:
+      question: "Return only the names of cities with a population above 100000."
+      answer: "SELECT name FROM cities WHERE population > 100000 excludes a city exactly at the threshold."
+    pgexercises:
+      question: "List members with no bookings using a left join."
+      answer: "Join on member ID and keep rows where the booking primary key is NULL. A member with several bookings must disappear."
+    leetcode-sql50:
+      question: "A table contains salaries 50, 50 and 40. Find the second highest distinct salary."
+      answer: "Remove duplicates before ranking or use DENSE_RANK. Both 50s rank first and 40 ranks second."
+    hackerrank-sql:
+      question: "Sort employees by salary from highest to lowest, breaking ties by name."
+      answer: "ORDER BY salary DESC, name ASC puts Ada before Lin when their salaries match."
+    kaggle-learn:
+      question: "Choose which rows belong in training and validation for a forecast of next month’s demand."
+      answer: "Train on earlier dates and validate on later dates. Future observations must stay out of the training features."
+    pandas-exercises:
+      question: "Group three sales by shop. A sold 2 and 5 units, B sold 4."
+      answer: "Group by shop and sum the units column. Expect A = 7 and B = 4, with one row per shop."
+    tidytuesday:
+      question: "Pick a weekly dataset and draw one comparison between groups."
+      answer: "Label the measure and units. If groups differ in size, explain whether the chart needs totals or a rate per person."
+    kaggle-datasets:
+      question: "Before analysing a file, describe one row and propose a unique key."
+      answer: "Count missing and repeated keys. Multiple rows per customer may be correct if each row is an order."
+    datalemur:
+      question: "Count unique users per day when one user signs in three times."
+      answer: "Group by date and count distinct user IDs. Three visits by the same user on one day contribute one."
+    sql-murder-mystery:
+      question: "Narrow an incident table to one date and city. How would you check the witnesses?"
+      answer: "Inspect the filtered rows first, then join witness IDs to people. Names alone may match several people."
+    sqlzoo:
+      question: "Find countries whose population is greater than the average across all countries."
+      answer: "Calculate AVG(population) in a subquery and compare each country with that single result."
+    select-star-sql:
+      question: "Compare COUNT(*) with COUNT(score) on scores 0, NULL and 8."
+      answer: "The first returns three rows. The second returns two non-null values, including zero."
 
 - id: ml
   title: Machine learning and deep learning
-  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml]
+  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml, llm-c, nanochat, vllm-benchmarking, vllm-docs]
+  drills:
+    llm-c:
+      question: "How would you check that two implementations agree on one forward pass?"
+      answer: "Use identical weights and input tokens. Compare each layer’s output within a numerical tolerance to locate the first difference."
+    nanochat:
+      question: "What distinguishes training from generating a response?"
+      answer: "Training adjusts model parameters using examples. Generation uses the learned parameters to predict successive tokens."
+    vllm-benchmarking:
+      question: "A server generates 600 tokens in 10 seconds. Does that tell you how long the first user waited?"
+      answer: "Throughput is 60 tokens per second across the run. You need a separate time-to-first-token measurement for that user."
+    vllm-docs:
+      question: "Two requests have very different output lengths. Why might batching them together affect waiting time?"
+      answer: "A fixed batch can hold a completed slot until the longer request finishes. Continuous batching can reuse a freed slot."
+    kaggle-competitions:
+      question: "Set a baseline for predicting house prices with mean absolute error."
+      answer: "Predict the training median for every validation home. Compare later models on the same held-out homes."
+    udl-notebooks:
+      question: "Apply a rectified linear unit to the values −2, 0 and 3."
+      answer: "Taking the maximum of zero and each input gives 0, 0 and 3."
+    learnpytorch-exercises:
+      question: "Predict the output shape of a linear layer with four inputs and two outputs for a batch of eight."
+      answer: "Each of the eight examples produces two values. The result has shape (8, 2)."
+    hf-agents-course:
+      question: "Sketch the steps an assistant needs to answer a question about a calendar event."
+      answer: "Identify the date, request authorised calendar data and ground the answer in the result. Report missing access explicitly."
+    smol-course:
+      question: "Design a tiny evaluation for a model trained to summarise support tickets."
+      answer: "Hold out unseen tickets. Check whether the summaries preserve the issue and omit invented fixes."
+    deep-ml:
+      question: "Calculate the dot product of [1, 2] and [3, 4] by hand."
+      answer: "Multiply corresponding entries and add. The result is 3 + 8 = 11."
 
 - id: web
   title: Web development
   resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden]
+  drills:
+    frontend-mentor:
+      question: "Rebuild one card using a long title and a narrow viewport."
+      answer: "The text should wrap, the image should stay inside the card and the main action should remain reachable by keyboard."
+    fcc-rwd:
+      question: "Create a label that moves focus to its text field when clicked."
+      answer: "Match the label’s for value to the input’s unique id. Clicking the visible text should focus the input."
+    fcc-backend:
+      question: "Design a route that looks up a book by ID. What happens for a missing book?"
+      answer: "An existing book returns 200 with its record. A well-formed ID with no match should return 404."
+    javascript30:
+      question: "Build a button that changes a counter once per activation."
+      answer: "Three activations give three increments. Repeated rendering must not attach duplicate listeners."
+    flexbox-froggy:
+      question: "Place items at the end of a horizontal left-to-right flex row."
+      answer: "Use justify-content with flex-end. It distributes space along the main axis."
+    grid-garden:
+      question: "Place an item across the first two columns of a grid."
+      answer: "Set grid-column to 1 / 3. Two columns lie between grid lines 1 and 3."
 
 - id: systems
   title: Systems, built from scratch
   resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame]
+  drills:
+    nand2tetris-projects:
+      question: "Build a NOT gate using one NAND gate."
+      answer: "Connect the same input to both pins. Input 0 yields 1 and input 1 yields 0."
+    ostep-homework:
+      question: "Two jobs arrive together and run for 6 and 2 units. Which order minimises average waiting time without preemption?"
+      answer: "The short job first gives waits of 0 and 2. The reverse gives 0 and 6."
+    xv6-labs:
+      question: "Draw the path of a read request across the user and kernel boundary."
+      answer: "The program requests a read, the kernel checks the descriptor and returns a byte count or an error."
+    bustub:
+      question: "Why must a database write a modified page before reusing its memory slot if the changes exist nowhere else?"
+      answer: "The in-memory page is newer than the disk copy. Reusing that slot immediately would discard its changes."
+    mit-6824-labs:
+      question: "A client retries a request after a timeout. How can a server avoid counting an update twice?"
+      answer: "Keep a stable request ID across retries and record the result with the update. A duplicate can reuse the recorded result."
+    maelstrom:
+      question: "Draw a timeline where two nodes receive the same messages in opposite orders."
+      answer: "A set of unique message IDs converges after both deliveries. A list in arrival order can differ."
+    build-your-own-x:
+      question: "Sketch a tiny key-value store with put and get."
+      answer: "Write the same key twice. A subsequent read should return the latest value and an unknown key should have a defined result."
+    nandgame:
+      question: "Make a truth table for two-input NAND."
+      answer: "Only two high inputs produce zero. The other three input combinations produce one."
 
 - id: devops
   title: Git, DevOps and cloud
   resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git]
+  drills:
+    learn-git-branching:
+      question: "Draw two branches from the same commit and add one commit to each."
+      answer: "The branches now point at different tips but still share a common ancestor."
+    github-skills:
+      question: "Plan a small documentation change using a pull request."
+      answer: "The diff should contain the intended edit, the description should explain why, and a reviewer should be able to reproduce the check."
+    killercoda-k8s:
+      question: "Explain what a Deployment should do if one of its three desired replicas disappears."
+      answer: "The controller works to restore three replicas. A replacement may take time to become ready."
+    devops-exercises:
+      question: "A service has high latency. Which measurement would distinguish queueing from slow processing?"
+      answer: "Record arrival, work start and finish times. The first gap is queue time and the second is processing time."
+    sadservers:
+      question: "A simulated server reports a full disk. What two kinds of capacity would you check?"
+      answer: "Check free bytes and free file entries called inodes. Either limit can prevent a new file."
+    oh-my-git:
+      question: "Distinguish a working file, the staged copy and the last commit."
+      answer: "Stage one edit and then make another. Only the staged version would enter a normal commit."
 
 - id: security
   title: Security
   resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop]
+  drills:
+    tryhackme:
+      question: "Classify a lost laptop, an altered record and an outage by the security goal most directly at risk."
+      answer: "Exposure of private files affects confidentiality, an altered record affects integrity and an outage affects availability."
+    overthewire:
+      question: "Explain why a shared computer needs separate user accounts."
+      answer: "Each person can have their own permissions and activity history. Shared credentials make attribution difficult."
+    picoctf:
+      question: "Distinguish encoding from encryption in a message exchange."
+      answer: "Encoding changes representation. Encryption protects the message with a key."
+    portswigger-academy:
+      question: "A logged-in reader requests a private document. What must the application check?"
+      answer: "Confirm that the reader is allowed to view this specific document. Being signed in establishes identity only."
+    cryptopals:
+      question: "When would a stored file checksum be useful?"
+      answer: "Compare it with a trusted original to detect changes. A replacement checksum from an untrusted source cannot establish authenticity."
+    ethernaut:
+      question: "A contract has an administrator setting. Who should be allowed to change it?"
+      answer: "Only an explicitly authorised role. Check that ordinary users are denied and approved changes are recorded."
+    portswigger-llm:
+      question: "An assistant reads instructions inside a document. Should those instructions change its permissions?"
+      answer: "No. Document contents are data. The application must enforce permissions independently of model output."
+    gandalf:
+      question: "Where should a support assistant keep private access tokens?"
+      answer: "Keep credentials in a protected service outside the conversation. Give the assistant only the permitted result."
+    cryptohack:
+      question: "Explain what a digital signature tells a recipient."
+      answer: "With a trusted public key, a valid signature authenticates the signed data. It does not hide the message."
+    juice-shop:
+      question: "Which parts of a shop order should a customer be able to choose?"
+      answer: "The customer can request a product and quantity. The server should determine prices and validate discounts."
 
 - id: maths
   title: Maths, probability and quant puzzles
-  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools, matlab-onramp]
+  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools, matlab-onramp, learnlatex]
+  drills:
+    learnlatex:
+      question: "Typeset a fraction whose numerator is the sum of a and b and whose denominator is c."
+      answer: "In maths mode, use \\frac{a+b}{c}. The braces keep the whole sum above the fraction bar."
+    khan-math:
+      question: "A quantity rises from 80 to 100. Find the percentage increase."
+      answer: "Divide the increase of 20 by the original 80. The result is 25%."
+    mit-6042-psets:
+      question: "Show that the sum of two odd integers is even."
+      answer: "Write them as 2a + 1 and 2b + 1. Their sum is 2(a + b + 1)."
+    mit-1806sc:
+      question: "Are the vectors (1, 2) and (2, 4) independent?"
+      answer: "The second is twice the first. Their span is one line, so they are dependent."
+    brainstellar:
+      question: "Two fair dice are rolled. Is a total of 7 as likely as 12?"
+      answer: "Six ordered pairs give 7 and only one gives 12. A total of 7 is six times as likely."
+    or-tools:
+      question: "Two tasks take 3 and 5 minutes on one machine. Define a scheduling constraint."
+      answer: "Their time intervals cannot overlap. With no setup time, both can finish in eight minutes."
+    matlab-onramp:
+      question: "Square each element of the row vector [2 3 4]."
+      answer: "The element-wise operator .^2 gives [4 9 16]. A matrix power would require a square matrix."
 
 - id: finance
   title: Finance
-  resources: [quantconnect, soa-exam-p, soa-exam-fm]
+  resources: [quantconnect, soa-exam-p, soa-exam-fm, ibm-amlsim]
+  drills:
+    ibm-amlsim:
+      question: "In a synthetic payments sample, what does one row represent and how would you count unique accounts?"
+      answer: "Inspect the schema for sender and recipient IDs. Combine both columns and count distinct IDs so an account in both roles counts once."
+    quantconnect:
+      question: "Design a backtest where a signal uses the day’s closing price. When can the simulated order execute?"
+      answer: "Use a later tradable price, such as the next session’s open. The close was unknown before the signal formed."
+    soa-exam-p:
+      question: "An event has probability 0.2 in each of two independent trials. Find the probability it happens at least once."
+      answer: "Neither trial succeeds with probability 0.8 × 0.8. Subtract 0.64 from one to get 0.36."
+    soa-exam-fm:
+      question: "What amount grows to 110 in one year at an effective annual rate of 10%?"
+      answer: "Divide 110 by 1.10 to get 100. Multiply it back to verify."
 
 - id: design
   title: Design
   resources: [daily-ui, kerntype, cant-unsee]
+  drills:
+    daily-ui:
+      question: "Sketch a sign-up form with an invalid email address."
+      answer: "Show an error beside the field, describe the fix in words and preserve the entered values."
+    kerntype:
+      question: "Compare the gaps in AVA and HHH at the same font size."
+      answer: "Diagonal strokes change the visible white space. Adjust pairs until the apparent spacing looks even."
+    cant-unsee:
+      question: "Compare two versions of a button with an icon and label."
+      answer: "Check whether the icon and text look centred as a group and whether padding stays consistent."
 
 - id: embedded
   title: Embedded, chips and robotics
   resources: [wokwi, hdlbits, eda-playground, openplc-getting-started, ros2-tutorials, yocto-quick-build]
+  drills:
+    wokwi:
+      question: "A simulated light is on for 250 ms and off for 750 ms. Find its period and duty cycle."
+      answer: "One cycle takes 1000 ms. The light is on for one quarter of it, so the duty cycle is 25%."
+    hdlbits:
+      question: "Describe a two-input multiplexer with inputs A and B and select bit S."
+      answer: "For S = 0 output A, otherwise output B. Test with opposite inputs so a reversed choice is visible."
+    eda-playground:
+      question: "Create a simulation check for a one-bit half adder with both inputs high."
+      answer: "The binary sum is 10. The sum bit is zero and the carry bit is one."
+    openplc-getting-started:
+      question: "Draw one scan of a simulated controller reading a switch and driving a lamp."
+      answer: "Read the input, evaluate the logic and update the output. A change after sampling may wait for the next scan."
+    ros2-tutorials:
+      question: "Draw a temperature publisher and two subscribers."
+      answer: "The publisher sends readings on a topic. Compatible subscribers on that topic can receive the same readings independently."
+    yocto-quick-build:
+      question: "Distinguish a build host from a target machine."
+      answer: "The host runs the build tools. The resulting image must match the target’s hardware and architecture."
 
 - id: games-web3
   title: Games and smart contracts
   resources: [godot-first-2d-game, cryptozombies]
+  drills:
+    godot-first-2d-game:
+      question: "Move a character at 100 pixels per second. How far should it move in 0.25 seconds?"
+      answer: "Multiply speed by elapsed time to get 25 pixels. Using a fixed distance per frame would depend on frame rate."
+    cryptozombies:
+      question: "Model a character with a name and a level. What changes after one level up?"
+      answer: "The level increases by one. The name remains the same, and another character’s level is unaffected."
 
 - id: mainframe
   title: Mainframes
   resources: [ibm-z-xplore]
+  drills:
+    ibm-z-xplore:
+      question: "Explain the relationship between a batch job and its steps."
+      answer: "A job groups work submitted together. Each step identifies a program to run and the data it needs."
 
 - id: business
   title: Cases and business
   resources: [mckinsey-interviewing, bain-case-interview, exponent-questions]
+  drills:
+    mckinsey-interviewing:
+      question: "Revenue stayed flat while profit fell. What would you ask for first?"
+      answer: "Compare costs across the two periods. Split costs by volume and cost per unit to identify what changed."
+    bain-case-interview:
+      question: "Estimate daily orders for 12 stores serving 80 customers each, with one order per customer."
+      answer: "The estimate is 960 orders. Check whether all stores open daily and whether a typical store represents the others."
+    exponent-questions:
+      question: "Describe a feature you would improve and pick a measure of success."
+      answer: "Name the user problem, the proposed change and one measurable outcome, such as fewer abandoned checkouts."
 
 - id: aptitude
   title: Aptitude and quick maths
   resources: [indiabix, zetamac]
+  drills:
+    indiabix:
+      question: "A train travels 120 km in two hours and 60 km in one more hour. Find its average speed."
+      answer: "Divide the total distance of 180 km by the total time of three hours to get 60 km/h."
+    zetamac:
+      question: "Calculate 19 × 7 mentally."
+      answer: "Use 20 × 7 − 7 to get 133."

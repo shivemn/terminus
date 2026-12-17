@@ -5,6 +5,8 @@ import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
 import RolePlanner from '../../components/RolePlanner';
+import { firstSentence, relatedTools, totalHours } from '../../lib/tools';
+import { shortTitle } from '../../lib/designs';
 import { content } from '../../lib/site';
 import { BACKGROUND_GROUPS, MEDIA, TIERS } from '../../lib/schema';
 import { stopDetails } from '../../lib/stops';
@@ -18,6 +20,13 @@ export function getStaticPaths() {
 
 const c = content();
 const tool = c.concepts.find((x) => x.id === Astro.params.id)!;
+const guide = c.toolGuides[tool.id]!;
+const hours = totalHours(c, tool.id);
+const related = relatedTools(c, tool);
+const designs = c.designs.filter(d => d.stops.includes(tool.id)).sort((a,b) => {
+  const rank = { starter: 0, core: 1, advanced: 2 };
+  return rank[a.level] - rank[b.level];
+}).slice(0, 3);
 const shelf = c.toolGroups.find((g) => g.tools.includes(tool.id))!;
 const byId = new Map(c.concepts.map((x) => [x.id, x]));
 const detail = stopDetails(c).find((d) => d.id === tool.id)!;
@@ -32,59 +41,93 @@ const link = (id: string) => ({ id, title: byId.get(id)!.title, href: tools.has(
 const builds = tool.requires.map(link);
 const leads = detail.unlocks.map(link);
 
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 const n = tool.covers.length;
-const coversHead = `${WORDS[n] ?? n} ${n === 1 ? 'thing' : 'things'} to learn${n > 1 ? ', in order' : ''}.`;
-
 // Sections are numbered like the home page; a tool with no topic list skips that one.
 let k = 0;
 const num = () => String(++k).padStart(2, '0');
 const nCovers = n > 0 ? num() : '';
+const nApply = num();
 const nLearn = num();
 const nRoute = num();
 const nRoles = inRoles.length > 0 ? num() : '';
 
+const nRelated = num();
 const TIER_TITLE = { hire: 'To get hired', firstYear: 'In the first year', extra: 'Good to have' } as const;
 const tierGroups = TIERS.map((t) => ({ id: t.id, title: TIER_TITLE[t.id], roles: inRoles.filter((x) => x.tier.id === t.id).map((x) => x.role) })).filter((g) => g.roles.length);
 const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 ---
 
-<Base title={tool.title} description={`${tool.summary} Find learning resources and see what to learn first.`} wide>
-  <article data-area={tool.area}>
+<Base title={tool.title} description={guide.intro} wide>
+  <article data-tool-guide={tool.id} data-area={tool.area}>
     <header class="tool-head">
       <div class="tool-id">
-        <p class="crumbs quiet"><a href={withBase('/tools')}>Tools</a> / {shelf.title}</p>
+        <p class="crumbs quiet"><a href={withBase('/tools')}>Tools</a> / <a href={withBase('/tools#shelf-' + shelf.id)}>{shelf.title}</a></p>
         <h1><span class="board">{tool.title}</span></h1>
-        <p class="tool-lede">{tool.summary}</p>
+        <p class="tool-lede">{guide.intro}</p>
+        <div class="tool-actions" data-enhance hidden>
+          <button class="k-chip" type="button" data-bookmark>Bookmark</button>
+          <button class="k-chip" type="button" data-complete>Mark complete</button>
+          <button class="text-button" type="button" data-resume hidden>Resume</button>
+        </div>
+        <p class="quiet" data-enhance hidden>Completion updates your planner. Bookmarks and topic checks stay in this browser.</p>
+        <p role="alert" data-tool-warning hidden>Storage is unavailable. Changes may be lost when you leave.</p>
       </div>
       <dl class="glance" data-reveal>
-        <div><dt>Study time</dt><dd class="glance-big">About <span class="num">{tool.hours}</span> hours</dd></div>
+        <div><dt>Study time</dt><dd class="glance-big">About <span class="num">{tool.hours}</span> hours
+          {hours > tool.hours && <small class="total">About {hours} hours including prerequisites if starting from scratch.</small>}</dd></div>
         <div>
           <dt>Builds on</dt>
           <dd>{builds.length ? <span class="chips">{builds.map((x) => <a class="chip" href={x.href}>{x.title}</a>)}</span> : <span class="quiet">Nothing. You can start straight away.</span>}</dd>
         </div>
         {leads.length > 0 && (
-          <div><dt>Leads to</dt><dd><span class="chips">{leads.map((x) => <a class="chip" href={x.href}>{x.title}</a>)}</span></dd></div>
+          <div><dt>Leads to</dt><dd><span class="chips">{leads.slice(0, 4).map((x) => <a class="chip" href={x.href}>{x.title}</a>)}</span>
+            {leads.length > 4 && <details class="more"><summary>Show {leads.length - 4} more</summary>
+              <span class="chips">{leads.slice(4).map(x => <a class="chip" href={x.href}>{x.title}</a>)}</span>
+            </details>}
+          </dd></div>
         )}
         {inRoles.length > 0 && (
-          <div><dt>Asked for by</dt><dd><a class="glance-big" href="#roles">{titles(inRoles.length)} <span aria-hidden="true">&darr;</span></a></dd></div>
+          <div><dt>On routes for</dt><dd><a class="glance-big" href="#roles">{titles(inRoles.length)} <span aria-hidden="true">&darr;</span></a></dd></div>
         )}
       </dl>
     </header>
+    <nav class="k-chips guide-nav" aria-label="Guide sections">
+      <a class="k-chip" href="#covers">Topics</a>
+      <a class="k-chip" href="#exercise">Exercise</a>
+      <a class="k-chip" href="#learn">Resources</a>
+      <a class="k-chip" href="#route">Your route</a>
+      {inRoles.length > 0 && <a class="k-chip" href="#roles">Roles</a>}
+      <a class="k-chip" href="#related">Explore next</a>
+    </nav>
 
     {n > 0 && (
       <section aria-labelledby="covers">
         <p class="sec-label"><span class="sec-n">{nCovers}</span>What it covers</p>
-        <h2 id="covers" class="h2">{coversHead}</h2>
-        <p class="quiet section-note">When you can do each of these, you know {tool.title}.</p>
-        <CoverBoxes covers={tool.covers} />
+        <h2 id="covers" class="h2">{n} topics to work through.</h2>
+        <div class="tracker" data-enhance hidden>
+          <button type="button" class="chip" data-previous>Previous</button>
+          <button type="button" class="chip" data-next>Start</button>
+          <span data-count role="status"></span>
+          <strong data-position aria-live="polite"></strong>
+        </div>
+        <CoverBoxes covers={tool.covers} track />
       </section>
     )}
 
+    <section aria-labelledby="exercise">
+      <p class="sec-label"><span class="sec-n">{nApply}</span>Try it yourself</p>
+      <h2 id="exercise" class="h2">Put {tool.title} to work.</h2>
+      <p class="tool-lede task">{guide.exercise}</p>
+      <details class="k-box quick">
+        <summary><b>Quick check</b> · {guide.question}</summary>
+        <p>{guide.answer}</p>
+      </details>
+    </section>
+
     <section aria-labelledby="learn">
       <p class="sec-label"><span class="sec-n">{nLearn}</span>Where to learn it</p>
-      <h2 id="learn" class="h2">{MEDIA.every((m) => detail.picks[m]) ? 'One free pick for each way of learning.' : 'Free picks, and where we still need one.'}</h2>
-      <LearnTiles title={tool.title} detail={detail} />
+      <h2 id="learn" class="h2">{MEDIA.filter(m => detail.picks[m]).length === 1 ? 'A free starting point.' : 'Choose a free starting point.'}</h2>
+      <LearnTiles title={tool.title} detail={detail} availableOnly />
     </section>
 
     <section aria-labelledby="route">
@@ -107,19 +150,36 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 
     {inRoles.length > 0 && (
       <section id="roles" aria-labelledby="roles-heading">
-        <p class="sec-label"><span class="sec-n">{nRoles}</span>Which roles ask for it</p>
-        <h2 id="roles-heading" class="h2">{titles(inRoles.length).replace(/^./, (x) => x.toUpperCase())} {inRoles.length === 1 ? 'asks' : 'ask'} for {tool.title}.</h2>
-        <p class="quiet section-note">Grouped by when they need it. The colour on each box is its line.</p>
+        <p class="sec-label"><span class="sec-n">{nRoles}</span>Where it fits</p>
+        <h2 id="roles-heading" class="h2">{titles(inRoles.length).replace(/^./, (x) => x.toUpperCase())} {inRoles.length === 1 ? 'includes' : 'include'} {tool.title} in the study plan.</h2>
+        <p class="quiet section-note">These routes group skills by when they may be useful. Requirements vary by employer.</p>
         <RoleTiles groups={tierGroups} />
       </section>
     )}
 
+    <section aria-labelledby="related">
+      <p class="sec-label"><span class="sec-n">{nRelated}</span>Explore next</p>
+      <h2 id="related" class="h2">Related tools and skills.</h2>
+      <ul class="k-grid">
+        {related.map(t => <li data-area={t.area}><div class="k-card" style="--c:var(--line)">
+          <a class="k-card-t" href={withBase('/tools/' + t.id)}>{t.title}</a>
+          <p class="k-card-m">{t.reason}</p>
+          <p class="k-card-s">{firstSentence(c.toolGuides[t.id]!.intro)}</p>
+        </div></li>)}
+      </ul>
+      {designs.length > 0 && <div class="examples">
+        <h3>See {tool.title} in a system design</h3>
+        <div class="chips">{designs.map(d => <a class="chip" href={withBase('/designs/' + d.id)}>{shortTitle(d)}</a>)}</div>
+      </div>}
+    </section>
     <p class="map-link">
       <a class="map-btn" href={withBase(`/concepts/${tool.id}`)}>{tool.title} on the map <span aria-hidden="true">&rarr;</span></a>
       <span class="quiet">What it needs, and what it leads to.</span>
     </p>
   </article>
   <script>
+    import { bindGuide } from '../../lib/toolStudy';
+    bindGuide(document.querySelector<HTMLElement>('[data-tool-guide]')!);
     // A shared stop or progress link should activate the below-fold planner immediately.
     const revealPlan = () => {
       if ((location.hash && !document.getElementById(location.hash.slice(1))) || new URLSearchParams(location.search).has('progress')) {
@@ -132,6 +192,32 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 </Base>
 
 <style>
+  .tool-actions, .tracker { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  [hidden] { display: none !important; }
+  .guide-nav { flex-wrap: wrap; mask-image: none; }
+  .guide-nav + section { margin-top: 32px; }
+  .guide-nav .k-chip, .tool-actions .k-chip { min-height: 40px; font-size: 1rem; padding-inline: 10px; }
+  .tracker { margin-top: 16px; background: var(--paper); padding: 8px 0; position: sticky; top: 74px; z-index: 2; }
+  .tracker button { min-height: 40px; }
+  .tracker button:disabled, .tool-actions button:disabled { opacity: .65; cursor: default; }
+  .tracker strong { overflow-wrap: anywhere; }
+  .total { display: block; font: 400 .92rem/1.4 var(--text); margin-top: 6px; }
+  .more { margin-top: 10px; }
+  summary { cursor: pointer; }
+  .more .chips, .quick p, .task, .examples .chips { margin-top: 12px; }
+  .task { max-width: 66ch; }
+  .quick { margin-top: 18px; max-width: 76ch; }
+  .examples { margin-top: 28px; }
+  .h2 { scroll-margin-top: 110px; overflow-wrap: anywhere; }
+  .tool-head .glance dd, .tool-head .glance { min-width: 0; }
+  .tool-head .chip, .tool-head h1 { overflow-wrap: anywhere; }
+  .k-card-t::after { content: ''; position: absolute; inset: 0; }
+  @media (max-width: 760px) {
+    .tracker { top: 56px; gap: 4px 8px; font-size: .9rem; }
+    .tracker strong { flex-basis: 100%; }
+    .glance .chip { max-width: 100%; }
+    .tool-head .glance > div { grid-template-columns: 75px minmax(0,1fr); }
+  }
   .tool-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px 40px; align-items: start; }
   .tool-id { display: grid; gap: 14px; min-width: 0; }
   .tool-head h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); }

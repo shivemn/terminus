@@ -170,9 +170,16 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
       lastSaved.current = saved;
       setMe(saved);
     };
+    const syncGuide = () => {
+      const saved = readProgress();
+      lastSaved.current = saved;
+      setMe(saved);
+    };
+    window.addEventListener('terminus:tool-change', syncGuide);
     window.addEventListener('storage', refresh);
     window.addEventListener('pageshow', refresh);
     return () => {
+      window.removeEventListener('terminus:tool-change', syncGuide);
       window.removeEventListener('storage', refresh);
       window.removeEventListener('pageshow', refresh);
     };
@@ -183,7 +190,10 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
     // A page view alone must never overwrite stored progress.
     if (me !== lastSaved.current) {
       if (!write(ME_KEY, me)) setStorageFailed(true);
-      else lastSaved.current = me;
+      else {
+        lastSaved.current = me;
+        if (goal === 'tool') window.dispatchEvent(new Event('terminus:planner-change'));
+      }
     }
     if (!write(roleKey, roleState)) setStorageFailed(true);
     const url = new URL(location.href);

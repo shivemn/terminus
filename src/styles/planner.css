@@ -233,6 +233,9 @@
 /* The end of the line */
 .terminus-end { margin-top: 26px; display: grid; gap: 10px; justify-items: start; }
 .terminus-board {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: inline-grid; gap: 2px; background: var(--yellow); color: var(--on-yellow);
   border: 3px solid var(--on-yellow); outline: 1.5px solid var(--on-yellow); outline-offset: -8px;
   padding: 12px 20px 8px; font-family: var(--sign); font-weight: 650; font-size: 1.9rem; line-height: 1;

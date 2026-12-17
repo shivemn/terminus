@@ -1,5 +1,7 @@
 ---
 import { withBase } from '../lib/base';
+import Catalogue from '../components/Catalogue.astro';
+import StudyActions from '../components/StudyActions.astro';
 import Base from '../layouts/Base.astro';
 import { content } from '../lib/site';
 import { interviewLinks, sitesFor } from '../lib/jobs';
@@ -27,7 +29,7 @@ for (const x of c.concepts) {
 
 const groups = c.practiceGroups.map((g) => ({
   ...g,
-  items: g.resources.map((id) => ({ ...resources.get(id)!, stops: uses.get(id) ?? [] })),
+  items: g.resources.map((id) => ({ ...resources.get(id)!, drill: g.drills[id], stops: uses.get(id) ?? [] })),
 }));
 const count = groups.reduce((n, g) => n + g.items.length, 0);
 
@@ -48,41 +50,49 @@ const loops = c.interviews.map((l) => ({
 <Base
   wide
   title="Practice"
-  description="Free places to practise, from LeetCode and Kaggle to TryHackMe and MIT's systems labs, and which topics each one tests."
+  description="Practice exercises, from LeetCode and Kaggle to TryHackMe and MIT's systems labs, and which topics each one tests."
 >
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Practice</span></h1>
       <p class="k-lede">
-        Find exercises for the topics on your route. All {count} resources are free to use, though some require an account.
+        Try a short exercise, check your reasoning and follow the link for more practice. These {count} resources offer free material. Some require an account or charge for extra features.
       </p>
     </div>
     <dl class="k-glance">
       <div><dt>Places to practise</dt><dd class="k-big num">{count}</dd></div>
       <div><dt>Groups</dt><dd class="k-big num">{groups.length}</dd></div>
-      <div><dt>Then</dt><dd><a class="k-big" href="#interviews">How {loops.length} kinds of interview go <span aria-hidden="true">&darr;</span></a></dd></div>
+      <div><dt>Then</dt><dd><a class="k-big" href="#interviews">{loops.length} interview guides <span aria-hidden="true">&darr;</span></a></dd></div>
     </dl>
   </header>
 
+  <Catalogue kind="practice" unit="resources" placeholder="Search exercises, sites or topics" types={Object.fromEntries(groups.map(g => [g.id, g.title]))} />
   <nav class="k-chips" aria-label="Groups">
-    {groups.map((g) => <a class="k-chip" data-area={sectionAreas[g.id]} href={`#practice-${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {groups.map((g) => <a class="k-chip" data-jump={`practice-${g.id}`} data-total={g.items.length} data-area={sectionAreas[g.id]} href={`#practice-${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
     <a class="k-chip on" href="#interviews"><i></i>Interviews <b>{loops.length}</b></a>
   </nav>
 
   {
     groups.map((g, gi) => (
-      <section class="k-sec" data-area={sectionAreas[g.id]} id={`practice-${g.id}`} aria-labelledby={`practice-${g.id}-title`}>
+      <section class="k-sec" data-section data-area={sectionAreas[g.id]} id={`practice-${g.id}`} aria-labelledby={`practice-${g.id}-title`}>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`practice-${g.id}-title`}>{g.title}</span></p>
         <ul class="k-grid">
           {g.items.map((r) => (
-            <li id={`resource-${r.id}`}>
+            <li id={`resource-${r.id}`} data-entry={r.id} data-type={g.id}
+              data-text={[g.title, r.title, r.short, r.author, r.note, r.drill.question, ...r.stops.map(x => x.title)].join(' ')}>
               <div class="k-card">
                 <a class="k-card-t" href={r.url} rel="noopener">{r.title} <span class="ext" aria-hidden="true">&nearr;</span></a>
                 <p class="k-card-m">{r.author}</p>
                 {r.note && <p class="k-card-s">{r.note}</p>}
+                <details class="study-task">
+                  <summary>Try a warm-up</summary>
+                  <p>{r.drill.question}</p>
+                  <details><summary>Check your answer</summary><p>{r.drill.answer}</p></details>
+                </details>
+                <StudyActions id={r.id} name={r.title} activity="practice" />
                 {r.stops.length > 0 && (
                   <ul class="k-tiles k-card-f">
-                    <li class="k-tiles-label">Practises</li>
+                    <li class="k-tiles-label">Related topics</li>
                     {r.stops.map((s) => (
                       <li><a class="k-tile" data-area={s.area} style="--c: var(--line)" href={hrefOf(s.id)}>{s.title}</a></li>
                     ))}
@@ -100,7 +110,7 @@ const loops = c.interviews.map((l) => ({
     <p class="k-label"><span class="k-n">{String(groups.length + 1).padStart(2, '0')}</span>Interviews</p>
     <h2 id="interviews-title" class="k-h2">Interview preparation by role</h2>
     <p class="k-note interviews-lede">
-      Choose a role to see what each interview round typically tests and where to practise. For examples from past candidates, follow the Glassdoor and AmbitionBox links on the role page.
+      Choose a field to see a possible interview sequence. Employers vary. For each round, practise explaining one decision, the alternatives you considered and how you checked your result.
     </p>
     <nav class="k-chips" aria-label="Kinds of interview">
       {loops.map((l) => <a class="k-chip" data-family={roleById.get(l.routes[0])?.family} style="--c: var(--family)" href={`#interview-${l.id}`}><i></i>{l.title}</a>)}
@@ -109,6 +119,11 @@ const loops = c.interviews.map((l) => ({
       <article class="k-box loop" id={`interview-${l.id}`} aria-labelledby={`interview-${l.id}-title`}>
         <h3 id={`interview-${l.id}-title`}>{l.title}</h3>
         <p class="quiet">{l.who}</p>
+        <details class="study-task">
+          <summary>Rehearse a question</summary>
+          <p>{l.prompt}</p>
+          <details><summary>Compare your reasoning</summary><p>{l.check}</p></details>
+        </details>
         <ol class="rounds">
           {l.rounds.map((r) => (
             <li>
@@ -131,7 +146,7 @@ const loops = c.interviews.map((l) => ({
           </p>
         )}
         <details class="asked">
-          <summary>Questions people were asked, by job</summary>
+          <summary>Find candidate reports by job</summary>
           <ul>
             {l.jobs.map((j) => (
               <li>

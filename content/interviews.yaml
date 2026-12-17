@@ -5,12 +5,14 @@
 # Reviewed November 2026; the shape of these loops changes slowly.
 
 - id: it-services
+  prompt: "A teammate says your project is ready. How would you confirm that?"
+  check: "Describe one requirement, the test you ran and what happened. Be clear about what you personally verified."
   title: IT services fresher drives
   who: "TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini and HCL hiring graduates in large batches, on campus or off it."
   routes: [software-engineer, qa-engineer, support-engineer, salesforce-developer, servicenow-developer, sap-consultant, mainframe-developer, rpa-developer, pega-developer]
   rounds:
     - name: Online test
-      what: "Aptitude (arithmetic, reasoning, English), and for most tech roles one or two coding problems. TCS's National Qualifier Test is the best known; a score lasts two years."
+      what: "Practise arithmetic, reasoning and written English. For a technical role, also try a timed coding problem. Check the employer’s current test format before you prepare."
       practice: [indiabix, tcs-nqt, leetcode-150]
     - name: Technical interview
       what: "Your final-year project in detail, one language of your choice, object-oriented basics, SQL and databases, operating system basics, and often a small coding question on paper or screen."
@@ -21,6 +23,8 @@
   revise: [oop-design, sql, database-internals, testing-debugging]
 
 - id: product-software
+  prompt: "You need to tell whether a list contains a duplicate. How would you do it?"
+  check: "Track values in a set and stop on a repeat. Explain the extra memory cost, then test an empty list and two identical values."
   title: Software at product companies and startups
   who: "Companies building their own products, from large tech firms to funded startups."
   routes: [software-engineer, backend-engineer, frontend-engineer, full-stack-engineer, android-developer, ios-developer, embedded-engineer, game-developer, blockchain-developer]
@@ -29,13 +33,13 @@
       what: "Two or three timed problems on a coding site. Passing all the test cases matters more than clever code."
       practice: [neetcode-150, leetcode-150, grind75]
     - name: Data structures and algorithms
-      what: "Two to four rounds of solving a problem while talking: say your idea first, then code, then test it with examples, then discuss the running time."
+      what: "Explain your approach, write the code and test it with a normal example and an edge case. Describe how time and memory use grow with the input."
       practice: [tih-study-plan, neetcode-150]
     - name: Fundamentals or machine coding
       what: "Databases, networking and operating systems questions, or building a small working program (a parking lot, a rate limiter) in an hour or two."
       practice: [tih-guide]
     - name: System design
-      what: "Usually only after one or two years of experience: sketching how a service would work at scale and defending the trade-offs."
+      what: "Sketch how a request moves through a service. Explain what could slow down as traffic grows and what you would change first."
       practice: [system-design-primer]
     - name: Behavioural
       what: "Times you disagreed, failed or led something. Prepare four or five true stories and fit them to the question."
@@ -43,6 +47,8 @@
   revise: [hash-tables, graph-algorithms, dynamic-programming, system-design, caching]
 
 - id: data-analysis
+  prompt: "Orders fell last week. What would you check before suggesting a cause?"
+  check: "Check that both weeks have complete data. Separate visitor counts from the fraction of visitors who placed an order, then compare by channel."
   title: Data analyst and business intelligence
   who: "Analyst roles at product companies, consultancies, banks and analytics firms."
   routes: [data-analyst, bi-developer, product-analyst, business-analyst, operations-research-analyst]
@@ -61,12 +67,14 @@
   revise: [sql, statistics, experiments]
 
 - id: data-engineering
+  prompt: "A daily import ran twice. How can you avoid counting orders twice?"
+  check: "Use a stable order ID to identify the same event. Repeat the import on a sample and verify both row counts and totals."
   title: Data engineering
   who: "Teams that build pipelines and warehouses, at product companies and data consultancies."
   routes: [data-engineer, analytics-engineer]
   rounds:
     - name: SQL and coding
-      what: "Harder SQL than analyst rounds, plus Python or Scala problems on files and data structures."
+      what: "Join records from several tables, identify duplicates and explain which rows survive each step. Practise reading and transforming a file in Python or Scala."
       practice: [datalemur, leetcode-sql50, neetcode-150]
     - name: Data modelling and pipelines
       what: "Design tables for a business, explain how a pipeline handles late or duplicate data, and how you'd test it."
@@ -76,6 +84,8 @@
   revise: [sql, database-internals, distributed-systems]
 
 - id: data-science-ml
+  prompt: "A model looks excellent in training but fails on new examples. Where do you start?"
+  check: "Check for overlap between training and evaluation data and for features unavailable at prediction time. Compare with a simple baseline on unseen examples."
   title: Data science and machine learning
   who: "Data scientist and ML engineer roles at product companies, AI startups and research labs."
   routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer]
@@ -84,7 +94,7 @@
       what: "Python with pandas or NumPy, an easy-to-medium algorithm, and SQL."
       practice: [datalemur, neetcode-150]
     - name: ML and statistics theory
-      what: "Bias and variance, overfitting, evaluation metrics, how a model you used works, and probability questions."
+      what: "Explain what your model learns, why it might fit the training examples too closely and how you measure its accuracy on new examples."
       practice: [ml-interviews-book]
     - name: Case or ML design
       what: "How you'd build a model for a real problem: the data, the features, the metric, and how you'd know it worked."
@@ -94,6 +104,8 @@
   revise: [statistics, probability, machine-learning, deep-learning, experiments, llm-evaluation]
 
 - id: infrastructure
+  prompt: "A site became slow after a release. What is your first comparison?"
+  check: "Compare response times, request volume and error rates across versions. Isolate the affected endpoints and explain when you would roll back."
   title: DevOps, cloud and systems
   who: "DevOps, SRE, cloud and system administration roles, at services firms, product companies and managed-service providers."
   routes: [devops-engineer, platform-engineer, cloud-engineer, system-administrator, database-administrator, solutions-architect]
@@ -102,13 +114,15 @@
       what: "Commands, processes, permissions, DNS and HTTP, and 'what happens when you type a URL'."
       practice: [devops-exercises]
     - name: Scenario troubleshooting
-      what: "A server is slow, a deploy failed, a site is down: walk through how you'd find out why."
+      what: "A site is down. Describe who is affected, when it started and what changed. Use logs and measurements to test one possible cause at a time."
       practice: [devops-exercises]
     - name: Tools and scripting
       what: "Docker, Kubernetes, CI/CD and a cloud you list, plus a short Bash or Python script."
   revise: [linux-admin, networking, incident-management]
 
 - id: security
+  prompt: "A monitoring alert shows a sudden rise in failed sign-ins. What belongs in your first report?"
+  check: "Record the time window, affected accounts and change from the usual rate. Separate observations from possible causes and describe who should review it."
   title: Cyber security
   who: "SOC, VAPT and security engineering roles at security firms, banks and IT services."
   routes: [security-analyst, penetration-tester, security-engineer]
@@ -125,6 +139,8 @@
   revise: [networking, web-security, incident-management]
 
 - id: chips
+  prompt: "How would you test a counter that wraps after seven?"
+  check: "Check reset, ordinary increments and the transition from seven to zero. Specify the clock edge at which you expect each output."
   title: Chip design (VLSI)
   who: "Semiconductor companies and design-services firms hiring electronics graduates into design, verification and physical design."
   routes: [vlsi-engineer, analog-design-engineer]
@@ -144,6 +160,8 @@
   revise: [digital-logic, verilog, design-verification, computer-architecture]
 
 - id: core-engineering
+  prompt: "Your measured output differs from a circuit calculation. What would you check?"
+  check: "Verify the units and measurement point, then compare real component tolerances and instrument loading with the ideal assumptions."
   title: Core electronics and electrical jobs
   who: "Power, manufacturing, telecom, automotive and automation companies, and PSUs, hiring ECE and EEE graduates as graduate engineer trainees."
   routes: [electrical-engineer, power-electronics-engineer, automation-engineer, telecom-engineer, robotics-engineer]
@@ -163,6 +181,8 @@
   revise: [circuit-analysis, electrical-machines, analog-electronics, control-systems]
 
 - id: business
+  prompt: "A shop wants to add a delivery service. Which numbers matter?"
+  check: "Estimate additional orders, earnings per delivery and fixed costs. Calculate the order volume needed to cover costs and test a lower demand estimate."
   title: Consulting, marketing and business roles
   who: "Consulting firms, consumer brands, e-commerce, banks and outsourcing firms hiring commerce, BBA, economics and other graduates into analyst roles."
   routes: [management-consultant, marketing-analyst, digital-marketing-executive, hr-analyst, operations-analyst, sales-operations-analyst]
@@ -182,6 +202,8 @@
   revise: [spreadsheets, statistics, problem-structuring]
 
 - id: finance
+  prompt: "Sales rose, but cash from customers stayed flat. How could that happen?"
+  check: "Credit sales can increase amounts owed before payment arrives. Check outstanding invoices and the timing of collections."
   title: Finance and economics
   who: "Analyst roles at banks, research and rating firms, corporate finance teams and consultancies."
   routes: [financial-analyst, risk-analyst, economist, actuarial-analyst]
@@ -197,6 +219,8 @@
   revise: [accounting, corporate-finance, financial-markets]
 
 - id: quant
+  prompt: "You receive three points on a six and lose one point otherwise. Is the average payoff positive on a fair die?"
+  check: "One outcome pays three and five outcomes lose one each. The expected payoff is (3 − 5) / 6, or minus one third of a point."
   title: Quant and trading
   who: "Quant researcher, quant developer and trader roles at trading firms, hedge funds and bank strategy teams."
   routes: [quant-researcher, quant-developer]
@@ -215,6 +239,8 @@
   revise: [probability, statistics, derivatives]
 
 - id: product-design
+  prompt: "More people start a new sign-up flow, but fewer finish. What would you investigate?"
+  check: "Measure drop-off at each step and compare device types. Observe a user attempting the problem step before proposing a change."
   title: Product, design and delivery
   who: "Product manager, designer, analyst and Scrum roles at product companies and startups."
   routes: [product-manager, ui-ux-designer, scrum-master, technical-writer]

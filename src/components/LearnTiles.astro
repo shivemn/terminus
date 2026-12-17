@@ -9,8 +9,10 @@ import '../styles/picks.css';
 interface Props {
   title: string;
   detail: StopDetail;
+  availableOnly?: boolean;
 }
-const { title, detail } = Astro.props;
+const { title, detail, availableOnly } = Astro.props;
+const formats = MEDIA.filter(m => !availableOnly || detail.picks[m]);
 const LABEL = { read: 'Read', watch: 'Watch', practice: 'Practise' } as const;
 const CTA = { read: 'Open it', watch: 'Start watching', practice: 'Start practising' } as const;
 const MISSING = { read: 'No book or written guide picked yet.', watch: 'No video course picked yet.', practice: 'No practice set picked yet.' } as const;
@@ -18,7 +20,7 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
 ---
 
 <div class="learn" data-reveal>
-  {MEDIA.map((m, i) => {
+  {formats.map((m, i) => {
     const src = detail.picks[m];
     return (
       <div class:list={['ltile', { missing: !src }]}>
@@ -35,7 +37,7 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
                 {!src.verified && <span class="flag" title="Nobody has opened it yet to confirm the chapter or lecture numbers.">Section not checked yet</span>}
               </p>
             )}
-            <a class="ltile-l" href={src.url} rel="noopener">{CTA[m]} <span aria-hidden="true">&nearr;</span></a>
+            <a class="ltile-l" href={src.url} rel="noopener" aria-label={`${CTA[m]} — ${src.title}`}>{CTA[m]} <span aria-hidden="true">&nearr;</span></a>
           </>
         ) : (
           <>
@@ -48,7 +50,7 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
   })}
   {detail.others.length > 0 && (
     <div class="ltile">
-      <span class="ltile-k">04 &middot; Also good</span>
+      <span class="ltile-k">{String(formats.length + 1).padStart(2, '0')} &middot; More resources</span>
       <ul class="others">
         {detail.others.map((o) => (
           <li>

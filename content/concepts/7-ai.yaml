@@ -653,7 +653,7 @@
   title: PyTorch
   area: ai
   kind: tool
-  summary: The library most deep learning is written in. Tensors, automatic gradients, training loops and ready-made models.
+  summary: Use PyTorch to represent data as tensors, calculate gradients and train a model one batch at a time.
   hours: 30
   requires: [machine-learning]
   recommends: [deep-learning]
@@ -673,7 +673,7 @@
     - topic: GPU training
       detail: Mixed precision with autocast, and reading memory with torch.cuda tools.
     - topic: Ecosystem
-      detail: torchvision, torchaudio and how Hugging Face models are PyTorch modules underneath.
+      detail: How image and audio libraries prepare inputs, and how to use a pretrained PyTorch model from Hugging Face.
   resources:
     - resource: learnpytorch
       locator: "Chapters 00–06"

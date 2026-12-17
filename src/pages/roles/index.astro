@@ -3,6 +3,10 @@ import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
 
+import Catalogue from '../../components/Catalogue.astro';
+import StudyActions from '../../components/StudyActions.astro';
+import type { Role } from '../../lib/schema';
+
 const c = content();
 const routes = c.roles.filter((r) => !r.variantOf);
 const titlesOf = (id: string) => c.roles.filter((r) => r.variantOf === id).sort((a, b) => a.title.localeCompare(b.title));
@@ -15,6 +19,17 @@ const jobRoutes = routes.filter((r) => r.kind !== 'exam');
 const checked = jobRoutes.filter((r) => r.evidence).length;
 const titleCount = (f: string) => c.roles.filter((r) => r.family === f).length;
 const SHOWN = 5;
+const topics = new Map(c.concepts.map(x => [x.id, x.title]));
+function entry(r: Role, route: Role) {
+  const skills = r.tiers.hire.map(id => topics.get(id)!);
+  return {
+    'data-entry': r.id,
+    'data-name': r.title,
+    'data-type': r.kind === 'exam' ? 'exam' : route.evidence ? 'checked' : 'draft',
+    'data-skills': skills.join('|'),
+    'data-text': [r.title, r.search, r.summary, ...skills].join(' '),
+  };
+}
 ---
 
 <Base title="Roles" description="Pick a job and see what it takes to get hired, starting from what you already know." wide>
@@ -22,7 +37,7 @@ const SHOWN = 5;
     <div class="k-head-id">
       <h1><span class="board">All roles</span></h1>
       <p class="k-lede">
-        Search by job title or skill. Related roles share a core route, with extra topics for each specialism. For example, a Spring Boot developer starts with the backend engineering route.
+        Search by title or core skill, then compare the topics two roles share. Specialised titles sit under their base route. Open any title to save it or build a study plan.
       </p>
     </div>
     <dl class="k-glance">
@@ -32,58 +47,64 @@ const SHOWN = 5;
     </dl>
   </header>
 
-  <div class="find">
-    <label class="find-box">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-      <span class="visually-hidden">Find a job</span>
-      <input id="role-filter" type="search" placeholder="Find a job, like java, analyst, sap or security" autocomplete="off" data-filter />
-    </label>
-    <span class="quiet small" data-count aria-live="polite"></span>
-  </div>
+  <Catalogue kind="roles" unit="titles" placeholder="Search jobs, exams or core skills" types={{ checked: 'Checked base route', draft: 'Draft base route', exam: 'Exams' }} />
+  <details class="compare" hidden>
+    <summary>Compare two roles or exams</summary>
+    <p class="quiet">Compare the default hiring lists or syllabuses before your previous study and prerequisites are factored in.</p>
+    <div class="pair">
+      <select aria-label="First title"><option value="">Choose a title</option></select>
+      <select aria-label="Second title"><option value="">Compare with…</option></select>
+    </div>
+    <div class="comparison" aria-live="polite"></div>
+  </details>
   <nav class="k-chips" aria-label="Families of jobs">
     {groups.map(({ family }) => (
-      <a class="k-chip" href={`#${family.id}`} data-family={family.id} style="--c: var(--family)"><i></i>{family.short ?? family.title} <b>{titleCount(family.id)}</b></a>
+      <a class="k-chip" data-jump={family.id} data-total={titleCount(family.id)} href={`#${family.id}`} data-family={family.id} style="--c: var(--family)"><i></i>{family.short ?? family.title} <b>{titleCount(family.id)}</b></a>
     ))}
   </nav>
 
   {
     groups.map(({ family, routes }, gi) => (
-      <section class="k-sec" id={family.id} data-family={family.id} aria-labelledby={`${family.id}-title`} data-group>
+      <section class="k-sec" id={family.id} data-family={family.id} aria-labelledby={`${family.id}-title`} data-section>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span>{family.title}</p>
-        <h2 id={`${family.id}-title`} class="k-h2">
+        <h2 id={`${family.id}-title`} class="k-h2" data-heading>
           {routes.length} {routes.length === 1 ? 'route' : 'routes'}, {titleCount(family.id)} {family.id === 'exams' ? 'exams' : 'job titles'}.
         </h2>
         <ul class="k-grid">
           {routes.map((r) => {
             const titles = titlesOf(r.id);
             return (
-              <li data-route data-text={[r.title, r.summary, ...titles.map((t) => t.title)].join(' ').toLowerCase()}>
+              <li data-cluster>
                 <div class="k-card" style="--c: var(--family)">
                   <a class="k-card-t" href={withBase(`/roles/${r.id}`)}>{r.title}</a>
-                  <p class="k-card-s">{r.summary}</p>
+                  <div {...entry(r, r)}>
+                    <p class="k-card-s">{r.summary}</p>
+                    <span data-match hidden></span>
+                    <StudyActions id={r.id} name={r.title} />
+                  </div>
                   {titles.length > 0 && (
                     <ul class="k-tiles" data-titles>
-                      <li class="k-tiles-label">Also posted as</li>
+                      <li class="k-tiles-label">Related titles</li>
                       {titles.map((t, i) => (
-                        <li data-extra={i >= SHOWN ? '' : undefined} hidden={i >= SHOWN}>
-                          <a class="k-tile" href={withBase(`/roles/${t.id}`)} data-title={t.title.toLowerCase()} style="--c: var(--family)">{t.title}</a>
+                        <li {...entry(t, r)} data-extra={i >= SHOWN ? '' : undefined}>
+                          <a class="k-tile" href={withBase(`/roles/${t.id}`)} style="--c: var(--family)">{t.title}</a><span data-match hidden></span>
                         </li>
                       ))}
                       {titles.length > SHOWN && (
-                        <li><button type="button" class="k-tile more" data-more>+{titles.length - SHOWN} more</button></li>
+                        <li><button type="button" class="k-tile more" data-more={titles.length - SHOWN} aria-expanded="false" hidden>+{titles.length - SHOWN} more</button></li>
                       )}
                     </ul>
                   )}
                   <p class="k-card-f">
                     {r.kind === 'exam' ? (
-                      <span class="k-tag quiet">Official syllabus</span>
+                      <span class="k-tag quiet">Syllabus guide</span>
                     ) : r.evidence ? (
                       <span class="k-tag y">Checked against {r.evidence.postings} listings</span>
                     ) : (
                       <span class="k-tag quiet">Draft</span>
                     )}
                     <span>
-                      {r.tiers.hire.length} {r.kind === 'exam' ? 'syllabus topics' : 'stops on the hiring list'}
+                      {r.tiers.hire.length} {r.kind === 'exam' ? 'syllabus topics' : 'core stops on this base route'}
                     </span>
                   </p>
                 </div>
@@ -94,80 +115,56 @@ const SHOWN = 5;
       </section>
     ))
   }
-  <p class="none" data-none hidden>
-    No job matches that. Try a shorter word, or <a href={withBase('/tools')}>look for a tool</a> instead.
-  </p>
 </Base>
 
 <script>
-  const input = document.querySelector<HTMLInputElement>('[data-filter]');
-  if (input) {
-    const count = document.querySelector<HTMLElement>('[data-count]')!;
-    const none = document.querySelector<HTMLElement>('[data-none]')!;
-    const routes = [...document.querySelectorAll<HTMLElement>('[data-route]')];
-    const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')];
-    input.value = new URLSearchParams(location.search).get('q') ?? input.value;
-    const apply = () => {
-      const url = new URL(location.href);
-      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
-      else url.searchParams.delete('q');
-      if (url.href !== location.href) history.replaceState(history.state, '', url);
-      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const li of routes) {
-        const show = words.every((w) => li.dataset.text!.includes(w));
-        li.hidden = !show;
-        if (show) shown++;
-        // Point out the titles that match, so "java" lights up Java developer.
-        for (const chip of li.querySelectorAll<HTMLElement>('[data-title]')) {
-          const hit = words.length > 0 && words.every((w) => chip.dataset.title!.includes(w));
-          chip.classList.toggle('hit', hit);
-          // A folded-away title that matches comes out of hiding.
-          const item = chip.parentElement!;
-          if ('extra' in item.dataset && !li.hasAttribute('data-expanded')) item.hidden = !hit;
-        }
-        const more = li.querySelector<HTMLButtonElement>('[data-more]');
-        if (more) {
-          const remaining = li.querySelectorAll('[data-extra][hidden]').length;
-          more.textContent = `+${remaining} more`;
-          more.parentElement!.hidden = remaining === 0;
-        }
-      }
-      for (const g of groups) g.hidden = !g.querySelector('[data-route]:not([hidden])');
-      none.hidden = shown > 0;
-      count.textContent = words.length ? `${shown} ${shown === 1 ? 'route' : 'routes'} match` : '';
-    };
-    input.addEventListener('input', apply);
-    apply();
-
-    // "+N more" opens the rest of a route's titles.
-    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-more]')) {
-      btn.addEventListener('click', () => {
-        const list = btn.closest('[data-titles]')!;
-        list.closest('[data-route]')!.setAttribute('data-expanded', '');
-        list.querySelectorAll<HTMLElement>('[data-extra]').forEach((li) => (li.hidden = false));
-        btn.parentElement!.remove();
-      });
+  import { compareTopics } from '../../lib/catalogue';
+  const panel = document.querySelector<HTMLDetailsElement>('.compare')!;
+  const [first, second] = panel.querySelectorAll('select');
+  const result = panel.querySelector('.comparison')!;
+  const entries = [...document.querySelectorAll<HTMLElement>('[data-entry]')]
+    .sort((a,b) => a.dataset.name!.localeCompare(b.dataset.name!));
+  for (const el of entries) {
+    for (const select of [first, second]) select.add(new Option(el.dataset.name, el.dataset.entry));
+  }
+  function compare() {
+    result.replaceChildren();
+    const a = entries[first.selectedIndex - 1], b = entries[second.selectedIndex - 1];
+    if (!a || !b) return;
+    if (a === b) {
+      result.textContent = 'Choose a different second title.';
+      return;
     }
+    const topics = compareTopics(a.dataset.skills!.split('|'), b.dataset.skills!.split('|'));
+    function add(title: string, items: string[], link?: HTMLAnchorElement) {
+      const row = document.createElement('p');
+      const heading = document.createElement('strong');
+      heading.textContent = title + ' (' + items.length + ')';
+      row.append(heading, document.createElement('br'), items.join(' · ') || 'None');
+      if (link) {
+        const go = document.createElement('a');
+        go.href = link.href;
+        go.textContent = 'Open ' + link.textContent;
+        row.append(document.createElement('br'), go);
+      }
+      result.append(row);
+    }
+    add('In both', topics.both);
+    for (const el of [a, b]) add('Only in ' + el.dataset.name, el === a ? topics.left : topics.right,
+      el.querySelector('a') ?? el.parentElement!.querySelector('a')!);
   }
+  panel.addEventListener('change', compare);
+  panel.hidden = false;
 </script>
-
 <style>
-  .small { font-size: 0.92rem; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 40px; }
-  .find-box {
-    flex: 1 1 320px; max-width: 640px; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px;
-    border: 2px solid var(--ink); background: var(--paper);
-  }
-  .find-box:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .find-box svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-  .find-box input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; font: inherit; font-size: 1.02rem; color: var(--ink); outline: none; }
+  .compare { margin: 12px 0; }
+  .compare[hidden] { display: none; }
+  .pair, .comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; margin: 12px 0; }
+  .comparison p { border-left: 4px solid var(--yellow); padding-left: 12px; }
+  .k-card-s { margin-bottom: 10px; }
   .k-chips { margin-top: 12px; }
   .k-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
-  .k-tile.more { cursor: pointer; font: inherit; font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.02rem; }
+  .k-tile.more { cursor: pointer; font: inherit; font-weight: 650; }
   .k-tile.more::before { background: var(--yellow); }
-  .k-tile.more:hover { background: var(--platform); padding-left: 18px; }
   .k-tiles { margin-top: 2px; }
-  .none { margin-top: 32px; font-size: 1.1rem; }
 </style>

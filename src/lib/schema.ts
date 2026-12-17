@@ -108,6 +108,13 @@ export const familySchema = z.object({
  * A shelf on the tools page: languages, databases and so on. A tool is any
  * concept someone might come to learn on its own, whatever its kind.
  */
+export const toolGuideSchema = z.object({
+  intro: z.string().trim().min(1),
+  exercise: z.string().trim().min(1),
+  question: z.string().trim().endsWith('?'),
+  answer: z.string().trim().min(1),
+});
+
 export const toolGroupSchema = z.object({
   id,
   title: z.string().min(1),
@@ -116,6 +123,10 @@ export const toolGroupSchema = z.object({
 
 /** A group on the practice page: practice resources that test the same kind of skill. */
 export const practiceGroupSchema = z.object({
+  drills: z.record(id, z.object({
+    question: z.string().trim().min(1),
+    answer: z.string().trim().min(1),
+  })),
   id,
   title: z.string().min(1),
   resources: z.array(id).min(1),
@@ -154,7 +165,7 @@ export const roleSchema = z.object({
     .object({
       postings: z.number().int().positive(),
       region: z.string().min(1),
-      collected: z.string().regex(/^\d{4}-\d{2}$/, 'use YYYY-MM'),
+      collected: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'use YYYY-MM'),
       note: z.string().optional(),
     })
     .optional(),
@@ -170,7 +181,7 @@ export const roleSchema = z.object({
     .object({
       source: z.string().min(1),
       listings: z.number().int().positive(),
-      collected: z.string().regex(/^\d{4}-\d{2}$/, 'use YYYY-MM'),
+      collected: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'use YYYY-MM'),
       method: z.string().min(1),
       titles: z.array(z.string()).min(1),
       experience: z.string().min(1),
@@ -260,6 +271,8 @@ export function targetsUpTo(role: Role, tier: Tier): string[] {
 /** How interviews go for a kind of job. See content/interviews.yaml. */
 export const interviewSchema = z.object({
   id,
+  prompt: z.string().trim().min(1),
+  check: z.string().trim().min(1),
   title: z.string().min(1),
   who: z.string().min(1),
   routes: z.array(id).min(1),
@@ -429,16 +442,19 @@ export type Design = z.infer<typeof designSchema>;
  * repo) or list (a curated list of links). A start path ending in / is a folder.
  */
 export const REPO_KINDS = ['code', 'guide', 'list'] as const;
+const startPath = z.string().trim().min(1).refine(path =>
+  !path.includes('\\') && path.replace(/\/$/, '').split('/').every(segment => segment && segment !== '.' && segment !== '..'),
+  'Use a relative file or directory path');
 const repoSchema = z.object({
-  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name'),
+  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name').refine(name => name.split('/').every(s => s !== '.' && s !== '..')),
   kind: z.enum(REPO_KINDS),
   language: z.string().min(1),
   licence: z.string().min(1),
   learn: z.string().min(1),
-  start: z.array(z.object({ path: z.string().min(1), note: z.string().default('') })).min(1),
+  start: z.array(z.object({ path: startPath, note: z.string().default('') })).min(1),
   note: z.string().optional(),
   /** The month someone opened it and checked the paths, as YYYY-MM. */
-  checked: z.string().regex(/^\d{4}-\d{2}$/),
+  checked: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
 });
 export const repoShelfSchema = z.object({
   id,
@@ -469,6 +485,7 @@ export interface Content {
   backgrounds: Background[];
   roles: Role[];
   toolGroups: ToolGroup[];
+  toolGuides: Record<string, z.infer<typeof toolGuideSchema>>;
   practiceGroups: PracticeGroup[];
   jobSites: Record<string, JobSites>;
   interviews: Interview[];

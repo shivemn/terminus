@@ -1,5 +1,6 @@
 // Built once at deploy time into /search.json. The search box fetches it the
 // first time someone focuses it.
+import { toolTerms } from '../lib/tools';
 import { designTerms } from '../lib/designs';
 import type { SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
@@ -14,13 +15,12 @@ export function GET() {
     id: x.id,
     title: x.title,
     area: x.area,
-    summary: x.summary,
+    summary: c.toolGuides[x.id]?.intro ?? x.summary,
     sources: x.resources
       .map((s) => resources.get(s.resource)!)
       .map((r) => `${r.title} ${r.short ?? ''} ${r.author}`)
       .join(' ')
-      // Tool ids double as the names people type: "cpp", "nodejs", "golang".
-      .concat(shelved.has(x.id) ? ` ${x.id.replace(/-/g, ' ')}${x.id === 'go' ? ' golang' : ''}` : ''),
+      .concat(shelved.has(x.id) ? ' ' + toolTerms(x) : ''),
     ...(shelved.has(x.id) ? { tool: true } : {}),
   }));
   // Jobs too, so "java developer" or "soc analyst" finds its route.
@@ -66,7 +66,7 @@ export function GET() {
       for (const r of t.repos) {
         const anchor = repoAnchor(r.repo);
         docs.push({ id: `${t.id}-${anchor}`, title: r.repo, area: '', summary: '',
-          sources: `${t.title} github repo`, href: withBase(`/repos/${t.id}#${anchor}`), label: 'Repo' });
+          sources: `${t.title} ${r.language} ${r.kind} github repo`, href: withBase(`/repos/${t.id}#${anchor}`), label: 'Repo' });
       }
       docs.push({
         id: `repos-${t.id}`,
