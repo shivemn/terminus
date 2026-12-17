@@ -6,10 +6,13 @@ like:
 - Google Cloud Storage
 level: advanced
 group: block
-summary: A PUT goes to a front end that writes the object's pieces to storage machines in more than one zone and records
-  where they live in a metadata index. New data is copied whole; once a volume is full and sealed, it is erasure coded,
-  which survives the same failures for far less disk. Background jobs check every piece and rebuild lost ones. The hard
-  parts are durability across millions of disks, and keeping any one disk from becoming a hotspot.
+summary: "Upload a file and see how it survives a disk failure. The service spreads pieces across machines and keeps a separate index describing where to find them."
+lesson:
+  term: Parity
+  definition: Extra information calculated from data pieces that can help rebuild missing pieces.
+  question: Can recovery from a failed disk bring back a file the owner deliberately deleted?
+  answer: Redundancy protects stored data against failures. Recovering a deleted version requires a separate
+    version history or backup.
 stops:
 - file-systems
 - partitioning-replication
@@ -78,6 +81,8 @@ diagram:
     stop: reliability-patterns
   edges:
   - id: c-fe
+    from: client
+    to: fe
     pts:
     - - 195
       - 340
@@ -90,6 +95,8 @@ diagram:
       anchor: middle
     two: true
   - id: fe-meta
+    from: fe
+    to: meta
     pts:
     - - 380
       - 307
@@ -102,6 +109,8 @@ diagram:
       anchor: start
     two: true
   - id: fe-za
+    from: fe
+    to: za
     pts:
     - - 470
       - 340
@@ -114,6 +123,8 @@ diagram:
       anchor: middle
     two: true
   - id: fe-zb
+    from: fe
+    to: zb
     pts:
     - - 380
       - 373
@@ -127,6 +138,8 @@ diagram:
       y: 532
       anchor: middle
   - id: placer-za
+    from: placer
+    to: za
     pts:
     - - 690
       - 163
@@ -138,6 +151,8 @@ diagram:
       y: 210
       anchor: start
   - id: meta-placer
+    from: meta
+    to: placer
     pts:
     - - 470
       - 130
@@ -149,6 +164,8 @@ diagram:
       y: 112
       anchor: middle
   - id: repair-za
+    from: repair
+    to: za
     pts:
     - - 910
       - 340
@@ -161,6 +178,8 @@ diagram:
       anchor: middle
     two: true
   - id: repair-zb
+    from: repair
+    to: zb
     pts:
     - - 1000
       - 373
@@ -193,6 +212,8 @@ flows:
     edges:
     - fe-meta
     - c-fe
+    reverse:
+    - c-fe
 - id: get
   name: Reading it back
   steps:
@@ -207,6 +228,8 @@ flows:
     - fe-za
   - text: The bytes stream back.
     edges:
+    - c-fe
+    reverse:
     - c-fe
 - id: repair
   name: A disk dies

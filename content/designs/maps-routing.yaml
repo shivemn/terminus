@@ -5,10 +5,13 @@ like:
 - Ola Maps
 - Uber
 level: advanced
-summary: Roads are stored as a graph. A routing service finds a few good paths between two points, and a model predicts
-  how long each will take from live traffic and the usual speeds for that hour. Phones on the road keep the live
-  picture fresh, and the map itself is drawn from tiles served by a CDN. The hard parts are searching a graph of
-  a whole country in milliseconds, and predicting traffic that hasn't happened yet.
+summary: "See why a route planner may choose a longer road after traffic builds up. It represents junctions as points and estimates the time to travel between them."
+lesson:
+  term: Graph
+  definition: A set of points connected by links. Here each link describes a road segment and its travel cost.
+  question: A–B–D takes 3 + 4 minutes and A–C–D takes 5 + 3. What if B adds a three-minute delay?
+  answer: The first route rises from seven to ten minutes. The eight-minute route through C now wins if the
+    traffic estimates are current.
 stops:
 - graph-algorithms
 - machine-learning
@@ -86,6 +89,8 @@ diagram:
     stop: caching
   edges:
   - id: app-route
+    from: app
+    to: route
     pts:
     - - 195.0
       - 320
@@ -98,6 +103,8 @@ diagram:
       anchor: middle
     two: true
   - id: route-graph
+    from: route
+    to: graph
     pts:
     - - 380
       - 287.0
@@ -109,6 +116,8 @@ diagram:
       y: 224
       anchor: start
   - id: route-eta
+    from: route
+    to: eta
     pts:
     - - 470.0
       - 320
@@ -120,6 +129,8 @@ diagram:
       y: 302
       anchor: middle
   - id: eta-live
+    from: eta
+    to: live
     pts:
     - - 740.0
       - 320
@@ -131,6 +142,8 @@ diagram:
       y: 302
       anchor: middle
   - id: eta-hist
+    from: eta
+    to: hist
     pts:
     - - 650
       - 353.0
@@ -144,6 +157,8 @@ diagram:
       y: 502
       anchor: middle
   - id: cars-live
+    from: cars
+    to: live
     pts:
     - - 1095.0
       - 320
@@ -155,6 +170,8 @@ diagram:
       y: 302
       anchor: middle
   - id: live-hist
+    from: live
+    to: hist
     pts:
     - - 920
       - 353.0
@@ -166,6 +183,8 @@ diagram:
       y: 424
       anchor: start
   - id: app-tiles
+    from: app
+    to: tiles
     pts:
     - - 110
       - 353.0
@@ -196,6 +215,8 @@ flows:
   - text: The fastest path comes back, with alternatives and arrival times.
     edges:
     - app-route
+    reverse:
+    - app-route
 - id: traffic
   name: Keep traffic fresh
   steps:
@@ -216,6 +237,8 @@ flows:
     - app-tiles
   - text: Route and traffic colours are drawn on top.
     edges:
+    - app-route
+    reverse:
     - app-route
 requirements:
   features:

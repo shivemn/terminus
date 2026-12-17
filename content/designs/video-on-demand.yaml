@@ -4,10 +4,13 @@ like:
 - YouTube
 - Netflix
 level: core
-summary: An upload is stored as sent, then split into chunks that encoders process in parallel into a ladder of
-  qualities. The results are pushed to CDN caches, many inside internet providers, and the player picks the best
-  quality its connection can take, segment by segment. The hard parts are the encoding cost, choosing the right
-  qualities for each video, and serving huge volumes cheaply.
+summary: "Follow an upload as it becomes a video that can play on a slow connection. Workers make several quality versions and the player chooses one small piece at a time."
+lesson:
+  term: Adaptive streaming
+  definition: Changing the quality of upcoming video segments as the available network speed changes.
+  question: Why lower the picture quality while the video is already playing?
+  answer: A smaller next segment can arrive before the buffer runs out. This trades image detail for fewer
+    pauses.
 stops:
 - cloud-basics
 - caching
@@ -100,6 +103,8 @@ diagram:
     y: 320
   edges:
   - id: c-up
+    from: creator
+    to: upload
     pts:
     - - 195.0
       - 120
@@ -112,6 +117,8 @@ diagram:
       anchor: middle
     two: true
   - id: up-raw
+    from: upload
+    to: raw
     pts:
     - - 440.0
       - 120
@@ -123,6 +130,8 @@ diagram:
       y: 102
       anchor: middle
   - id: raw-q
+    from: raw
+    to: queue
     pts:
     - - 690.0
       - 120
@@ -134,12 +143,16 @@ diagram:
       y: 102
       anchor: middle
   - id: q-enc
+    from: queue
+    to: enc
     pts:
     - - 940.0
       - 120
     - - 1000.0
       - 120
   - id: enc-out
+    from: enc
+    to: out
     pts:
     - - 1090
       - 153.0
@@ -151,6 +164,8 @@ diagram:
       y: 224
       anchor: start
   - id: out-cdn
+    from: out
+    to: cdn
     pts:
     - - 1090
       - 353.0
@@ -162,6 +177,8 @@ diagram:
       y: 424
       anchor: start
   - id: v-api
+    from: viewer
+    to: api
     pts:
     - - 195.0
       - 520
@@ -174,6 +191,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-cat
+    from: api
+    to: cat
     pts:
     - - 350
       - 487.0
@@ -185,6 +204,8 @@ diagram:
       y: 424
       anchor: start
   - id: up-cat
+    from: upload
+    to: cat
     pts:
     - - 350
       - 153.0
@@ -196,6 +217,8 @@ diagram:
       y: 224
       anchor: start
   - id: cdn-v
+    from: cdn
+    to: viewer
     pts:
     - - 1090
       - 553.0
@@ -241,6 +264,8 @@ flows:
     edges:
     - api-cat
     - v-api
+    reverse:
+    - v-api
   - text: The player fetches segments from the nearest cache, switching quality as its bandwidth changes.
     edges:
     - cdn-v
@@ -259,8 +284,8 @@ numbers:
   assumption: 'Our assumption: 500 hours of new video a minute and 100 million hours watched a day.'
   rows:
   - what: Encoding
-    size: 30,000 hours a day
-    how: 500 hours × 60 minutes, each encoded into many qualities.
+    size: "720,000 source hours a day"
+    how: "500 uploaded hours/min × 60 minutes/hour × 24 hours/day. Encoding several versions adds more work."
   - what: Delivery
     size: tens of Tbps at peak
     how: 100 million hours a day at a few Mbps, concentrated in the evening.

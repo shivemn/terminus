@@ -6,10 +6,13 @@ like:
 - iMessage
 level: starter
 group: app
-summary: When a message contains a link, a preview service fetches the page once, reads its Open Graph or Twitter Card
-  tags for a title, description and image, and caches the result by URL so everyone else gets it instantly. The fetcher
-  runs in a locked-down network so a link can't be used to reach internal systems. The hard parts are slow or huge pages,
-  private links, and attackers using the fetcher as a proxy.
+summary: "Paste a link into a chat and follow the title and image back to the original page. A separate fetcher reads page metadata and stores the preview for later messages."
+lesson:
+  term: Metadata
+  definition: Information describing a page, such as its title, summary and preferred image.
+  question: Why might a shared link still show yesterday’s headline?
+  answer: The service can reuse a cached preview until it expires. Shorter lifetimes improve freshness but
+    require more visits to the original site.
 stops:
 - web-http
 - caching
@@ -69,6 +72,8 @@ diagram:
     y: 550
   edges:
   - id: user-msg
+    from: user
+    to: msg
     pts:
     - - 195
       - 340
@@ -80,6 +85,8 @@ diagram:
       y: 322
       anchor: middle
   - id: msg-prev
+    from: msg
+    to: prev
     pts:
     - - 470
       - 340
@@ -91,6 +98,8 @@ diagram:
       y: 322
       anchor: middle
   - id: prev-cache
+    from: prev
+    to: cache
     pts:
     - - 690
       - 307
@@ -103,6 +112,8 @@ diagram:
       anchor: start
     two: true
   - id: prev-f
+    from: prev
+    to: fetch
     pts:
     - - 690
       - 373
@@ -114,6 +125,8 @@ diagram:
       y: 420
       anchor: start
   - id: f-site
+    from: fetch
+    to: site
     pts:
     - - 780
       - 550
@@ -150,6 +163,8 @@ flows:
     - msg-prev
   - text: The preview comes from the cache at once.
     edges:
+    - prev-cache
+    reverse:
     - prev-cache
 requirements:
   features:

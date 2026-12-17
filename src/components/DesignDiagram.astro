@@ -33,26 +33,28 @@ function rounded(pts: Array<[number, number]>, r = 12): string {
   return `${s} L${last[0]} ${last[1]}`;
 }
 
-/** The boxes a wire joins: whichever box is nearest each end. */
-function nearest([x, y]: [number, number]): string {
-  let best = nodes[0]!.id;
-  let bd = Infinity;
-  for (const n of nodes) {
-    const w = n.w ?? 180;
-    const dx = Math.max(Math.abs(x - n.x) - w / 2, 0);
-    const dy = Math.max(Math.abs(y - n.y) - H / 2, 0);
-    const dd = Math.hypot(dx, dy);
-    if (dd < bd) (bd = dd), (best = n.id);
+const data = {
+  ends: Object.fromEntries(edges.map(e => [e.id, [e.from, e.to]])),
+  flows: d.flows.map(f => ({ id: f.id, steps: f.steps.map(({ edges, nodes, reverse }) => ({ edges, nodes, reverse })) })),
+};
+const names = Object.fromEntries(nodes.map(n => [n.id, n.name]));
+function describe(step: typeof d.flows[number]['steps'][number]) {
+  const parts: string[] = [];
+  let last = '';
+  for (const id of step.edges) {
+    const edge = edges.find(e => e.id === id)!;
+    const [a,b] = step.reverse.includes(id) ? [edge.to, edge.from] : [edge.from, edge.to];
+    if (last === a) parts[parts.length - 1] += ' → ' + names[b];
+    else parts.push(names[a] + ' → ' + names[b]);
+    last = b;
   }
-  return best;
+  return [...parts, ...step.nodes.map(id => names[id])].join(' · ');
 }
-const ends = Object.fromEntries(edges.map((e) => [e.id, [nearest(e.pts[0]!), nearest(e.pts[e.pts.length - 1]!)]]));
-const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((s) => ({ edges: s.edges, nodes: s.nodes })) })) };
 ---
 
-<div class="dia" data-dia>
+<div class="dia" data-dia={d.id}>
   <div class="flowbar" role="group" aria-label="Choose a flow" hidden>
-    <span>Follow a flow:</span>
+    <span>Choose a walkthrough</span>
     {d.flows.map((f, i) => (
       <button type="button" data-flow={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
         {f.name}
@@ -61,8 +63,8 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
   </div>
   <div class="dia-grid">
     <div>
-      <div class="canvas">
-        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Architecture of ${d.title.toLowerCase()}`}>
+      <div class="canvas" id="drawing" tabindex="0" role="region" aria-label="Scrollable system diagram">
+        <svg viewBox={`0 0 ${width} ${height}`} role="group" aria-label={d.title}>
           <defs>
             <marker id={`ah-${d.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0L10 5L0 10z" class="arrow-off" />
@@ -111,6 +113,7 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
               return n.stop ? (
                 <a href={hrefs[n.stop]} class="node link" data-node={n.id} aria-label={`${n.name}: learn it on Terminus`}>
                   <title>{n.name}. Learn it on Terminus.</title>
+                  <text x={x + w - 13} y={y + 13} class="link-mark" aria-hidden="true">↗</text>
                   {inner}
                 </a>
               ) : (
@@ -127,130 +130,45 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
         <span><i style="background:var(--systems)"></i>Services we run</span>
         <span><i style="background:var(--data)"></i>Where data lives</span>
         <span><i style="background:var(--web)"></i>Outside services</span>
-        <span>Boxes with a stop link to it.</span>
+        <span>↗ opens a related concept.</span>
       </p>
     </div>
     <div class="steps">
-      {d.flows.map((f, i) => (
-        <section data-steps={f.id} hidden={i > 0}>
+      <div class="controls" hidden>
+        <button type="button" data-prev>Previous</button>
+        <button type="button" data-next>Next</button>
+        <button type="button" data-all>Show all</button>
+        <a href="#drawing" class="view-map">View diagram</a>
+      </div>
+      <span class="live" aria-live="polite" aria-atomic="true"></span>
+      <p class="tip" hidden>Select a step to keep its path highlighted.</p>
+      {d.flows.map(f => (
+        <section data-steps={f.id}>
           <h3>{f.name}</h3>
           <ol>
             {f.steps.map((s, j) => (
-              <li tabindex="0" data-step={j}>
-                {s.text}
+              <li data-step={j}>
+                <span class="step-copy">{s.text}<small>{describe(s)}</small></span>
               </li>
             ))}
           </ol>
         </section>
       ))}
-      <p class="tip">Point at a step to see where it happens.</p>
     </div>
   </div>
   <script type="application/json" set:html={JSON.stringify(data)} />
 </div>
 
 <script>
-  type Step = { edges: string[]; nodes: string[] };
-  type Data = { ends: Record<string, [string, string]>; flows: Array<{ id: string; steps: Step[] }> };
-  const NS = 'http://www.w3.org/2000/svg';
-
-  for (const root of document.querySelectorAll<HTMLElement>('[data-dia]')) {
-    const data: Data = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent!);
-    const svg = root.querySelector('svg')!;
-    const marker = (on: boolean) => `url(#${on ? 'ahon' : 'ah'}-${svg.querySelector('marker')!.id.replace(/^ah-/, '')})`;
-    const wires = new Map([...root.querySelectorAll<SVGPathElement>('[data-edge]')].map((p) => [p.dataset.edge!, p]));
-    const labels = new Map([...root.querySelectorAll<SVGTextElement>('[data-label]')].map((t) => [t.dataset.label!, t]));
-    const boxes = new Map([...root.querySelectorAll<SVGElement>('[data-node]')].map((n) => [n.dataset.node!, n]));
-    const badges = root.querySelector<SVGGElement>('.badges')!;
-    const bar = root.querySelector<HTMLElement>('.flowbar')!;
-    bar.hidden = false;
-
-    function paint(flowId: string, only?: number) {
-      const flow = data.flows.find((f) => f.id === flowId)!;
-      const inFlow = new Set<string>();
-      const flowBoxes = new Set<string>();
-      for (const s of flow.steps) {
-        s.edges.forEach((e) => (inFlow.add(e), data.ends[e]!.forEach((n) => flowBoxes.add(n))));
-        s.nodes.forEach((n) => flowBoxes.add(n));
-      }
-      const hot = new Set(only === undefined ? [] : flow.steps[only]!.edges);
-      const hotBoxes = new Set(only === undefined ? [] : flow.steps[only]!.nodes);
-      hot.forEach((e) => data.ends[e]!.forEach((n) => hotBoxes.add(n)));
-      for (const [id, p] of wires) {
-        const on = inFlow.has(id);
-        const h = hot.has(id);
-        p.setAttribute('class', 'wire' + (h ? ' hot' : on ? (only === undefined ? ' on' : '') : ' off'));
-        const m = marker(h || (on && only === undefined));
-        p.setAttribute('marker-end', m);
-        if (p.dataset.two) p.setAttribute('marker-start', m);
-        labels.get(id)?.classList.toggle('off', !on);
-      }
-      for (const [id, b] of boxes) b.classList.toggle('dim', only === undefined ? !flowBoxes.has(id) : !hotBoxes.has(id));
-      badges.replaceChildren();
-      const used = new Map<string, number>();
-      flow.steps.forEach((s, i) => {
-        if (only !== undefined && only !== i) return;
-        let x: number, y: number;
-        if (s.edges.length) {
-          const p = wires.get(s.edges[0]!)!;
-          const pt = p.getPointAtLength(p.getTotalLength() / 2);
-          (x = pt.x), (y = pt.y);
-        } else {
-          const r = boxes.get(s.nodes[0]!)!.querySelector('rect')!;
-          (x = +r.getAttribute('x')! + +r.getAttribute('width')! - 4), (y = +r.getAttribute('y')!);
-        }
-        const key = `${Math.round(x / 20)}:${Math.round(y / 20)}`;
-        const k = used.get(key) ?? 0;
-        used.set(key, k + 1);
-        const g = document.createElementNS(NS, 'g');
-        g.setAttribute('class', 'badge');
-        g.setAttribute('transform', `translate(${x + k * 24} ${y})`);
-        const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('r', '12');
-        const t = document.createElementNS(NS, 'text');
-        t.setAttribute('y', '1');
-        t.textContent = String(i + 1);
-        g.append(c, t);
-        badges.append(g);
-      });
-    }
-
-    function show(flowId: string) {
-      for (const step of root.querySelectorAll('[data-step].active')) step.classList.remove('active');
-      for (const s of root.querySelectorAll<HTMLElement>('[data-steps]')) s.hidden = s.dataset.steps !== flowId;
-      for (const b of bar.querySelectorAll<HTMLButtonElement>('button')) b.setAttribute('aria-pressed', String(b.dataset.flow === flowId));
-      paint(flowId);
-    }
-
-    for (const b of bar.querySelectorAll<HTMLButtonElement>('button')) b.addEventListener('click', () => show(b.dataset.flow!));
-    for (const sec of root.querySelectorAll<HTMLElement>('[data-steps]')) {
-      for (const li of sec.querySelectorAll<HTMLElement>('li')) {
-        const on = () => {
-          sec.querySelectorAll('li').forEach((x) => x.classList.remove('active'));
-          li.classList.add('active');
-          paint(sec.dataset.steps!, +li.dataset.step!);
-        };
-        const off = () => (li.classList.remove('active'), paint(sec.dataset.steps!));
-        li.addEventListener('mouseenter', on);
-        li.addEventListener('focus', on);
-        li.addEventListener('click', on);
-        li.addEventListener('keydown', e => {
-          if (e.target === li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); on(); }
-        });
-        li.addEventListener('mouseleave', off);
-        li.addEventListener('blur', off);
-      }
-    }
-    show(data.flows[0]!.id);
-  }
+  import { initDiagram } from '../lib/diagram';
+  for (const root of document.querySelectorAll<HTMLElement>('[data-dia]')) initDiagram(root);
 </script>
-
 <style>
   .flowbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 14px; }
   .flowbar[hidden] { display: none; }
   .flowbar span { font-weight: 600; margin-right: 4px; }
   .flowbar button { font: 600 0.98rem var(--text); background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 4px 12px; cursor: pointer; }
-  .flowbar button[aria-pressed='true'] { background: var(--yellow); color: var(--on-yellow); border-color: #000; }
+  .flowbar button[aria-pressed='true'] { background: var(--yellow); color: var(--on-yellow); border-color: var(--ink); }
   .dia-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
   @media (max-width: 1150px) { .dia-grid { grid-template-columns: minmax(0, 1fr); } }
   .canvas { overflow-x: auto; border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--card-shadow); }
@@ -267,7 +185,7 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
   svg :global(.node) { transition: opacity 0.2s; }
   svg :global(.node.dim) { opacity: 0.28; }
   svg :global(.node.link) { cursor: pointer; }
-  svg :global(.node.link:hover .box) { stroke-width: 3; }
+  svg :global(.node.link:is(:hover,:focus-visible) .box) { stroke-width: 3; }
   svg :global(.wire) { fill: none; stroke: var(--rule); stroke-width: 2; transition: stroke 0.2s, opacity 0.2s; }
   svg :global(.wire.on) { stroke: var(--ink); stroke-width: 2.6; }
   svg :global(.wire.hot) { stroke: var(--ink); stroke-width: 3.4; stroke-dasharray: 8 6; animation: flow 0.8s linear infinite; }
@@ -276,17 +194,38 @@ const data = { ends, flows: d.flows.map((f) => ({ id: f.id, steps: f.steps.map((
   @media (prefers-reduced-motion: reduce) { svg :global(.wire.hot) { animation: none; stroke-dasharray: none; } }
   svg :global(.wl) { font: 600 12.5px var(--text); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
   svg :global(.wl.off) { opacity: 0.35; }
-  svg :global(.badge circle) { fill: var(--yellow); stroke: #000; stroke-width: 2; }
-  svg :global(.badge text) { font: 600 15px var(--sign); fill: #000; text-anchor: middle; dominant-baseline: central; }
+  svg :global(.badge circle) { fill: var(--yellow); stroke: var(--ink); stroke-width: 2; }
+  svg :global(.badge text) { font: 600 15px var(--sign); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
   svg :global(.arrow-off) { fill: var(--rule); }
   svg :global(.arrow-on) { fill: var(--ink); }
 
   .steps h3 { font: 600 1.45rem/1.1 var(--sign); margin: 0 0 6px; }
   .steps ol { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 0.98rem; line-height: 1.45; }
-  .steps li::before { content: counter(s); font: 600 1.05rem/1 var(--sign); background: var(--yellow); color: #000; border: 2px solid #000; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; padding-top: 2px; }
-  .steps li:hover, .steps li:global(.active) { background: var(--platform); }
-  .steps li:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
-  .steps .tip { font-size: 0.9rem; color: var(--ink-3); margin: 8px 0 0; }
-  .steps section + section { margin-top: 0; }
+  .dia [hidden] { display: none; }
+  .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .controls button { border: 2px solid var(--ink); background: var(--paper); font-size: .92rem; font-weight: 600; min-height: 38px; padding: 4px 10px; }
+  .controls button:hover:enabled { background: var(--platform); }
+  .controls button:disabled { opacity: .5; cursor: default; }
+  .view-map { display: none; }
+  .canvas { scroll-margin-top: 88px; }
+  .dia-grid > div { min-width: 0; }
+  .link-mark { fill: var(--ink); font: bold 12px var(--text); }
+  .steps li { counter-increment: s; border-bottom: 1px solid var(--rule); }
+  .steps li > :global(button), .steps li > .step-copy { display: grid; grid-template-columns: 30px minmax(0,1fr); width: 100%; align-items: start; text-align: left; gap: 10px; padding: 9px 4px; border: none; background: transparent; font-size: .98rem; line-height: 1.45; }
+  .steps li > :global(button)::before, .steps li > .step-copy::before { content: counter(s); font: 600 1.05rem/1 var(--sign); background: var(--yellow); color: var(--on-yellow); border: 2px solid var(--ink); border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; padding-top: 2px; }
+  .steps li:global(.active), .steps li:focus-within { background: var(--platform); }
+  .steps small { display: block; font-size: .87rem; margin-top: 5px; color: var(--ink-2); }
+  .steps :global(button:not([aria-current])) small, .live { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; }
+  .steps .tip { font-size: .9rem; color: var(--ink-3); margin-bottom: 10px; }
+  .steps section + section { margin-top: 16px; }
+  .steps :global(button) { scroll-margin-block: 88px; }
+  svg :global(.badges) { pointer-events: none; }
+  svg :global(.wire.hot.reverse) { animation-direction: reverse; }
+  @media (max-width: 1150px) {
+    .live { display: block; position: static; width: auto; height: auto; clip-path: none; margin: 12px 0; padding: 10px; background: var(--platform); border-left: 4px solid var(--yellow); }
+    .view-map { display: inline; font-size: .9rem; }
+    .steps :global(button:not([aria-current])) small { position: static; clip-path: none; width: auto; height: auto; }
+    .flowbar button, .controls button { min-height: 44px; }
+    .steps li:global(.active) { border-left: 4px solid var(--yellow); }
+  }
 </style>

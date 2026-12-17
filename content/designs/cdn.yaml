@@ -6,10 +6,13 @@ like:
 - Netflix Open Connect
 level: core
 group: block
-summary: DNS or anycast sends each user to a nearby edge server, which answers from its cache. On a miss it asks a bigger
-  regional tier, and only that tier goes to the origin, so a popular file costs the origin one request instead of thousands.
-  Cache keys, expiry times and purges decide what's fresh. For video, files can be pushed to the edges overnight before
-  anyone asks for them.
+summary: "Open the same image twice and see which server answers each time. A nearby server keeps a copy so the next visitor can often skip a trip to the original site."
+lesson:
+  term: Cache hit
+  definition: A request that can be answered with a usable local copy.
+  question: Why give an updated image a new address?
+  answer: A new address points to a fresh copy even while the old one is cached. Pages must change their
+    links, but existing visitors can keep using the earlier file.
 stops:
 - caching
 - networking
@@ -78,6 +81,8 @@ diagram:
     stop: observability
   edges:
   - id: u-dns
+    from: users
+    to: dns
     pts:
     - - 110
       - 307
@@ -90,6 +95,8 @@ diagram:
       anchor: start
     two: true
   - id: u-edge
+    from: users
+    to: edge
     pts:
     - - 195
       - 340
@@ -102,6 +109,8 @@ diagram:
       anchor: middle
     two: true
   - id: edge-up
+    from: edge
+    to: upper
     pts:
     - - 470
       - 340
@@ -114,6 +123,8 @@ diagram:
       anchor: middle
     two: true
   - id: up-origin
+    from: upper
+    to: origin
     pts:
     - - 780
       - 340
@@ -126,6 +137,8 @@ diagram:
       anchor: middle
     two: true
   - id: ctrl-edge
+    from: ctrl
+    to: edge
     pts:
     - - 600
       - 130
@@ -139,6 +152,8 @@ diagram:
       y: 112
       anchor: middle
   - id: edge-logs
+    from: edge
+    to: logs
     pts:
     - - 380
       - 373
@@ -166,6 +181,8 @@ flows:
     - u-edge
     nodes:
     - edge
+    reverse:
+    - u-edge
   - text: The hit is logged.
     edges:
     - edge-logs
@@ -175,8 +192,8 @@ flows:
   - text: The edge has no copy, so it asks the regional tier.
     edges:
     - edge-up
-  - text: The regional tier has no copy either and fetches it from the origin, once, even if many edges ask at the same
-      moment.
+  - text: The regional tier has no copy either and fetches it from the origin, once, even if many edges ask at
+      the same moment.
     edges:
     - up-origin
   - text: Both tiers keep the file for as long as its cache headers allow.
@@ -185,6 +202,8 @@ flows:
     - edge
   - text: The user gets the file.
     edges:
+    - u-edge
+    reverse:
     - u-edge
 - id: purge
   name: A purge

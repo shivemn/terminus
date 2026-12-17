@@ -5,10 +5,13 @@ like:
 - Google Drive
 - OneDrive
 level: core
-summary: The client splits each file into blocks of a few MB and names each by its hash. It asks which blocks the
-  server lacks, uploads only those, then commits the file as a list of hashes to a metadata service. Other devices
-  hear about the change, download the blocks they don't have, and rebuild the file. The hard parts are uploading
-  only what changed, conflicting edits, and storing exabytes durably.
+summary: "Edit one part of a large file and watch another device catch up. The client divides the file into blocks and compares their fingerprints before transferring data."
+lesson:
+  term: Hash
+  definition: A compact fingerprint calculated from the contents of a block.
+  question: Only block three of four changed. What needs to travel?
+  answer: With unchanged boundaries and the other blocks already stored, send block three and the updated
+    block list. Smaller transfers require tracking more metadata.
 stops:
 - file-systems
 - hash-tables
@@ -78,6 +81,8 @@ diagram:
     stop: api-styles
   edges:
   - id: l-blocks
+    from: laptop
+    to: blocks
     pts:
     - - 195.0
       - 150
@@ -89,12 +94,16 @@ diagram:
       y: 132
       anchor: middle
   - id: blocks-store
+    from: blocks
+    to: store
     pts:
     - - 740.0
       - 150
     - - 830.0
       - 150
   - id: l-meta
+    from: laptop
+    to: meta
     pts:
     - - 110
       - 183.0
@@ -109,6 +118,8 @@ diagram:
       anchor: middle
     two: true
   - id: meta-db
+    from: meta
+    to: metadb
     pts:
     - - 470.0
       - 320
@@ -120,6 +131,8 @@ diagram:
       y: 302
       anchor: middle
   - id: meta-notify
+    from: meta
+    to: notify
     pts:
     - - 380
       - 353.0
@@ -131,12 +144,16 @@ diagram:
       y: 424
       anchor: start
   - id: notify-phone
+    from: notify
+    to: phone
     pts:
     - - 290.0
       - 520
     - - 195.0
       - 520
   - id: phone-meta
+    from: phone
+    to: meta
     pts:
     - - 150
       - 487.0
@@ -151,6 +168,8 @@ diagram:
       anchor: start
     two: true
   - id: phone-store
+    from: phone
+    to: store
     pts:
     - - 110
       - 553.0

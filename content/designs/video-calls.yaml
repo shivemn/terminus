@@ -5,10 +5,13 @@ like:
 - Google Meet
 - Discord voice
 level: core
-summary: A signalling service tells everyone in a call which media server to use; the media itself flows over UDP
-  to a selective forwarding unit (SFU), which forwards each person's stream to the others without mixing it. Senders
-  can send several qualities so the server forwards what each receiver can take. The hard parts are latency, networks
-  that block UDP, and calls with hundreds of people.
+summary: "Follow two people joining a call and see where their audio travels. A signalling service sets up the room. A media server then forwards streams to the other participants."
+lesson:
+  term: Signalling
+  definition: The exchange of setup information that lets devices find and connect to the right call.
+  question: Why might you join a room successfully yet hear nothing?
+  answer: Room setup and media use separate paths. Check media connectivity and the fallback relay even if
+    the participant list looks correct.
 stops:
 - networking
 - api-styles
@@ -77,6 +80,8 @@ diagram:
     stop: cloud-basics
   edges:
   - id: a-sig
+    from: a
+    to: sig
     pts:
     - - 110
       - 143.0
@@ -90,6 +95,8 @@ diagram:
       y: 262
       anchor: middle
   - id: b-sig
+    from: b
+    to: sig
     pts:
     - - 195.0
       - 435
@@ -103,6 +110,8 @@ diagram:
       y: 417
       anchor: middle
   - id: sig-rooms
+    from: sig
+    to: rooms
     pts:
     - - 470.0
       - 280
@@ -114,6 +123,8 @@ diagram:
       y: 262
       anchor: middle
   - id: rooms-sfu
+    from: rooms
+    to: sfu
     pts:
     - - 650
       - 247.0
@@ -125,6 +136,8 @@ diagram:
       y: 199
       anchor: start
   - id: a-sfu
+    from: a
+    to: sfu
     pts:
     - - 195.0
       - 110
@@ -137,6 +150,8 @@ diagram:
       anchor: middle
     two: true
   - id: b-sfu
+    from: b
+    to: sfu
     pts:
     - - 195.0
       - 465
@@ -153,6 +168,8 @@ diagram:
       anchor: middle
     two: true
   - id: sfu-turn
+    from: sfu
+    to: turn
     pts:
     - - 750.0
       - 110
@@ -165,6 +182,8 @@ diagram:
       anchor: middle
     two: true
   - id: sfu-rec
+    from: sfu
+    to: rec
     pts:
     - - 750.0
       - 130
@@ -188,13 +207,15 @@ flows:
   - text: The app asks signalling to join the call.
     edges:
     - a-sig
-  - text: Signalling adds it to the room and points it to a media server, usually the one already hosting the call.
+  - text: Signalling adds it to the room and points it to a media server, usually the one already hosting the
+      call.
     edges:
     - sig-rooms
     - rooms-sfu
-  - text: The app and the server agree on codecs and how to reach each other.
+  - text: Both callers use signalling to agree on media formats and exchange connection details.
     edges:
     - a-sig
+    - b-sig
   - text: Media starts flowing over UDP to the media server.
     edges:
     - a-sfu
@@ -207,12 +228,18 @@ flows:
   - text: The server forwards each stream to everyone else without decoding or mixing it.
     edges:
     - b-sfu
+    reverse:
+    - b-sfu
   - text: It forwards a lower quality to people on weak connections, and only active speakers in big calls.
     nodes:
     - sfu
   - text: If a network blocks UDP, traffic goes through a TURN relay instead.
     edges:
     - sfu-turn
+  - text: If recording is enabled with participants’ consent, the server also forwards the media to the
+      recording service.
+    edges:
+    - sfu-rec
 requirements:
   features:
   - One-to-one and group calls

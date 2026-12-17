@@ -5,10 +5,13 @@ like:
 - BookMyShow
 - Ticketmaster
 level: advanced
-summary: Far more people arrive than there are seats, all at the opening second. A waiting room at the edge lets
-  them in, in order, at the rate the booking system can take. Availability is shown from a cache, but a seat is
-  only held by a conditional update in the database, so it can never be sold twice. Unpaid holds expire and go back
-  on sale. The hard parts are contention on a handful of rows, fairness, and politely refusing most people quickly.
+summary: "Try to reserve the last seat at the same moment as another buyer. A waiting room controls demand while the booking service grants a temporary hold in the inventory database."
+lesson:
+  term: Hold
+  definition: A time-limited reservation that prevents someone else taking the seat while payment is in progress.
+  question: What if payment succeeds after the seat was released?
+  answer: Check the original hold before confirming the ticket. If the seat has been reassigned, resolve the
+    payment separately and tell the customer what happened.
 stops:
 - database-internals
 - concurrency
@@ -92,6 +95,8 @@ diagram:
     y: 320
   edges:
   - id: u-w
+    from: user
+    to: wait
     pts:
     - - 195.0
       - 320
@@ -104,6 +109,8 @@ diagram:
       anchor: middle
     two: true
   - id: w-avail
+    from: wait
+    to: avail
     pts:
     - - 440.0
       - 310
@@ -120,6 +127,8 @@ diagram:
       anchor: start
     two: true
   - id: w-book
+    from: wait
+    to: book
     pts:
     - - 440.0
       - 320
@@ -127,6 +136,8 @@ diagram:
       - 320
     two: true
   - id: w-pay
+    from: wait
+    to: pay
     pts:
     - - 440.0
       - 330
@@ -138,12 +149,16 @@ diagram:
       - 510
     two: true
   - id: avail-cache
+    from: avail
+    to: cache
     pts:
     - - 700.0
       - 130
     - - 780.0
       - 130
   - id: book-inv
+    from: book
+    to: inv
     pts:
     - - 700.0
       - 320
@@ -155,6 +170,8 @@ diagram:
       y: 302
       anchor: middle
   - id: pay-gw
+    from: pay
+    to: gw
     pts:
     - - 700.0
       - 510
@@ -162,6 +179,8 @@ diagram:
       - 510
     two: true
   - id: pay-book
+    from: pay
+    to: book
     pts:
     - - 610
       - 477.0
@@ -173,6 +192,8 @@ diagram:
       y: 419
       anchor: start
   - id: exp-inv
+    from: exp
+    to: inv
     pts:
     - - 1020.0
       - 320
@@ -238,8 +259,8 @@ numbers:
   assumption: 'Our assumption: half a million people try to book in the first minute after a popular quota opens.'
   rows:
   - what: Requests
-    size: about 40,000 a second
-    how: Five requests each (search, select, hold, retry) × 500,000 ÷ 60 seconds.
+    size: "about 42,000 a second"
+    how: "Five requests per visitor (search, check availability, select, hold and retry) × 500,000 ÷ 60 seconds."
   - what: Seats
     size: a few thousand
     how: 'Tiny next to demand: most answers must be ''sold out'' or ''waitlist'', fast.'

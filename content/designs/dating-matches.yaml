@@ -6,10 +6,13 @@ like:
 - Hinge
 level: core
 group: app
-summary: Profiles live in a search index split by geography, so a search for people within 50 km only touches the few
-  shards that cover it. Each search filters by age and preferences, removes people already swiped, and ranks the rest.
-  A swipe is a small write; when two people like each other, a match is created and both are notified. The hard parts
-  are dense cities, never showing someone twice, and making a match appear for both at once.
+summary: "Follow two simultaneous likes to a single match. A location search narrows the profiles to show, while a separate check decides whether both people have expressed interest."
+lesson:
+  term: Shard
+  definition: One part of a larger dataset, assigned to a particular server or group of servers.
+  question: How can simultaneous likes create just one match?
+  answer: Always put the smaller user ID first in the pair and enforce uniqueness on that pair. A second
+    attempt then finds the existing match.
 stops:
 - elasticsearch
 - partitioning-replication
@@ -69,6 +72,8 @@ diagram:
     stop: messaging
   edges:
   - id: a-rec
+    from: app
+    to: rec
     pts:
     - - 195
       - 340
@@ -81,6 +86,8 @@ diagram:
       anchor: middle
     two: true
   - id: rec-geo
+    from: rec
+    to: geo
     pts:
     - - 470
       - 340
@@ -93,6 +100,8 @@ diagram:
       anchor: middle
     two: true
   - id: a-sw
+    from: app
+    to: swipes
     pts:
     - - 110
       - 373
@@ -106,6 +115,8 @@ diagram:
       y: 532
       anchor: middle
   - id: rec-sw
+    from: rec
+    to: swipes
     pts:
     - - 380
       - 373
@@ -118,6 +129,8 @@ diagram:
       anchor: start
     two: true
   - id: sw-match
+    from: swipes
+    to: match
     pts:
     - - 470
       - 550
@@ -129,6 +142,8 @@ diagram:
       y: 532
       anchor: middle
   - id: match-n
+    from: match
+    to: notify
     pts:
     - - 780
       - 550
@@ -154,6 +169,8 @@ flows:
     - rec-sw
   - text: The app gets a stack of about 20.
     edges:
+    - a-rec
+    reverse:
     - a-rec
 - id: match
   name: A match

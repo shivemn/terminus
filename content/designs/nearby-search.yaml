@@ -5,10 +5,13 @@ like:
 - Swiggy
 - Zomato
 level: core
-summary: The world is cut into cells, and each cell belongs to a shard that indexes only the people or places inside
-  it. A search turns the circle around you into a list of cells, asks only the shards that cover them, then ranks
-  what comes back. When someone moves to a new cell, they are moved to that shard. The hard parts are cities far
-  busier than villages, and people who keep moving.
+summary: "Find two nearby restaurants even when they are on opposite sides of a map boundary. The service checks the cells around you and sorts candidates by actual distance."
+lesson:
+  term: Cell
+  definition: A small geographic area used to narrow a location search.
+  question: Can the closest café be outside your own cell?
+  answer: Yes. A café across the street may be just over the boundary. Search all cells touching the
+    requested radius, then remove distant results.
 stops:
 - trees-heaps
 - elasticsearch
@@ -72,6 +75,8 @@ diagram:
     stop: messaging
   edges:
   - id: app-api
+    from: app
+    to: api
     pts:
     - - 195.0
       - 320
@@ -83,6 +88,8 @@ diagram:
       y: 302
       anchor: middle
   - id: api-cells
+    from: api
+    to: cells
     pts:
     - - 380
       - 287.0
@@ -94,6 +101,8 @@ diagram:
       y: 224
       anchor: start
   - id: api-shards
+    from: api
+    to: shards
     pts:
     - - 470.0
       - 320
@@ -105,6 +114,8 @@ diagram:
       y: 302
       anchor: middle
   - id: shards-rank
+    from: shards
+    to: rank
     pts:
     - - 740.0
       - 320
@@ -116,6 +127,8 @@ diagram:
       y: 302
       anchor: middle
   - id: rank-app
+    from: rank
+    to: app
     pts:
     - - 920
       - 353.0
@@ -131,6 +144,8 @@ diagram:
       y: 601
       anchor: middle
   - id: app-moves
+    from: app
+    to: moves
     pts:
     - - 80
       - 353.0
@@ -144,6 +159,8 @@ diagram:
       y: 511
       anchor: middle
   - id: moves-shards
+    from: moves
+    to: shards
     pts:
     - - 650
       - 487.0

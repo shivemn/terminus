@@ -6,10 +6,13 @@ like:
 - LMAX
 level: advanced
 group: block
-summary: Orders pass risk checks at a gateway, then a sequencer gives each one a number and writes it to a journal
-  before anything happens. A single-threaded matching engine applies them in that exact order to an in-memory order
-  book, pairing buyers and sellers by price, then time. Because the inputs are journalled in order, a standby can
-  replay them and reach the same state. The hard parts are microsecond latency, fairness, and never losing a trade.
+summary: "See how competing orders are matched at one price. The exchange assigns an order to incoming events, records them for recovery and updates a book of waiting orders."
+lesson:
+  term: Price-time priority
+  definition: A matching rule that prefers a better price and then the earlier order at that price.
+  question: Two sellers offer five shares each at ₹100. A buyer wants seven. Who sells?
+  answer: Under this rule, the earlier seller supplies five and the next supplies two. The second seller has
+    three shares left on the book.
 stops:
 - concurrency
 - trees-heaps
@@ -89,6 +92,8 @@ diagram:
     stop: sql
   edges:
   - id: b-g
+    from: brokers
+    to: gw
     pts:
     - - 195.0
       - 320
@@ -101,6 +106,8 @@ diagram:
       anchor: middle
     two: true
   - id: g-s
+    from: gw
+    to: seq
     pts:
     - - 470.0
       - 320
@@ -113,6 +120,8 @@ diagram:
       anchor: middle
     two: true
   - id: s-j
+    from: seq
+    to: journal
     pts:
     - - 650
       - 287.0
@@ -124,6 +133,8 @@ diagram:
       y: 224
       anchor: start
   - id: j-sb
+    from: journal
+    to: standby
     pts:
     - - 740.0
       - 120
@@ -135,6 +146,8 @@ diagram:
       y: 102
       anchor: middle
   - id: s-e
+    from: seq
+    to: engine
     pts:
     - - 740.0
       - 320
@@ -147,6 +160,8 @@ diagram:
       anchor: middle
     two: true
   - id: e-md
+    from: engine
+    to: md
     pts:
     - - 1010.0
       - 320
@@ -158,6 +173,8 @@ diagram:
       y: 302
       anchor: middle
   - id: e-t
+    from: engine
+    to: trades
     pts:
     - - 920
       - 353.0
@@ -187,8 +204,8 @@ flows:
 - id: match
   name: Match
   steps:
-  - text: The engine looks at the best sell price in the book. If it's ₹500 or lower, a trade happens; the oldest
-      order at that price goes first.
+  - text: The engine looks at the best sell price in the book. If it's ₹500 or lower, a trade happens; the
+      oldest order at that price goes first.
     nodes:
     - engine
   - text: Anything left over rests in the book.
@@ -201,14 +218,18 @@ flows:
     - s-e
     - g-s
     - b-g
+    reverse:
+    - s-e
+    - g-s
+    - b-g
 - id: fail
   name: The engine fails
   steps:
   - text: The standby has been receiving every journalled input in the same order.
     edges:
     - j-sb
-  - text: Replaying the same inputs in the same order gives exactly the same book, so it takes over without losing
-      an order.
+  - text: Replaying the same inputs in the same order gives exactly the same book, so it takes over without
+      losing an order.
     nodes:
     - standby
 requirements:

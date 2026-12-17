@@ -6,11 +6,13 @@ like:
 - Fastmail
 level: advanced
 group: app
-summary: Mail from other servers arrives over SMTP at edge servers that check the sender, filter spam and viruses, and
-  hand each message to the recipient's mailbox store. Every mailbox lives on one primary store with replicas on other
-  machines and in another city, and users reach it through proxies that know which copy is primary. Outgoing mail goes
-  into a queue that retries for days. The hard parts are spam, getting your own mail delivered, and never losing a message
-  once it's accepted.
+summary: "Trace a message from the sending server to a searchable inbox. The receiving service checks the mail, stores it durably and updates a search index separately."
+lesson:
+  term: SMTP
+  definition: The protocol mail servers use to hand messages to one another.
+  question: Why can an accepted email be missing from search?
+  answer: The mailbox may have stored it before the search index caught up. Updating search later shortens
+    the delivery path but introduces a delay.
 stops:
 - networking
 - messaging
@@ -94,6 +96,8 @@ diagram:
     y: 550
   edges:
   - id: s-mx
+    from: senders
+    to: mx
     pts:
     - - 195
       - 130
@@ -105,6 +109,8 @@ diagram:
       y: 112
       anchor: middle
   - id: mx-store
+    from: mx
+    to: store
     pts:
     - - 470
       - 130
@@ -118,6 +124,8 @@ diagram:
       y: 187
       anchor: start
   - id: store-off
+    from: store
+    to: offsite
     pts:
     - - 740
       - 307
@@ -131,6 +139,8 @@ diagram:
       y: 257
       anchor: start
   - id: store-search
+    from: store
+    to: search
     pts:
     - - 780
       - 340
@@ -143,6 +153,8 @@ diagram:
       anchor: middle
     two: true
   - id: u-proxy
+    from: users
+    to: proxy
     pts:
     - - 195
       - 550
@@ -155,6 +167,8 @@ diagram:
       anchor: middle
     two: true
   - id: proxy-store
+    from: proxy
+    to: store
     pts:
     - - 380
       - 517
@@ -169,6 +183,8 @@ diagram:
       anchor: middle
     two: true
   - id: proxy-outq
+    from: proxy
+    to: outq
     pts:
     - - 470
       - 550
@@ -180,6 +196,8 @@ diagram:
       y: 532
       anchor: middle
   - id: outq-rcpt
+    from: outq
+    to: rcpt
     pts:
     - - 780
       - 550
@@ -240,6 +258,8 @@ flows:
     - store
   - text: A replica is promoted and the proxies learn of it within a second.
     edges:
+    - proxy-store
+    reverse:
     - proxy-store
   - text: Users see a short reconnect.
     edges:

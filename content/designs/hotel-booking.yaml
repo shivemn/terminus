@@ -5,10 +5,14 @@ like:
 - Booking.com
 - MakeMyTrip
 level: core
-summary: 'Search reads a copy of availability built for speed. Booking goes to the real thing: a database row per
-  room per night, held with a write that only succeeds if the night is still free. Payment carries an idempotency
-  key, so a retry after a timeout can never charge twice. The hard parts are two people wanting the last room, payments
-  that half-fail, and rooms also sold on other sites.'
+summary: "Follow two travellers trying to book the last room. Search uses a fast copy of availability, while the booking service checks the current inventory before holding a room."
+lesson:
+  term: Conditional write
+  definition: An update that succeeds only if a condition, such as a room still being free, holds at the
+    instant of the change.
+  question: What if the bank replies after the room hold expires?
+  answer: Check the original payment and the current reservation. If the room went to someone else, resolve
+    the payment with a reversal or refund according to its status.
 stops:
 - sql
 - concurrency
@@ -93,6 +97,8 @@ diagram:
     y: 520
   edges:
   - id: g-search
+    from: guest
+    to: search
     pts:
     - - 110
       - 287.0
@@ -106,6 +112,8 @@ diagram:
       y: 102
       anchor: middle
   - id: s-avail
+    from: search
+    to: avail
     pts:
     - - 470.0
       - 120
@@ -117,6 +125,8 @@ diagram:
       y: 102
       anchor: middle
   - id: g-book
+    from: guest
+    to: book
     pts:
     - - 195.0
       - 320
@@ -129,6 +139,8 @@ diagram:
       anchor: middle
     two: true
   - id: book-db
+    from: book
+    to: db
     pts:
     - - 470.0
       - 320
@@ -140,6 +152,8 @@ diagram:
       y: 302
       anchor: middle
   - id: db-avail
+    from: db
+    to: avail
     pts:
     - - 650
       - 287.0
@@ -151,6 +165,8 @@ diagram:
       y: 224
       anchor: start
   - id: book-pay
+    from: book
+    to: pay
     pts:
     - - 380
       - 353.0
@@ -163,6 +179,8 @@ diagram:
       anchor: start
     two: true
   - id: pay-bank
+    from: pay
+    to: bank
     pts:
     - - 470.0
       - 520
@@ -170,6 +188,8 @@ diagram:
       - 520
     two: true
   - id: db-ch
+    from: db
+    to: channel
     pts:
     - - 740.0
       - 320
@@ -181,6 +201,8 @@ diagram:
       y: 302
       anchor: middle
   - id: ch-others
+    from: channel
+    to: others
     pts:
     - - 1010.0
       - 320
@@ -208,8 +230,8 @@ flows:
   - text: The guest presses book.
     edges:
     - g-book
-  - text: The booking service holds the nights with a write that only succeeds if they are still free. Of two guests,
-      one wins.
+  - text: The booking service holds the nights with a write that only succeeds if they are still free. Of two
+      guests, one wins.
     edges:
     - book-db
   - text: It charges the card, sending an idempotency key made for this booking.
@@ -221,6 +243,8 @@ flows:
     - g-book
     nodes:
     - db
+    reverse:
+    - g-book
   - text: Availability and other sites are updated.
     edges:
     - db-avail
@@ -267,7 +291,7 @@ decisions:
 - title: A conditional write
   text: '''Mark booked only if free'' is one atomic step, so two guests can''t both get the room.'
 - title: Idempotency keys
-  text: Retrying a payment with the same key returns the first result instead of charging again.
+  text: "Keep a unique payment reference for each booking attempt throughout the retry window. Reject different amounts under the same reference and check the provider’s status after a timeout."
 breaks:
 - what: A room sold elsewhere.
   fix: The hotel sold it on another site a moment earlier. Sync quickly, and re-check before confirming.

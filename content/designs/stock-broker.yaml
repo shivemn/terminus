@@ -6,11 +6,13 @@ like:
 - Robinhood
 level: advanced
 group: app
-summary: 'Users place orders in the app; the broker checks margin and risk, then sends them through an order management
-  system to the exchange, which does the matching. Prices stream the other way: the exchange feed is fanned out to millions
-  of open connections, each subscribed to the instruments on its screen. Order updates come back from the exchange and
-  are pushed to the user. The hard parts are market-open spikes, risk checks that must never be skipped, and a price
-  stream far bigger than the orders.'
+summary: "Follow a submitted order from the trading app to the exchange and back. The broker checks the order before forwarding it, while market prices travel through a separate stream."
+lesson:
+  term: Fill
+  definition: An execution of some or all of an order at the exchange.
+  question: Does seeing “received” mean all ten shares were bought?
+  answer: The broker may only have received the request. An exchange acknowledgement confirms acceptance,
+    and execution reports show how many shares actually traded.
 stops:
 - messaging
 - api-styles
@@ -78,6 +80,8 @@ diagram:
     stop: sql
   edges:
   - id: a-gw
+    from: app
+    to: gw
     pts:
     - - 195
       - 340
@@ -90,6 +94,9 @@ diagram:
       anchor: middle
     two: true
   - id: gw-risk
+    from: gw
+    to: risk
+    two: true
     pts:
     - - 470
       - 340
@@ -101,6 +108,9 @@ diagram:
       y: 322
       anchor: middle
   - id: risk-oms
+    from: risk
+    to: oms
+    two: true
     pts:
     - - 780
       - 340
@@ -112,6 +122,8 @@ diagram:
       y: 322
       anchor: middle
   - id: oms-ex
+    from: oms
+    to: exch
     pts:
     - - 1000
       - 307
@@ -124,6 +136,8 @@ diagram:
       anchor: start
     two: true
   - id: ex-ticker
+    from: exch
+    to: ticker
     pts:
     - - 910
       - 130
@@ -135,6 +149,8 @@ diagram:
       y: 112
       anchor: middle
   - id: ticker-gw
+    from: ticker
+    to: gw
     pts:
     - - 600
       - 130
@@ -148,6 +164,8 @@ diagram:
       y: 112
       anchor: middle
   - id: risk-db
+    from: risk
+    to: db
     pts:
     - - 690
       - 373
@@ -170,13 +188,20 @@ flows:
   - text: Risk checks the margin and limits.
     edges:
     - risk-db
-  - text: The order goes to the exchange through the OMS.
+  - text: The order management system (OMS) sends the checked order to the exchange.
     edges:
     - risk-oms
     - oms-ex
-  - text: The exchange fills it; the status comes back and is pushed to the app.
+  - text: The exchange sends a fill report to the order management system. The update travels back to the app.
     edges:
     - oms-ex
+    - risk-oms
+    - gw-risk
+    - a-gw
+    reverse:
+    - oms-ex
+    - risk-oms
+    - gw-risk
     - a-gw
 - id: ticks
   name: Live prices
@@ -187,6 +212,8 @@ flows:
   - text: The ticker sends each instrument's ticks only to connections watching it.
     edges:
     - ticker-gw
+    - a-gw
+    reverse:
     - a-gw
 requirements:
   features:

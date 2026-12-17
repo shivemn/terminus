@@ -6,10 +6,13 @@ like:
 - Amazon Ads
 level: advanced
 group: block
-summary: Every ad shown is logged with the search or page it came from; every click is logged by a tracker that
-  redirects the person straight on. A joiner matches each click to its query in near real time, checking a shared
-  registry of click IDs so no click is ever counted twice, then sends the joined events on for counting and billing.
-  The hard parts are late or missing events, data-centre failures, and counting exactly once.
+summary: "See how an ad network counts one click even if the same event arrives twice. The tracker sends the visitor on immediately. A worker later pairs the click with the ad that was shown."
+lesson:
+  term: Deduplication
+  definition: Recognising repeated copies of an event by its ID and counting only the first.
+  question: What if the ad record arrives after the click?
+  answer: Keep the unmatched click for a limited time and try the match again. Longer waits recover more
+    late records but delay the final bill.
 stops:
 - messaging
 - distributed-systems
@@ -88,6 +91,8 @@ diagram:
     stop: data-warehousing
   edges:
   - id: u-a
+    from: user
+    to: ads
     pts:
     - - 110
       - 287.0
@@ -101,6 +106,8 @@ diagram:
       y: 102
       anchor: middle
   - id: u-c
+    from: user
+    to: click
     pts:
     - - 195.0
       - 320
@@ -113,18 +120,24 @@ diagram:
       anchor: middle
     two: true
   - id: a-q
+    from: ads
+    to: qlog
     pts:
     - - 470.0
       - 120
     - - 560.0
       - 120
   - id: c-c
+    from: click
+    to: clog
     pts:
     - - 470.0
       - 320
     - - 560.0
       - 320
   - id: q-j
+    from: qlog
+    to: join
     pts:
     - - 740.0
       - 120
@@ -138,6 +151,8 @@ diagram:
       y: 102
       anchor: middle
   - id: c-j
+    from: clog
+    to: join
     pts:
     - - 740.0
       - 320
@@ -149,6 +164,8 @@ diagram:
       y: 302
       anchor: middle
   - id: j-i
+    from: join
+    to: ids
     pts:
     - - 920
       - 353.0
@@ -161,6 +178,8 @@ diagram:
       anchor: start
     two: true
   - id: j-c
+    from: join
+    to: count
     pts:
     - - 1010.0
       - 320

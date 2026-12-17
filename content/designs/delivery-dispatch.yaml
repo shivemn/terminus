@@ -6,11 +6,13 @@ like:
 - Uber Eats
 - DoorDash
 level: advanced
-summary: Every partner's phone streams its location every few seconds into a geo index that keeps only the latest
-  position. Every few seconds, a dispatcher for each city takes all unassigned orders, asks for nearby partners
-  and predicted times, and solves for the best overall set of assignments, including combining orders. Offers go
-  out, and a decline puts the order back in the next batch. Half of it is a streaming system and half an optimisation
-  problem.
+summary: "See how a delivery app chooses a courier while the restaurant prepares your meal. The dispatcher compares travel time, pickup readiness and the other orders waiting nearby."
+lesson:
+  term: Batching
+  definition: Considering several requests together so the dispatcher can compare different assignments.
+  question: Why might the nearest courier be a poor choice?
+  answer: They might spend ten minutes waiting for the food while another order is ready nearby. A short
+    planning delay can reduce total waiting time.
 stops:
 - messaging
 - redis
@@ -101,6 +103,8 @@ diagram:
     stop: redis
   edges:
   - id: c-o
+    from: cust
+    to: orders
     pts:
     - - 195.0
       - 130
@@ -113,6 +117,8 @@ diagram:
       anchor: middle
     two: true
   - id: r-o
+    from: rest
+    to: orders
     pts:
     - - 195.0
       - 320
@@ -126,6 +132,8 @@ diagram:
       y: 311
       anchor: middle
   - id: o-eta
+    from: orders
+    to: eta
     pts:
     - - 450.0
       - 130
@@ -137,6 +145,8 @@ diagram:
       y: 112
       anchor: middle
   - id: o-disp
+    from: orders
+    to: disp
     pts:
     - - 400
       - 163.0
@@ -152,6 +162,8 @@ diagram:
       y: 231
       anchor: middle
   - id: disp-eta
+    from: disp
+    to: eta
     pts:
     - - 900
       - 287.0
@@ -163,6 +175,8 @@ diagram:
       y: 229
       anchor: start
   - id: disp-geo
+    from: disp
+    to: geo
     pts:
     - - 860
       - 353.0
@@ -174,6 +188,8 @@ diagram:
       y: 419
       anchor: start
   - id: disp-offer
+    from: disp
+    to: offer
     pts:
     - - 770.0
       - 320
@@ -185,6 +201,8 @@ diagram:
       y: 302
       anchor: middle
   - id: offer-p
+    from: offer
+    to: partner
     pts:
     - - 510.0
       - 320
@@ -203,6 +221,8 @@ diagram:
       anchor: middle
     two: true
   - id: p-loc
+    from: partner
+    to: locgw
     pts:
     - - 195.0
       - 510
@@ -214,12 +234,16 @@ diagram:
       y: 492
       anchor: middle
   - id: loc-stream
+    from: locgw
+    to: stream
     pts:
     - - 450.0
       - 510
     - - 510.0
       - 510
   - id: stream-geo
+    from: stream
+    to: geo
     pts:
     - - 690.0
       - 510

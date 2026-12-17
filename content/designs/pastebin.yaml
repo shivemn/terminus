@@ -6,10 +6,13 @@ like:
 - dpaste
 level: starter
 group: app
-summary: Saving a paste stores the text in object storage under a random key and a small metadata row with its owner,
-  expiry and visibility. Reading a paste looks up the key, served from a cache or CDN for popular ones. Expired pastes
-  are cleaned up in the background. It is a URL shortener whose values are big, so the hard parts are keeping text out
-  of the database, abuse, and expiry.
+summary: "Share a short piece of text and see what happens when the link expires. The service keeps the text separately from the record that controls visibility and expiry."
+lesson:
+  term: Expiry sweeper
+  definition: A background task that finds expired records and removes stored data.
+  question: Can an expired paste still occupy storage?
+  answer: Yes. A read can reject it immediately while the sweeper removes the bytes later. Cached responses
+    must respect the same expiry.
 stops:
 - hash-tables
 - caching
@@ -69,6 +72,8 @@ diagram:
     y: 340
   edges:
   - id: u-api
+    from: users
+    to: api
     pts:
     - - 195
       - 340
@@ -81,6 +86,8 @@ diagram:
       anchor: middle
     two: true
   - id: u-cdn
+    from: users
+    to: cdn
     pts:
     - - 110
       - 307
@@ -95,6 +102,8 @@ diagram:
       anchor: middle
     two: true
   - id: cdn-api
+    from: cdn
+    to: api
     pts:
     - - 380
       - 163
@@ -106,6 +115,8 @@ diagram:
       y: 210
       anchor: start
   - id: api-meta
+    from: api
+    to: meta
     pts:
     - - 470
       - 340
@@ -118,6 +129,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-blob
+    from: api
+    to: blobs
     pts:
     - - 380
       - 373
@@ -132,6 +145,8 @@ diagram:
       anchor: middle
     two: true
   - id: sw-meta
+    from: sweep
+    to: meta
     pts:
     - - 910
       - 340
@@ -156,6 +171,8 @@ flows:
   - text: The user gets a short link.
     edges:
     - u-api
+    reverse:
+    - u-api
 - id: read
   name: Reading
   steps:
@@ -167,6 +184,9 @@ flows:
     - cdn-api
     - api-meta
     - api-blob
+  - text: After expiry the service refuses new reads. A background sweeper removes expired records later.
+    edges:
+    - sw-meta
 requirements:
   features:
   - Paste text, get a short link

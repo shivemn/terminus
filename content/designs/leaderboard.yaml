@@ -6,10 +6,13 @@ like:
 - Coding contest standings
 level: starter
 group: app
-summary: Each finished match adds to the player's score in a Redis sorted set, which keeps players ordered by score,
-  so the top 100 and any one player's rank are logarithmic lookups. The durable record of every match lives in a database,
-  and the sorted set can be rebuilt from it. Each season gets its own set, which expires. The hard parts are ties, a
-  set that outgrows one machine, and showing a rank among millions instantly.
+summary: "Follow a match result into a leaderboard with millions of players. The service stores the score permanently and maintains a separate ordered list for quick rank lookups."
+lesson:
+  term: Sorted set
+  definition: A collection that keeps each member in order by a score.
+  question: Two players finish with 90 points. Who appears first?
+  answer: The product needs a tie rule, such as earliest finish time. Store that information with the result
+    so a rebuild produces the same order.
 stops:
 - redis
 - trees-heaps
@@ -76,6 +79,8 @@ diagram:
     w: 170
   edges:
   - id: p-g
+    from: players
+    to: game
     pts:
     - - 195
       - 340
@@ -87,6 +92,8 @@ diagram:
       y: 322
       anchor: middle
   - id: g-s
+    from: game
+    to: score
     pts:
     - - 470
       - 340
@@ -98,6 +105,8 @@ diagram:
       y: 322
       anchor: middle
   - id: s-z
+    from: score
+    to: zset
     pts:
     - - 690
       - 307
@@ -109,6 +118,8 @@ diagram:
       y: 267
       anchor: start
   - id: s-db
+    from: score
+    to: db
     pts:
     - - 690
       - 373
@@ -120,6 +131,8 @@ diagram:
       y: 420
       anchor: start
   - id: z-board
+    from: zset
+    to: board
     pts:
     - - 780
       - 130
@@ -132,6 +145,8 @@ diagram:
       anchor: middle
     two: true
   - id: apps-board
+    from: apps
+    to: board
     pts:
     - - 1000
       - 307

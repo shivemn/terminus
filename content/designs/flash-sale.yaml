@@ -5,10 +5,13 @@ like:
 - Shopify drops
 - Flipkart Big Billion Days
 level: core
-summary: Product pages come from a CDN, so browsing costs almost nothing. Checkouts pass through a throttle at the
-  edge that lets people in at the rate the system can take and shows everyone else a waiting page. Stock is reserved
-  with one atomic decrement, and payment happens after. The hard parts are a huge spike in seconds, never selling
-  more than you have, and protecting other shops on shared systems.
+summary: "Follow two shoppers competing for the last item. A waiting room limits traffic, then the inventory service reserves stock before payment starts."
+lesson:
+  term: Atomic operation
+  definition: A change that other requests see as one indivisible action.
+  question: Why can two shoppers both see one item left?
+  answer: The product page may be cached. Only one conditional reservation can take the final unit. The
+    other shopper needs a clear sold-out response.
 stops:
 - scaling-load-balancing
 - redis
@@ -86,6 +89,8 @@ diagram:
     w: 170
   edges:
   - id: b-cdn
+    from: buyers
+    to: cdn
     pts:
     - - 110
       - 287.0
@@ -99,6 +104,8 @@ diagram:
       y: 102
       anchor: middle
   - id: b-edge
+    from: buyers
+    to: edge
     pts:
     - - 195.0
       - 320
@@ -111,6 +118,8 @@ diagram:
       anchor: middle
     two: true
   - id: edge-co
+    from: edge
+    to: checkout
     pts:
     - - 470.0
       - 320
@@ -122,6 +131,8 @@ diagram:
       y: 302
       anchor: middle
   - id: co-stock
+    from: checkout
+    to: stock
     pts:
     - - 650
       - 287.0
@@ -135,6 +146,8 @@ diagram:
       y: 102
       anchor: middle
   - id: co-orders
+    from: checkout
+    to: orders
     pts:
     - - 740.0
       - 320
@@ -146,6 +159,8 @@ diagram:
       y: 302
       anchor: middle
   - id: co-queue
+    from: checkout
+    to: queue
     pts:
     - - 650
       - 353.0
@@ -159,12 +174,16 @@ diagram:
       y: 502
       anchor: middle
   - id: q-pay
+    from: queue
+    to: pay
     pts:
     - - 1010.0
       - 520
     - - 1095.0
       - 520
   - id: pay-orders
+    from: pay
+    to: orders
     pts:
     - - 1180
       - 487.0
@@ -198,6 +217,8 @@ flows:
     - edge-co
   - text: Everyone else sees a waiting page and is let in, in turn, instead of getting an error.
     edges:
+    - b-edge
+    reverse:
     - b-edge
 - id: buy
   name: Buy one
@@ -262,7 +283,7 @@ decisions:
 - title: Turn people away early
   text: Waiting at the edge is cheap; letting everyone hit the database is not.
 - title: One atomic counter
-  text: A single decrement that fails at zero makes overselling impossible, without locks.
+  text: "A conditional decrement stops at zero. Record the hold with the decrement and recognise retries so one buyer cannot reserve the same unit twice."
 - title: Pay after reserving
   text: Payment is slow and can fail, so it runs after the unit is held, with a time limit.
 breaks:

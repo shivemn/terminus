@@ -6,10 +6,13 @@ like:
 - Unleash
 level: starter
 group: block
-summary: A flag is a rule (on for 5% of users in India, say) stored as config. Changes go through review and a canary,
-  then are pushed to every server, which keeps the rules in memory and evaluates them locally on each request, so a check
-  costs microseconds and keeps working if the flag service is down. The hard parts are pushing changes fast and safely,
-  and cleaning up flags nobody removes.
+summary: "Roll out a feature to five people in every hundred and keep the experience stable across refreshes. Each server uses the same rule to decide who sees the change."
+lesson:
+  term: Feature flag
+  definition: A setting that lets a team enable or disable a behaviour without releasing new application code.
+  question: Why avoid tossing a new coin on every page load?
+  answer: Someone could see a different interface each time. Assigning a stable group from the user ID keeps
+    the choice consistent until the rule changes.
 stops:
 - ci-cd
 - caching
@@ -69,6 +72,8 @@ diagram:
     y: 340
   edges:
   - id: eng-ui
+    from: eng
+    to: ui
     pts:
     - - 195
       - 130
@@ -80,6 +85,8 @@ diagram:
       y: 112
       anchor: middle
   - id: ui-canary
+    from: ui
+    to: canary
     pts:
     - - 470
       - 130
@@ -91,6 +98,8 @@ diagram:
       y: 112
       anchor: middle
   - id: canary-dist
+    from: canary
+    to: dist
     pts:
     - - 780
       - 130
@@ -102,6 +111,8 @@ diagram:
       y: 112
       anchor: middle
   - id: dist-apps
+    from: dist
+    to: apps
     pts:
     - - 1000
       - 163
@@ -113,6 +124,8 @@ diagram:
       y: 210
       anchor: start
   - id: users-apps
+    from: users
+    to: apps
     pts:
     - - 780
       - 340

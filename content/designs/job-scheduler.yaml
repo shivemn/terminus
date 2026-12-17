@@ -6,10 +6,13 @@ like:
 - Temporal
 level: core
 group: block
-summary: Engineers describe each workflow as a graph of tasks with dependencies, in a file. A processor reads those
-  files into a database; the scheduler checks which runs are due and which tasks have everything they depend on
-  finished, and queues those for workers. Every task's state lives in the database, so failures can be retried and
-  nothing runs twice by accident. The hard parts are dependencies, retries, and a midnight rush.
+summary: "Follow a daily report from its 2 am schedule through a worker crash. The scheduler remembers completed tasks and retries uncertain work, so a task may run more than once."
+lesson:
+  term: Idempotent task
+  definition: Work that leaves the same intended result when repeated with the same inputs.
+  question: The report was saved but its worker crashed before confirming. What should a retry do?
+  answer: Write to the same report key for that date. Appending a second copy would duplicate the output
+    even though only one run was scheduled.
 stops:
 - graph-algorithms
 - orchestration
@@ -72,6 +75,8 @@ diagram:
     stop: distributed-systems
   edges:
   - id: e-p
+    from: eng
+    to: proc
     pts:
     - - 110
       - 287.0
@@ -85,6 +90,8 @@ diagram:
       y: 102
       anchor: middle
   - id: p-db
+    from: proc
+    to: db
     pts:
     - - 480.0
       - 120
@@ -96,6 +103,8 @@ diagram:
       y: 102
       anchor: middle
   - id: s-db
+    from: sched
+    to: db
     pts:
     - - 650
       - 287.0
@@ -108,6 +117,8 @@ diagram:
       anchor: start
     two: true
   - id: s-q
+    from: sched
+    to: queue
     pts:
     - - 740.0
       - 320
@@ -119,12 +130,16 @@ diagram:
       y: 302
       anchor: middle
   - id: q-w
+    from: queue
+    to: workers
     pts:
     - - 1010.0
       - 320
     - - 1095.0
       - 320
   - id: w-db
+    from: workers
+    to: db
     pts:
     - - 1180
       - 287.0

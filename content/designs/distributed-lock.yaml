@@ -6,11 +6,13 @@ like:
 - etcd
 level: advanced
 group: block
-summary: 'Five servers keep one replicated log with a consensus protocol, so they agree on who holds each lock even if
-  two of them fail. A client takes a lock with a lease it must keep renewing; if it stops, the lease expires and someone
-  else can take it. Every grant carries a number that only goes up, a fencing token, so storage can refuse writes from
-  a holder whose lease already ran out. The hard parts are pauses and clocks: a paused holder can wake up still believing
-  it owns the lock.'
+summary: "See why a paused server can keep working after another server takes over. A group of servers grants time-limited ownership and issues a larger number each time ownership changes."
+lesson:
+  term: Fencing token
+  definition: An increasing number attached to a write so storage can reject work from an older owner.
+  question: Can storage reject token 34 just because another server received 35?
+  answer: Only if storage knows about the newer grant or checks it. Here it remembers 35 after accepting
+    that write and refuses 34 thereafter.
 stops:
 - distributed-systems
 - partitioning-replication
@@ -62,6 +64,8 @@ diagram:
     y: 130
   edges:
   - id: c-l
+    from: clients
+    to: leader
     pts:
     - - 195
       - 340
@@ -74,6 +78,8 @@ diagram:
       anchor: middle
     two: true
   - id: l-r
+    from: leader
+    to: rep
     pts:
     - - 470
       - 340
@@ -86,6 +92,8 @@ diagram:
       anchor: middle
     two: true
   - id: c-s
+    from: clients
+    to: storage
     pts:
     - - 110
       - 373
@@ -99,6 +107,8 @@ diagram:
       y: 532
       anchor: middle
   - id: l-w
+    from: leader
+    to: watch
     pts:
     - - 380
       - 307
@@ -122,6 +132,8 @@ flows:
   - text: A gets the lock with token 34 and a 10-second lease it keeps renewing.
     edges:
     - c-l
+    reverse:
+    - c-l
   - text: A writes to storage with token 34.
     edges:
     - c-s
@@ -135,7 +147,10 @@ flows:
     edges:
     - l-r
     - l-w
-  - text: A wakes and writes with token 34; storage has seen 35 and refuses.
+  - text: B writes with token 35. Storage accepts the write and remembers the new number.
+    edges:
+    - c-s
+  - text: A wakes up and writes with token 34. Storage has already seen 35, so it rejects the late write.
     edges:
     - c-s
 requirements:

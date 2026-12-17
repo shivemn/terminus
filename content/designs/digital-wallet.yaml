@@ -6,11 +6,13 @@ like:
 - PayPal balance
 level: core
 group: app
-summary: A wallet is a ledger. Every top-up, payment and transfer is a journal entry that moves money between accounts
-  and always balances to zero, and entries are never edited, only corrected by new ones. Each account's balance is the
-  sum of its entries, kept as a cached figure that changes in the same transaction. Transfers take an idempotency key
-  so a retry can't move money twice. The hard parts are hot accounts that everyone pays into, and proving the books always
-  add up.
+summary: "Follow a ₹500 transfer and see how both balances stay correct if the app retries. A single database transaction records both sides of the transfer and its request reference."
+lesson:
+  term: Ledger
+  definition: A history of changes to accounts that can be used to reconstruct balances.
+  question: Asha has ₹800 and Ravi has ₹100. What should a repeated transfer request leave them with?
+  answer: Asha has ₹300 and Ravi has ₹600. Reusing the same reference returns the existing result. Checking
+    the total alone would miss a duplicate transfer.
 stops:
 - sql
 - database-internals
@@ -70,6 +72,8 @@ diagram:
     y: 550
   edges:
   - id: a-api
+    from: app
+    to: api
     pts:
     - - 195
       - 340
@@ -82,6 +86,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-keys
+    from: api
+    to: keys
     pts:
     - - 380
       - 373
@@ -94,6 +100,8 @@ diagram:
       anchor: start
     two: true
   - id: api-ledger
+    from: api
+    to: ledger
     pts:
     - - 470
       - 340
@@ -106,6 +114,8 @@ diagram:
       anchor: middle
     two: true
   - id: ledger-bank
+    from: ledger
+    to: bank
     pts:
     - - 780
       - 340
@@ -118,6 +128,8 @@ diagram:
       anchor: middle
     two: true
   - id: ledger-audit
+    from: ledger
+    to: audit
     pts:
     - - 690
       - 373
@@ -138,11 +150,13 @@ flows:
   - text: The API checks the key hasn't been used.
     edges:
     - api-keys
-  - text: 'In one database transaction: debit Asha, credit Ravi, update both balances, save the key.'
+  - text: "In one database transaction: debit Asha, credit Ravi, update both balances, save the key."
     edges:
     - api-ledger
   - text: Both apps show the new balances.
     edges:
+    - a-api
+    reverse:
     - a-api
 - id: retry
   name: A retry

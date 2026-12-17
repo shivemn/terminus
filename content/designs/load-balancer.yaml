@@ -6,10 +6,12 @@ like:
 - AWS Elastic Load Balancing
 level: core
 group: block
-summary: One IP address is announced by several layer-4 balancers, and routers spread packets across them. Each L4 node
-  hashes a connection to the same proxy as every other L4 node would, so it keeps no per-connection state. Proxies end
-  TLS and route each HTTP request to a healthy app server, and replies go straight back to the user. The hard parts are
-  not breaking open connections when servers come and go, and surviving floods.
+summary: "Follow a browser connection as it reaches one of many copies of an app. One layer chooses a proxy for the connection and another chooses a service for each request."
+lesson:
+  term: Draining
+  definition: Stopping new work on a server while allowing existing connections to finish.
+  question: Why avoid shutting down a healthy proxy immediately during an update?
+  answer: Active connections could break. Draining takes longer, but fewer users need to reconnect or retry.
 stops:
 - scaling-load-balancing
 - networking
@@ -79,6 +81,8 @@ diagram:
     stop: reliability-patterns
   edges:
   - id: u-r
+    from: users
+    to: router
     pts:
     - - 195
       - 340
@@ -90,6 +94,8 @@ diagram:
       y: 322
       anchor: middle
   - id: r-l4
+    from: router
+    to: l4
     pts:
     - - 460
       - 340
@@ -101,6 +107,8 @@ diagram:
       y: 322
       anchor: middle
   - id: l4-l7
+    from: l4
+    to: l7
     pts:
     - - 720
       - 340
@@ -112,6 +120,8 @@ diagram:
       y: 322
       anchor: middle
   - id: l7-app
+    from: l7
+    to: apps
     pts:
     - - 980
       - 340
@@ -124,6 +134,8 @@ diagram:
       anchor: middle
     two: true
   - id: ctrl-l4
+    from: ctrl
+    to: l4
     pts:
     - - 630
       - 163
@@ -135,6 +147,8 @@ diagram:
       y: 210
       anchor: start
   - id: health-ctrl
+    from: health
+    to: ctrl
     pts:
     - - 1055
       - 130
@@ -146,6 +160,8 @@ diagram:
       y: 112
       anchor: middle
   - id: health-app
+    from: health
+    to: apps
     pts:
     - - 1140
       - 163
@@ -157,6 +173,8 @@ diagram:
       y: 210
       anchor: start
   - id: dsr
+    from: l7
+    to: users
     pts:
     - - 890
       - 373
@@ -181,11 +199,13 @@ flows:
   - text: The router hashes the connection and sends it to one of the L4 nodes.
     edges:
     - r-l4
-  - text: That L4 node hashes the same addresses into its table, which names a proxy, and tunnels the packet there.
+  - text: That L4 node hashes the same addresses into its table, which names a proxy, and tunnels the packet
+      there.
     edges:
     - ctrl-l4
     - l4-l7
-  - text: The proxy ends TLS, reads the HTTP request and picks an app server with the fewest requests in flight.
+  - text: The proxy ends TLS, reads the HTTP request and picks an app server with the fewest requests in
+      flight.
     edges:
     - l7-app
   - text: The reply goes straight back to the browser, skipping the L4 tier.
@@ -200,7 +220,8 @@ flows:
   - text: The table is rewritten so new connections prefer another proxy.
     edges:
     - ctrl-l4
-  - text: A packet for an old connection that lands on the new proxy is passed on to the old one, which still knows it.
+  - text: A packet for an old connection that lands on the new proxy is passed on to the old one, which still
+      knows it.
     edges:
     - l4-l7
   - text: When no connections are left, the proxy is removed.
@@ -212,12 +233,14 @@ flows:
   - text: Health checks to one app server start failing.
     edges:
     - health-app
-  - text: The checker tells the control plane, and proxies stop sending it requests.
+  - text: The health checker reports the failure to the control plane. The unhealthy destination is removed
+      from routing.
     edges:
     - health-ctrl
-    - l7-app
-  - text: Users see nothing but a slightly slower request, retried on another server.
+  - text: The proxy sends new work to healthy servers. It retries an interrupted request only when safe, then
+      replies to the user.
     edges:
+    - l7-app
     - dsr
 requirements:
   features:

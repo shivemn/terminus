@@ -6,10 +6,13 @@ like:
 - Uber's M3
 level: core
 group: block
-summary: Every service exposes counters and timings. Collectors fetch them every few seconds, and each reading is
-  stored in a time-series database under its name and labels, heavily compressed. Dashboards query it; alert rules
-  are checked against it every minute, and an alert manager groups what fires and pages the on-call engineer. The
-  hard parts are the sheer number of series, labels that multiply them, and alerts people trust.
+summary: "Follow a slow request into a dashboard and an alert. Services expose measurements, a collector samples them periodically and rules check whether a problem persists."
+lesson:
+  term: Time series
+  definition: A sequence of measurements over time for one metric and one set of labels.
+  question: What happens if you add a separate label for every user?
+  answer: One series can become millions. Group by a bounded category such as region and use traces for
+    individual requests.
 stops:
 - observability
 - database-internals
@@ -87,6 +90,8 @@ diagram:
     w: 190
   edges:
   - id: c-s
+    from: coll
+    to: svcs
     pts:
     - - 290.0
       - 320
@@ -99,6 +104,8 @@ diagram:
       anchor: middle
     two: true
   - id: c-a
+    from: coll
+    to: agg
     pts:
     - - 470.0
       - 320
@@ -110,6 +117,8 @@ diagram:
       y: 302
       anchor: middle
   - id: a-t
+    from: agg
+    to: tsdb
     pts:
     - - 740.0
       - 320
@@ -121,6 +130,8 @@ diagram:
       y: 302
       anchor: middle
   - id: t-i
+    from: tsdb
+    to: index
     pts:
     - - 920
       - 287.0
@@ -132,6 +143,8 @@ diagram:
       y: 224
       anchor: start
   - id: d-t
+    from: dash
+    to: tsdb
     pts:
     - - 1095.0
       - 320
@@ -144,6 +157,8 @@ diagram:
       anchor: middle
     two: true
   - id: t-r
+    from: tsdb
+    to: rules
     pts:
     - - 920
       - 353.0
@@ -155,6 +170,8 @@ diagram:
       y: 424
       anchor: start
   - id: r-am
+    from: rules
+    to: am
     pts:
     - - 1010.0
       - 520
@@ -188,6 +205,8 @@ flows:
   - text: The label index finds the matching series; the database returns their points.
     edges:
     - t-i
+    - d-t
+    reverse:
     - d-t
 - id: alert
   name: Raise an alert

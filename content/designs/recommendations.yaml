@@ -5,10 +5,13 @@ like:
 - Netflix
 - Flipkart
 level: advanced
-summary: 'Recommending from millions of items happens in two steps: candidate generation quickly picks a few hundred
-  that might fit, then a ranking model scores each one carefully. Models are trained offline on what people watched
-  or skipped, while recent activity is updated nearline so the home screen reacts within minutes. The hard parts
-  are the size of the catalogue, freshness, and learning from what people actually did.'
+summary: "Follow one new video as it competes for a spot on a home screen. A fast first pass chooses a few hundred candidates and a more expensive model ranks that smaller set."
+lesson:
+  term: Cold start
+  definition: The difficulty of making a recommendation with little history about a user or item.
+  question: How can a new video get its first view if clicks drive ranking?
+  answer: Use information about its topic or reserve some space for exploration. This creates evidence about
+    new items at the cost of fewer familiar recommendations.
 stops:
 - machine-learning
 - embeddings
@@ -85,6 +88,8 @@ diagram:
     stop: deep-learning
   edges:
   - id: u-api
+    from: user
+    to: api
     pts:
     - - 195.0
       - 320
@@ -92,6 +97,8 @@ diagram:
       - 320
     two: true
   - id: api-cand
+    from: api
+    to: cand
     pts:
     - - 470.0
       - 320
@@ -103,6 +110,8 @@ diagram:
       y: 302
       anchor: middle
   - id: cand-index
+    from: cand
+    to: index
     pts:
     - - 650
       - 287.0
@@ -114,6 +123,8 @@ diagram:
       y: 224
       anchor: start
   - id: cand-rank
+    from: cand
+    to: rank
     pts:
     - - 740.0
       - 320
@@ -125,6 +136,8 @@ diagram:
       y: 302
       anchor: middle
   - id: rank-api
+    from: rank
+    to: api
     pts:
     - - 920
       - 287.0
@@ -140,6 +153,8 @@ diagram:
       y: 31
       anchor: middle
   - id: u-events
+    from: user
+    to: events
     pts:
     - - 110
       - 353.0
@@ -153,6 +168,8 @@ diagram:
       y: 502
       anchor: middle
   - id: ev-recent
+    from: events
+    to: recent
     pts:
     - - 470.0
       - 520
@@ -164,6 +181,8 @@ diagram:
       y: 502
       anchor: middle
   - id: recent-cand
+    from: recent
+    to: cand
     pts:
     - - 650
       - 487.0
@@ -175,6 +194,8 @@ diagram:
       y: 424
       anchor: start
   - id: ev-train
+    from: events
+    to: train
     pts:
     - - 380
       - 553.0
@@ -190,6 +211,8 @@ diagram:
       y: 601
       anchor: middle
   - id: train-rank
+    from: train
+    to: rank
     pts:
     - - 920
       - 487.0
@@ -201,6 +224,8 @@ diagram:
       y: 424
       anchor: start
   - id: train-index
+    from: train
+    to: index
     pts:
     - - 1010.0
       - 520
@@ -235,6 +260,8 @@ flows:
   - text: The ranked list comes back and the page is built.
     edges:
     - rank-api
+    - u-api
+    reverse:
     - u-api
 - id: learn
   name: Learn from what they did

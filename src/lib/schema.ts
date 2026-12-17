@@ -341,30 +341,36 @@ const link = z.object({
 export const designNodeKinds = ['edge', 'service', 'store', 'external'] as const;
 export const designSchema = z.object({
   id,
-  title: z.string().min(1),
+  title: z.string().trim().min(1),
   /** Real products this is like, e.g. ["WhatsApp", "Discord"]. */
-  like: z.array(z.string().min(1)).min(1),
+  like: z.array(z.string().trim().min(1)).min(1),
   level: z.enum(['starter', 'core', 'advanced']),
   /** 'app' for products people use; 'block' for the infrastructure they are built on. */
   group: z.enum(['app', 'block']).default('app'),
-  /** Three to five sentences: how it works and what is hard. */
-  summary: z.string().min(1),
+  /** The opening sentence also serves as the catalogue description. */
+  summary: z.string().trim().min(1),
+  lesson: z.object({
+    term: z.string().trim().min(1),
+    definition: z.string().trim().min(1),
+    question: z.string().trim().min(1),
+    answer: z.string().trim().min(1),
+  }),
   /** Stops this design uses, linked from the page and back from each stop. */
   stops: z.array(id).min(1),
   diagram: z.object({
-    width: z.number().default(1240),
-    height: z.number().default(640),
+    width: z.number().positive().default(1240),
+    height: z.number().positive().default(640),
     nodes: z
       .array(
         z.object({
           id,
-          name: z.string().min(1),
-          sub: z.string().min(1),
+          name: z.string().trim().min(1),
+          sub: z.string().trim().min(1),
           kind: z.enum(designNodeKinds),
           icon: z.enum(ICON_NAMES),
           x: z.number(),
           y: z.number(),
-          w: z.number().optional(),
+          w: z.number().min(80).optional(),
           /** The stop that teaches this piece. */
           stop: id.optional(),
         }),
@@ -375,8 +381,10 @@ export const designSchema = z.object({
         z.object({
           id,
           /** Corner points of the wire, start to end. */
-          pts: z.array(point).min(2),
-          label: z.object({ text: z.string().min(1), x: z.number(), y: z.number(), anchor: z.enum(['start', 'middle', 'end']).default('middle') }).optional(),
+          from: id,
+        to: id,
+        pts: z.array(point).min(2),
+          label: z.object({ text: z.string().trim().min(1), x: z.number(), y: z.number(), anchor: z.enum(['start', 'middle', 'end']).default('middle') }).optional(),
           /** Both directions, like an open connection. */
           two: z.boolean().default(false),
         }),
@@ -388,23 +396,28 @@ export const designSchema = z.object({
     .array(
       z.object({
         id,
-        name: z.string().min(1),
-        steps: z.array(z.object({ text: z.string().min(1), edges: z.array(id).default([]), nodes: z.array(id).default([]) })).min(2),
+        name: z.string().trim().min(1),
+        steps: z.array(z.object({
+          text: z.string().trim().min(1),
+          edges: z.array(id).default([]),
+          nodes: z.array(id).default([]),
+          reverse: z.array(id).default([]),
+        })).min(2),
       }),
     )
     .min(1),
-  requirements: z.object({ features: z.array(z.string()).min(2), qualities: z.array(z.string()).min(2) }),
+  requirements: z.object({ features: z.array(z.string().trim().min(1)).min(2), qualities: z.array(z.string().trim().min(1)).min(2) }),
   numbers: z.object({
     /** Says plainly that these are our assumptions, and for what size of app. */
-    assumption: z.string().min(1),
-    rows: z.array(z.object({ what: z.string(), size: z.string(), how: z.string() })).min(2),
+    assumption: z.string().trim().min(1),
+    rows: z.array(z.object({ what: z.string().trim().min(1), size: z.string().trim().min(1), how: z.string().trim().min(1) })).min(2),
     /** Real figures, each from its own source. */
     realScale: z.array(z.object({ name: z.string(), text: z.string(), source: link })).default([]),
   }),
-  decisions: z.array(z.object({ title: z.string().min(1), text: z.string().min(1) })).min(2),
-  breaks: z.array(z.object({ what: z.string().min(1), fix: z.string().min(1) })).min(1),
+  decisions: z.array(z.object({ title: z.string().trim().min(1), text: z.string().trim().min(1) })).min(2),
+  breaks: z.array(z.object({ what: z.string().trim().min(1), fix: z.string().trim().min(1) })).min(1),
   /** How the real ones built it: only from each company's own posts, talks or docs. */
-  companies: z.array(z.object({ name: z.string().min(1), text: z.string().min(1), links: z.array(link).min(1) })).min(1),
+  companies: z.array(z.object({ name: z.string().trim().min(1), text: z.string().trim().min(1), links: z.array(link).min(1) })).min(1),
   /** Outside diagrams worth seeing, credited. Linked, never copied. */
   others: z.array(z.object({ title: z.string(), publisher: z.string(), url: z.url(), licence: z.string().optional() })).default([]),
 });

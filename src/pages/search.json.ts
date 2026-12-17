@@ -1,5 +1,6 @@
 // Built once at deploy time into /search.json. The search box fetches it the
 // first time someone focuses it.
+import { designTerms } from '../lib/designs';
 import type { SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
 import { plumbFor, repoAnchor } from '../lib/repos';
@@ -43,7 +44,7 @@ export function GET() {
       title: d.title,
       area: '',
       summary: d.summary,
-      sources: `${d.like.join(' ')} system design case study`,
+      sources: `${designTerms(d)} system design case study`,
       href: withBase(`/designs/${d.id}`),
       label: 'Design',
     });

@@ -5,10 +5,13 @@ like:
 - JioSaavn
 - YouTube Music
 level: starter
-summary: The catalogue and search answer what to play; the audio itself comes from a CDN, encoded at several qualities
-  so the app can pick one that suits the connection. Every play is sent back as an event, because plays decide royalties,
-  charts and recommendations. The hard parts are instant start and gapless playback, offline downloads, and counting
-  every play exactly once.
+summary: "Play a song and follow the audio separately from the record of the play. A nearby server delivers music while a background pipeline counts listens, including ones reported after time offline."
+lesson:
+  term: Play event
+  definition: A record identifying a listening session and what was played.
+  question: What if the phone uploads an offline session twice?
+  answer: Keep a stable event ID across upload attempts. Ignore a repeated ID while counting a genuine
+    second play with a new ID.
 stops:
 - api-styles
 - elasticsearch
@@ -86,6 +89,8 @@ diagram:
     stop: spark
   edges:
   - id: a-api
+    from: app
+    to: api
     pts:
     - - 195.0
       - 320
@@ -93,6 +98,8 @@ diagram:
       - 320
     two: true
   - id: api-cat
+    from: api
+    to: cat
     pts:
     - - 350
       - 287.0
@@ -106,6 +113,8 @@ diagram:
       y: 208
       anchor: start
   - id: api-search
+    from: api
+    to: search
     pts:
     - - 440.0
       - 320
@@ -117,6 +126,8 @@ diagram:
       y: 302
       anchor: middle
   - id: a-cdn
+    from: app
+    to: cdn
     pts:
     - - 110
       - 353.0
@@ -131,6 +142,8 @@ diagram:
       anchor: start
     two: true
   - id: cdn-audio
+    from: cdn
+    to: audio
     pts:
     - - 440.0
       - 520
@@ -142,6 +155,8 @@ diagram:
       y: 502
       anchor: middle
   - id: a-events
+    from: app
+    to: events
     pts:
     - - 110
       - 287.0
@@ -157,6 +172,8 @@ diagram:
       y: 31
       anchor: middle
   - id: ev-jobs
+    from: events
+    to: jobs
     pts:
     - - 940.0
       - 320
@@ -226,8 +243,8 @@ numbers:
     size: 100 million hours a day
     how: 50 million × 2 hours.
   - what: Average bandwidth
-    size: about 670 Gbps
-    how: 100 million hours × 160 kbps ÷ 86,400 seconds. Evenings are several times higher.
+    size: "about 667 Gbps"
+    how: "50 million listeners × 2 hours ÷ 24 hours ≈ 4.17 million simultaneous listeners on average. Multiply by 160 kbps each."
   - what: Play events
     size: about 17,000 a second
     how: 'About 30 tracks each a day: 1.5 billion ÷ 86,400.'

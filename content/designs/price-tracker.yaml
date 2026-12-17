@@ -6,10 +6,13 @@ like:
 - BuyHatke
 level: starter
 group: app
-summary: Users ask to be told when a product or route gets cheaper. A scheduler re-checks each tracked item's price,
-  more often for popular items, and stores the history. When a new price crosses a user's condition, an alert is queued
-  and sent once. The hard parts are checking millions of items without hammering the sources, and not spamming people
-  with tiny changes.
+summary: "Set a ₹1,000 price alert and follow a sequence of price changes. A scheduled checker records prices, then compares new observations with each person’s rule."
+lesson:
+  term: Threshold crossing
+  definition: A change from one side of an alert boundary to the other.
+  question: Prices go from ₹1,050 to ₹990 to ₹980. How many alerts should a first-drop rule send?
+  answer: One, at ₹990. The second reading is still below the threshold. A cooldown can reduce repeated
+    alerts when the price keeps crossing back and forth.
 stops:
 - messaging
 - time-series
@@ -84,6 +87,8 @@ diagram:
     stop: messaging
   edges:
   - id: u-api
+    from: users
+    to: api
     pts:
     - - 195
       - 340
@@ -96,6 +101,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-w
+    from: api
+    to: watch
     pts:
     - - 380
       - 373
@@ -107,6 +114,8 @@ diagram:
       y: 420
       anchor: start
   - id: s-f
+    from: sched
+    to: fetch
     pts:
     - - 690
       - 163
@@ -118,6 +127,8 @@ diagram:
       y: 210
       anchor: start
   - id: f-src
+    from: fetch
+    to: src
     pts:
     - - 780
       - 340
@@ -130,6 +141,8 @@ diagram:
       anchor: middle
     two: true
   - id: f-h
+    from: fetch
+    to: hist
     pts:
     - - 690
       - 373
@@ -141,6 +154,8 @@ diagram:
       y: 420
       anchor: start
   - id: h-alert
+    from: hist
+    to: alerts
     pts:
     - - 780
       - 550
@@ -152,6 +167,8 @@ diagram:
       y: 532
       anchor: middle
   - id: al-u
+    from: alerts
+    to: users
     pts:
     - - 1000
       - 583

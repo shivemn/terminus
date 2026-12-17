@@ -6,10 +6,13 @@ like:
 - Amazon ElastiCache
 level: core
 group: block
-summary: Web servers ask the cache first and go to the database only on a miss, then fill the cache themselves.
-  Writes go to the database and delete the cached copy rather than updating it. A router spreads keys across many
-  cache servers, a stand-in pool covers servers that fail, and a daemon reading the database's commits broadcasts
-  deletes. The hard parts are stale data, a stampede when a hot key expires, and failures.
+summary: "Follow a product lookup when thousands of shoppers ask for the same price. A fast shared store keeps a temporary copy and gives one reader permission to refresh a missing value."
+lesson:
+  term: Lease
+  definition: Permission to fill a particular cache entry while the permission remains valid.
+  question: Can a slow reader restore an old price just after an update?
+  answer: Yes, unless the update also invalidates the reader’s lease. Rejecting the old fill prevents stale
+    data but the next reader may need another database lookup.
 stops:
 - caching
 - hash-tables
@@ -72,6 +75,8 @@ diagram:
     stop: messaging
   edges:
   - id: w-r
+    from: web
+    to: router
     pts:
     - - 195.0
       - 320
@@ -84,6 +89,8 @@ diagram:
       anchor: middle
     two: true
   - id: r-c
+    from: router
+    to: cache
     pts:
     - - 470.0
       - 320
@@ -96,6 +103,8 @@ diagram:
       anchor: middle
     two: true
   - id: r-g
+    from: router
+    to: gutter
     pts:
     - - 380
       - 287.0
@@ -111,6 +120,8 @@ diagram:
       y: 191
       anchor: middle
   - id: w-db
+    from: web
+    to: db
     pts:
     - - 110
       - 353.0
@@ -125,6 +136,8 @@ diagram:
       anchor: middle
     two: true
   - id: db-i
+    from: db
+    to: inval
     pts:
     - - 470.0
       - 520
@@ -136,6 +149,8 @@ diagram:
       y: 502
       anchor: middle
   - id: i-c
+    from: inval
+    to: cache
     pts:
     - - 650
       - 487.0
@@ -159,14 +174,16 @@ flows:
 - id: miss
   name: Read, not cached
   steps:
-  - text: 'The key is missing. The cache returns a lease: permission for this one server to fill it.'
+  - text: "The key is missing. The cache returns a lease: permission for this one server to fill it."
     edges:
+    - r-c
+    reverse:
     - r-c
   - text: The web server queries the database.
     edges:
     - w-db
-  - text: It sets the value with its lease. Others asking meanwhile are told to wait a moment, so the database sees
-      one query, not thousands.
+  - text: It sets the value with its lease. Others asking meanwhile are told to wait a moment, so the database
+      sees one query, not thousands.
     edges:
     - w-r
     - r-c
@@ -216,7 +233,7 @@ numbers:
     how: 1 billion × 500 bytes, spread over tens of servers.
 decisions:
 - title: Delete, not update
-  text: Deletes are idempotent and cannot leave an older value behind; the next read refills.
+  text: "Clearing a cached value is safe to repeat. Invalidate its fill lease too, or a slow reader could put an older value back after the delete."
 - title: Look-aside
   text: The app fills the cache; the cache is never the source of truth and may evict anything.
 - title: Leases

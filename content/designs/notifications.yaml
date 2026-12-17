@@ -5,10 +5,13 @@ like:
 - Swiggy
 - WhatsApp
 level: core
-summary: Services hand a message to one notification API. It checks the person's preferences, queues the message
-  by priority and keeps it until delivered. If the app is open it gets the message over a connection it keeps to
-  the delivery service; if not, Apple or Google's push service wakes the phone. The hard parts are millions of open
-  connections, ordering, and never losing or repeating a message.
+summary: "Trace a delivery update to a phone with the app open or closed. The service checks preferences, records the notification and chooses a connection or a push provider."
+lesson:
+  term: Delivery receipt
+  definition: A confirmation from a particular stage in the delivery process.
+  question: Does a push provider accepting a message mean someone saw it?
+  answer: It confirms handoff to the provider. Device delivery and opening the message are different events
+    and require their own signals.
 stops:
 - messaging
 - networking
@@ -85,6 +88,8 @@ diagram:
     w: 170
   edges:
   - id: svc-api
+    from: svc
+    to: api
     pts:
     - - 195.0
       - 320
@@ -96,6 +101,8 @@ diagram:
       y: 302
       anchor: middle
   - id: api-prefs
+    from: api
+    to: prefs
     pts:
     - - 350
       - 287.0
@@ -107,6 +114,8 @@ diagram:
       y: 224
       anchor: start
   - id: api-q
+    from: api
+    to: queue
     pts:
     - - 440.0
       - 320
@@ -118,6 +127,8 @@ diagram:
       y: 302
       anchor: middle
   - id: q-store
+    from: queue
+    to: store
     pts:
     - - 600
       - 353.0
@@ -129,12 +140,16 @@ diagram:
       y: 424
       anchor: start
   - id: q-deliv
+    from: queue
+    to: deliv
     pts:
     - - 690.0
       - 320
     - - 760.0
       - 320
   - id: deliv-app
+    from: deliv
+    to: app
     pts:
     - - 940.0
       - 320
@@ -147,6 +162,8 @@ diagram:
       anchor: middle
     two: true
   - id: deliv-os
+    from: deliv
+    to: os
     pts:
     - - 850
       - 287.0
@@ -158,6 +175,8 @@ diagram:
       y: 224
       anchor: start
   - id: os-app
+    from: os
+    to: app
     pts:
     - - 940.0
       - 120
@@ -171,6 +190,8 @@ diagram:
       y: 102
       anchor: middle
   - id: deliv-store
+    from: deliv
+    to: store
     pts:
     - - 850
       - 353.0
@@ -210,6 +231,8 @@ flows:
     edges:
     - deliv-app
     - deliv-store
+    reverse:
+    - deliv-app
 - id: closed
   name: The app is closed
   steps:
@@ -223,6 +246,8 @@ flows:
     edges:
     - deliv-app
     - deliv-store
+    reverse:
+    - deliv-app
 requirements:
   features:
   - Push, in-app, SMS and email

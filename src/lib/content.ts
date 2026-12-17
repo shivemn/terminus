@@ -28,6 +28,7 @@ import {
   startupsSchema,
   type Content,
 } from './schema';
+import { START_WITH, designStops, diagramProblems } from './designs';
 import { findCycle } from './graph';
 
 export class ContentError extends Error {
@@ -164,7 +165,12 @@ export function checkContent(c: Content): string[] {
       for (const id of round.practice) if (!resourceIds.has(id)) problems.push(`interviews.yaml: "${loop.id}" practises with unknown resource "${id}"`);
   }
   dupes('design', (c.designs ?? []).map((x) => x.id));
+  if (c.designs?.length) for (const id of START_WITH) {
+    if (!c.designs.some(d => d.id === id)) problems.push('Unknown starting design ' + id);
+  }
   for (const d of c.designs ?? []) {
+    dupes('design ' + d.id + ' flow', d.flows.map(f => f.id));
+    for (const problem of diagramProblems(d)) problems.push('design ' + d.id + ' ' + problem);
     for (const st of d.stops) if (!stopIds.has(st)) problems.push(`designs: "${d.id}" uses unknown stop "${st}"`);
     const nodeIds = new Set(d.diagram.nodes.map((n) => n.id));
     const edgeIds = new Set(d.diagram.edges.map((e) => e.id));
@@ -257,7 +263,8 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
     designs: readdirSync(join(root, 'designs'))
       .filter((f) => f.endsWith('.yaml'))
       .sort()
-      .flatMap((f) => parseList(designSchema, [readYaml(join(root, 'designs', f))], `designs/${f}`, problems)),
+      .flatMap((f) => parseList(designSchema, [readYaml(join(root, 'designs', f))], `designs/${f}`, problems))
+      .map(d => ({ ...d, stops: designStops(d) })),
     repoShelves: parseList(repoShelfSchema, readYaml(join(root, 'repos.yaml')), 'repos.yaml', problems),
     jobSites: parseOne(z.record(z.string(), jobSitesSchema), readYaml(join(root, 'job-sites.yaml')), 'job-sites.yaml', problems) ?? {},
     startups: parseOne(startupsSchema, JSON.parse(readFileSync(join(root, 'startups', 'yc-india.json'), 'utf8')), 'startups/yc-india.json', problems)!,

@@ -6,10 +6,13 @@ like:
 - Fortnite
 level: advanced
 group: app
-summary: 'A matchmaker groups players of similar skill near the same region and starts a game server for the match. The
-  server is the authority: clients send inputs, the server runs the game at a fixed tick rate and sends back the state,
-  and clients predict their own movement so it feels instant. To judge a shot fairly, the server rewinds other players
-  to where the shooter saw them. The hard parts are latency, cheating, and fitting many matches on each machine.'
+summary: "Follow a player’s shot from their device to the game server. The server advances the match in short intervals and checks the shot against a recent view of player positions."
+lesson:
+  term: Tick
+  definition: One simulation update in which the server processes input and advances the game.
+  question: Why limit how far back the server can rewind?
+  answer: Some rewind accounts for network delay. Too much lets a late shot hit someone who reached cover
+    long ago.
 stops:
 - networking
 - concurrency
@@ -68,6 +71,8 @@ diagram:
     y: 340
   edges:
   - id: p-mm
+    from: players
+    to: mm
     pts:
     - - 110
       - 307
@@ -81,6 +86,8 @@ diagram:
       y: 112
       anchor: middle
   - id: mm-al
+    from: mm
+    to: alloc
     pts:
     - - 470
       - 130
@@ -92,6 +99,8 @@ diagram:
       y: 112
       anchor: middle
   - id: al-gs
+    from: alloc
+    to: gs
     pts:
     - - 690
       - 163
@@ -103,6 +112,8 @@ diagram:
       y: 210
       anchor: start
   - id: p-gs
+    from: players
+    to: gs
     pts:
     - - 195
       - 340
@@ -115,6 +126,8 @@ diagram:
       anchor: middle
     two: true
   - id: gs-h
+    from: gs
+    to: hist
     pts:
     - - 690
       - 373
@@ -127,6 +140,8 @@ diagram:
       anchor: start
     two: true
   - id: gs-r
+    from: gs
+    to: results
     pts:
     - - 780
       - 340
@@ -162,6 +177,11 @@ flows:
   - text: The result goes out to everyone in the next tick.
     edges:
     - p-gs
+    reverse:
+    - p-gs
+  - text: When the match ends, the game server saves the result so the next session can show it.
+    edges:
+    - gs-r
 requirements:
   features:
   - Matchmaking by skill and region
@@ -182,8 +202,8 @@ numbers:
     size: 7.8 ms
     how: 1 second ÷ 128 ticks, for the whole match's simulation.
   - what: Packets
-    size: tens of millions a second
-    how: Each player sends and receives every tick.
+    size: "128 million per second each way"
+    how: "1 million players × 128 ticks per second, assuming one packet in each direction per player per tick. Slower network updates reduce this."
   realScale:
   - name: Riot Games
     text: 'VALORANT servers cut frame time from 50 ms to under 2 ms, aiming for over three games per core: 108 games

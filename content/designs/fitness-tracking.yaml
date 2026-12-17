@@ -6,10 +6,13 @@ like:
 - Garmin Connect
 level: core
 group: app
-summary: 'A watch or phone records a GPS track and uploads it when the activity ends. The upload is accepted, queued
-  and processed in the background: cleaned, measured, matched against popular stretches of road called segments, and
-  each matching effort ranked on that segment''s leaderboard. Friends see the activity in their feed. The hard parts
-  are matching every upload against millions of segments and keeping leaderboards for very popular ones.'
+summary: "Upload a run and see why the route can appear before your segment rankings. The service stores the GPS track first, then workers match it to known stretches of road."
+lesson:
+  term: Background job
+  definition: Work scheduled to finish after the first request has returned.
+  question: What if the watch sends the same run twice?
+  answer: Reuse the activity reference so the second upload finds the first. A repeat of the processing job
+    should replace the result for that activity.
 stops:
 - messaging
 - graph-algorithms
@@ -78,6 +81,8 @@ diagram:
     stop: sql
   edges:
   - id: w-up
+    from: watch
+    to: up
     pts:
     - - 195
       - 340
@@ -90,6 +95,8 @@ diagram:
       anchor: middle
     two: true
   - id: up-files
+    from: up
+    to: files
     pts:
     - - 380
       - 373
@@ -101,6 +108,8 @@ diagram:
       y: 420
       anchor: start
   - id: up-q
+    from: up
+    to: q
     pts:
     - - 470
       - 340
@@ -112,12 +121,16 @@ diagram:
       y: 322
       anchor: middle
   - id: q-p
+    from: q
+    to: proc
     pts:
     - - 780
       - 340
     - - 910
       - 340
   - id: p-lb
+    from: proc
+    to: lb
     pts:
     - - 1000
       - 307
@@ -129,6 +142,8 @@ diagram:
       y: 267
       anchor: start
   - id: p-db
+    from: proc
+    to: db
     pts:
     - - 1000
       - 373
@@ -159,6 +174,17 @@ flows:
   - text: The activity is saved and appears in followers' feeds.
     edges:
     - p-db
+- id: repeat
+  name: A repeated upload
+  steps:
+  - text: The watch loses its connection before receiving confirmation and retries with the same activity
+      reference.
+    edges:
+    - w-up
+  - text: The upload service checks the activity reference and finds the saved track. It returns the original
+      result without queuing another run.
+    edges:
+    - up-files
 requirements:
   features:
   - Upload a run or ride

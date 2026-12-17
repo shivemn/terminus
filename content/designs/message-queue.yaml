@@ -6,10 +6,13 @@ like:
 - RabbitMQ
 level: advanced
 group: block
-summary: 'A topic is split into partitions, and each partition is an append-only log on disk. Producers append;
-  followers copy the log, and a message counts as written once every in-sync copy has it. Consumers don''t delete
-  what they read: each group just remembers its position, an offset, so many groups can read the same log at their
-  own pace and replay it. The hard parts are ordering, never losing a message, and throughput.'
+summary: "Follow an order event as two services read it at different speeds. This Kafka-style queue keeps a history in separate ordered logs, and each reader group remembers its position."
+lesson:
+  term: Offset
+  definition: A position in one log that a reader can use to resume processing.
+  question: Billing is at position 6 and analytics is at 9. Can billing still read 7?
+  answer: Yes, while that record is retained. Each group tracks its own position. Longer retention makes
+    replay easier but consumes more disk.
 stops:
 - messaging
 - partitioning-replication
@@ -79,6 +82,8 @@ diagram:
     stop: database-internals
   edges:
   - id: p-l
+    from: prod
+    to: leader
     pts:
     - - 195.0
       - 320
@@ -91,6 +96,8 @@ diagram:
       anchor: middle
     two: true
   - id: l-f1
+    from: leader
+    to: f1
     pts:
     - - 380
       - 287.0
@@ -102,6 +109,8 @@ diagram:
       y: 224
       anchor: start
   - id: l-f2
+    from: leader
+    to: f2
     pts:
     - - 380
       - 353.0
@@ -113,6 +122,8 @@ diagram:
       y: 424
       anchor: start
   - id: l-ga
+    from: leader
+    to: ga
     pts:
     - - 470.0
       - 320
@@ -124,6 +135,8 @@ diagram:
       y: 302
       anchor: middle
   - id: l-gb
+    from: leader
+    to: gb
     pts:
     - - 470.0
       - 335
@@ -139,6 +152,8 @@ diagram:
       y: 450
       anchor: start
   - id: ga-offs
+    from: ga
+    to: offs
     pts:
     - - 785.0
       - 320
@@ -150,6 +165,8 @@ diagram:
       y: 302
       anchor: middle
   - id: gb-offs
+    from: gb
+    to: offs
     pts:
     - - 785.0
       - 520
@@ -176,8 +193,11 @@ flows:
     edges:
     - l-f1
     - l-f2
-  - text: Once every in-sync copy has it, the message is committed and the producer is told.
+  - text: Here the producer requests acks=all. It waits for every in-sync replica. With a minimum of two, a
+      leader on its own cannot confirm the write.
     edges:
+    - p-l
+    reverse:
     - p-l
 - id: read
   name: Read messages
@@ -188,7 +208,8 @@ flows:
   - text: The consumer reads a batch starting at its offset.
     edges:
     - l-ga
-  - text: After processing, it commits the new offset. Nothing is deleted.
+  - text: The consumer saves its next position after processing the batch. Reading does not remove the
+      records. They remain available until the retention policy removes them.
     edges:
     - ga-offs
 - id: replay
@@ -207,7 +228,8 @@ flows:
   - text: The leader stops responding.
     nodes:
     - leader
-  - text: A follower that was fully in sync becomes the new leader, so no committed message is lost.
+  - text: An eligible in-sync follower becomes leader. If none is available, this design waits rather than
+      electing a stale copy.
     nodes:
     - f1
   - text: Producers and consumers reconnect to it.
@@ -239,8 +261,7 @@ numbers:
     how: Enough that each partition gets a manageable share and many consumers can work in parallel.
 decisions:
 - title: A log, not a queue
-  text: Appending to a file and reading it in order is the fastest thing disks do, and it lets many groups read
-    the same data.
+  text: "Appending records in order makes sequential reads efficient. Independent groups can replay records until the retention policy removes them."
 - title: Offsets, not acknowledgements
   text: A reader's progress is one number per partition, cheap to store and easy to rewind.
 - title: Lean on the operating system

@@ -4,10 +4,13 @@ like:
 - Instagram
 - Pinterest
 level: core
-summary: The app uploads the photo once; a task queue then makes the smaller sizes in the background, so posting
-  feels instant. Photos live in object storage and are served from a CDN; everything else (posts, likes, follows)
-  lives in a database sharded by ID. The hard parts are IDs that work across shards, keeping uploads fast, and serving
-  billions of images cheaply.
+summary: "Upload a photo and watch several image sizes appear. The original is saved first and workers create smaller versions for different screens."
+lesson:
+  term: Thumbnail
+  definition: A small version of an image used for previews and grids.
+  question: Can a post appear before its thumbnail exists?
+  answer: Yes. Display a placeholder while the worker produces the image. Retry only the missing version to
+    avoid uploading the original again.
 stops:
 - cloud-basics
 - caching
@@ -92,6 +95,8 @@ diagram:
     stop: redis
   edges:
   - id: a-up
+    from: app
+    to: upload
     pts:
     - - 110
       - 287.0
@@ -105,6 +110,8 @@ diagram:
       y: 208
       anchor: start
   - id: up-obj
+    from: upload
+    to: obj
     pts:
     - - 350
       - 87.0
@@ -120,6 +127,8 @@ diagram:
       y: 31
       anchor: middle
   - id: up-q
+    from: upload
+    to: queue
     pts:
     - - 440.0
       - 120
@@ -131,12 +140,16 @@ diagram:
       y: 102
       anchor: middle
   - id: q-res
+    from: queue
+    to: resizer
     pts:
     - - 690.0
       - 120
     - - 760.0
       - 120
   - id: res-obj
+    from: resizer
+    to: obj
     pts:
     - - 940.0
       - 120
@@ -148,6 +161,8 @@ diagram:
       y: 102
       anchor: middle
   - id: a-api
+    from: app
+    to: api
     pts:
     - - 195.0
       - 320
@@ -160,6 +175,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-db
+    from: api
+    to: db
     pts:
     - - 440.0
       - 320
@@ -171,6 +188,8 @@ diagram:
       y: 302
       anchor: middle
   - id: api-cache
+    from: api
+    to: cache
     pts:
     - - 350
       - 353.0
@@ -184,6 +203,8 @@ diagram:
       y: 440
       anchor: start
   - id: obj-cdn
+    from: obj
+    to: cdn
     pts:
     - - 1090
       - 153.0
@@ -195,6 +216,8 @@ diagram:
       y: 224
       anchor: start
   - id: cdn-app
+    from: cdn
+    to: app
     pts:
     - - 1090
       - 353.0

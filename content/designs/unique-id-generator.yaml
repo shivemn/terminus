@@ -5,10 +5,13 @@ like:
 - Discord
 level: starter
 group: block
-summary: 'Every app server makes its own IDs with no network call. An ID is 64 bits: milliseconds since a chosen start
-  date, a worker number, and a counter that resets every millisecond. IDs sort roughly by time, fit in a database bigint
-  and never collide, as long as no two servers share a worker number and no clock runs backwards. The hard parts are
-  handing out worker numbers safely and what to do when a clock jumps.'
+summary: "Generate an ID on two servers in the same millisecond. Each combines the time, a worker number and a local counter, so neither needs to contact a central service for each ID."
+lesson:
+  term: Sequence number
+  definition: A counter that distinguishes IDs issued by one worker during the same time interval.
+  question: What can go wrong if two workers both use number 7?
+  answer: If their time and sequence fields also match, the whole ID collides. Assign worker numbers
+    exclusively and handle a clock that moves backwards.
 stops:
 - distributed-systems
 - concurrency
@@ -67,6 +70,8 @@ diagram:
     y: 340
   edges:
   - id: c-app
+    from: client
+    to: app
     pts:
     - - 195
       - 340
@@ -79,6 +84,8 @@ diagram:
       anchor: middle
     two: true
   - id: app-coord
+    from: app
+    to: coord
     pts:
     - - 380
       - 307
@@ -91,6 +98,8 @@ diagram:
       anchor: start
     two: true
   - id: ntp-app
+    from: ntp
+    to: app
     pts:
     - - 380
       - 517
@@ -102,6 +111,8 @@ diagram:
       y: 477
       anchor: start
   - id: app-db
+    from: app
+    to: db
     pts:
     - - 470
       - 340
@@ -113,6 +124,8 @@ diagram:
       y: 322
       anchor: middle
   - id: db-feed
+    from: db
+    to: feed
     pts:
     - - 780
       - 340

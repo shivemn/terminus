@@ -6,11 +6,13 @@ like:
 - Cashfree
 level: core
 group: app
-summary: A merchant creates an order, the customer pays on the gateway's checkout, and the gateway sends the card or
-  UPI request to the right bank or network, recording every step in a ledger. Each API call carries an idempotency key,
-  so a retry after a timeout returns the first result instead of charging twice. Results reach the merchant by webhook,
-  retried until acknowledged, and a daily reconciliation matches the ledger against the banks' settlement files. The
-  hard parts are payments whose outcome is unknown, and money that must always add up.
+summary: "Follow a checkout from the first bank request through settlement. A payment reference ties together the bank’s response, merchant notifications and later checks for discrepancies."
+lesson:
+  term: Authorisation
+  definition: A payment step in which the provider approves a hold on funds before capture.
+  question: The shop missed the success message. Should it start a second payment?
+  answer: Look up the existing payment reference. A delayed notification can arrive after a successful
+    payment, so repeating the charge risks collecting twice.
 stops:
 - api-styles
 - reliability-patterns
@@ -86,6 +88,8 @@ diagram:
     y: 550
   edges:
   - id: m-api
+    from: merchant
+    to: api
     pts:
     - - 195
       - 340
@@ -98,6 +102,8 @@ diagram:
       anchor: middle
     two: true
   - id: c-api
+    from: cust
+    to: api
     pts:
     - - 195
       - 130
@@ -112,6 +118,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-router
+    from: api
+    to: router
     pts:
     - - 470
       - 340
@@ -119,6 +127,8 @@ diagram:
       - 340
     two: true
   - id: router-banks
+    from: router
+    to: banks
     pts:
     - - 780
       - 340
@@ -131,6 +141,8 @@ diagram:
       anchor: middle
     two: true
   - id: router-ledger
+    from: router
+    to: ledger
     pts:
     - - 690
       - 373
@@ -142,6 +154,8 @@ diagram:
       y: 420
       anchor: start
   - id: ledger-hooks
+    from: ledger
+    to: hooks
     pts:
     - - 600
       - 550
@@ -153,6 +167,8 @@ diagram:
       y: 532
       anchor: middle
   - id: hooks-m
+    from: hooks
+    to: merchant
     pts:
     - - 290
       - 550
@@ -166,6 +182,8 @@ diagram:
       y: 532
       anchor: middle
   - id: banks-recon
+    from: banks
+    to: recon
     pts:
     - - 1000
       - 373
@@ -177,6 +195,8 @@ diagram:
       y: 420
       anchor: start
   - id: recon-ledger
+    from: recon
+    to: ledger
     pts:
     - - 910
       - 550
@@ -203,6 +223,8 @@ flows:
   - text: The bank approves.
     edges:
     - router-banks
+    reverse:
+    - router-banks
   - text: The ledger records it, and the payment moves to captured.
     edges:
     - router-ledger
@@ -219,7 +241,8 @@ flows:
   - text: The payment is marked pending, not failed.
     edges:
     - router-ledger
-  - text: 'The customer''s app retries: the API sees a payment already in progress on this order and won''t start a second.'
+  - text: "The customer's app retries: the API sees a payment already in progress on this order and won't
+      start a second."
     edges:
     - c-api
     nodes:
@@ -228,6 +251,8 @@ flows:
     edges:
     - router-banks
     - router-ledger
+    reverse:
+    - router-banks
 - id: recon
   name: End of day
   steps:

@@ -6,10 +6,13 @@ like:
 - Calendly
 level: core
 group: app
-summary: Events are stored once per calendar, with recurring events kept as a rule plus exceptions rather than thousands
-  of copies. Finding a meeting time asks each attendee's calendar for busy intervals in a window and computes the gaps
-  they share. Invites go out as notifications, and reminders fire from a scheduler. The hard parts are recurrence, time
-  zones and daylight saving, and two people booking the same room at once.
+summary: "Schedule a weekly 9 am meeting across time zones and see why the date matters. A calendar stores the repeating rule and records exceptions for individual meetings."
+lesson:
+  term: Recurrence rule
+  definition: A description of which local dates and times belong to a repeating event.
+  question: What happens when the organiser’s clocks move forward an hour?
+  answer: Keep 9 am in the organiser’s time zone and calculate the new instant. Someone whose clocks did not
+    change sees the meeting an hour earlier.
 stops:
 - sql
 - messaging
@@ -70,6 +73,8 @@ diagram:
     y: 550
   edges:
   - id: u-api
+    from: users
+    to: api
     pts:
     - - 195
       - 340
@@ -82,6 +87,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-ev
+    from: api
+    to: events
     pts:
     - - 470
       - 340
@@ -94,6 +101,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-fb
+    from: api
+    to: fb
     pts:
     - - 380
       - 307
@@ -108,6 +117,8 @@ diagram:
       anchor: middle
     two: true
   - id: fb-ev
+    from: fb
+    to: events
     pts:
     - - 690
       - 163
@@ -119,6 +130,8 @@ diagram:
       y: 210
       anchor: start
   - id: ev-rem
+    from: events
+    to: rem
     pts:
     - - 690
       - 373
@@ -130,6 +143,8 @@ diagram:
       y: 420
       anchor: start
   - id: rem-n
+    from: rem
+    to: notify
     pts:
     - - 780
       - 550
@@ -153,6 +168,8 @@ flows:
     - fb-ev
   - text: The gaps everyone shares are suggested.
     edges:
+    - u-api
+    reverse:
     - u-api
   - text: Asha picks one; the event is saved and invites go out.
     edges:

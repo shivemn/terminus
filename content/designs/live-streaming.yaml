@@ -5,10 +5,13 @@ like:
 - YouTube Live
 - Netflix live events
 level: advanced
-summary: 'The match is encoded at several qualities, cut into segments a few seconds long, and pushed to an origin.
-  CDN servers, many inside internet providers, fetch each segment once and serve it to everyone nearby, while each
-  player picks the quality its connection can take. The video scales on the CDN. What breaks is everything around
-  it: millions of people pressing play in the same minute at the toss.'
+summary: "Follow a live match from the camera to a phone. The video is compressed at several quality levels and delivered in short pieces that viewers can request independently."
+lesson:
+  term: Buffer
+  definition: A small amount of video downloaded ahead of the current playback position.
+  question: What does holding three four-second pieces in reserve buy us?
+  answer: About 12 seconds of playback during a network interruption. A larger reserve also puts the viewer
+    further behind the live event.
 stops:
 - networking
 - web-http
@@ -101,18 +104,24 @@ diagram:
     stop: reliability-patterns
   edges:
   - id: s-t
+    from: stadium
+    to: trans
     pts:
     - - 195.0
       - 110
     - - 250.0
       - 110
   - id: t-p
+    from: trans
+    to: pack
     pts:
     - - 430.0
       - 110
     - - 480.0
       - 110
   - id: p-o
+    from: pack
+    to: origin
     pts:
     - - 660.0
       - 110
@@ -124,12 +133,16 @@ diagram:
       y: 92
       anchor: middle
   - id: o-sh
+    from: origin
+    to: shield
     pts:
     - - 890.0
       - 110
     - - 970.0
       - 110
   - id: sh-edge
+    from: shield
+    to: edge
     pts:
     - - 1060
       - 143.0
@@ -141,6 +154,8 @@ diagram:
       y: 209
       anchor: start
   - id: edge-pl
+    from: edge
+    to: player
     pts:
     - - 1060
       - 333.0
@@ -153,6 +168,8 @@ diagram:
       anchor: start
     two: true
   - id: pl-api
+    from: player
+    to: api
     pts:
     - - 970.0
       - 500
@@ -165,6 +182,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-ent
+    from: api
+    to: ent
     pts:
     - - 710.0
       - 500
@@ -176,6 +195,8 @@ diagram:
       y: 482
       anchor: middle
   - id: pl-extras
+    from: player
+    to: extras
     pts:
     - - 1060
       - 533.0
@@ -220,6 +241,8 @@ flows:
     edges:
     - api-ent
     - pl-api
+    reverse:
+    - pl-api
   - text: The CDN edge returns the playlist and first segments from cache.
     edges:
     - edge-pl
@@ -233,13 +256,14 @@ flows:
     edges:
     - pl-api
     - edge-pl
-  - text: Servers were already scaled up before the match from forecasts, because new ones take too long to start.
+  - text: Servers were already scaled up before the match from forecasts, because new ones take too long to
+      start.
     nodes:
     - api
   - text: If load keeps climbing, panic mode turns off recommendations and personalisation.
     edges:
     - pl-extras
-  - text: 'The video keeps playing: it comes from CDN caches, not from the services.'
+  - text: "The video keeps playing: it comes from CDN caches, not from the services."
     edges:
     - sh-edge
     - edge-pl

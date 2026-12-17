@@ -6,11 +6,13 @@ like:
 - Rapido
 level: advanced
 group: app
-summary: Driver apps send their location every few seconds to a location service that keeps it in memory, split by map
-  cell. A ride request asks the cells around the pickup for free drivers, a matcher ranks them by real driving time,
-  and offers the trip to one driver at a time with a short timeout. The trip itself is a state machine in a durable database.
-  Prices rise in cells where riders outnumber drivers. The hard parts are the constant stream of location updates and
-  never giving one driver two trips.
+summary: "Request a ride while a driver is deciding whether to accept another offer. The service finds nearby drivers and records a confirmed assignment before updating both phones."
+lesson:
+  term: Trip state
+  definition: The current stage of a trip, such as requested, offered, accepted or cancelled.
+  question: What if a driver accepts an offer after it has expired?
+  answer: Check the offer reference and current trip state together. Reject a stale acceptance so two
+    drivers cannot both receive confirmation for the same trip.
 stops:
 - distributed-systems
 - partitioning-replication
@@ -79,6 +81,8 @@ diagram:
     stop: sql
   edges:
   - id: r-gw
+    from: rider
+    to: gw
     pts:
     - - 195
       - 130
@@ -93,6 +97,8 @@ diagram:
       anchor: end
     two: true
   - id: d-gw
+    from: driver
+    to: gw
     pts:
     - - 195
       - 550
@@ -107,6 +113,8 @@ diagram:
       anchor: end
     two: true
   - id: gw-loc
+    from: gw
+    to: loc
     pts:
     - - 410
       - 373
@@ -120,6 +128,8 @@ diagram:
       y: 502
       anchor: middle
   - id: gw-match
+    from: gw
+    to: match
     pts:
     - - 470
       - 340
@@ -132,6 +142,8 @@ diagram:
       anchor: middle
     two: true
   - id: match-loc
+    from: match
+    to: loc
     pts:
     - - 690
       - 373
@@ -144,6 +156,8 @@ diagram:
       anchor: start
     two: true
   - id: price-match
+    from: price
+    to: match
     pts:
     - - 690
       - 163
@@ -156,6 +170,8 @@ diagram:
       anchor: start
     two: true
   - id: match-trips
+    from: match
+    to: trips
     pts:
     - - 780
       - 340
@@ -198,10 +214,23 @@ flows:
     edges:
     - gw-match
     - d-gw
-  - text: The driver accepts; the trip is saved as accepted and both apps start showing each other.
+    reverse:
+    - gw-match
+    - d-gw
+  - text: The driver accepts. The matcher checks the offer is current and saves the trip.
     edges:
+    - d-gw
+    - gw-match
     - match-trips
+  - text: The matcher confirms the trip to both phones through the gateway.
+    edges:
+    - gw-match
     - r-gw
+    - d-gw
+    reverse:
+    - gw-match
+    - r-gw
+    - d-gw
 - id: decline
   name: The driver says no
   steps:
@@ -211,6 +240,8 @@ flows:
   - text: The lock is released and the next driver is offered the trip.
     edges:
     - match-loc
+    - gw-match
+    reverse:
     - gw-match
 requirements:
   features:

@@ -6,10 +6,13 @@ like:
 - Amazon Ads
 level: advanced
 group: app
-summary: When a page or search needs ads, the ad server finds candidate ads whose targeting matches, drops ineligible
-  ones, predicts each one's chance of a click, and runs an auction that ranks by bid times quality, all in tens of milliseconds.
-  The winner is shown, and impressions and clicks flow back to update budgets and train the models. The hard parts are
-  the time limit, spending budgets evenly through the day, and click fraud.
+summary: "Find out why a lower bid can win an ad placement. A page needs three ads, so the server filters eligible offers, scores them and checks each campaign’s remaining budget."
+lesson:
+  term: Pacing
+  definition: Spreading a campaign’s spending over its lifetime so it can still compete later in the day.
+  question: Which wins if we score bid times quality, ₹4 at 0.5 or ₹3 at 0.9?
+  answer: The second scores 2.7 against 2. This simple rule rewards relevance, but an inaccurate quality
+    estimate can change the winner.
 stops:
 - machine-learning
 - caching
@@ -78,6 +81,8 @@ diagram:
     stop: messaging
   edges:
   - id: p-s
+    from: page
+    to: srv
     pts:
     - - 195
       - 340
@@ -90,6 +95,8 @@ diagram:
       anchor: middle
     two: true
   - id: s-idx
+    from: srv
+    to: idx
     pts:
     - - 380
       - 307
@@ -102,6 +109,8 @@ diagram:
       anchor: start
     two: true
   - id: idx-ml
+    from: idx
+    to: ml
     pts:
     - - 470
       - 130
@@ -113,6 +122,8 @@ diagram:
       y: 112
       anchor: middle
   - id: ml-auc
+    from: ml
+    to: auc
     pts:
     - - 690
       - 163
@@ -124,6 +135,8 @@ diagram:
       y: 210
       anchor: start
   - id: s-auc
+    from: srv
+    to: auc
     pts:
     - - 470
       - 340
@@ -136,6 +149,8 @@ diagram:
       anchor: middle
     two: true
   - id: auc-b
+    from: auc
+    to: budget
     pts:
     - - 690
       - 373
@@ -148,6 +163,8 @@ diagram:
       anchor: start
     two: true
   - id: p-ev
+    from: page
+    to: events
     pts:
     - - 110
       - 373
@@ -163,9 +180,11 @@ diagram:
       y: 596
       anchor: middle
   - id: ev-b
+    from: events
+    to: budget
     pts:
     - - 910
-      - 380
+      - 373
     - - 840
       - 380
     - - 840
@@ -197,6 +216,8 @@ flows:
     - auc-b
   - text: Three ads are returned.
     edges:
+    - p-s
+    reverse:
     - p-s
 - id: click
   name: A click

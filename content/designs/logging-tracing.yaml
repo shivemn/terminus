@@ -6,11 +6,13 @@ like:
 - Datadog APM
 level: core
 group: block
-summary: 'Every service writes structured logs and, for a sample of requests, spans: timed records of each step, tagged
-  with one trace ID passed along on every call. An agent on each host batches them to a queue, collectors index logs
-  for search and join spans into traces, and old data moves to cheap storage. Engineers search logs by trace ID and see
-  one request across fifty services. The hard parts are volume, sampling the right requests, and keeping the pipeline
-  from failing the services it watches.'
+summary: "Track a slow checkout request across three services using one shared identifier. Logs record events and timed spans show where the request spent its time."
+lesson:
+  term: Trace ID
+  definition: A reference carried across service calls so related events can be found together.
+  question: Checkout took 900 ms and one sequential payment call took 750 ms. Where would you start?
+  answer: Inspect the payment span and its children first. A long span identifies where time was spent,
+    though another dependency may be responsible.
 stops:
 - observability
 - log-analysis
@@ -76,6 +78,8 @@ diagram:
     y: 130
   edges:
   - id: svc-agent
+    from: svc
+    to: agent
     pts:
     - - 195
       - 340
@@ -87,6 +91,8 @@ diagram:
       y: 322
       anchor: middle
   - id: agent-q
+    from: agent
+    to: q
     pts:
     - - 470
       - 340
@@ -98,12 +104,16 @@ diagram:
       y: 322
       anchor: middle
   - id: q-coll
+    from: q
+    to: coll
     pts:
     - - 780
       - 340
     - - 910
       - 340
   - id: coll-idx
+    from: coll
+    to: idx
     pts:
     - - 1000
       - 307
@@ -115,6 +125,8 @@ diagram:
       y: 267
       anchor: start
   - id: coll-cold
+    from: coll
+    to: cold
     pts:
     - - 1000
       - 373
@@ -126,6 +138,8 @@ diagram:
       y: 420
       anchor: start
   - id: eng-idx
+    from: eng
+    to: idx
     pts:
     - - 780
       - 130
@@ -152,6 +166,9 @@ flows:
     edges:
     - q-coll
     - coll-idx
+  - text: Move older logs to cheaper storage. They cost less to keep but may take longer to retrieve.
+    edges:
+    - coll-cold
 - id: debug
   name: Debugging
   steps:
@@ -160,6 +177,8 @@ flows:
     - eng-idx
   - text: They see every service's logs and timings for it in one view.
     edges:
+    - eng-idx
+    reverse:
     - eng-idx
 requirements:
   features:

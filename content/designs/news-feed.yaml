@@ -5,10 +5,13 @@ like:
 - Instagram
 - Facebook
 level: core
-summary: 'When someone posts, workers copy the post''s ID into a cached list for each follower, so reading a feed
-  is one fast lookup. Accounts with millions of followers are the exception: their posts are merged in when a follower
-  reads. Posts themselves are stored once and fetched in a batch. The hard parts are the fan-out cost, celebrity
-  accounts, and keeping reads fast when they outnumber writes fifty to one.'
+summary: "Follow one photo from Maya’s upload to Ravi’s feed. Workers add the post ID to followers’ lists. For accounts with millions of followers, the feed service can merge recent posts when someone opens the app."
+lesson:
+  term: Fan-out
+  definition: Distributing one event to many destinations, such as adding a post ID to each follower’s feed.
+  question: What if Maya deletes the photo while a worker is still copying its ID?
+  answer: Check visibility before displaying the post and remove stale IDs in the background. A prepared
+    list can briefly lag behind the current post.
 stops:
 - caching
 - redis
@@ -99,6 +102,8 @@ diagram:
     y: 520
   edges:
   - id: a-photo
+    from: app
+    to: photos
     pts:
     - - 110
       - 287.0
@@ -112,6 +117,8 @@ diagram:
       y: 208
       anchor: start
   - id: a-lb
+    from: app
+    to: lb
     pts:
     - - 195.0
       - 320
@@ -119,6 +126,8 @@ diagram:
       - 320
     two: true
   - id: lb-post
+    from: lb
+    to: post
     pts:
     - - 420.0
       - 310
@@ -130,6 +139,8 @@ diagram:
       - 120
     two: true
   - id: lb-feed
+    from: lb
+    to: feed
     pts:
     - - 420.0
       - 330
@@ -141,6 +152,8 @@ diagram:
       - 520
     two: true
   - id: post-store
+    from: post
+    to: store
     pts:
     - - 570
       - 153.0
@@ -152,6 +165,8 @@ diagram:
       y: 224
       anchor: start
   - id: post-q
+    from: post
+    to: queue
     pts:
     - - 660.0
       - 120
@@ -163,12 +178,16 @@ diagram:
       y: 102
       anchor: middle
   - id: q-fan
+    from: queue
+    to: fan
     pts:
     - - 920.0
       - 120
     - - 1000.0
       - 120
   - id: fan-graph
+    from: fan
+    to: graph
     pts:
     - - 1090
       - 153.0
@@ -180,6 +199,8 @@ diagram:
       y: 324
       anchor: start
   - id: fan-cache
+    from: fan
+    to: cache
     pts:
     - - 1030
       - 153.0
@@ -195,6 +216,8 @@ diagram:
       y: 411
       anchor: middle
   - id: feed-cache
+    from: feed
+    to: cache
     pts:
     - - 660.0
       - 520
@@ -206,6 +229,8 @@ diagram:
       y: 502
       anchor: middle
   - id: feed-store
+    from: feed
+    to: store
     pts:
     - - 570
       - 487.0
@@ -233,7 +258,8 @@ flows:
     edges:
     - q-fan
     - fan-graph
-  - text: They push the post's ID onto each follower's list in the feed cache, trimmed to the newest few hundred.
+  - text: They push the post's ID onto each follower's list in the feed cache, trimmed to the newest few
+      hundred.
     edges:
     - fan-cache
   - text: For accounts with millions of followers they skip this. Those posts are merged in at read time.
@@ -259,6 +285,9 @@ flows:
     edges:
     - lb-feed
     - a-lb
+    reverse:
+    - lb-feed
+    - a-lb
 requirements:
   features:
   - Post text and photos
@@ -277,7 +306,7 @@ numbers:
   rows:
   - what: Feed reads
     size: 23,000 a second
-    how: 2 billion reads ÷ 86,400 seconds. Over 100,000 at peak.
+    how: "2 billion opens ÷ 86,400 seconds. That is 20 feed opens per new post. Peak load can exceed 100,000 opens a second."
   - what: New posts
     size: 1,200 a second
     how: 100 million ÷ 86,400.
@@ -289,12 +318,11 @@ numbers:
     how: 800 post IDs × 8 bytes × 200 million people, before replication.
 decisions:
 - title: Push, except celebrities
-  text: Copy post IDs into followers' feeds on write, so reads are one lookup. Pull very large accounts at read
-    time instead of copying to millions.
+  text: "Prepare a list for ordinary accounts. Merge popular accounts when the feed opens, trading more work at read time for fewer writes at posting time."
 - title: Lists of IDs
-  text: Feeds hold capped lists of post IDs, not posts. Copies are cheap and each post is fetched once, from cache.
+  text: "Store a bounded list of post IDs and fetch the visible posts together. Copying a short identifier is cheaper than copying the entire post."
 - title: Eventually consistent
-  text: A post can take a few seconds to appear. People don't notice, and fan-out can run in the background.
+  text: "Background updates keep posting fast. A follower may briefly see an older feed while the workers catch up."
 breaks:
 - what: A huge live event.
   fix: Fan-out queues back up. Add workers, serve active followers first, and let quiet feeds catch up later.

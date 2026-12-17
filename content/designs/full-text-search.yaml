@@ -6,10 +6,13 @@ like:
 - Elasticsearch
 level: core
 group: block
-summary: 'Every new post is split into terms and added to an inverted index: for each term, the list of posts that contain
-  it, newest first. The index is split into shards, a query goes to all of them at once, and a broker merges the best
-  results from each. Recent posts sit in a small live index that''s searchable within a second; the rest sits in bigger
-  indexes rebuilt in batch. The hard parts are freshness, ranking, and not letting the slowest shard slow every query.'
+summary: "See how a search engine finds posts containing two words without reading every post. It builds a list of matching post IDs for each term, then combines results across servers."
+lesson:
+  term: Inverted index
+  definition: A lookup from a word to the documents that contain it.
+  question: “Blue” occurs in posts 1 and 3, “sky” in 2 and 3. Which matches both?
+  answer: Post 3 is the only shared ID. Maintaining these lists adds work when a post changes but makes
+    searches much cheaper.
 stops:
 - elasticsearch
 - hash-tables
@@ -85,6 +88,8 @@ diagram:
     stop: caching
   edges:
   - id: u-api
+    from: users
+    to: api
     pts:
     - - 195
       - 340
@@ -97,6 +102,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-broker
+    from: api
+    to: broker
     pts:
     - - 470
       - 340
@@ -104,6 +111,8 @@ diagram:
       - 340
     two: true
   - id: broker-live
+    from: broker
+    to: live
     pts:
     - - 780
       - 340
@@ -116,6 +125,8 @@ diagram:
       anchor: middle
     two: true
   - id: broker-base
+    from: broker
+    to: base
     pts:
     - - 690
       - 373
@@ -130,6 +141,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-cache
+    from: api
+    to: cache
     pts:
     - - 380
       - 373
@@ -142,6 +155,8 @@ diagram:
       anchor: start
     two: true
   - id: posts-idx
+    from: posts
+    to: indexer
     pts:
     - - 780
       - 130
@@ -153,6 +168,8 @@ diagram:
       y: 112
       anchor: middle
   - id: idx-live
+    from: indexer
+    to: live
     pts:
     - - 1000
       - 163
@@ -170,10 +187,11 @@ flows:
   - text: Someone posts. The post arrives on the event stream.
     edges:
     - posts-idx
-  - text: 'The indexer splits it into terms and normalises them: lower case, accents removed.'
+  - text: "The indexer splits it into terms and normalises them: lower case, accents removed."
     nodes:
     - indexer
-  - text: Each term's list gets the post's ID, newest at the front. Fields that arrive later are added in a second update.
+  - text: Each term's list gets the post's ID, newest at the front. Fields that arrive later are added in a
+      second update.
     edges:
     - idx-live
   - text: About a second after posting, it shows up in results.
@@ -197,9 +215,16 @@ flows:
     nodes:
     - live
     - base
-  - text: The broker merges them into one ranked page.
+  - text: The broker combines results from both index segments. The API returns one ranked page.
     edges:
     - broker-live
+    - broker-base
+    - api-broker
+    - u-api
+    reverse:
+    - broker-live
+    - broker-base
+    - api-broker
     - u-api
 - id: slow
   name: A shard is slow
@@ -207,9 +232,15 @@ flows:
   - text: One live shard has not answered by the deadline.
     edges:
     - broker-live
-  - text: The broker asks its replica instead, or returns what it has, marked partial.
+  - text: The broker can try another copy. If time runs out, it sends the available results through the API
+      with a partial-results notice.
     edges:
-    - broker-live
+    - broker-base
+    - api-broker
+    - u-api
+    reverse:
+    - broker-base
+    - api-broker
     - u-api
 requirements:
   features:

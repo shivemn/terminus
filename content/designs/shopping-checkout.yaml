@@ -6,10 +6,13 @@ like:
 - Myntra
 level: core
 group: app
-summary: 'The cart is written often and must always accept an add, so it lives in a highly available key-value store,
-  merging versions if two replicas diverge. Checkout is the opposite: it must be exact. It re-prices the cart, reserves
-  stock, takes payment and creates the order as one saga, where each step can be undone if a later one fails. The hard
-  parts are carts that must never refuse a write, and never selling stock you don''t have.'
+summary: "Follow a basket through a checkout where one service fails. Inventory, payment and order records change in separate steps, so the service needs a recovery plan for each one."
+lesson:
+  term: Saga
+  definition: A sequence of local changes with recovery actions for steps that cannot be completed.
+  question: Payment succeeded but order creation timed out. What should the shop check first?
+  answer: Look for the order using the original reference. If absent, retry creation safely or arrange a
+    refund. Starting another charge could duplicate the payment.
 stops:
 - partitioning-replication
 - sql
@@ -77,6 +80,8 @@ diagram:
     stop: sql
   edges:
   - id: s-cart
+    from: shopper
+    to: cart
     pts:
     - - 110
       - 307
@@ -91,6 +96,8 @@ diagram:
       anchor: middle
     two: true
   - id: cart-kv
+    from: cart
+    to: kv
     pts:
     - - 470
       - 130
@@ -103,6 +110,8 @@ diagram:
       anchor: middle
     two: true
   - id: s-co
+    from: shopper
+    to: co
     pts:
     - - 195
       - 340
@@ -115,6 +124,8 @@ diagram:
       anchor: middle
     two: true
   - id: co-inv
+    from: co
+    to: inv
     pts:
     - - 470
       - 340
@@ -127,6 +138,8 @@ diagram:
       anchor: middle
     two: true
   - id: co-pay
+    from: co
+    to: pay
     pts:
     - - 420
       - 373
@@ -143,6 +156,8 @@ diagram:
       anchor: middle
     two: true
   - id: co-ord
+    from: co
+    to: orders
     pts:
     - - 360
       - 373
@@ -186,6 +201,8 @@ flows:
   steps:
   - text: The card is declined.
     edges:
+    - co-pay
+    reverse:
     - co-pay
   - text: The saga releases the reserved stock.
     edges:

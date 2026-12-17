@@ -2,7 +2,7 @@
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
-import { LEVELS, START_WITH, shortTitle } from '../../lib/designs';
+import { LEVELS, START_WITH, shortTitle, designTerms } from '../../lib/designs';
 
 const c = content();
 const sectionAreas: Record<string, string> = {
@@ -31,7 +31,7 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
     <div class="k-head-id">
       <h1><span class="board">Designs</span></h1>
       <p class="k-lede">
-        Follow a request through a system, from the first API call to the final response. Explore the trade-offs behind each design and see where it might fail under load.
+        Pick a system you use. Follow one action, see what each part does and find out what happens when a part fails.
       </p>
     </div>
     <dl class="k-glance">
@@ -44,25 +44,44 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
     </dl>
   </header>
 
-  <nav class="k-chips" aria-label="Levels">
+  <form class="filters" role="search" aria-label="Filter designs" hidden>
+    <input type="search" name="q" aria-label="Search designs" placeholder="Search designs, tools or concepts" />
+    <select name="level" aria-label="Difficulty">
+      <option value="">All levels</option>
+      {LEVELS.map(l => <option value={l.id}>{l.title}</option>)}
+    </select>
+    <select name="type" aria-label="Design type">
+      <option value="">All types</option><option value="app">Applications</option><option value="block">Building blocks</option>
+    </select>
+    <select name="status" aria-label="Study progress">
+      <option value="">All designs</option><option value="saved">Bookmarked</option><option value="started">In progress</option>
+      <option value="done">Completed</option><option value="new">Not started</option>
+    </select>
+    <button type="reset" class="text-button">Clear filters</button>
+    <p role="status"></p>
+  </form>
+  <p data-storage-warning hidden>Browser storage is unavailable. Changes will last only on this page.</p>
+  <nav class="k-chips" aria-label="Jump to a section">
     {sections.map((g) => <a class="k-chip" data-area={sectionAreas[g.id]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
   </nav>
 
   {
     sections.map((g, gi) => (
-      <section class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <section data-group class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
         <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`${g.id}-title`}>{g.title}</span></p>
         <p class="k-note">{g.note}</p>
         <ul class="k-grid">
           {g.items.map((d) => (
-            <li>
+            <li data-id={d.id} data-level={d.level} data-type={d.group} data-terms={designTerms(d) + ' ' + d.summary}>
               <div class="k-card">
                 <a class="k-card-t" href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a>
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
                 <p class="k-card-s">{first(d.summary)}</p>
                 <p class="k-card-f">
                   {g.block && <span class="k-tag">{levelTitle[d.level]}</span>}
-                  <span>{d.flows.length} flows to follow, {d.companies.length} {d.companies.length === 1 ? 'company' : 'companies'} compared</span>
+                  <span>{d.flows.length} {d.flows.length === 1 ? 'walkthrough' : 'walkthroughs'} · {d.companies.length} published {d.companies.length === 1 ? 'example' : 'examples'}</span>
+                  <span data-progress></span>
+                  <button type="button" class="text-button" hidden data-save data-title={shortTitle(d)}>Bookmark</button>
                 </p>
               </div>
             </li>
@@ -73,7 +92,81 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
   }
 </Base>
 
+<script>
+  import { normalise } from '../../lib/search';
+  import { progress, record } from '../../lib/designProgress';
+
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
+  const fields = [...form.querySelectorAll('input, select')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-group] li[data-id]')].map(el => {
+    const button = el.querySelector<HTMLButtonElement>('[data-save]')!;
+    const id = el.dataset.id!;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      record(id, { saved: !progress(id).saved });
+      filter();
+    });
+    return { el, button, id, text: normalise(el.dataset.terms + ' ' + el.querySelector('a')!.textContent + ' ' + id) };
+  });
+  function filter() {
+    const url = new URL(location.href);
+    for (const {name, value} of fields) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+    if (location.href !== url.href) history.replaceState(history.state, '', url);
+    const words = normalise(url.searchParams.get('q') || '').split(' ');
+    const level = url.searchParams.get('level');
+    const type = url.searchParams.get('type');
+    const status = url.searchParams.get('status');
+    let shown = 0, completed = 0;
+    for (const { el, button, id, text } of cards) {
+      const p = progress(id);
+      if (p.done) completed++;
+      const state = p.done ? 'done' : p.flow ? 'started' : 'new';
+      el.hidden = !!((level && el.dataset.level !== level) || (type && el.dataset.type !== type)
+        || (status && (status === 'saved' ? !p.saved : state !== status)) || !words.every(w => text.includes(w)));
+      if (!el.hidden) shown++;
+      button.textContent = p.saved ? 'Bookmarked' : 'Bookmark';
+      button.setAttribute('aria-label', 'Bookmark ' + button.dataset.title);
+      button.setAttribute('aria-pressed', String(!!p.saved));
+      el.querySelector('[data-progress]')!.textContent = p.done ? 'Completed' : p.flow ? 'In progress' : '';
+    }
+    for (const section of document.querySelectorAll<HTMLElement>('[data-group]')) {
+      const chip = document.querySelector<HTMLAnchorElement>('.k-chip[href="#' + section.id + '"]')!;
+      const count = section.querySelectorAll('li:not([hidden])').length;
+      section.hidden = chip.hidden = !count;
+      chip.querySelector('b')!.textContent = String(count);
+    }
+    form.querySelector('[role=status]')!.textContent = (shown ? shown + ' of ' + cards.length + ' designs' : 'No matches. Clear a filter or try another term.') +
+      ' · ' + completed + ' completed on this device';
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) field.value = params.get(field.name) || '';
+    filter();
+  }
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', filter);
+  form.addEventListener('reset', () => queueMicrotask(filter));
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', filter);
+  restore();
+  form.hidden = false;
+</script>
+
 <style>
+  [hidden] { display: none !important; }
+  .filters { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .filters input, .filters select { font: inherit; min-height: 44px; min-width: 0; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 6px 10px; }
+  .filters input { flex: 1 1 290px; }
+  .filters select { flex: 1 0 140px; }
+  .filters p { flex-basis: 100%; font-size: .9rem; color: var(--ink-2); }
+  .filters ~ .k-chips { margin-top: 12px; }
+  .k-card-t::after { content: ''; position: absolute; inset: 0; }
+  [data-save] { position: relative; margin-left: auto; min-height: 30px; }
+  [data-save][aria-pressed=true] { background: var(--yellow); }
+  [data-progress]:empty { display:none; }
   .k-sec:first-of-type { margin-top: 48px; }
   .k-glance .k-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
 </style>

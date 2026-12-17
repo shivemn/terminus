@@ -6,10 +6,13 @@ like:
 - Discord
 - Slack
 level: core
-summary: Every phone keeps one connection open to a gateway, so the server can push a message the moment it arrives.
-  A message service checks it, gives it an ID that sorts by time, stores it and sends it to whichever gateway holds
-  the recipient. If the recipient is offline, a push notification wakes their phone. The hard parts are never losing
-  a message, never showing it twice, and keeping order.
+summary: "Send a message just as your connection drops and follow the retry. Your phone reuses a reference so the server can recognise the message. The sender learns separately when the server saves it and when the recipient’s device receives it."
+lesson:
+  term: Acknowledgement
+  definition: A reply confirming that a specific stage, such as saving a message, succeeded.
+  question: Does a delivery receipt mean your friend read the message?
+  answer: It confirms arrival on a device in this design. Reading needs a separate signal, and people may
+    choose to disable it.
 stops:
 - api-styles
 - scaling-load-balancing
@@ -126,6 +129,8 @@ diagram:
     w: 170
   edges:
   - id: a-lb
+    from: phone-a
+    to: lb
     pts:
     - - 195
       - 250
@@ -140,6 +145,8 @@ diagram:
       anchor: middle
     two: true
   - id: lb-gw
+    from: lb
+    to: gw
     pts:
     - - 390
       - 340
@@ -147,6 +154,8 @@ diagram:
       - 340
     two: true
   - id: gw-msg
+    from: gw
+    to: msg
     pts:
     - - 612
       - 328
@@ -158,6 +167,8 @@ diagram:
       y: 314
       anchor: middle
   - id: msg-gw
+    from: msg
+    to: gw
     pts:
     - - 658
       - 352
@@ -169,6 +180,8 @@ diagram:
       y: 372
       anchor: middle
   - id: msg-store
+    from: msg
+    to: store
     pts:
     - - 842
       - 340
@@ -180,6 +193,8 @@ diagram:
       y: 328
       anchor: middle
   - id: msg-groups
+    from: msg
+    to: groups
     pts:
     - - 738
       - 305
@@ -193,6 +208,8 @@ diagram:
       y: 188
       anchor: middle
   - id: msg-sess
+    from: msg
+    to: sess
     pts:
     - - 750
       - 375
@@ -204,6 +221,8 @@ diagram:
       y: 430
       anchor: start
   - id: gw-sess
+    from: gw
+    to: sess
     pts:
     - - 548
       - 375
@@ -217,6 +236,8 @@ diagram:
       y: 498
       anchor: middle
   - id: gw-b
+    from: gw
+    to: phone-b
     pts:
     - - 490
       - 375
@@ -231,6 +252,8 @@ diagram:
       anchor: middle
     two: true
   - id: msg-push
+    from: msg
+    to: push
     pts:
     - - 805
       - 375
@@ -246,12 +269,16 @@ diagram:
       y: 430
       anchor: middle
   - id: push-apns
+    from: push
+    to: apns
     pts:
     - - 1075
       - 510
     - - 1090
       - 510
   - id: apns-b
+    from: apns
+    to: phone-b
     pts:
     - - 1160
       - 545
@@ -267,6 +294,8 @@ diagram:
       y: 593
       anchor: middle
   - id: a-media
+    from: phone-a
+    to: media
     pts:
     - - 110
       - 215
@@ -282,6 +311,8 @@ diagram:
       y: 136
       anchor: middle
   - id: media-obj
+    from: media
+    to: obj
     pts:
     - - 660
       - 70
@@ -293,6 +324,8 @@ diagram:
       y: 56
       anchor: middle
   - id: cdn-obj
+    from: cdn
+    to: obj
     pts:
     - - 380
       - 70
@@ -304,6 +337,8 @@ diagram:
       y: 56
       anchor: middle
   - id: b-cdn
+    from: phone-b
+    to: cdn
     pts:
     - - 25
       - 470
@@ -332,16 +367,20 @@ flows:
   - text: The service checks you are in this chat.
     edges:
     - msg-groups
-  - text: It gives the message a server ID that sorts by time and writes it to the store. If the phone retried,
-      the same ID means it is stored once.
+  - text: The service checks the sender’s message reference. If it is new, it stores the message with a server
+      ID. A retry finds the existing record.
     edges:
     - msg-store
-  - text: 'It replies to your phone: one tick.'
+  - text: The service tells your phone that the message is saved. This is the first tick.
     edges:
-    - gw-msg
+    - msg-gw
     - lb-gw
     - a-lb
-  - text: It looks up which gateway holds the recipient.
+    reverse:
+    - lb-gw
+    - a-lb
+  - text: The message service asks the session directory which gateway has an open connection to your friend’s
+      device.
     edges:
     - msg-sess
   - text: It sends the message to that gateway.
@@ -350,11 +389,16 @@ flows:
   - text: The gateway pushes it down the recipient's open connection.
     edges:
     - gw-b
-  - text: The recipient's phone confirms. You see two ticks.
+  - text: The recipient’s device confirms delivery through the gateway. The service sends you the second tick.
     edges:
     - gw-b
-    - msg-gw
     - gw-msg
+    - msg-gw
+    - lb-gw
+    - a-lb
+    reverse:
+    - gw-b
+    - lb-gw
     - a-lb
 - id: offline
   name: Recipient is offline
@@ -371,8 +415,8 @@ flows:
   - text: The message service asks the push service to wake their phone.
     edges:
     - msg-push
-  - text: 'A notification goes out through Apple or Google. Apple and Google can''t read it: it carries no message
-      text, or only encrypted text.'
+  - text: "A notification goes out through Apple or Google. Apple and Google can't read it: it carries no
+      message text, or only encrypted text."
     edges:
     - push-apns
     - apns-b
@@ -380,13 +424,16 @@ flows:
     edges:
     - gw-b
     - gw-sess
+    reverse:
+    - gw-b
   - text: It asks for everything after the last message ID it has. The service reads those from the store.
     edges:
     - gw-msg
     - msg-store
     - msg-gw
     - gw-b
-  - text: Once their phone confirms, WhatsApp deletes the message from its servers. Discord and Slack keep it.
+  - text: After the recipient confirms, the service records delivery. How long it keeps the message depends on
+      the history policy.
     edges:
     - msg-store
 - id: photo
@@ -401,7 +448,8 @@ flows:
   - text: The media service saves it to object storage and returns a link.
     edges:
     - media-obj
-  - text: Your phone sends an ordinary message holding the link and the key.
+  - text: Your phone sends the link and the key inside an end-to-end encrypted message, readable only on the
+      intended devices.
     edges:
     - a-lb
     - lb-gw
@@ -470,13 +518,13 @@ numbers:
     how: 4 billion a day ÷ 86,400 seconds. Plan for about three times that at peak.
   - what: Text stored
     size: 800 GB a day
-    how: About 200 bytes per message with its details. Only if you keep history, which WhatsApp does not.
+    how: "4 billion messages × 200 bytes including metadata, before copies and media, if this service retains message history."
   - what: Open connections
     size: 30 million
     how: Say 30% of daily users are online at the busiest moment.
   - what: Gateway servers
-    size: 60 to 300
-    how: 100,000 to 500,000 connections each, leaving room for a server to fail.
+    size: "75 to 375"
+    how: "30 million connections ÷ 100,000 to 500,000 connections per server, targeting 80% utilisation to leave spare capacity."
   realScale:
   - name: WhatsApp
     text: was delivering roughly 100 billion messages a day in 2020, about 25 times our example, and deletes each
@@ -500,14 +548,12 @@ decisions:
   text: A WebSocket or long-lived TCP connection lets the server push at once. Asking "anything new?" every few
     seconds is slow and drains the battery.
 - title: Server-made IDs
-  text: Phone clocks are wrong. IDs that sort by time (timestamp, machine, sequence, as in Twitter's Snowflake)
-    give one order everyone agrees on.
+  text: "Use a stable client reference to recognise retries. A server ID can roughly order messages by time. For strict ordering within a chat, have one owner assign its next sequence number."
 - title: Store by chat
   text: The common read is "latest messages in this chat", so a wide-column store partitioned by chat and time window
     beats one big SQL table.
 - title: Keep or delete
-  text: Deleting after delivery (WhatsApp) or keeping forever (Discord, Slack) is a product choice. It changes storage
-    by orders of magnitude.
+  text: "Removing a message after confirmed delivery saves space. Retaining history makes it easier to sync new devices and search earlier conversations. The retention period is a product decision."
 - title: End-to-end encryption
   text: The server can't read messages, so search and backups move to the phone.
 - title: Big groups pull

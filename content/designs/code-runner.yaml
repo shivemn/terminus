@@ -5,10 +5,13 @@ like:
 - HackerRank
 - Replit
 level: core
-summary: A submission is queued, and a worker runs it inside a sandbox against hidden test cases, with strict limits
-  on time, memory and processes and no network. The sandbox is a tiny virtual machine or a user-space kernel, so
-  hostile code can't reach the host. Warm sandboxes are kept ready so runs start fast. The hard parts are isolating
-  untrusted code, fair limits, and contest spikes.
+summary: "Submit a program and follow it from the waiting queue to a test result. A worker builds the program, runs it with limited resources and reports where it stopped."
+lesson:
+  term: Sandbox
+  definition: An isolated environment that limits what a submitted program can access and consume.
+  question: Should time waiting for a worker count against the program’s run time?
+  answer: Measure queue delay separately. A busy service can make a user wait longer even when their program
+    runs within the limit.
 stops:
 - systems-security
 - os-processes-memory
@@ -80,6 +83,8 @@ diagram:
     stop: sql
   edges:
   - id: u-api
+    from: user
+    to: api
     pts:
     - - 195.0
       - 320
@@ -92,6 +97,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-q
+    from: api
+    to: queue
     pts:
     - - 480.0
       - 320
@@ -103,12 +110,16 @@ diagram:
       y: 302
       anchor: middle
   - id: q-w
+    from: queue
+    to: workers
     pts:
     - - 740.0
       - 320
     - - 830.0
       - 320
   - id: w-tests
+    from: workers
+    to: tests
     pts:
     - - 920
       - 287.0
@@ -120,6 +131,8 @@ diagram:
       y: 224
       anchor: start
   - id: w-sb
+    from: workers
+    to: sandbox
     pts:
     - - 1010.0
       - 320
@@ -132,6 +145,8 @@ diagram:
       anchor: middle
     two: true
   - id: w-res
+    from: workers
+    to: results
     pts:
     - - 920
       - 353.0
@@ -145,6 +160,8 @@ diagram:
       y: 502
       anchor: middle
   - id: api-res
+    from: api
+    to: results
     pts:
     - - 380
       - 353.0
@@ -180,6 +197,8 @@ flows:
   - text: The program runs on each test; output is compared with the expected answer.
     edges:
     - w-sb
+    reverse:
+    - w-sb
   - text: The worker records the verdict, run time and memory, and throws the sandbox away.
     edges:
     - w-res
@@ -192,6 +211,8 @@ flows:
   - text: The API reads the verdict, with the failing test if there is one, and returns it.
     edges:
     - api-res
+    - u-api
+    reverse:
     - u-api
 requirements:
   features:

@@ -5,10 +5,13 @@ like:
 - Figma
 - Notion
 level: advanced
-summary: Everyone editing a document keeps an open connection to the one server process that owns it. Each change
-  is sent with the version it was made on; the server puts changes in a single order, adjusts any made on an older
-  version so they still apply correctly, saves them to a log and sends them to everyone else. The hard parts are
-  edits that cross in flight, cursors and presence, and opening long documents fast.
+summary: "See what happens when two people type in the same place. Each sees a local edit immediately, then the document server orders the changes and sends the result to both screens."
+lesson:
+  term: Optimistic update
+  definition: Showing a change before the server confirms it, then adjusting the view if necessary.
+  question: Two people insert A and B after X. Can they end up seeing different text?
+  answer: They can briefly see XA and XB. If the shared order puts A first, both should eventually see XAB.
+    Immediate feedback requires a way to reconcile conflicting edits.
 stops:
 - distributed-systems
 - concurrency
@@ -78,6 +81,8 @@ diagram:
     stop: redis
   edges:
   - id: you-r
+    from: you
+    to: router
     pts:
     - - 110
       - 183.0
@@ -92,6 +97,8 @@ diagram:
       anchor: middle
     two: true
   - id: mate-r
+    from: mate
+    to: router
     pts:
     - - 195.0
       - 490
@@ -106,6 +113,8 @@ diagram:
       anchor: middle
     two: true
   - id: r-doc
+    from: router
+    to: doc
     pts:
     - - 470.0
       - 320
@@ -113,6 +122,8 @@ diagram:
       - 320
     two: true
   - id: doc-log
+    from: doc
+    to: log
     pts:
     - - 740.0
       - 320
@@ -124,6 +135,8 @@ diagram:
       y: 302
       anchor: middle
   - id: log-snap
+    from: log
+    to: snap
     pts:
     - - 920
       - 287.0
@@ -135,6 +148,8 @@ diagram:
       y: 224
       anchor: start
   - id: doc-pres
+    from: doc
+    to: pres
     pts:
     - - 650
       - 353.0
@@ -165,6 +180,9 @@ flows:
     edges:
     - r-doc
     - mate-r
+    reverse:
+    - r-doc
+    - mate-r
 - id: clash
   name: Two edits at once
   steps:
@@ -175,12 +193,15 @@ flows:
   - text: Both changes reach the document process; it alone decides their order.
     edges:
     - r-doc
-  - text: For text, the second change is shifted past the first so both survive. For a single setting, such as a
-      colour, the last one to arrive wins.
+  - text: For text, the second change is shifted past the first so both survive. For a single setting, such as
+      a colour, the last one to arrive wins.
     nodes:
     - doc
   - text: Everyone receives the changes in that one order, so every copy ends up the same.
     edges:
+    - mate-r
+    - you-r
+    reverse:
     - mate-r
     - you-r
 - id: open
@@ -197,6 +218,8 @@ flows:
   - text: It sends the document and who else is here.
     edges:
     - doc-pres
+    - r-doc
+    reverse:
     - r-doc
 requirements:
   features:
@@ -219,8 +242,8 @@ numbers:
     size: several million a second
     how: Each change goes to everyone else in the document, usually a handful of people.
   - what: Log growth
-    size: tens of GB an hour
-    how: Each change is small, about 100 bytes, but there are billions an hour. Snapshots keep opening fast.
+    size: "720 GB an hour"
+    how: "2 million changes/s × 100 bytes × 3,600 seconds at this sustained rate, before compression or replication."
 decisions:
 - title: One owner per document
   text: A single process orders every change, which makes conflicts far simpler than letting servers agree among

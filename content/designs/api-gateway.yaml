@@ -6,10 +6,13 @@ like:
 - AWS API Gateway
 level: core
 group: block
-summary: Every request from apps enters through one gateway that authenticates it, applies rate limits, routes it to
-  the right service and records metrics. Its logic is a chain of filters, configured without redeploying. Built on non-blocking
-  I/O, one machine holds very many open connections. The hard parts are that every request depends on it, so it must
-  be fast and nearly impossible to take down, and that it shouldn't become a place for business logic.
+summary: "Follow a request from a phone to the service that owns it. The gateway checks identity and limits, picks a destination and records how long the call takes."
+lesson:
+  term: Gateway
+  definition: A common entry point that applies shared rules before sending traffic to individual services.
+  question: Why keep order pricing out of the gateway?
+  answer: The order team can change its pricing independently. Centralising pricing would make an error in
+    that shared entry point more disruptive.
 stops:
 - api-styles
 - scaling-load-balancing
@@ -69,6 +72,8 @@ diagram:
     stop: microservices
   edges:
   - id: apps-lb
+    from: apps
+    to: lb
     pts:
     - - 195
       - 340
@@ -80,12 +85,16 @@ diagram:
       y: 322
       anchor: middle
   - id: lb-gw
+    from: lb
+    to: gw
     pts:
     - - 470
       - 340
     - - 600
       - 340
   - id: gw-svcs
+    from: gw
+    to: svcs
     pts:
     - - 780
       - 340
@@ -97,6 +106,8 @@ diagram:
       y: 322
       anchor: middle
   - id: gw-auth
+    from: gw
+    to: auth
     pts:
     - - 690
       - 307
@@ -109,6 +120,8 @@ diagram:
       anchor: start
     two: true
   - id: cfg-gw
+    from: cfg
+    to: gw
     pts:
     - - 690
       - 517
@@ -123,6 +136,9 @@ flows:
 - id: req
   name: A request
   steps:
+  - text: Before requests arrive, the gateway loads the routing rules that map addresses to services.
+    edges:
+    - cfg-gw
   - text: The app calls GET /api/profile.
     edges:
     - apps-lb

@@ -6,10 +6,13 @@ like:
 - government e-auctions
 level: core
 group: app
-summary: Each auction has one current price and one leader, changed only by a bid service that takes the auction's lock,
-  so two bids can't both win. Bidders give a maximum and the system bids for them in small steps, up to that maximum.
-  Watchers get the new price pushed to them. A scheduler closes each auction at its end time and starts payment. The
-  hard parts are a flood of bids in the last seconds, and being exactly fair about which bid came first.
+summary: "Follow two bids arriving just before an auction closes. The service processes changes for each auction in order and uses a trusted arrival time to judge the deadline."
+lesson:
+  term: Proxy bid
+  definition: The highest price a bidder authorises the system to offer on their behalf.
+  question: The closing task ran late. Should a bid received after the deadline win?
+  answer: Use the recorded arrival time against the deadline. A late closing task should not extend the
+    bidding period unless the auction rules explicitly allow it.
 stops:
 - sql
 - concurrency
@@ -77,6 +80,8 @@ diagram:
     y: 550
   edges:
   - id: b-api
+    from: bidders
+    to: api
     pts:
     - - 195
       - 340
@@ -89,6 +94,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-eng
+    from: api
+    to: engine
     pts:
     - - 470
       - 340
@@ -100,6 +107,8 @@ diagram:
       y: 322
       anchor: middle
   - id: eng-db
+    from: engine
+    to: db
     pts:
     - - 780
       - 340
@@ -112,6 +121,8 @@ diagram:
       anchor: middle
     two: true
   - id: eng-push
+    from: engine
+    to: push
     pts:
     - - 690
       - 307
@@ -125,6 +136,8 @@ diagram:
       y: 112
       anchor: middle
   - id: push-b
+    from: push
+    to: bidders
     pts:
     - - 290
       - 130
@@ -138,6 +151,8 @@ diagram:
       y: 112
       anchor: middle
   - id: db-close
+    from: db
+    to: pay
     pts:
     - - 1000
       - 373
@@ -149,6 +164,8 @@ diagram:
       y: 420
       anchor: start
   - id: close-eng
+    from: closer
+    to: engine
     pts:
     - - 690
       - 517

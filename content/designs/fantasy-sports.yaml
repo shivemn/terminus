@@ -5,10 +5,13 @@ like:
 - Fantasy Premier League
 - ESPN Fantasy
 level: advanced
-summary: People pick teams and join contests, mostly in the minutes before a match starts. During the match, a live
-  feed of events turns into points for each player, each team's score is the sum of its players, and leaderboards
-  are re-sorted. The hard parts are a traffic spike that arrives on a timetable, contests that fill to an exact
-  size, and leaderboards with millions of entries changing every ball.
+summary: "Follow a corrected match score through millions of fantasy teams. The service updates the player first, then recalculates affected teams and publishes rankings in batches."
+lesson:
+  term: Leaderboard
+  definition: An ordered set of teams and their current totals.
+  question: A player’s score changes from 12 to 10. Should every team lose two points?
+  answer: Only teams that selected the player need an adjustment, subject to their scoring rules. Updating
+    in batches saves work but delays the displayed ranks.
 stops:
 - scaling-load-balancing
 - redis
@@ -86,6 +89,8 @@ diagram:
     w: 190
   edges:
   - id: u-gw
+    from: users
+    to: gw
     pts:
     - - 195.0
       - 320
@@ -93,6 +98,8 @@ diagram:
       - 320
     two: true
   - id: sc-gw
+    from: scaler
+    to: gw
     pts:
     - - 380
       - 153.0
@@ -104,6 +111,8 @@ diagram:
       y: 224
       anchor: start
   - id: gw-teams
+    from: gw
+    to: teams
     pts:
     - - 470.0
       - 305
@@ -119,6 +128,8 @@ diagram:
       y: 216
       anchor: start
   - id: gw-contests
+    from: gw
+    to: contests
     pts:
     - - 470.0
       - 335
@@ -131,6 +142,8 @@ diagram:
       anchor: middle
     two: true
   - id: c-board
+    from: contests
+    to: board
     pts:
     - - 740.0
       - 320
@@ -143,6 +156,8 @@ diagram:
       anchor: middle
     two: true
   - id: feed-sc
+    from: feed
+    to: scoring
     pts:
     - - 1085.0
       - 520
@@ -154,6 +169,8 @@ diagram:
       y: 502
       anchor: middle
   - id: sc-board
+    from: scoring
+    to: board
     pts:
     - - 920
       - 487.0

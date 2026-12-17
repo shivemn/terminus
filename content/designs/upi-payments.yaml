@@ -6,11 +6,14 @@ like:
 - Paytm
 - BHIM
 level: core
-summary: 'The app creates a payment with an idempotency key, so a retry can never charge twice. A state machine
-  sends it through a partner bank to NPCI''s UPI switch, which asks the payer''s bank to debit and the payee''s
-  bank to credit. Every change is appended to a ledger, and events leave through an outbox in the same transaction.
-  The hard part is the payment whose bank never answers: it stays ''unknown'' until a status check or the settlement
-  file decides.'
+summary: "Pay a shop and follow what happens if the bank’s reply never arrives. A timeout leaves the outcome uncertain. The app shows a pending payment and checks the original transaction before deciding what to do next."
+lesson:
+  term: Idempotency key
+  definition: A reference that lets a service recognise another attempt at the same request and return the
+    existing record.
+  question: Why keep both an app reference and a bank reference?
+  answer: The app reference prevents a repeated request from creating a new local payment. The bank
+    reference lets the service check whether money actually moved.
 stops:
 - api-styles
 - database-internals
@@ -109,6 +112,8 @@ diagram:
     y: 500
   edges:
   - id: a-api
+    from: app
+    to: api
     pts:
     - - 195.0
       - 300
@@ -121,6 +126,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-risk
+    from: api
+    to: risk
     pts:
     - - 350
       - 333.0
@@ -132,12 +139,16 @@ diagram:
       y: 404
       anchor: start
   - id: api-sm
+    from: api
+    to: sm
     pts:
     - - 440.0
       - 300
     - - 500.0
       - 300
   - id: sm-db
+    from: sm
+    to: db
     pts:
     - - 600
       - 333.0
@@ -149,6 +160,8 @@ diagram:
       y: 404
       anchor: start
   - id: db-out
+    from: db
+    to: outbox
     pts:
     - - 690.0
       - 500
@@ -160,6 +173,8 @@ diagram:
       y: 482
       anchor: middle
   - id: sm-psp
+    from: sm
+    to: psp
     pts:
     - - 700.0
       - 300
@@ -167,6 +182,8 @@ diagram:
       - 300
     two: true
   - id: psp-npci
+    from: psp
+    to: npci
     pts:
     - - 940.0
       - 300
@@ -174,6 +191,8 @@ diagram:
       - 300
     two: true
   - id: npci-payer
+    from: npci
+    to: payer
     pts:
     - - 1080
       - 267.0
@@ -186,6 +205,8 @@ diagram:
       anchor: start
     two: true
   - id: npci-payee
+    from: npci
+    to: payee
     pts:
     - - 1080
       - 333.0
@@ -198,6 +219,8 @@ diagram:
       anchor: start
     two: true
   - id: psp-recon
+    from: psp
+    to: recon
     pts:
     - - 850
       - 267.0
@@ -211,6 +234,8 @@ diagram:
       y: 92
       anchor: middle
   - id: recon-sm
+    from: recon
+    to: sm
     pts:
     - - 600
       - 143.0
@@ -228,15 +253,16 @@ flows:
   - text: The app scans the QR, shows the shop's name, and sends the payment with a new idempotency key.
     edges:
     - a-api
-  - text: The API inserts the payment as CREATED. Repeating the same key returns this row instead of making another.
+  - text: The API inserts the payment as CREATED. Repeating the same key returns this row instead of making
+      another.
     edges:
     - api-sm
     - sm-db
   - text: The risk engine checks limits and fraud signals.
     edges:
     - api-risk
-  - text: The person enters their UPI PIN in the bank's secure component. It is encrypted for the bank; the app's
-      servers never see it.
+  - text: The person enters their UPI PIN in the bank's secure component. It is encrypted for the bank; the
+      app's servers never see it.
     nodes:
     - app
   - text: The state machine marks it PENDING and sends it through the partner bank to the UPI switch.
@@ -253,8 +279,13 @@ flows:
     - sm-psp
     - sm-db
     - db-out
+    reverse:
+    - psp-npci
+    - sm-psp
   - text: The app shows the tick, and notifications go out from the outbox.
     edges:
+    - a-api
+    reverse:
     - a-api
 - id: timeout
   name: The bank doesn't answer
@@ -263,14 +294,18 @@ flows:
     edges:
     - sm-psp
     - sm-db
-  - text: It never resends the debit. It asks for the status of the original transaction, backing off between tries.
+  - text: It never resends the debit. It asks for the status of the original transaction, backing off between
+      tries.
     edges:
     - sm-psp
     - psp-npci
   - text: The switch eventually reports success or failure.
     edges:
     - psp-npci
-  - text: If it's still unknown, the day's settlement file decides, and failed debits are reversed to the payer.
+    reverse:
+    - psp-npci
+  - text: If the outcome is still unclear, compare the payment with the partner’s settlement records. Flag
+      unmatched entries for review and track any reversal.
     edges:
     - psp-recon
     - recon-sm
@@ -313,13 +348,12 @@ decisions:
   text: After a timeout, retrying risks a double debit and assuming failure risks lost money. Ask for the status
     instead.
 - title: Transactional outbox
-  text: Writing the event in the same transaction means a crash never loses a notification or sends one for a rolled-back
-    payment.
+  text: "Save the payment change and a message to send in one transaction. A worker delivers the message later and can repeat it after a crash, so consumers check its event ID."
 - title: Idempotency keys
-  text: The client picks a key before the first try, and every retry carries it.
+  text: "For this example, keep one request key per payer and payment for the full retry period. Return the recorded result for matching retries and reject changes to the amount or recipient."
 breaks:
 - what: A partner bank slows down.
-  fix: On festival days, circuit-break and route through another partner bank; show an honest 'pending'.
+  fix: "Route new payments away from the slow partner if possible. For a pending debit, keep checking the original transaction through its provider before initiating any new payment."
 - what: A big sale at one merchant.
   fix: Their account becomes a hot row. Shard by payer and add up merchant credits asynchronously.
 - what: A wave of collect-request scams.

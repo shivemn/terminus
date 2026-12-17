@@ -6,10 +6,13 @@ like:
 - Bingbot
 level: core
 group: block
-summary: Crawling starts from known URLs and sitemaps. A frontier decides what to fetch next, keeping a queue per
-  site so no site is hit too fast and robots.txt is respected. Fetchers download pages in parallel; a parser saves
-  the content and pulls out links, and only links never seen before go back into the frontier. The hard parts are
-  politeness, endless duplicate and trap URLs, and deciding what to re-crawl.
+summary: "Follow a link from one page to the next without getting stuck in a loop. The crawler keeps a queue of addresses, checks which it has seen and spaces out visits to each site."
+lesson:
+  term: Frontier
+  definition: The collection of URLs waiting to be fetched, organised by site and priority.
+  question: If a page links to itself, how can the crawler ever notice a later edit?
+  answer: Skip duplicate links during discovery and schedule a separate revisit. Frequent revisits improve
+    freshness but increase load on the site.
 stops:
 - web-http
 - messaging
@@ -89,6 +92,8 @@ diagram:
     stop: cloud-basics
   edges:
   - id: s-f
+    from: seeds
+    to: front
     pts:
     - - 195.0
       - 320
@@ -100,6 +105,8 @@ diagram:
       y: 302
       anchor: middle
   - id: f-p
+    from: front
+    to: polite
     pts:
     - - 380
       - 287.0
@@ -111,6 +118,8 @@ diagram:
       y: 224
       anchor: start
   - id: f-fe
+    from: front
+    to: fetch
     pts:
     - - 470.0
       - 320
@@ -122,6 +131,8 @@ diagram:
       y: 302
       anchor: middle
   - id: fe-dns
+    from: fetch
+    to: dns
     pts:
     - - 650
       - 287.0
@@ -133,6 +144,8 @@ diagram:
       y: 224
       anchor: start
   - id: fe-pa
+    from: fetch
+    to: parse
     pts:
     - - 740.0
       - 320
@@ -144,6 +157,8 @@ diagram:
       y: 302
       anchor: middle
   - id: pa-st
+    from: parse
+    to: store
     pts:
     - - 1010.0
       - 320
@@ -155,6 +170,8 @@ diagram:
       y: 302
       anchor: middle
   - id: pa-seen
+    from: parse
+    to: seen
     pts:
     - - 920
       - 353.0
@@ -166,6 +183,8 @@ diagram:
       y: 424
       anchor: start
   - id: seen-f
+    from: seen
+    to: front
     pts:
     - - 830.0
       - 520

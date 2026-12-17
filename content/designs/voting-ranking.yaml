@@ -6,10 +6,12 @@ like:
 - Product Hunt
 level: starter
 group: app
-summary: Each vote is stored once per user per post, and the post's score is updated by the change, not recounted. A
-  ranking formula mixes score with age, so new posts can rise and old ones fall even with many votes. Ranked lists such
-  as a community's hot page are kept precomputed and updated as scores change. The hard parts are vote manipulation and
-  keeping hot lists fresh without re-sorting everything.
+summary: "Change an upvote to a downvote and see how the post moves in a ranked list. The service keeps each person’s vote and updates the total by the difference."
+lesson:
+  term: Delta
+  definition: The new value minus the previous value.
+  question: A post has 20 points. What does switching your vote from +1 to −1 do?
+  answer: The change is −2, so the new total is 18. Repeating the same downvote should leave the total unchanged.
 stops:
 - sql
 - redis
@@ -62,6 +64,8 @@ diagram:
     stop: redis
   edges:
   - id: u-api
+    from: users
+    to: api
     pts:
     - - 195
       - 340
@@ -74,6 +78,8 @@ diagram:
       anchor: middle
     two: true
   - id: api-v
+    from: api
+    to: votes
     pts:
     - - 470
       - 340
@@ -86,6 +92,8 @@ diagram:
       anchor: middle
     two: true
   - id: v-s
+    from: votes
+    to: scorer
     pts:
     - - 690
       - 307
@@ -97,6 +105,8 @@ diagram:
       y: 267
       anchor: start
   - id: s-l
+    from: scorer
+    to: lists
     pts:
     - - 780
       - 130
@@ -108,6 +118,8 @@ diagram:
       y: 112
       anchor: middle
   - id: l-u
+    from: lists
+    to: users
     pts:
     - - 1090
       - 130

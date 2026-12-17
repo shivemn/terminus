@@ -5,10 +5,14 @@ like:
 - Cloudflare
 - GitHub
 level: starter
-summary: 'Every request passes a check at the gateway: find the rule for this client, add one to its counter for
-  the current window, and compare. Counters live in a shared, sharded Redis so the limit holds across servers. Clients
-  already over the limit are remembered locally, so blocking costs nothing. The hard parts are the counting algorithm,
-  where the counts live, and what happens when the limiter itself fails.'
+summary: "See how two servers enforce a shared limit of 100 requests per second. Each gateway checks a shared estimate of recent traffic. When the limit is exceeded it returns HTTP 429 and tells the client when to retry."
+lesson:
+  term: Sliding window
+  definition: A moving period of recent activity. This design estimates it by combining two adjacent counters.
+  question: A quarter of a second has passed. The previous second had 80 requests and this one has 35. What
+    is the estimate?
+  answer: Count three quarters of 80 plus 35, or 95. Using just two counters saves memory but assumes
+    traffic was evenly spread through the previous second.
 stops:
 - scaling-load-balancing
 - redis
@@ -76,6 +80,8 @@ diagram:
     y: 130
   edges:
   - id: c-gw
+    from: client
+    to: gw
     pts:
     - - 195.0
       - 340
@@ -88,6 +94,8 @@ diagram:
       anchor: middle
     two: true
   - id: gw-api
+    from: gw
+    to: api
     pts:
     - - 470.0
       - 340
@@ -100,6 +108,8 @@ diagram:
       anchor: middle
     two: true
   - id: gw-c
+    from: gw
+    to: counters
     pts:
     - - 420
       - 307.0
@@ -113,6 +123,8 @@ diagram:
       y: 112
       anchor: middle
   - id: gw-local
+    from: gw
+    to: local
     pts:
     - - 380
       - 373.0
@@ -124,6 +136,8 @@ diagram:
       y: 449
       anchor: start
   - id: rules-gw
+    from: rules
+    to: gw
     pts:
     - - 690
       - 517.0
@@ -139,6 +153,8 @@ diagram:
       y: 441
       anchor: middle
   - id: c-alerts
+    from: counters
+    to: alerts
     pts:
     - - 780.0
       - 130
@@ -159,15 +175,18 @@ flows:
   - text: The gateway checks its local block list. This client isn't on it.
     edges:
     - gw-local
-  - text: It finds the rule in memory, say 100 requests a second for this plan.
-    nodes:
-    - gw
-  - text: It adds one to the client's counter for this window and reads back the counts, in one atomic step.
+  - text: The gateway reads a rule that was distributed in advance. This plan allows 100 requests per second.
+    edges:
+    - rules-gw
+  - text: Redis increments this second’s counter and returns it with the previous count in one operation. The
+      gateway weights the previous count by how much of that second still lies in the window.
     edges:
     - gw-c
-  - text: 'Under the limit: the request goes through with rate-limit headers added.'
+  - text: "Under the limit: the request goes through with rate-limit headers added."
     edges:
     - gw-api
+    - c-gw
+    reverse:
     - c-gw
 - id: over
   name: A request over the limit
@@ -175,12 +194,14 @@ flows:
   - text: The count comes back over the limit.
     edges:
     - gw-c
-  - text: The gateway adds the client to its local block list until the window resets, so its next requests skip
-      Redis.
+  - text: The gateway briefly remembers the block locally to avoid repeated Redis calls. It must check again
+      as older requests leave the window.
     edges:
     - gw-local
   - text: The client gets 429 with Retry-After and backs off.
     edges:
+    - c-gw
+    reverse:
     - c-gw
   - text: Counts of 429s feed dashboards and alerts.
     edges:
@@ -191,7 +212,8 @@ flows:
   - text: The gateway can't reach the counter store.
     edges:
     - gw-c
-  - text: 'It fails open: requests go through unchecked rather than the API going down with the limiter.'
+  - text: This example lets ordinary traffic through during the outage. A payment endpoint could instead use a
+      conservative local limit.
     edges:
     - gw-api
   - text: Local block lists still stop clients that were already blocked.
@@ -228,10 +250,9 @@ decisions:
   text: Counts in each server's memory would let a client get the limit once per server. A shared Redis costs one
     round trip.
 - title: Remember blocks locally
-  text: Once a client is over the limit, every gateway caches that until the window resets, so attacks don't load
-    Redis.
+  text: "A short local block saves a round trip to Redis but can briefly reject a request that would now fit. Other gateways learn about the block on their own checks."
 - title: Fail open
-  text: An outage of the limiter shouldn't become an outage of the API.
+  text: "Passing requests during an outage preserves access but can overwhelm the API. For sensitive or expensive operations, apply a smaller local limit or pause requests."
 breaks:
 - what: One huge client.
   fix: Its key lands on one Redis shard. Give it a local pre-check or split its key across shards.

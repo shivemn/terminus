@@ -6,10 +6,13 @@ like:
 - Riak
 level: advanced
 group: block
-summary: Keys are hashed onto a ring, and each key is stored on the next few nodes around it. A write succeeds once
-  enough of those copies confirm, and a read asks enough of them to see the latest. Nodes find out about each other
-  by gossip; if one is down, another holds its writes and hands them back later. The hard parts are staying writable
-  during failures, copies that disagree, and adding nodes without downtime.
+summary: "Write one value to three servers and see what a reader gets when one server is down. The service can agree on a result before every copy has caught up."
+lesson:
+  term: Quorum
+  definition: The number of replicas that must respond before an operation can finish.
+  question: If A and B accepted the update, can a read from B and C find it?
+  answer: Yes, B has it. With a temporary replacement D, a read from C and D could miss it. Accepting
+    substitutes improves availability but can expose older data.
 stops:
 - hash-tables
 - partitioning-replication
@@ -79,6 +82,8 @@ diagram:
     stop: reliability-patterns
   edges:
   - id: a-r
+    from: app
+    to: router
     pts:
     - - 195.0
       - 320
@@ -86,6 +91,8 @@ diagram:
       - 320
     two: true
   - id: r-1
+    from: router
+    to: r1
     pts:
     - - 380
       - 287.0
@@ -99,6 +106,8 @@ diagram:
       y: 102
       anchor: middle
   - id: r-2
+    from: router
+    to: r2
     pts:
     - - 470.0
       - 320
@@ -111,6 +120,8 @@ diagram:
       anchor: middle
     two: true
   - id: r-3
+    from: router
+    to: r3
     pts:
     - - 380
       - 353.0
@@ -124,6 +135,8 @@ diagram:
       y: 502
       anchor: middle
   - id: 1-2
+    from: r1
+    to: r2
     pts:
     - - 650
       - 153.0
@@ -136,6 +149,8 @@ diagram:
       anchor: start
     two: true
   - id: 2-g
+    from: r2
+    to: gossip
     pts:
     - - 740.0
       - 320
@@ -148,6 +163,8 @@ diagram:
       anchor: middle
     two: true
   - id: h-3
+    from: hint
+    to: r3
     pts:
     - - 850.0
       - 520
@@ -174,6 +191,9 @@ flows:
     edges:
     - r-2
     - a-r
+    reverse:
+    - r-2
+    - a-r
 - id: read
   name: Read a key
   steps:
@@ -181,8 +201,12 @@ flows:
     edges:
     - r-1
     - r-2
-  - text: If their versions disagree, it returns the newest, or both if they conflict, and repairs the stale copy.
+  - text: If their versions disagree, it returns the newest, or both if they conflict, and repairs the stale
+      copy.
     edges:
+    - r-2
+    - a-r
+    reverse:
     - r-2
     - a-r
 - id: down
@@ -222,7 +246,7 @@ numbers:
     how: 300 TB ÷ 2 TB of usable disk each.
   - what: Quorums
     size: N=3, W=2, R=2
-    how: W + R > N, so every read overlaps the latest write.
+    how: "Two writes and two reads overlap within the same three replicas. The overlap is no longer guaranteed when the replica set changes."
   realScale:
   - name: DynamoDB
     text: peaked at 192 million requests a second during Prime Day 2026, with single-digit millisecond responses.
@@ -236,7 +260,7 @@ decisions:
 - title: Consistent hashing
   text: Adding a node moves only the keys next to it on the ring, not everything.
 - title: Quorums
-  text: Needing two of three copies rides out one failure while still seeing the latest write.
+  text: "Waiting for two of three replicas allows one to be slow. Check versions on reads and resolve conflicts, especially when temporary replicas stand in."
 - title: No leader
   text: Any replica can take a write, so there is no single node whose failure stops writes.
 breaks:

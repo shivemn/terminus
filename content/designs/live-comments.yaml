@@ -6,11 +6,13 @@ like:
 - Instagram Live
 level: core
 group: app
-summary: Every viewer of a live video holds an open connection to a front-end server. A comment is saved, then published
-  to the video's topic; a dispatcher knows which front-end servers have viewers of that video and sends it only to them,
-  and each server pushes it down its connections. Few people write and very many read, so the work is all in fan-out.
-  The hard parts are millions of open connections, hot videos, and sampling when comments arrive faster than anyone can
-  read.
+summary: "See how one comment reaches a stadium-sized audience. The server saves the comment and forwards it to the servers handling viewers of that stream."
+lesson:
+  term: Subscription
+  definition: A request to receive updates for a particular channel while connected.
+  question: Why might two viewers see different comments?
+  answer: At 200 comments a second a service can sample the stream for each viewer. This keeps the feed
+    readable at the cost of showing only part of the conversation.
 stops:
 - messaging
 - api-styles
@@ -71,6 +73,8 @@ diagram:
     stop: redis
   edges:
   - id: v-fe
+    from: viewers
+    to: fe
     pts:
     - - 195
       - 340
@@ -83,6 +87,8 @@ diagram:
       anchor: middle
     two: true
   - id: fe-api
+    from: fe
+    to: api
     pts:
     - - 380
       - 307
@@ -96,6 +102,8 @@ diagram:
       y: 112
       anchor: middle
   - id: api-store
+    from: api
+    to: store
     pts:
     - - 780
       - 130
@@ -107,6 +115,8 @@ diagram:
       y: 112
       anchor: middle
   - id: api-disp
+    from: api
+    to: disp
     pts:
     - - 690
       - 163
@@ -118,6 +128,8 @@ diagram:
       y: 210
       anchor: start
   - id: disp-fe
+    from: disp
+    to: fe
     pts:
     - - 600
       - 340
@@ -129,6 +141,8 @@ diagram:
       y: 322
       anchor: middle
   - id: disp-subs
+    from: disp
+    to: subs
     pts:
     - - 690
       - 373
@@ -160,6 +174,8 @@ flows:
     - disp-fe
   - text: Each server pushes it down its viewers' connections.
     edges:
+    - v-fe
+    reverse:
     - v-fe
 - id: join
   name: A viewer joins

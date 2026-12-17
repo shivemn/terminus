@@ -5,11 +5,13 @@ like:
 - Claude
 - Gemini
 level: advanced
-summary: 'A chat service assembles the prompt: recent history trimmed to fit, relevant chunks from the person''s
-  files, and the new message, checked by guardrails. A model gateway picks a model and sends it to inference servers
-  that batch many requests on each GPU and stream tokens back as they''re made. Tools run in a sandbox when the
-  model asks. The hard parts are GPU cost and memory, the first word appearing within a second, and keeping tools
-  from being misused.'
+summary: "Trace a question about a PDF from the search for evidence to the first words of the reply. The service selects relevant passages the reader can access and sends them with the question to a model."
+lesson:
+  term: Token
+  definition: A small unit of text, sometimes only part of a word, that the model reads or generates.
+  question: Why send a few passages instead of the entire PDF?
+  answer: A shorter prompt leaves more room for the reply and can start faster. Search might miss context,
+    so show the passages and let the reader verify the answer.
 stops:
 - ai-system-design
 - inference-serving
@@ -117,6 +119,8 @@ diagram:
     stop: observability
   edges:
   - id: a-gw
+    from: app
+    to: gw
     pts:
     - - 195.0
       - 320
@@ -129,6 +133,8 @@ diagram:
       anchor: middle
     two: true
   - id: gw-chat
+    from: gw
+    to: chat
     pts:
     - - 440.0
       - 320
@@ -136,6 +142,8 @@ diagram:
       - 320
     two: true
   - id: chat-guard
+    from: chat
+    to: guard
     pts:
     - - 600
       - 287.0
@@ -148,6 +156,8 @@ diagram:
       anchor: start
     two: true
   - id: chat-retr
+    from: chat
+    to: retr
     pts:
     - - 600
       - 353.0
@@ -159,12 +169,16 @@ diagram:
       y: 424
       anchor: start
   - id: retr-vec
+    from: retr
+    to: vec
     pts:
     - - 510.0
       - 520
     - - 440.0
       - 520
   - id: chat-mgw
+    from: chat
+    to: mgw
     pts:
     - - 690.0
       - 320
@@ -177,6 +191,8 @@ diagram:
       anchor: middle
     two: true
   - id: mgw-inf
+    from: mgw
+    to: inf
     pts:
     - - 950.0
       - 320
@@ -184,6 +200,8 @@ diagram:
       - 320
     two: true
   - id: mgw-prov
+    from: mgw
+    to: prov
     pts:
     - - 900
       - 287.0
@@ -198,6 +216,8 @@ diagram:
       anchor: start
     two: true
   - id: chat-tools
+    from: chat
+    to: tools
     pts:
     - - 690.0
       - 300
@@ -215,6 +235,8 @@ diagram:
       y: 211
       anchor: middle
   - id: chat-conv
+    from: chat
+    to: conv
     pts:
     - - 690
       - 340
@@ -230,6 +252,8 @@ diagram:
       y: 440
       anchor: start
   - id: inf-traces
+    from: inf
+    to: traces
     pts:
     - - 1100
       - 353.0
@@ -259,12 +283,17 @@ flows:
   - text: The model gateway picks a model for the plan and task, and checks the cache.
     edges:
     - chat-mgw
-  - text: 'An inference server adds the request to a running batch: it reads the prompt (prefill), then writes token
-      by token (decode).'
+  - text: "An inference server adds the request to a running batch: it reads the prompt (prefill), then writes
+      token by token (decode)."
     edges:
     - mgw-inf
   - text: Tokens stream back to the app as they're made.
     edges:
+    - mgw-inf
+    - chat-mgw
+    - gw-chat
+    - a-gw
+    reverse:
     - mgw-inf
     - chat-mgw
     - gw-chat
@@ -291,6 +320,8 @@ flows:
   steps:
   - text: The model asks for a tool, say a web search, with arguments.
     edges:
+    - chat-mgw
+    reverse:
     - chat-mgw
   - text: The arguments are checked, and actions with side effects need the person to confirm.
     edges:
@@ -340,8 +371,8 @@ numbers:
     size: about 2.3 million a second
     how: 1,160 × 2,000 tokens of history and instructions. Reading is faster per token than writing.
   - what: GPUs
-    size: roughly 200
-    how: 'Illustration only: if one batched server writes about 2,500 tokens a second, 460,000 ÷ 2,500 ≈ 185.'
+    size: "about 185 on average"
+    how: "At an illustrative 2,500 output tokens per server per second, 460,000 ÷ 2,500 ≈ 184. Triple the load and we need about 552, before spare capacity or prompt processing."
 decisions:
 - title: Own servers plus a fallback
   text: Self-hosted models with a serving engine give control over cost and latency; an API provider absorbs overflow.

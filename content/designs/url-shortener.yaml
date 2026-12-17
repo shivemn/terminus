@@ -4,10 +4,13 @@ like:
 - Bitly
 - TinyURL
 level: starter
-summary: Creating a link stores a short random code next to the long URL. Opening the short link looks the code
-  up, almost always in a cache, and answers with a redirect. Each click is sent to an event log and counted later,
-  so redirects never wait for the counting. The hard parts are unique codes without coordination, a cache that absorbs
-  viral links, and abuse.
+summary: "Open a short link and see how your browser finds the full address. The redirect service checks a fast temporary store first. When the code is missing there, it reads the database and saves a copy for the next visitor."
+lesson:
+  term: Cache
+  definition: A temporary store that makes repeated lookups faster.
+  question: What happens if a million people open the same link?
+  answer: A popular code can overload one cache server. Keeping a local copy on each redirect server spreads
+    the work, but disabled links must also be removed from those copies.
 stops:
 - rest-apis
 - sql
@@ -101,6 +104,8 @@ diagram:
     y: 480
   edges:
   - id: b-lb
+    from: browser
+    to: lb
     pts:
     - - 195.0
       - 200
@@ -115,6 +120,8 @@ diagram:
       anchor: middle
     two: true
   - id: a-lb
+    from: app
+    to: lb
     pts:
     - - 195.0
       - 480
@@ -129,6 +136,8 @@ diagram:
       anchor: middle
     two: true
   - id: lb-r
+    from: lb
+    to: redirect
     pts:
     - - 420.0
       - 330
@@ -140,6 +149,8 @@ diagram:
       - 200
     two: true
   - id: lb-l
+    from: lb
+    to: links
     pts:
     - - 420.0
       - 350
@@ -151,6 +162,8 @@ diagram:
       - 480
     two: true
   - id: r-cache
+    from: redirect
+    to: cache
     pts:
     - - 570
       - 167.0
@@ -164,6 +177,8 @@ diagram:
       y: 92
       anchor: middle
   - id: r-store
+    from: redirect
+    to: store
     pts:
     - - 620
       - 233.0
@@ -177,6 +192,8 @@ diagram:
       y: 322
       anchor: middle
   - id: r-log
+    from: redirect
+    to: log
     pts:
     - - 660.0
       - 212
@@ -188,6 +205,8 @@ diagram:
       y: 194
       anchor: middle
   - id: l-store
+    from: links
+    to: store
     pts:
     - - 660.0
       - 480
@@ -201,12 +220,16 @@ diagram:
       y: 462
       anchor: middle
   - id: log-agg
+    from: log
+    to: agg
     pts:
     - - 1090
       - 233.0
     - - 1090
       - 307.0
   - id: agg-stats
+    from: agg
+    to: stats
     pts:
     - - 1090
       - 373.0
@@ -220,19 +243,22 @@ flows:
     edges:
     - a-lb
     - lb-l
-  - text: The link service checks the URL against malware and phishing blocklists, and that the user isn't over
-      their creation limit.
+  - text: The link service checks the URL against malware and phishing blocklists, and that the user isn't
+      over their creation limit.
     nodes:
     - links
   - text: It makes a random 7-character code, or uses the alias.
     nodes:
     - links
-  - text: It inserts the row. The unique constraint rejects a duplicate code, and the service retries with a new
-      one.
+  - text: The database reserves the code once. If a generated code is taken, the service tries again. For a
+      requested alias, it asks the user to pick another.
     edges:
     - l-store
   - text: The app gets back the short URL.
     edges:
+    - lb-l
+    - a-lb
+    reverse:
     - lb-l
     - a-lb
 - id: open
@@ -249,8 +275,12 @@ flows:
     edges:
     - r-store
     - r-cache
-  - text: The browser gets a 302 with the long URL and goes there.
+  - text: For an active link, the service returns HTTP 302 and the destination address. The browser opens that
+      address.
     edges:
+    - lb-r
+    - b-lb
+    reverse:
     - lb-r
     - b-lb
   - text: A click event goes to the event log without making the browser wait.
@@ -260,6 +290,26 @@ flows:
     edges:
     - log-agg
     - agg-stats
+- id: expired
+  name: An expired link
+  steps:
+  - text: A visitor opens an old link. The redirect service checks the expiry stored with the cached address.
+    edges:
+    - b-lb
+    - lb-r
+    - r-cache
+  - text: The service rejects the expired entry. A disabled link also needs its cached copies evicted when its
+      status changes.
+    nodes:
+    - redirect
+    - cache
+  - text: The browser receives a “link expired” response instead of a redirect.
+    edges:
+    - lb-r
+    - b-lb
+    reverse:
+    - lb-r
+    - b-lb
 requirements:
   features:
   - Short link for a long URL, with an optional alias and expiry
@@ -292,10 +342,9 @@ numbers:
     how: The 10 million most-clicked links at 500 bytes each.
 decisions:
 - title: Random codes
-  text: A random code with a unique constraint needs no coordination and no guessable sequence. The cost is an occasional
-    retry.
+  text: "Generate a random code locally, then let the database enforce uniqueness. Retry a collision with a fresh code. A requested alias needs a different response."
 - title: 302, not 301
-  text: Browsers cache a 301 forever, so clicks would go uncounted and abusive links could not be switched off.
+  text: "A permanent redirect (301) may be reused without visiting our service. For links we need to check on every visit, return a temporary redirect (302) with Cache-Control: no-store."
 - title: Count clicks later
   text: Sending click events to a log keeps redirects fast. Stats lag by seconds or minutes, which owners accept.
 - title: Shard by code

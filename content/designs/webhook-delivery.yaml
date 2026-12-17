@@ -6,10 +6,13 @@ like:
 - Razorpay webhooks
 level: starter
 group: block
-summary: When something happens, an event is saved and queued for each subscribed endpoint. Workers send it as a signed
-  HTTP POST and wait for a 2xx; failures are retried with growing gaps for days. Each endpoint has its own queue so one
-  slow customer can't delay the rest. Receivers must expect duplicates and any order. The hard parts are endpoints that
-  are down for hours, and isolating bad ones.
+summary: "Follow an event that reaches a shop even though its confirmation gets lost. The sender retries with the same event reference, and the receiver records which events it has handled."
+lesson:
+  term: Webhook
+  definition: An HTTP request sent to another application when an event occurs.
+  question: The shop shipped an order but its response was lost. How can it avoid a second shipment?
+  answer: Keep the event reference with the fulfilment record and recognise repeats before scheduling more
+    work. Return success for an already processed event.
 stops:
 - messaging
 - reliability-patterns
@@ -69,6 +72,8 @@ diagram:
     y: 550
   edges:
   - id: src-store
+    from: src
+    to: store
     pts:
     - - 195
       - 340
@@ -80,6 +85,8 @@ diagram:
       y: 322
       anchor: middle
   - id: store-q
+    from: store
+    to: q
     pts:
     - - 470
       - 340
@@ -91,12 +98,16 @@ diagram:
       y: 322
       anchor: middle
   - id: q-w
+    from: q
+    to: w
     pts:
     - - 780
       - 340
     - - 910
       - 340
   - id: w-ep
+    from: w
+    to: ep
     pts:
     - - 1000
       - 373
@@ -109,6 +120,8 @@ diagram:
       anchor: start
     two: true
   - id: ep-sched
+    from: ep
+    to: sched
     pts:
     - - 910
       - 550
@@ -120,6 +133,8 @@ diagram:
       y: 532
       anchor: middle
   - id: sched-q
+    from: sched
+    to: q
     pts:
     - - 690
       - 517

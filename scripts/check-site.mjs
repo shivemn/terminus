@@ -166,7 +166,61 @@ async function crawl() {
   console.log(report, refs.size, 'unique internal references');
 }
 
+async function checkDesigns() {
+  const p = await makePage(390);
+  await p.goto(url('/designs/'));
+  const shown = p.locator('[data-group] li:visible');
+  const level = p.locator('.filters [name=level]');
+  await level.selectOption('starter');
+  assert.equal(await shown.count(), 13);
+  await p.locator('.filters [name=type]').selectOption('block');
+  assert.equal(await shown.count(), 4);
+  await p.locator('.filters [type=reset]').click();
+  await p.locator('.filters [name=q]').fill('sliding window');
+  await p.locator('[data-id="rate-limiter"] [data-save]').click();
+  await p.reload();
+  await p.locator('[data-id="rate-limiter"] [data-save][aria-pressed=true]').waitFor();
+  await p.goto(url('/designs/chat/'));
+  await p.locator('[data-flow=send]').click();
+  const steps = p.locator('[data-steps=send] button');
+  await p.locator('[data-flow=photo]').click();
+  await p.locator('[data-steps=photo] button').first().click();
+  const marker = await p.locator('.badge').getAttribute('transform');
+  assert.match(marker, /^translate\([\d.]+ [\d.]+\)$/);
+  await p.locator('[data-flow=send]').click();
+  await steps.nth(5).press('Enter');
+  await p.mouse.move(1, 1);
+  await p.reload();
+  await steps.nth(5).locator('small').waitFor();
+  assert.equal(await steps.nth(5).getAttribute('aria-current'), 'step');
+  assert(await p.locator('.canvas').evaluate(el => {
+    const bounds = el.getBoundingClientRect();
+    const badge = el.querySelector('.badge circle').getBoundingClientRect();
+    return badge.left >= bounds.left && badge.right <= bounds.right;
+  }));
+  await p.locator('[data-next]').click();
+  assert.equal(await steps.nth(6).getAttribute('aria-current'), 'step');
+  await p.locator('[data-prev]').click();
+  assert.equal(await steps.nth(5).getAttribute('aria-current'), 'step');
+  await p.locator('[data-all]').click();
+  assert.equal(await p.locator('.badge').count(), await steps.count());
+  await p.locator('[data-done]').click();
+  await p.goto(url('/designs/?status=done'));
+  await p.locator('.filters:visible').waitFor();
+  assert.equal(await shown.count(), 1);
+  assert.equal(await shown.first().getAttribute('data-id'), 'chat');
+  await p.close();
+
+  const plain = await browser.newPage({ javaScriptEnabled: false });
+  await plain.goto(url('/designs/chat/'));
+  assert.equal(await plain.locator('[data-steps]:visible').count(), 4);
+  assert.equal(await plain.locator('.controls:visible').count(), 0);
+  await plain.close();
+  console.log('Design filters, bookmarks, step controls, progress and HTML fallback passed');
+}
+
 async function smoke() {
+  await checkDesigns();
   const p = await makePage();
   const find = selector => p.locator(selector).first();
   const click = selector => find(selector).click();
