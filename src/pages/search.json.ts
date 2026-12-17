@@ -56,9 +56,10 @@ export function GET() {
         sources: `${group.title} ${r.author} practice`, href: withBase(`/practice#resource-${id}`), label: 'Practice' });
     }
   }
+  const topicTitles = new Map(c.concepts.map(x => [x.id, x.title]));
   for (const x of c.certifications) {
     docs.push({ id: `certificate-${x.id}`, title: x.title, area: '', summary: '',
-      sources: `${x.issuer} ${x.id} ${x.cost} certification`, href: withBase(`/certifications#certificate-${x.id}`), label: 'Certification' });
+      sources: [x.issuer, x.id, x.cost, 'certification', ...x.topics.map(id => topicTitles.get(id)), ...x.routes.map(id => title.get(id))].join(' '), href: withBase(`/certifications#certificate-${x.id}`), label: 'Certification' });
   }
   // Repo topics, so "linux kernel" or "build your own" finds the repos to read.
   for (const sh of c.repoShelves)

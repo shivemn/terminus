@@ -8,7 +8,7 @@ import RolePlanner from '../../components/RolePlanner';
 import { content, listOf } from '../../lib/site';
 import { interviewLinks, jobLinks, loopFor, searchTerm, sitesFor, startupMatch } from '../../lib/jobs';
 import { BACKGROUND_GROUPS, TIERS } from '../../lib/schema';
-import { certificationsFor, fareText } from '../../lib/certifications';
+import { certificationsFor } from '../../lib/certifications';
 import { midSentence } from '../../lib/text';
 import '../../styles/route.css';
 import '../../styles/planner.css';
@@ -292,12 +292,12 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
               <ul>
                 {certs.map((x) => (
                   <li>
-                    <a href={x.url} rel="noopener">{x.title}</a>{' '}
-                    <span class="quiet small">{fareText(x)}</span>
+                    <a href={withBase('/certifications#certificate-' + x.id)}>{x.title}</a>{' '}
+                    <span class="quiet small">{x.price} · <a href={x.url} rel="noopener">Issuer ↗</a></span>
                   </li>
                 ))}
               </ul>
-              <p class="small">None of these replaces showing your work. <a href={withBase('/certifications')}>All certifications, and why each one counts</a>.</p>
+              <p class="small"><a href={withBase('/certifications?role=' + (role.variantOf ?? role.id))}>Compare options for this route</a> or <a href={withBase('/certifications')}>browse all certifications</a>.</p>
             </div>
           )}
         </div>

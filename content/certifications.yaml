@@ -1,9 +1,7 @@
-# Certificates worth having, per route: free ones, and paid ones recruiters
-# actually ask for. Prices and terms are as each issuer's official page showed
-# them in November or December 2026; they change, so the page says to check before paying.
-#
-# cost: free | low (under about ₹10,000) | mid (about ₹10,000–30,000) | high (more)
-# routes: job routes this certificate helps with (titles follow their route).
+# Credential costs describe the award, not access to study materials.
+# Keep price examples in the issuer's currency. Link separate fee schedules via feeUrl.
+# Routes name base jobs. Topics are suggested preparation in reading order.
+# Questions are original exercises, independent of the issuer's assessment.
 
 - id: oci-foundations
   title: Oracle Cloud Infrastructure Foundations Associate
@@ -11,9 +9,12 @@
   url: https://mylearn.oracle.com/ou/learning-path/become-an-oci-foundations-associate-2026/163541
   group: cloud
   cost: free
-  price: "Free course and exam"
-  why: "Oracle keeps its Foundations-level training and exams free. A fair first cloud credential, though Indian job posts ask for AWS and Azure far more often."
+  price: "Free training and exam"
+  why: "Start here if you are new to Oracle Cloud. Learn how regions, networks and storage fit together when you put an application online."
   routes: [cloud-engineer, devops-engineer, system-administrator, support-engineer]
+  topics: [cloud-basics, cloud-networking]
+  question: "A photo site needs a place for images and a way to run its web app. Which resources do you need?"
+  answer: "Use object storage for the image files and a compute service to run the application. They can scale separately as the collection and traffic grow."
 
 - id: oracle-agentic-ai-foundations
   title: Oracle Agentic AI Foundations
@@ -21,9 +22,12 @@
   url: https://blogs.oracle.com/oracleuniversity/oci-certification-learning-paths-and-exams-2026-updates-now-available
   group: data-ai
   cost: free
-  price: "Free course and exam"
-  why: "Oracle's free entry certificate on AI agents and how they're built. Useful to show interest; for AI jobs, projects you've built matter much more."
-  routes: [ai-engineer, ml-engineer, data-scientist]
+  price: "Free training and exam"
+  why: "Learn how an AI agent breaks a goal into steps and calls tools. Follow one example from a user request to a result that a person can verify."
+  routes: [ai-engineer, agentic-ai-engineer, ml-engineer, data-scientist]
+  topics: [llm-basics, ai-agents]
+  question: "A travel assistant suggests a train. When should it book the ticket?"
+  answer: "It should show the route, time and fare first. The booking service should check permission and wait for confirmation before spending money."
 
 - id: microsoft-applied-skills
   title: Microsoft Applied Skills
@@ -31,19 +35,25 @@
   url: https://learn.microsoft.com/en-us/credentials/support/appliedskills-process-overview
   group: cloud
   cost: free
-  price: "Free lab assessment, online"
-  why: "A free lab-based assessment for one skill at a time, such as Power Automate, Microsoft Fabric or Active Directory. Good proof that you can actually do the task."
+  price: "Free online assessment"
+  why: "Choose a single Microsoft task and demonstrate it in a lab. For an Azure assessment, practise configuring a resource and checking the result in a second account."
   routes: [bi-developer, system-administrator, cloud-engineer, data-engineer]
+  topics: [cloud-basics, azure]
+  question: "How would you confirm that a team member has read-only access to a resource?"
+  answer: "Use the team member’s test account to check that viewing succeeds and editing is denied. Testing with your administrator account would prove little."
 
 - id: freecodecamp
   title: freeCodeCamp certifications
   issuer: freeCodeCamp
-  url: https://www.freecodecamp.org/news/freecodecamp-certifications/
+  url: https://www.freecodecamp.org/learn/
   group: software
   cost: free
-  price: "Free; five projects per certification"
-  why: "Eleven certifications, from Responsive Web Design to Data Analysis with Python. Each needs five projects you build yourself, so the work doubles as portfolio pieces, which is what employers look at."
+  price: "Free curriculum and certification"
+  why: "Pick a curriculum and build something you can demonstrate. For the web track, start with a page that works on a narrow screen and with a keyboard."
   routes: [frontend-engineer, full-stack-engineer, backend-engineer, data-analyst, qa-engineer, blockchain-developer]
+  topics: [html-css, javascript]
+  question: "A form field shows its name only as placeholder text. What happens after someone starts typing?"
+  answer: "The hint disappears. Add a visible label linked to the field so the person can still identify it and click the label to focus it."
 
 - id: hackerrank-skills
   title: HackerRank skills certifications
@@ -51,229 +61,305 @@
   url: https://help.hackerrank.com/articles/2563639100-introduction-to-certification
   group: software
   cost: free
-  price: "Free timed tests, online"
-  why: "Short timed tests, 21 certificates across 13 skills such as problem solving, SQL, Python, Java and React. A quick way to show a basic level, and practice for online assessments."
+  price: "Free timed assessment"
+  why: "Use a timed assessment to check a specific skill such as SQL or problem solving. Practise explaining how you handled edge cases before starting the timer."
   routes: [software-engineer, backend-engineer, frontend-engineer, data-analyst, qa-engineer]
+  topics: [programming-basics, hash-tables]
+  question: "Find the first repeated value as you scan 4, 2, 2, 4 from left to right."
+  answer: "Keep a set of values already seen. The second 2 is the first repeat, even though 4 appeared earlier in the input."
 
 - id: nptel
   title: NPTEL course certificates
   issuer: NPTEL (IITs and IISc)
   url: https://nptel.ac.in/aboutus
+  feeUrl: https://nptel.ac.in/faq
   group: software
-  cost: low
-  price: "Free to learn; ₹1,000 per proctored exam"
-  why: "Courses by IIT and IISc faculty, from programming to machine learning and finance. The exam certificate is well known to Indian colleges and employers."
+  cost: exam
+  price: "₹1,000 per course exam. Studying is free."
+  why: "Choose a university course by its syllabus and assignments. For a statistics course, try one weekly problem before registering for the supervised exam."
   routes: [software-engineer, data-scientist, ml-engineer, embedded-engineer, economist, statistician, vlsi-engineer, operations-research-analyst, analog-design-engineer, electrical-engineer, power-electronics-engineer, telecom-engineer, automation-engineer, robotics-engineer]
+  topics: [probability, statistics]
+  question: "Four scores are 5, 6, 7 and 82. Why might the mean give a misleading picture of a typical score?"
+  answer: "The mean is 25 because one high score pulls it upwards. The median is halfway between 6 and 7, or 6.5."
 
 - id: aws-cloud-practitioner
   title: AWS Certified Cloud Practitioner
   issuer: Amazon Web Services
   url: https://aws.amazon.com/certification/certified-cloud-practitioner/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: cloud
-  cost: low
-  price: "US$100"
-  why: "The entry AWS exam, open to people new to cloud. AWS is the cloud Indian job posts name most, so it's a sensible first paid certificate for cloud and support roles. AWS's own Cloud Practitioner Essentials course on Skill Builder is free, and a good place to start."
+  cost: exam
+  price: "US$100 per exam"
+  why: "Learn what AWS provides, how usage affects cost and which tasks remain with the customer. Start here if you have never operated a cloud service."
   routes: [cloud-engineer, devops-engineer, support-engineer, solutions-architect, data-engineer]
+  topics: [cloud-basics, aws]
+  question: "A team uses managed storage. Who decides which colleagues can read its files?"
+  answer: "The customer sets access policies for its data. AWS operates the underlying infrastructure. A managed service still needs careful permissions."
 
 - id: azure-fundamentals
   title: Microsoft Azure Fundamentals (AZ-900)
   issuer: Microsoft
   url: https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
   group: cloud
-  cost: low
-  price: "Priced by country"
-  why: "The entry Azure exam. Common in enterprise and banking projects, where Azure is often the company cloud."
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Learn how Azure organises subscriptions, resources and access. Try describing how a team could separate development work from production."
   routes: [cloud-engineer, devops-engineer, system-administrator, support-engineer]
+  topics: [cloud-basics, azure]
+  question: "A team needs to remove all the test resources for one project together. How could it organise them?"
+  answer: "Put related test resources in a dedicated resource group. Check for shared dependencies before deleting it so other environments keep working."
 
 - id: google-cloud-digital-leader
   title: Google Cloud Digital Leader
   issuer: Google Cloud
   url: https://cloud.google.com/learn/certification/cloud-digital-leader
   group: cloud
-  cost: low
-  price: "US$99; valid 3 years"
-  why: "Google Cloud's entry exam, with no prerequisites. Less asked for than AWS or Azure in India."
+  cost: exam
+  price: "US$99 per exam"
+  why: "Connect business needs to Google Cloud services. Practise explaining why a company might choose a managed service and what it would give up."
   routes: [cloud-engineer, data-engineer]
+  topics: [cloud-basics, cloud-architecture]
+  question: "Why might a small team choose a managed database even if its monthly price looks higher?"
+  answer: "Include the time spent on routine maintenance, backups and upgrades. Compare the full operating cost and the control the team needs."
 
 - id: terraform-associate
   title: HashiCorp Terraform Associate (004)
   issuer: HashiCorp
   url: https://developer.hashicorp.com/certifications/terraform-associate
   group: cloud
-  cost: low
-  price: "US$70.50; valid 2 years"
-  why: "Cheap and well regarded. Terraform shows up in about a quarter of DevOps postings."
+  cost: exam
+  price: "US$70.50 per attempt"
+  why: "Describe infrastructure in configuration files, review proposed changes and understand how Terraform tracks the resources it manages."
   routes: [devops-engineer, platform-engineer, cloud-engineer]
+  topics: [infrastructure-as-code, cloud-networking]
+  question: "A plan proposes replacing a database when you expected a small edit. What should you check first?"
+  answer: "Pause and inspect which setting forces replacement. Review the actual resource, its recorded state and the recovery plan before applying any change."
 
 - id: nism-equity-derivatives
   title: NISM Series VIII Equity Derivatives
   issuer: National Institute of Securities Markets
   url: https://www.nism.ac.in/equity-derivatives/
   group: finance
-  cost: low
-  price: "From ₹1,500; valid 3 years"
-  why: "The minimum knowledge benchmark for people dealing in equity derivatives at trading members. Brokers and trading desks in India often ask for it."
+  cost: exam
+  price: "From ₹1,500 per exam"
+  why: "Study how Indian equity futures and options are traded, settled and managed for risk. Check the requirements for the specific market role you are considering."
   routes: [financial-analyst, risk-analyst, quant-developer]
+  topics: [financial-markets, derivatives]
+  question: "What is the difference between a buyer’s position in a call option and a long futures contract?"
+  answer: "A call buyer has a right to buy at the strike price. A long futures position creates a settlement obligation under the contract terms."
 
 - id: pl-300
   title: Microsoft Power BI Data Analyst (PL-300)
   issuer: Microsoft
-  url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300
+  url: https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/
   group: data-ai
-  cost: mid
-  price: "Priced by country"
-  why: "The Power BI certificate. Power BI is the BI tool Indian analyst postings name most, so this one is asked for by name."
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Prepare data, connect tables and build Power BI reports. Start by tracing a number on a dashboard back to the rows used to calculate it."
   routes: [data-analyst, bi-developer, product-analyst, operations-analyst, hr-analyst, sales-operations-analyst, marketing-analyst]
+  topics: [spreadsheets, bi-tools]
+  question: "A sales total doubles after joining orders to line items. What went wrong?"
+  answer: "One order can have several lines. Summing its full value on each line counts it repeatedly. Sum line values or calculate the total at the order level."
 
 - id: google-data-analytics
   title: Google Data Analytics Professional Certificate
   issuer: Google, on Coursera
-  url: https://grow.google/certificates/data-analytics/
+  url: https://www.coursera.org/professional-certificates/google-data-analytics
   group: data-ai
-  cost: mid
-  price: "Coursera subscription (US$49 a month in the US, less in many countries); about 240 hours"
-  why: "Popular with career switchers. Recruiters read it as a sign you've started, not as proof; pair it with your own analysis projects."
+  cost: subscription
+  price: "Coursera subscription. Total cost depends on your plan and study pace."
+  why: "Work through a data question from a messy spreadsheet to a recommendation. Use a small dataset of your own to practise cleaning, querying and presenting results."
   routes: [data-analyst, operations-analyst, marketing-analyst]
+  topics: [spreadsheets, sql, data-visualization]
+  question: "Two shops recorded 30 and 50 returns. Can you tell which had the higher return rate?"
+  answer: "You need the number of items sold at each shop over the same period. Divide each return count by its corresponding sales count."
 
 - id: aws-solutions-architect
   title: AWS Certified Solutions Architect – Associate
   issuer: Amazon Web Services
   url: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: cloud
-  cost: mid
-  price: "US$150; valid 3 years"
-  why: "One of the most asked-for IT certificates. AWS suggests a year of hands-on AWS first; with no IT experience, start with Cloud Practitioner."
+  cost: exam
+  price: "US$150 per exam"
+  why: "Design AWS systems around availability, security and cost. Practise drawing how a request reaches the database and what happens if one part fails."
   routes: [cloud-engineer, devops-engineer, solutions-architect, backend-engineer, data-engineer]
+  topics: [aws, cloud-architecture, reliability-patterns]
+  question: "Two web servers run in the same availability zone. What risk do they still share?"
+  answer: "A zone outage could stop both. Distribute capacity across zones and check that traffic routing and data storage can also survive the loss of a zone."
 
 - id: cka
   title: Certified Kubernetes Administrator (CKA)
   issuer: Linux Foundation and CNCF
   url: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
   group: cloud
-  cost: high
-  price: "US$445, with a retake and two practice simulator sessions; valid 2 years"
-  why: "A hands-on exam on real clusters, so it's respected. Worth it once you're working with Kubernetes; not a first certificate."
+  cost: exam
+  price: "US$445 for the exam package"
+  why: "Practise managing Kubernetes clusters. Learn to distinguish a scheduling problem from an application failure by reading workload status and events."
   routes: [devops-engineer, platform-engineer, cloud-engineer]
+  topics: [linux-admin, docker, kubernetes]
+  question: "A pod is Pending with a scheduling event that mentions insufficient memory. Will restarting the app help?"
+  answer: "The pod has no suitable node yet. Compare its memory request with available capacity and placement rules before changing the workload or cluster."
 
 - id: rhcsa
   title: Red Hat Certified System Administrator (RHCSA)
   issuer: Red Hat
   url: https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam
   group: systems
-  cost: high
-  price: "Paid; priced by location"
-  why: "A practical exam on real Linux tasks, long valued by Indian employers for Linux admin and support roles."
+  cost: exam
+  price: "Exam fee varies by location"
+  why: "Work through Linux administration tasks on a test machine. Practise managing users, files, storage and services, then check that changes survive a restart."
   routes: [system-administrator, devops-engineer, support-engineer]
+  topics: [shell-tools, linux-admin]
+  question: "A service runs now but stays stopped after a reboot. Which two states should you compare?"
+  answer: "Running describes its current state. Enabled describes whether the service is configured to start automatically. Check both and review startup logs."
 
 - id: ccna
   title: Cisco CCNA (200-301)
   issuer: Cisco
   url: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html
   group: systems
-  cost: mid
-  price: "US$300"
-  why: "The standard networking certificate. Asked for in network engineer and administrator postings, and useful for security."
+  cost: exam
+  price: "US$300 per exam"
+  why: "Learn how switches and routers move traffic. Draw the route between two devices and identify where addresses, routes and access rules matter."
   routes: [system-administrator, security-analyst, security-engineer, telecom-engineer]
+  topics: [networking, cloud-networking]
+  question: "A laptop can reach its local printer but cannot reach other networks. Which setting would you check first?"
+  answer: "Check its default gateway and subnet configuration. A same-network printer can be reachable even when the laptop has no usable route off the network."
 
 - id: isc2-cc
   title: ISC2 Certified in Cybersecurity (CC)
   issuer: ISC2
-  url: https://www.isc2.org/landing/1mcc
+  url: https://www.isc2.org/certifications/cc
+  feeUrl: https://www.isc2.org/register-for-exam/isc2-exam-pricing
   group: security
-  cost: mid
-  price: "US$199, then a US$50 yearly fee. The free offer closed to new sign-ups on 20 May 2026."
-  why: "An entry security certificate from the body behind CISSP. Still a good first step, but no longer free."
+  cost: exam
+  price: "US$199 exam and US$50 annual maintenance fee"
+  why: "Study basic security responsibilities, access control and incident response. Practise deciding who should have access to information and when to remove it."
   routes: [security-analyst, penetration-tester, security-engineer]
+  topics: [security-fundamentals, incident-management]
+  question: "A colleague moves from payroll to recruiting. What should happen to their access?"
+  answer: "Review the new role, revoke payroll access they no longer need and grant only the permissions required for recruiting."
 
 - id: comptia-security-plus
   title: CompTIA Security+
   issuer: CompTIA
   url: https://www.comptia.org/en-us/certifications/security/v7/
   group: security
-  cost: high
-  price: "Paid; see CompTIA's site for the price in India"
-  why: "The most widely recognised entry security certificate worldwide, often listed for SOC analyst roles."
+  cost: exam
+  price: "Check regional exam pricing with CompTIA"
+  why: "Connect security controls to everyday operational decisions. Practise using evidence from logs to explain a risk and recommend a proportionate response."
   routes: [security-analyst, security-engineer, penetration-tester]
+  topics: [security-fundamentals, log-analysis, incident-management]
+  question: "A backup job reports success every night. What else should the team verify?"
+  answer: "Restore a sample in an isolated environment, check that the files are usable and measure recovery time against the team’s target."
 
 - id: salesforce-admin
   title: Salesforce Certified Platform Administrator
   issuer: Salesforce
-  url: https://help.salesforce.com/s/articleView?id=005298916&language=en_US&type=1
+  url: https://trailhead.salesforce.com/en/credentials/platformadministrator
   group: platforms
-  cost: mid
-  price: "US$200; retake US$100"
-  why: "Practically required for Salesforce admin and developer jobs. The Trailhead training is free."
+  cost: exam
+  price: "US$200 per exam. Retakes cost US$100."
+  why: "Configure Salesforce around a sales team’s workflow. Practise managing records, controlling access and checking how a change affects a report."
   routes: [salesforce-developer, sales-operations-analyst]
+  topics: [business-processes, salesforce]
+  question: "A sales manager needs a report of open deals. Which records should you exclude?"
+  answer: "Filter out both won and lost deals. Check a small sample against the underlying records and confirm what the manager is allowed to see."
 
 - id: psm-1
   title: Professional Scrum Master I (PSM I)
   issuer: Scrum.org
   url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
   group: product
-  cost: mid
-  price: "US$200 per attempt; never expires"
-  why: "The Scrum Master certificate recruiters recognise, with no course required. Scrum.org's free open assessments are good practice."
+  cost: exam
+  price: "US$200 per attempt"
+  why: "Learn how a Scrum team sets a goal, inspects working results and improves its process. Focus on decisions each person is accountable for."
   routes: [scrum-master, product-manager, business-analyst]
+  topics: [agile-scrum, product-management]
+  question: "A new request arrives during a sprint. Who should discuss how it changes the work?"
+  answer: "The developers and product owner can renegotiate scope as they learn more. They should protect the sprint goal and keep the plan visible."
 
 - id: oracle-java-21
   title: Oracle Certified Professional, Java SE 21 Developer (1Z0-830)
   issuer: Oracle
-  url: https://education.oracle.com/java-se-21-developer-professional/pexam_1Z0-830
+  url: https://mylearn.oracle.com/ou/exam/java-se-21-developer-professional-1z0-830/40805/139080/220555
   group: software
-  cost: mid
-  price: "Paid; priced by country"
-  why: "A hard, detailed Java exam. Valued at Java-heavy services firms and banks; product companies care more about your code."
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Read Java code closely and predict how it compiles and runs. Focus on types, collections, exceptions and the difference between an object and a reference."
   routes: [backend-engineer]
+  topics: [programming-basics, java, oop-design]
+  question: "Two variables refer to the same mutable list. One adds an item. What does the other see?"
+  answer: "Both references point to the same object, so the item is visible through either variable. Assigning a reference does not copy the list."
 
 - id: cfa
   title: CFA Program
   issuer: CFA Institute
   url: https://www.cfainstitute.org/programs/cfa-program
+  feeUrl: https://www.cfainstitute.org/programs/cfa-program/dates-fees
   group: finance
-  cost: high
-  price: "From US$1,140 per exam; US$3,520–4,570 for all three levels"
-  why: "The best-known investment credential. Passing Level I alone already helps for equity research, investment banking and portfolio roles."
+  cost: programme
+  price: "US$3,520–4,570 in exam fees across three levels, depending on registration dates"
+  why: "Study investment analysis, ethics and portfolio decisions across three exam levels. Check the separate work experience and membership requirements for the charter."
   routes: [financial-analyst, quant-researcher]
+  topics: [accounting, financial-markets, portfolio-theory]
+  question: "A company reports a profit but has less cash than last quarter. How could both be true?"
+  answer: "A sale on credit can increase reported revenue before the customer pays. Compare receivables and operating cash flow with the income statement."
 
 - id: frm
   title: Financial Risk Manager (FRM)
   issuer: GARP
   url: https://www.garp.org/frm
+  feeUrl: https://www.garp.org/frm/fees-payments
   group: finance
-  cost: high
-  price: "US$400 to enrol, then US$600–800 for each of the two parts"
-  why: "The standard credential for risk roles at banks and NBFCs."
+  cost: programme
+  price: "US$400 enrolment plus US$600–800 for each of two exams"
+  why: "Study how financial institutions measure market, credit and operational risk. The two exams and the relevant work experience requirement are separate steps."
   routes: [risk-analyst, quant-researcher]
+  topics: [probability, financial-markets, risk-management]
+  question: "Why might a risk team test a sudden market shock alongside a model fitted to past data?"
+  answer: "Historical observations may contain few severe events. A stress scenario lets the team examine the consequences of a particular shock without treating it as a forecast."
 
 - id: ibm-z-xplore-badges
   title: IBM Z Xplore badges
   issuer: IBM
-  url: https://www.ibm.com/z/resources/zxplore
+  url: https://www.ibm.com/products/z/resources/zxplore
   group: enterprise
   cost: free
-  price: "Free; hands-on challenges on a real mainframe"
-  why: "Digital badges for finishing the Fundamentals and Advanced challenges. IBM uses them to invite people to its mainframe career fairs, and mainframe teams recognise them."
+  price: "Free challenges and badges"
+  why: "Try mainframe tasks and earn badges through hands-on challenges. Start by following how a batch job reads a dataset and produces output."
   routes: [mainframe-developer]
+  topics: [mainframe-zos, cobol]
+  question: "A batch job finishes, but the report is missing. What should you examine before running it again?"
+  answer: "Read the job log and each step’s return code. Check which dataset received the output and whether rerunning the job would duplicate work."
 
 - id: uipath-automation-developer
   title: UiPath Automation Developer Associate
   issuer: UiPath
   url: https://academy.uipath.com/learning-plans/automation-developer-associate-training
   group: enterprise
-  cost: mid
-  price: "Training free; the exam is paid"
-  why: "The UiPath certificate RPA postings ask for by name. The free training covers what the exam tests."
+  cost: exam
+  price: "Paid exam. Training is free."
+  why: "Turn a repeatable office task into a UiPath workflow. Practise separating normal steps from exceptions that need a person to decide what to do."
   routes: [rpa-developer]
+  topics: [business-processes, rpa-uipath]
+  question: "An invoice arrives without a supplier ID. Should the workflow guess the supplier?"
+  answer: "Route it for review with the reason recorded. Keep a stable reference so a corrected invoice can resume without a duplicate payment."
 
 - id: iai-acet
   title: Actuarial Common Entrance Test (ACET)
   issuer: Institute of Actuaries of India
-  url: https://www.actuariesindia.org/
+  url: https://actuariesindia.org/examination-dates-1
+  feeUrl: https://actuariesindia.org/frequently-asked-questions-faqs
   group: finance
-  cost: low
-  price: "Paid; fee on the Institute's site"
-  why: "Not a certificate but the door in: you need ACET to join the Institute as a student, and Indian insurers expect it, plus a few papers cleared, from actuarial freshers."
+  cost: exam
+  price: "₹3,000 entrance test fee"
+  why: "ACET is an entrance test for student membership of the Institute of Actuaries of India. Check whether you qualify through another entry route before booking."
   routes: [actuarial-analyst]
+  topics: [probability, statistics, actuarial-maths]
+  question: "A fair die is rolled once. What is the probability of an even number greater than two?"
+  answer: "The favourable outcomes are 4 and 6. Two of six equally likely outcomes qualify, giving a probability of one third."
 
 - id: google-analytics-cert
   title: Google Analytics Certification
@@ -281,9 +367,12 @@
   url: https://skillshop.docebosaas.com/learn/learning-plans/11323/google-analytics-certification
   group: business
   cost: free
-  price: "Free training and exam; valid 12 months"
-  why: "Marketing and growth postings name Google Analytics often, and this is Google's own test of it. Renew it yearly."
+  price: "Free training and assessment"
+  why: "Learn how Google Analytics records events and groups them into reports. Start by defining which action represents success for a website."
   routes: [marketing-analyst, digital-marketing-executive]
+  topics: [web-analytics, experiments]
+  question: "One visitor triggers the same event three times. How many events and distinct users should the report show?"
+  answer: "With one consistent user identifier, there are three events and one user. Choose the metric that matches whether you are measuring actions or people."
 
 - id: hubspot-inbound-cert
   title: HubSpot Inbound
@@ -291,146 +380,195 @@
   url: https://academy.hubspot.com/courses/inbound
   group: business
   cost: free
-  price: "Free training, with a free account"
-  why: "A well-known starting point for digital marketing, and a common line on fresher marketing resumes."
+  price: "Free course and assessment with an account"
+  why: "Plan content around a customer’s questions at different stages of a purchase. Practise connecting a useful article to a measurable next step."
   routes: [digital-marketing-executive, marketing-analyst]
+  topics: [marketing-fundamentals, digital-marketing]
+  question: "A visitor is researching a problem for the first time. What would make a useful first offer?"
+  answer: "Explain the problem in a short guide and offer a relevant next step, such as a checklist. Track how many readers use it."
 
 - id: servicenow-csa
   title: ServiceNow Certified System Administrator (CSA)
   issuer: ServiceNow
-  url: https://www.servicenow.com/community/training-and-certifications/now-learning-blog-upcoming-certification-exam-pricing-changes/ba-p/2290898
+  url: https://learning.servicenow.com/kb?id=kb_article_view&sysparm_article=KB0011554
   group: platforms
-  cost: mid
-  price: "US$300 exam; the on-demand course is free"
-  why: "The first ServiceNow certificate, and the one ServiceNow admin and developer postings ask for. Finishing the free on-demand course unlocks the exam."
+  cost: exam
+  price: "Check the exam fee and training requirements with ServiceNow"
+  why: "Learn how ServiceNow organises requests, records and permissions. Trace a support ticket from submission through assignment to closure."
   routes: [servicenow-developer, support-engineer]
+  topics: [business-processes, servicenow]
+  question: "A ticket appears in the wrong team’s queue. What should you inspect?"
+  answer: "Check the submitted category, the assignment rules and the history of changes to the assignment group. Use a test record to verify the correction."
 
 - id: sap-certification
   title: SAP Certified Associate
   issuer: SAP
   url: https://www.sap.com/training-certification/sap-certification.html
   group: enterprise
-  cost: mid
-  price: "US$276 for two exam attempts; the self-paced prep on SAP Learning is free"
-  why: "Pick the associate exam for your module (FICO, MM, SD, ABAP and so on). Freshers with one stand out in SAP consulting interviews; the free learning journeys cover the syllabus."
+  cost: exam
+  price: "Exam packages vary by country and number of attempts"
+  why: "Choose an SAP credential for the business process or development work you want to handle. Follow one transaction across the teams involved before choosing a module."
   routes: [sap-consultant]
+  topics: [business-processes, sap-basics]
+  question: "A warehouse receives goods against a purchase order. Why record the receipt separately from the order?"
+  answer: "The order records what was requested. The receipt records what arrived, so a partial delivery can be identified before matching the invoice."
 
 - id: dbt-analytics-engineering
   title: dbt Analytics Engineering Certification
   issuer: dbt Labs
   url: https://www.getdbt.com/certifications/analytics-engineer-certification-exam
   group: data-ai
-  cost: mid
-  price: "US$200; valid for two years"
-  why: "dbt's own exam on building, testing and documenting models. dbt Labs suggests six months of hands-on dbt first, so take it after a real project."
+  cost: exam
+  price: "US$200 per exam"
+  why: "Build a sequence of SQL models that turns raw tables into reliable reporting data. Add tests and documentation so another analyst can check your assumptions."
   routes: [analytics-engineer, data-engineer]
+  topics: [sql, data-warehousing, dbt]
+  question: "An orders model should have one row per order. What would you test on its key?"
+  answer: "Check that the order ID is present and unique. A uniqueness test alone may overlook a missing ID."
 
 - id: azure-dba-associate
   title: Microsoft Certified Azure Database Administrator Associate (DP-300)
   issuer: Microsoft
   url: https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/
-  group: cloud
-  cost: low
-  price: "Priced by country; about ₹4,900 in India"
-  why: "The database administrator certificate for SQL Server and Azure SQL. Microsoft's free Learn modules cover the whole exam."
+  group: data-ai
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Practise operating SQL Server and Azure SQL databases. Work through access management, query performance and recovery from accidental changes."
   routes: [database-administrator]
+  topics: [sql, database-internals, azure]
+  question: "A table was deleted at noon. How would you check whether it can be recovered?"
+  answer: "Check backup retention and point-in-time restore support. Restore a separate copy from just before noon and verify the table before planning recovery."
 
 - id: aws-ml-engineer-associate
   title: AWS Certified Machine Learning Engineer – Associate
   issuer: Amazon Web Services
   url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: data-ai
-  cost: mid
-  price: "US$150"
-  why: "Covers putting models into production on AWS: data preparation, training, deployment and monitoring. AWS aims it at people with about a year of ML experience."
+  cost: exam
+  price: "US$150 per exam"
+  why: "Focus on moving a model from training into an AWS application. Practise preparing data consistently, deploying a version and monitoring its predictions."
   routes: [mlops-engineer, ml-engineer]
+  topics: [machine-learning, aws, mlops]
+  question: "A deployed model receives values in metres but trained on centimetres. How could you catch this early?"
+  answer: "Define input units in the data contract and run a known example through both pipelines. Check that each produces the same values before prediction."
 
 - id: ckad
   title: "Certified Kubernetes Application Developer (CKAD)"
-  issuer: "The Linux Foundation"
+  issuer: Linux Foundation and CNCF
   url: https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/
   group: cloud
-  cost: high
-  price: "US$445 for the exam; one retake included"
-  why: "A hands-on exam: two hours of real tasks on a command line, not multiple choice. The developer's counterpart to the CKA, and valid for two years."
+  cost: exam
+  price: "US$445 for the exam package"
+  why: "Practise deploying applications on Kubernetes. Configure how a workload starts, receives traffic and reports whether it is healthy."
   routes: [devops-engineer, platform-engineer, backend-engineer, cloud-engineer]
+  topics: [docker, kubernetes, observability]
+  question: "An application takes a minute to load its data. How can you keep requests away until it is ready?"
+  answer: "Use a readiness probe that succeeds when the data is loaded. A startup probe can also protect a slow start from premature liveness checks."
 
 - id: kcna
   title: "Kubernetes and Cloud Native Associate (KCNA)"
-  issuer: "The Linux Foundation"
+  issuer: Linux Foundation and CNCF
   url: https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/
   group: cloud
-  cost: mid
-  price: "US$250 for the exam; one retake included"
-  why: "A 90-minute multiple-choice exam on Kubernetes and the tools around it. An entry step before the hands-on CKA or CKAD."
+  cost: exam
+  price: "US$250 for the exam package"
+  why: "Learn the vocabulary of containers and cloud-native systems. Understand what a Kubernetes cluster manages before moving on to application or administration labs."
   routes: [devops-engineer, cloud-engineer, platform-engineer, support-engineer]
+  topics: [cloud-basics, docker, kubernetes]
+  question: "A pod is replaced and its address changes. How can callers keep reaching the application?"
+  answer: "A Kubernetes Service gives callers a stable name and routes traffic to the selected ready pods. Callers do not need to track each pod address."
 
 - id: aws-developer-associate
   title: "AWS Certified Developer – Associate"
   issuer: "Amazon Web Services"
   url: https://aws.amazon.com/certification/certified-developer-associate/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: cloud
-  cost: mid
-  price: "US$150"
-  why: "For developers who build on AWS: 65 questions in 130 minutes on writing, deploying and debugging applications that use its services."
+  cost: exam
+  price: "US$150 per exam"
+  why: "Build and deploy an application that uses AWS services. Trace a request through the application, its permissions and its logs when something goes wrong."
   routes: [backend-engineer, full-stack-engineer, cloud-engineer]
+  topics: [aws, rest-apis, ci-cd]
+  question: "A client retries an order after a timeout. How can the application avoid creating two orders?"
+  answer: "Attach the same request ID to each attempt. Store that ID with the order in one atomic operation so a retry can return the previous result."
 
 - id: aws-data-engineer-associate
   title: "AWS Certified Data Engineer – Associate"
   issuer: "Amazon Web Services"
   url: https://aws.amazon.com/certification/certified-data-engineer-associate/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: data-ai
-  cost: mid
-  price: "US$150"
-  why: "65 questions in 130 minutes on building data pipelines and stores on AWS. Worth it if the data jobs you want are on AWS."
+  cost: exam
+  price: "US$150 per exam"
+  why: "Practise collecting, transforming and storing data on AWS. Follow a record through a pipeline and check how late arrivals change the result."
   routes: [data-engineer, analytics-engineer]
+  topics: [sql, data-warehousing, aws]
+  question: "Yesterday’s file arrives after the daily report ran. How can you correct the total?"
+  answer: "Use the date of the event to identify the affected period. Recompute that period with duplicate checks and reconcile it with the source records."
 
 - id: aws-ai-practitioner
   title: "AWS Certified AI Practitioner"
   issuer: "Amazon Web Services"
   url: https://aws.amazon.com/certification/certified-ai-practitioner/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
   group: data-ai
-  cost: low
-  price: "US$100"
-  why: "The entry AWS exam on AI and generative AI: 65 questions in 90 minutes. Shows the vocabulary; for AI engineering jobs, projects matter more."
+  cost: exam
+  price: "US$100 per exam"
+  why: "Learn what different AI systems can do, how to evaluate their output and when to involve a person. Start by matching a business question to a model task."
   routes: [ai-engineer, ml-engineer, data-scientist, product-manager]
+  topics: [llm-basics, machine-learning, aws]
+  question: "Do sorting messages by urgency and drafting replies require the same kind of output?"
+  answer: "Urgency classification selects a label from a defined set. Drafting a reply generates text, which also needs checks for accuracy and tone."
 
 - id: databricks-data-engineer-associate
   title: "Databricks Certified Data Engineer Associate"
   issuer: "Databricks"
   url: https://www.databricks.com/learn/certification/data-engineer-associate
   group: data-ai
-  cost: mid
-  price: "US$200"
-  why: "45 scored questions in 90 minutes on building pipelines on Databricks, valid for two years."
+  cost: exam
+  price: "US$200 per exam"
+  why: "Learn how a Databricks pipeline turns incoming records into tables for reporting. Practise reading a transformation and checking the rows it produces."
   routes: [data-engineer, analytics-engineer]
+  topics: [sql, spark, databricks]
+  question: "A join produces more records than the original orders table. What would you inspect?"
+  answer: "Count matches for each join key on both sides. Several matching rows in a lookup table can repeat an order even when the order IDs are unique."
 
 - id: gcp-data-engineer
   title: "Google Cloud Professional Data Engineer"
   issuer: "Google Cloud"
   url: https://cloud.google.com/learn/certification/data-engineer
   group: data-ai
-  cost: mid
-  price: "US$200 plus tax"
-  why: "A two-hour exam on designing data systems on Google Cloud. Google recommends three years of industry experience first, so it suits people already working with data."
+  cost: exam
+  price: "US$200 per exam"
+  why: "Design Google Cloud data systems around freshness, reliability and cost. Work through a design that serves both reports and time-sensitive alerts."
   routes: [data-engineer, ml-engineer]
+  topics: [data-warehousing, gcp, system-design]
+  question: "Would a nightly batch meet a requirement to alert staff within a minute?"
+  answer: "No. Process incoming events continuously or in sufficiently short intervals. Measure the delay from event creation to the delivered alert."
 
 - id: gcp-associate-cloud-engineer
   title: "Google Associate Cloud Engineer"
   issuer: "Google Cloud"
   url: https://cloud.google.com/learn/certification/cloud-engineer
   group: cloud
-  cost: mid
-  price: "US$125 plus tax"
-  why: "A two-hour exam on deploying and running things on Google Cloud, valid for three years. Google suggests six months of hands-on use first."
+  cost: exam
+  price: "US$125 per exam"
+  why: "Practise setting up Google Cloud projects, deploying workloads and granting access. Learn to verify which account and project a command will affect."
   routes: [cloud-engineer, devops-engineer, support-engineer]
+  topics: [cloud-basics, gcp, cloud-iam]
+  question: "A deployment succeeds but the application cannot read its data. Whose permissions should you inspect?"
+  answer: "Check the identity the application uses while running. It may differ from the person who deployed it. Verify that identity has the required access to the right resource."
 
 - id: google-it-support
   title: "Google IT Support Professional Certificate"
   issuer: "Google, on Coursera"
   url: https://www.coursera.org/professional-certificates/google-it-support
   group: systems
-  cost: mid
-  price: "Coursera subscription; six courses, about three months at ten hours a week. Financial aid can be requested"
-  why: "A beginner series on troubleshooting, networking, operating systems, administration and security. A common first step into IT support."
+  cost: subscription
+  price: "Coursera subscription. Check local pricing and financial aid options."
+  why: "Build a troubleshooting routine for common support requests. Follow a problem from the user’s first report through operating system and network checks."
   routes: [support-engineer, system-administrator]
+  topics: [networking, os-processes-memory, linux-admin]
+  question: "A site opens by address but the same host name fails to resolve. What would you check?"
+  answer: "Check the configured DNS resolver and compare the name lookup on another device. A successful connection by address narrows the problem to name resolution."

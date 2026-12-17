@@ -1,65 +1,104 @@
 ---
 import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
+import Catalogue from '../components/Catalogue.astro';
+import StudyActions from '../components/StudyActions.astro';
 import { content } from '../lib/site';
-import { certificationGroups, costLabel } from '../lib/certifications';
+import { certificationGroups, certificationTerms, feeLabels } from '../lib/certifications';
 
 const c = content();
 const sectionAreas: Record<string, string> = {
   'cert-cloud': 'infra', 'cert-systems': 'systems', 'cert-security': 'security',
   'cert-data-ai': 'data', 'cert-software': 'programming', 'cert-enterprise': 'enterprise',
   'cert-platforms': 'workplace', 'cert-finance': 'finance', 'cert-product': 'product',
+  'cert-hardware': 'hardware', 'cert-business': 'business',
 };
-const roleById = new Map(c.roles.map((r) => [r.id, r]));
-const withRoutes = (list: typeof c.certifications) =>
-  list.map((x) => ({ ...x, jobs: x.routes.map((id) => ({ id, title: roleById.get(id)!.title, family: roleById.get(id)!.family })) }));
-
-const free = withRoutes(c.certifications.filter((x) => x.cost === 'free'));
-const sections = () => [{ id: 'free', title: 'Free', note: 'No exam fee. Some need a free account.', items: free }, ...paid.map((g) => ({ id: `cert-${g.id}`, title: g.title, note: '', items: g.items }))];
-const paid = certificationGroups(c.certifications.filter((x) => x.cost !== 'free')).map((g) => ({ ...g, items: withRoutes(g.items) }));
+const roles = c.roles.filter(r => c.certifications.some(x => x.routes.includes(r.id))).sort((a,b) => a.title.localeCompare(b.title));
+const roleById = new Map(roles.map(r => [r.id, r]));
+const concepts = new Map(c.concepts.map(x => [x.id, x]));
+const tools = new Set(c.toolGroups.flatMap(g => g.tools));
+const free = c.certifications.filter(x => x.cost === 'free');
+const paid = certificationGroups(c.certifications.filter(x => x.cost !== 'free'));
+const sections = [
+  { id: 'free', title: 'Free', items: free },
+  ...paid.map(g => ({ ...g, id: 'cert-' + g.id })),
+].filter(g => g.items.length);
+const choices = [...c.certifications].sort((a,b) => a.title.localeCompare(b.title));
 ---
 
 <Base
   wide
   title="Certifications"
-  description="Free certificates, and the paid ones Indian recruiters ask for by name, with what each costs and which jobs it helps."
+  description="Compare credentials by fee and job route. Explore study topics and try a practice question before registering."
 >
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Certifications</span></h1>
       <p class="k-lede">
-        Compare exam fees, see which roles each qualification supports and check the issuer’s requirements before you register.
+        Find a credential for your target role. Compare fees, follow a short study plan and try a question before you decide.
       </p>
     </div>
     <dl class="k-glance">
       <div><dt>Certifications</dt><dd class="k-big num">{c.certifications.length}</dd></div>
-      <div><dt>Free ones</dt><dd class="k-big num">{free.length}</dd></div>
-      <div><dt>Prices</dt><dd class="k-card-m">From each issuer's own page in November or December 2026. They change, so check before you pay.</dd></div>
+      <div><dt>Free options</dt><dd class="k-big num">{free.length}</dd></div>
+      <div><dt>Prices</dt><dd class="k-card-m">Fees are estimates. Open the issuer’s page to confirm local prices, taxes and eligibility.</dd></div>
     </dl>
   </header>
 
+  <Catalogue kind="certifications" unit="credentials" placeholder="Exam, issuer, skill or job" types={feeLabels} roles={roles} />
+  <details hidden class="compare">
+    <summary>Compare two credentials</summary>
+    <div class="pair">
+      {['First credential', 'Second credential'].map((label, i) => (
+        <select aria-label={label}>
+          <option value="">{i === 0 ? 'Choose a credential' : 'Compare with…'}</option>
+          {choices.map(x => <option value={x.id}>{x.title}</option>)}
+        </select>
+      ))}
+    </div>
+    <div class="pair" aria-live="polite" data-comparison></div>
+  </details>
   <nav class="k-chips" aria-label="Sections">
-    {sections().map((g, i) => <a class:list={['k-chip', { on: i === 0 }]} data-area={sectionAreas[g.id]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {sections.map(g => (
+      <a class:list={['k-chip', { on: g.id === 'free' }]} data-jump={g.id} data-total={g.items.length} data-area={sectionAreas[g.id]} href={'#' + g.id}>
+        <i></i>{g.title} <b>{g.items.length}</b>
+      </a>
+    ))}
   </nav>
 
   {
-    sections().map((g, gi) => (
-      <section class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
-        <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`${g.id}-title`}>{g.title}</span></p>
-        {g.note && <p class="k-note">{g.note}</p>}
+    sections.map((g, gi) => (
+      <section class="k-sec" data-section data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={g.id + '-title'}>
+        <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={g.id + '-title'}>{g.title}</span></p>
+        {g.id === 'free' && <p class="k-note">No assessment fee. Some options require an account.</p>}
         <ul class="k-grid">
-          {g.items.map((x) => (
-            <li id={`certificate-${x.id}`}>
+          {g.items.map(x => (
+            <li id={'certificate-' + x.id} data-entry={x.id} data-type={x.cost} data-roles={x.routes.join(' ')}
+              data-text={[x.title, certificationTerms(x, c.roles), x.why, ...x.topics.map(id => concepts.get(id)!.title)].join(' ')}>
               <div class="k-card">
                 <div class="k-card-top">
                   <a class="k-card-t" href={x.url} rel="noopener">{x.title}</a>
-                  <span class:list={['k-tag', { y: x.cost === 'free' }]}>{costLabel(x.cost)}</span>
+                  <span class:list={['k-tag', { y: x.cost === 'free' }]}>{feeLabels[x.cost]}</span>
                 </div>
-                <p class="k-card-m">{x.issuer} &middot; {x.price}</p>
+                <p class="k-card-m">{x.issuer} &middot; {x.price}
+                  {x.feeUrl && <>{' '}<a href={x.feeUrl} rel="noopener">Fee details ↗</a></>}
+                </p>
                 <p class="k-card-s">{x.why}</p>
+                <details class="study-task">
+                  <summary>Study plan and practice question</summary>
+                  <p>Suggested study order</p>
+                  <ol>
+                    {x.topics.map(id => (
+                      <li><a href={withBase((tools.has(id) ? '/tools/' : '/concepts/') + id)}>{concepts.get(id)!.title}</a></li>
+                    ))}
+                  </ol>
+                  <p>{x.question}</p>
+                  <details><summary>Check your reasoning</summary><p>{x.answer}</p></details>
+                </details>
+                <StudyActions id={x.id} name={x.title} activity="question" />
                 <ul class="k-tiles k-card-f">
-                  <li class="k-tiles-label">Helps for</li>
-                  {x.jobs.map((j) => <li><a class="k-tile" data-family={j.family} style="--c: var(--family)" href={withBase(`/roles/${j.id}`)}>{j.title}</a></li>)}
+                  <li class="k-tiles-label">Related roles</li>
+                  {x.routes.map(id => roleById.get(id)!).map(j => <li><a class="k-tile" data-family={j.family} style="--c: var(--family)" href={withBase('/roles/' + j.id)}>{j.title}</a></li>)}
                 </ul>
               </div>
             </li>
@@ -68,9 +107,47 @@ const paid = certificationGroups(c.certifications.filter((x) => x.cost !== 'free
       </section>
     ))
   }
+  {choices.map(x => (
+    <template id={'compare-' + x.id}>
+      <div class="k-box">
+        <a class="k-box-t" href={withBase('/certifications#certificate-' + x.id)}>{x.title}</a>
+        <p>{x.issuer} · {x.price}</p>
+        <p>{x.why}</p>
+        <p><strong>Study order</strong> · {x.topics.map(id => concepts.get(id)!.title).join(' → ')}</p>
+        <p><strong>Related roles</strong> · {x.routes.map(id => roleById.get(id)!.title).join(', ')}</p>
+      </div>
+    </template>
+  ))}
 </Base>
 
+<script>
+  const compare = document.querySelector<HTMLDetailsElement>('.compare')!;
+  const [left, right] = compare.querySelectorAll('select');
+  const output = compare.querySelector('[data-comparison]')!;
+  function showPair() {
+    output.replaceChildren();
+    if (!left.value || !right.value) return;
+    if (left.value === right.value) {
+      output.textContent = 'Choose a different second credential.';
+      return;
+    }
+    for (const id of [left.value, right.value]) {
+      const template = document.getElementById('compare-' + id) as HTMLTemplateElement;
+      output.append(template.content.cloneNode(true));
+    }
+  }
+  compare.hidden = false;
+  compare.addEventListener('change', showPair);
+  window.addEventListener('pageshow', showPair);
+</script>
+
 <style>
+  .compare { margin-top: 12px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 12px; }
+  .pair p { margin-top: 10px; }
+  .k-card-t, .pair, .k-tile { overflow-wrap: anywhere; }
+  .study-task ol { padding-left: 20px; margin: 0 0 12px; }
+  .study-task ol a { display: inline-block; padding-block: 4px; }
   .k-sec:first-of-type { margin-top: 48px; }
   .k-card-f.k-tiles { display: flex; }
 </style>

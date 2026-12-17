@@ -223,8 +223,16 @@ export function checkContent(c: Content): string[] {
     for (const repo of t.repos) dupes(repo.repo + ' starting path', repo.start.map(s => s.path));
     for (const s of t.first) if (!conceptIds.has(s)) problems.push(`repos.yaml: "${t.id}" names unknown stop "${s}"`);
   }
-  for (const cert of c.certifications ?? [])
-    for (const r of cert.routes) if (!roleIds.has(r)) problems.push(`certifications.yaml: "${cert.id}" names unknown route "${r}"`);
+  const jobRoutes = new Set(c.roles.filter(r => r.kind === 'role' && !r.variantOf).map(r => r.id));
+  dupes('certification question', (c.certifications ?? []).map(x => x.question));
+  for (const cert of c.certifications ?? []) {
+    const label = 'certifications.yaml ' + cert.id;
+    dupes(label + ' route', cert.routes);
+    dupes(label + ' study topic', cert.topics);
+    for (const r of cert.routes) if (!jobRoutes.has(r)) problems.push(label + ' needs a base job route, got ' + r);
+    for (const t of cert.topics) if (!conceptIds.has(t)) problems.push(label + ' names unknown study topic ' + t);
+    if (cert.cost === 'free' && !/^free\b/i.test(cert.price)) problems.push(label + ' needs an explicit free offer');
+  }
   const kinds = new Set(Object.keys(c.startups?.kinds ?? {}));
   for (const [id, s] of Object.entries(c.jobSites)) {
     if (!roleIds.has(id)) problems.push(`job-sites.yaml names unknown role "${id}"`);

@@ -20,6 +20,7 @@ const c = loadContent();
 const targets = [
   ...c.resources.map((r) => ({ id: r.id, url: r.url })),
   ...c.certifications.map((x) => ({ id: `certificate ${x.id}`, url: x.url })),
+  ...c.certifications.flatMap(x => x.feeUrl ? [{ id: `fees for ${x.id}`, url: x.feeUrl }] : []),
   ...c.designs.flatMap((d) => [
     ...d.companies.flatMap((co) => co.links.map((l) => ({ id: `design ${d.id}: ${co.name}`, url: l.url }))),
     ...d.numbers.realScale.map((r) => ({ id: `design ${d.id}: ${r.name} figure`, url: r.source.url })),

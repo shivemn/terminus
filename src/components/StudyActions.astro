@@ -1,10 +1,10 @@
 ---
-interface Props { id: string; name: string; activity?: 'practice' | 'read' }
+interface Props { id: string; name: string; activity?: 'practice' | 'read' | 'question' }
 const { id, name, activity } = Astro.props;
 ---
 <div class="study-actions">
   <button class="study-action" type="button" hidden data-id={id} data-name={name} data-list="saved" data-off="Save" data-on="Saved">Save</button>
   {activity && <button class="study-action" type="button" hidden data-id={id} data-name={name} data-list="done"
-    data-off={activity === 'read' ? 'Mark as read' : 'Mark as practised'}
-    data-on={activity === 'read' ? 'Read ✓' : 'Practised ✓'}>Mark</button>}
+    data-off={activity === 'question' ? 'Mark as tried' : activity === 'read' ? 'Mark as read' : 'Mark as practised'}
+    data-on={activity === 'question' ? 'Tried ✓' : activity === 'read' ? 'Read ✓' : 'Practised ✓'}>Mark</button>}
 </div>

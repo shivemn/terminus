@@ -18,20 +18,20 @@ const GROUPS: Array<{ id: Certification['group']; title: string }> = [
   { id: 'product', title: 'Product and project work' },
 ];
 
-const COST_ORDER: Record<Certification['cost'], number> = { free: 0, low: 1, mid: 2, high: 3 };
+export const feeLabels = {
+  free: 'Free', exam: 'Exam fee', subscription: 'Subscription', programme: 'Multi-stage',
+} satisfies Record<Certification['cost'], string>;
 
-export function costLabel(cost: Certification['cost']): string {
-  return { free: 'Free', low: 'Low cost', mid: 'Mid cost', high: 'Expensive' }[cost];
+const byCost = (a: Certification, b: Certification) =>
+  Number(b.cost === 'free') - Number(a.cost === 'free') || a.title.localeCompare(b.title);
+
+export function certificationTerms(x: Certification, roles: readonly Role[]) {
+  const related = roles.filter(r => x.routes.includes(r.variantOf ?? r.id));
+  return [x.issuer, x.id, x.cost, feeLabels[x.cost], GROUPS.find(g => g.id === x.group)?.title,
+    ...x.topics, ...related.map(r => r.title)].join(' ');
 }
 
-/** "Low cost: US$100", or just the price when it already says it's free. */
-export function fareText(x: Pick<Certification, 'cost' | 'price'>): string {
-  return x.cost === 'free' && /^free/i.test(x.price) ? x.price : `${costLabel(x.cost)}: ${x.price}`;
-}
-
-const byCost = (a: Certification, b: Certification) => COST_ORDER[a.cost] - COST_ORDER[b.cost] || a.title.localeCompare(b.title);
-
-/** Non-empty groups in page order, cheapest first within each. */
+/** Non-empty groups in page order, free options first within each. */
 export function certificationGroups(list: readonly Certification[]) {
   return GROUPS.map((g) => ({ ...g, items: list.filter((x) => x.group === g.id).sort(byCost) })).filter((g) => g.items.length > 0);
 }
