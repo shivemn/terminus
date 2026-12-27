@@ -138,6 +138,10 @@
       locator: "Fundamental Analysis"
       role: alternative
       verified: true
+    - resource: accounting-stuff
+      locator: "The videos on the accounting equation, debits and credits, the statements, accruals and ratios"
+      role: alternative
+      verified: true
 
 - id: corporate-finance
   title: Corporate finance and valuation
@@ -625,6 +629,11 @@
       role: alternative
       why: "How India puts those standards into rules for banks."
       verified: true
+    - resource: icaew-cdd
+      locator: "The whole video, for customer due diligence only"
+      role: alternative
+      verified: true
+      why: "From a UK supervisor, so use the RBI direction for Indian rules."
 
 - id: project-transaction-monitoring
   title: 'Project: flag suspicious transactions with rules'

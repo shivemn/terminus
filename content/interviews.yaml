@@ -27,7 +27,7 @@
   check: "Track values in a set and stop on a repeat. Explain the extra memory cost, then test an empty list and two identical values."
   title: Software at product companies and startups
   who: "Companies building their own products, from large tech firms to funded startups."
-  routes: [software-engineer, backend-engineer, frontend-engineer, full-stack-engineer, android-developer, ios-developer, embedded-engineer, game-developer, blockchain-developer]
+  routes: [software-engineer, backend-engineer, frontend-engineer, full-stack-engineer, android-developer, ios-developer, embedded-engineer, game-developer, blockchain-developer, kernel-engineer, database-engineer]
   rounds:
     - name: Online assessment
       what: "Two or three timed problems on a coding site. Passing all the test cases matters more than clever code."
@@ -88,7 +88,7 @@
   check: "Check for overlap between training and evaluation data and for features unavailable at prediction time. Compare with a simple baseline on unseen examples."
   title: Data science and machine learning
   who: "Data scientist and ML engineer roles at product companies, AI startups and research labs."
-  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer]
+  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer, search-recommendation-engineer, gpu-performance-engineer, ai-safety-engineer]
   rounds:
     - name: Coding and SQL
       what: "Python with pandas or NumPy, an easy-to-medium algorithm, and SQL."
@@ -125,7 +125,7 @@
   check: "Record the time window, affected accounts and change from the usual rate. Separate observations from possible causes and describe who should review it."
   title: Cyber security
   who: "SOC, VAPT and security engineering roles at security firms, banks and IT services."
-  routes: [security-analyst, penetration-tester, security-engineer]
+  routes: [security-analyst, penetration-tester, security-engineer, detection-response-engineer, grc-analyst, identity-engineer]
   rounds:
     - name: Fundamentals
       what: "Networking and ports, the OWASP Top 10, how common attacks work, and what logs would show them."
@@ -164,7 +164,7 @@
   check: "Verify the units and measurement point, then compare real component tolerances and instrument loading with the ideal assumptions."
   title: Core electronics and electrical jobs
   who: "Power, manufacturing, telecom, automotive and automation companies, and PSUs, hiring ECE and EEE graduates as graduate engineer trainees."
-  routes: [electrical-engineer, power-electronics-engineer, automation-engineer, telecom-engineer, robotics-engineer]
+  routes: [electrical-engineer, power-electronics-engineer, automation-engineer, telecom-engineer, robotics-engineer, perception-engineer]
   rounds:
     - name: Written or online test
       what: "Aptitude, then multiple-choice questions on your branch's core subjects, close to GATE in style. PSUs often shortlist on GATE scores instead."
@@ -243,7 +243,7 @@
   check: "Measure drop-off at each step and compare device types. Observe a user attempting the problem step before proposing a change."
   title: Product, design and delivery
   who: "Product manager, designer, analyst and Scrum roles at product companies and startups."
-  routes: [product-manager, ui-ux-designer, scrum-master, technical-writer]
+  routes: [product-manager, ui-ux-designer, scrum-master, technical-writer, technical-program-manager]
   rounds:
     - name: Product sense or portfolio
       what: "Improve a product you use, or walk through two or three projects in your portfolio: the problem, the choices and the result."
@@ -255,3 +255,23 @@
       what: "Disagreements with engineers or stakeholders, and how you decide what to build first."
       practice: [tih-behavioral]
   revise: [product-management, ux-design, experiments]
+
+- id: customer-engineering
+  prompt: "A customer asks for a feature your product doesn’t have. What do you say?"
+  check: "Ask what they are trying to do before you answer. Say plainly that the feature isn’t there, offer what works today and agree what you will find out."
+  title: Customer-facing engineering
+  who: "Forward deployed engineers, solutions engineers and developer advocates at software and AI companies."
+  routes: [forward-deployed-engineer, solutions-engineer, developer-advocate]
+  rounds:
+    - name: Coding or a small build
+      what: "Call an API, handle its errors and get something useful working. Expect questions about why you built it that way."
+      practice: [neetcode-150]
+    - name: Case with a pretend customer
+      what: "Someone plays a customer with a vague problem. Ask questions first, agree on what success means and only then suggest something."
+      practice: [exponent-questions]
+    - name: Demo or presentation
+      what: "Show a product or a project in ten minutes to people with different backgrounds, then take questions. Rehearse what you will do if the demo breaks."
+    - name: Working with others
+      what: "A time you disagreed with a customer or teammate, a promise you couldn’t keep and what you did next."
+      practice: [tih-behavioral]
+  revise: [customer-discovery, demos-and-pilots, rest-apis, llm-apis, system-design]

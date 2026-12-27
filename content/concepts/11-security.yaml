@@ -63,6 +63,10 @@
     - resource: tryhackme
       locator: "The SOC Level 1 path"
       verified: true
+    - resource: tcm-soc-101
+      locator: "The whole course, about 12 hours; chapters let you skip the lab set-up"
+      role: alternative
+      verified: true
 
 - id: project-ctf
   title: "Project: work through beginner CTFs"
@@ -237,4 +241,561 @@
     - resource: splunk-tutorial
       locator: Searches and alerts
       role: alternative
+      verified: true
+
+- id: detection-engineering
+  title: Detection engineering
+  area: security
+  summary: Writing, testing and looking after the rules that turn logs into alerts worth reading.
+  hours: 25
+  requires: [threat-detection]
+  recommends: [splunk, regex, git, shell-tools]
+  covers:
+    - topic: Starting from behaviour
+      detail: Choosing an attacker technique and working out what it must leave in the logs.
+    - topic: Which logs you need
+      detail: Checking that the event is collected, complete and kept long enough.
+    - topic: Writing a rule
+      detail: Selections, conditions and exclusions in Sigma, then converting it for your SIEM.
+    - topic: Testing it
+      detail: Running a safe copy of the attack and confirming that the alert fires.
+    - topic: Cutting false alarms
+      detail: Narrowing on facts that separate the real case, and recording every exclusion.
+    - topic: Rules as code
+      detail: Version control, review, automatic tests and a way to undo a bad change.
+    - topic: Coverage and value
+      detail: Mapping rules to ATT&CK, and retiring the ones nobody acts on.
+  resources:
+    - resource: sigma-docs
+      locator: Getting Started, then the Rules page under Sigma Basics
+      role: primary
+      verified: true
+    - resource: atomic-red-team
+      locator: One technique at a time, on a lab machine
+      role: primary
+      verified: true
+      why: Lets you prove that a rule works.
+    - resource: mitre-attack
+      locator: The technique pages, for data sources and detection notes
+      role: alternative
+      verified: true
+    - resource: gupta-splunk
+      locator: The course, for turning a rule into a search
+      role: alternative
+      verified: true
+
+- id: digital-forensics
+  title: Digital forensics
+  area: security
+  summary: Working out what happened on a computer from what it left behind, without spoiling the evidence.
+  hours: 30
+  requires: [security-fundamentals, os-processes-memory]
+  recommends: [linux-admin, file-systems, log-analysis]
+  covers:
+    - topic: Collecting in the right order
+      detail: Memory before disk, and why turning a machine off destroys evidence.
+    - topic: Keeping evidence sound
+      detail: Copies, hashes, write blocking, and a record of who handled what.
+    - topic: Disk evidence
+      detail: File times, deleted files, browser history and what programs ran at start-up.
+    - topic: Memory evidence
+      detail: Processes, network connections and injected code that never touched the disk.
+    - topic: Building a timeline
+      detail: Joining clocks, logs and file times into one ordered story, with time zones checked.
+    - topic: Cloud and phones
+      detail: Audit logs, snapshots, and what you must ask the provider for.
+    - topic: Writing the report
+      detail: What you saw, what you conclude, how sure you are and what you could not check.
+  resources:
+    - resource: nist-800-86
+      locator: "Chapters 3 to 6: the process, then files, operating systems and network traffic"
+      role: primary
+      verified: true
+    - resource: volatility-docs
+      locator: Volatility 3 Basics, then the Windows or Linux tutorial
+      role: primary
+      verified: true
+    - resource: dfir-volatility
+      locator: The whole video, with a memory image of your own
+      role: primary
+      verified: true
+    - resource: nist-800-61
+      locator: The recommendations on detecting and responding
+      role: alternative
+      verified: true
+
+- id: malware-analysis
+  title: Malware analysis
+  area: security
+  summary: Studying a hostile program safely to learn what it does, how to spot it and how to clean up after it.
+  hours: 40
+  requires: [systems-security, computer-architecture]
+  recommends: [c-and-memory, digital-forensics, ghidra]
+  covers:
+    - topic: A safe place to work
+      detail: An isolated virtual machine, snapshots, no shared folders and no route to the internet.
+    - topic: First look without running it
+      detail: Hashes, strings, imports and signs that it has been packed.
+    - topic: Watching it run
+      detail: Files, registry keys, processes and network calls, recorded in the isolated machine.
+    - topic: Reading assembly
+      detail: "Registers, the stack, calls and loops: enough to follow one function."
+    - topic: Disassemblers and debuggers
+      detail: Finding the interesting function, naming what you understand and stepping through the rest.
+    - topic: Hiding tricks
+      detail: Packing, encoded strings and checks for a virtual machine.
+    - topic: Turning it into defence
+      detail: Indicators, a YARA or Sigma rule, and a short report others can act on.
+  resources:
+    - resource: malware-unicorn-re101
+      locator: All sections, starting with the safe environment
+      role: primary
+      verified: true
+      why: Sets up the isolated lab before any malware appears.
+    - resource: stacksmashing-ghidra
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: ghidra-repo
+      locator: The README, for installing and getting started
+      role: alternative
+      verified: true
+    - resource: volatility-docs
+      locator: The Windows tutorial
+      role: deep-dive
+      verified: true
+
+- id: security-compliance
+  title: Security compliance and audit
+  area: security
+  summary: "Showing that a company does what it says about security: frameworks, controls, evidence, risk registers and audits that don’t stop the engineers working."
+  hours: 25
+  requires: [security-fundamentals]
+  recommends: [technical-writing, spreadsheets, cloud-iam]
+  covers:
+    - topic: Frameworks and what they are for
+      detail: "NIST CSF, ISO 27001, SOC 2 and PCI DSS: who asks for each and why."
+    - topic: Controls
+      detail: Writing down what is done, by whom, how often and how you would prove it.
+    - topic: Mapping
+      detail: One control that satisfies several frameworks, so nobody does the work twice.
+    - topic: Risk assessment
+      detail: Threat, likelihood, impact, an owner and a decision to fix, accept, move or avoid it.
+    - topic: Evidence
+      detail: Collecting it from systems automatically instead of asking for screenshots.
+    - topic: Going through an audit
+      detail: Scope, sampling, exceptions and answering only what was asked.
+    - topic: Suppliers
+      detail: What to check before sharing data with another company, and when to check again.
+    - topic: Policies people follow
+      detail: Short, specific and matched to how the work is really done.
+  resources:
+    - resource: nist-csf
+      locator: The framework and its quick-start guides
+      role: primary
+      verified: true
+    - resource: cis-controls
+      locator: All the controls, starting with the first implementation group
+      role: primary
+      verified: true
+    - resource: professor-messer
+      locator: Section 5 of the SY0-701 course, on security programme management
+      role: primary
+      verified: true
+    - resource: nist-800-30
+      locator: "Chapters 2 and 3: the fundamentals and the process"
+      role: alternative
+      verified: true
+    - resource: nist-800-53
+      locator: The control families you are asked about
+      role: deep-dive
+      verified: true
+    - resource: oscal-learn
+      locator: Key concepts, then Creating a Control Catalog
+      role: deep-dive
+      verified: true
+
+- id: enterprise-identity
+  title: Enterprise identity
+  area: security
+  summary: "One login for a whole company: SAML and OpenID Connect, creating and removing accounts automatically, strong sign-in and deciding who can reach what."
+  hours: 25
+  requires: [authentication]
+  recommends: [cloud-iam, cryptography, networking]
+  covers:
+    - topic: Identity providers and apps
+      detail: Who checks the password, who trusts the answer and how that trust is set up.
+    - topic: SAML
+      detail: Assertions, signatures, and the difference between starting at the app and starting at the login page.
+    - topic: OpenID Connect at work
+      detail: ID and access tokens, audiences, and which flow suits a web app, a phone or a server.
+    - topic: Joining, moving and leaving
+      detail: SCIM, groups, and removing access on the day someone leaves.
+    - topic: Strong sign-in
+      detail: Passkeys, security keys, and why a texted code is the weakest second step.
+    - topic: Deciding access
+      detail: Roles, attributes, and rules that look at the device and the place.
+    - topic: Powerful accounts
+      detail: Temporary access, approvals, recording and emergency accounts.
+    - topic: Machines and agents
+      detail: Service accounts, short-lived credentials, and acting on behalf of a person.
+  resources:
+    - resource: okta-saml
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: okta-scim
+      locator: The whole page, then the lifecycle section
+      role: primary
+      verified: true
+    - resource: okta-oauth-oidc
+      locator: The whole talk
+      role: primary
+      verified: true
+      why: Still the clearest explanation of the OAuth flows.
+    - resource: keycloak-start
+      locator: The whole guide, up to securing an application
+      role: primary
+      verified: true
+    - resource: webauthn-guide
+      locator: The whole guide
+      role: alternative
+      verified: true
+    - resource: nist-800-63
+      locator: The introduction and the volume on authentication
+      role: alternative
+      verified: true
+    - resource: keycloak-admin
+      locator: Configuring realms, then identity brokering
+      role: deep-dive
+      verified: true
+
+- id: privacy-engineering
+  title: Privacy engineering
+  area: security
+  summary: Building products that collect less, keep it for less time and can prove what happened to someone’s data.
+  hours: 20
+  requires: [security-fundamentals, sql]
+  recommends: [statistics, python-depth]
+  covers:
+    - topic: What counts as personal data
+      detail: Names and numbers, but also device ids and combinations that point to one person.
+    - topic: Collecting less
+      detail: Asking what each field is for, and leaving out what has no answer.
+    - topic: Consent and purpose
+      detail: Recording what someone agreed to and stopping other uses in code.
+    - topic: Finding and deleting it
+      detail: A map of where data goes, and deletion that reaches copies, logs and backups.
+    - topic: Taking names out
+      detail: Why removing names is not enough, with a linking attack worked through.
+    - topic: Differential privacy
+      detail: Adding noise on purpose, and what the privacy budget measures.
+    - topic: Reviewing a design
+      detail: Drawing the data flow and listing what could go wrong before launch.
+  resources:
+    - resource: programming-dp
+      locator: The chapters on de-identification, k-anonymity and differential privacy
+      role: primary
+      verified: true
+      why: You run the attack yourself, which is more convincing than reading about it.
+    - resource: gdpr-overview
+      locator: The whole page, for the terms and the rights
+      role: primary
+      verified: true
+    - resource: privacy-maths-video
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: owasp-privacy-risks
+      locator: The ten risks
+      role: alternative
+      verified: true
+    - resource: nist-privacy
+      locator: The framework’s core
+      role: alternative
+      verified: true
+
+- id: ghidra
+  title: Ghidra
+  area: security
+  kind: tool
+  summary: "A free tool for reading programs you don’t have the source for: it turns machine code back into something close to C."
+  hours: 15
+  requires: [c-and-memory, computer-architecture]
+  recommends: [systems-security]
+  covers:
+    - topic: Importing a program
+      detail: Formats, processors and what the first analysis does.
+    - topic: Finding a way in
+      detail: Strings, imported functions and following who calls whom.
+    - topic: Reading the decompiler
+      detail: What it gets right, what it guesses, and checking against the assembly.
+    - topic: Naming and typing
+      detail: Improving the output as you understand more.
+    - topic: Structures
+      detail: Rebuilding a data layout from how it is used.
+    - topic: Scripts
+      detail: Automating a dull step.
+    - topic: Staying safe and legal
+      detail: An isolated machine, and only programs you may study.
+  resources:
+    - resource: stacksmashing-ghidra
+      locator: The whole video, solving the same exercise yourself
+      role: primary
+      verified: true
+    - resource: ghidra-repo
+      locator: The README and the class materials it ships with
+      role: primary
+      verified: true
+    - resource: malware-unicorn-re101
+      locator: The sections on static analysis
+      role: alternative
+      verified: true
+
+- id: metasploit
+  title: Metasploit
+  area: security
+  kind: tool
+  summary: A framework for testing known weaknesses in systems you have permission to attack, and for showing what a real attacker could reach.
+  hours: 12
+  requires: [networking, security-fundamentals]
+  recommends: [nmap, linux-admin]
+  covers:
+    - topic: Permission and scope
+      detail: Written permission first, and staying inside it.
+    - topic: Finding a module
+      detail: Searching, reading what it does and checking that it fits the target.
+    - topic: Options and payloads
+      detail: What runs on the target, and how it connects back.
+    - topic: Working in a session
+      detail: Looking around carefully, and what to record.
+    - topic: Moving further
+      detail: Showing what one weak machine exposes.
+    - topic: Cleaning up
+      detail: Removing what you left, and writing down how to fix it.
+  resources:
+    - resource: metasploit-unleashed
+      locator: Introduction to Msfconsole, then Information Gathering
+      role: primary
+      verified: true
+    - resource: hackersploit-metasploit
+      locator: The series, from part 1
+      role: primary
+      verified: true
+    - resource: metasploit-docs
+      locator: Running modules, then How payloads work
+      role: primary
+      verified: true
+    - resource: tryhackme
+      locator: A beginner room on Metasploit
+      role: alternative
+      verified: true
+
+- id: project-incident-investigation
+  title: "Project: investigate a compromised machine"
+  area: security
+  kind: project
+  summary: From a memory image and a pile of logs to a timeline, a report and rules that would have caught it sooner.
+  hours: 30
+  requires: [digital-forensics, detection-engineering]
+  recommends: [malware-analysis]
+  brief:
+    build: Use a public practice case with a memory image or disk image, or attack your own lab machine and hand the evidence to yourself a week later. Work out how they got in, what they did and what to do next.
+    shows:
+      - A timeline with a source for every line
+      - The way in, with the evidence and how sure you are
+      - Two detection rules, tested against the same activity
+      - A one-page summary for someone who isn’t technical
+    stretch:
+      - A check of one suspicious file in an isolated machine
+    present: The report, with the practice case named so others can compare.
+  resources:
+    - resource: volatility-docs
+      locator: The Windows or Linux tutorial
+      role: primary
+      verified: true
+    - resource: nist-800-86
+      locator: Chapter 3, for the process and the report
+      role: primary
+      verified: true
+    - resource: sigma-docs
+      locator: Getting Started, for your rules
+      role: alternative
+      verified: true
+
+- id: project-risk-register
+  title: "Project: a risk assessment for a small organisation"
+  area: security
+  kind: project
+  summary: What a small business has, what could go wrong, what matters most and what to fix first.
+  hours: 12
+  requires: [security-compliance]
+  recommends: [spreadsheets]
+  brief:
+    build: Work with a shop, a clinic, a college club or a small charity, or invent one in detail. List what it relies on, assess ten risks and propose fixes it can afford.
+    shows:
+      - An inventory of accounts, devices and data
+      - Ten risks with likelihood, impact and your reasoning
+      - Five fixes in order, with cost and who would do them
+      - What you decided to accept, and why
+    stretch:
+      - A review three months later
+    present: A short report and the register, with anything identifying removed.
+  resources:
+    - resource: nist-800-30
+      locator: Chapter 3, The Process
+      role: primary
+      verified: true
+    - resource: cis-controls
+      locator: The first implementation group, for affordable fixes
+      role: primary
+      verified: true
+
+- id: project-control-mapping
+  title: "Project: get a small company ready for an audit"
+  area: security
+  kind: project
+  summary: A control set for a made-up software company, mapped to two frameworks, with evidence from a real cloud account.
+  hours: 30
+  requires: [security-compliance, cloud-basics]
+  recommends: [technical-writing, cloud-iam]
+  brief:
+    build: Invent a 30-person software company. Write 25 controls, map them to NIST CSF and CIS Controls, and collect evidence for ten of them from a free-tier cloud account you set up.
+    shows:
+      - Each control with an owner, a frequency and what proves it
+      - The mapping, showing which controls cover both frameworks
+      - Evidence that a second person could collect the same way
+      - A gap list with dates
+    stretch:
+      - A mock interview with a friend playing the auditor
+    present: The control sheet, five pieces of evidence and a two-page readiness report.
+  resources:
+    - resource: nist-csf
+      locator: The framework core
+      role: primary
+      verified: true
+    - resource: cis-controls
+      locator: All the controls
+      role: primary
+      verified: true
+    - resource: nist-800-53
+      locator: The families you map to
+      role: alternative
+      verified: true
+
+- id: project-compliance-automation
+  title: "Project: compliance checks that run themselves"
+  area: security
+  kind: project
+  summary: Code that checks a cloud account against written controls every day and keeps the evidence.
+  hours: 50
+  requires: [security-compliance, programming-basics, cloud-iam]
+  recommends: [infrastructure-as-code, ci-cd, sql]
+  brief:
+    build: "Turn 15 controls into checks: storage that must be private, logging that must be on, old keys that must be gone. Run them on a schedule, store dated results and open a ticket when one fails."
+    shows:
+      - Each check linked to the control it proves
+      - A failure created on purpose, found and then fixed
+      - A history an auditor could sample from
+      - Exceptions with an owner and an end date
+    stretch:
+      - The controls written in OSCAL
+      - A check that runs before a change is applied
+    present: The repo, a dashboard and a short recording of a failure being caught.
+  resources:
+    - resource: cis-controls
+      locator: The controls you automate
+      role: primary
+      verified: true
+    - resource: oscal-learn
+      locator: Key concepts and the control layer tutorials
+      role: alternative
+      verified: true
+
+- id: project-oidc-login
+  title: "Project: add company login to an app"
+  area: security
+  kind: project
+  summary: An app that trusts an identity server, checks tokens properly and shows different things to different roles.
+  hours: 12
+  requires: [enterprise-identity, web-http]
+  recommends: [docker, nodejs]
+  brief:
+    build: Run Keycloak in Docker and connect a small web app to it with OpenID Connect. Add two roles, a log-out that works everywhere and tests that try to get in with bad tokens.
+    shows:
+      - The login drawn step by step, with real requests and secrets removed
+      - "Rejected tokens: expired, wrong audience and wrong signature"
+      - A page only one role can reach, enforced on the server
+    stretch:
+      - A passkey as the second step
+    present: The repo with a one-command start and the sequence diagram.
+  resources:
+    - resource: keycloak-start
+      locator: The whole guide
+      role: primary
+      verified: true
+    - resource: okta-oauth-oidc
+      locator: The authorisation code flow
+      role: primary
+      verified: true
+
+- id: project-sso-lab
+  title: "Project: a company’s identity system in a lab"
+  area: security
+  kind: project
+  summary: A directory, single sign-on for three apps, automatic joining and leaving, and strong sign-in.
+  hours: 35
+  requires: [enterprise-identity, docker]
+  recommends: [cloud-iam, shell-tools]
+  brief:
+    build: "Run an identity server and connect three apps: one with SAML, one with OpenID Connect and one with SCIM. Write scripts that create, move and remove 50 made-up employees."
+    shows:
+      - A new starter with the right access in minutes, without anyone clicking
+      - A leaver with no access anywhere, proved by a test
+      - Two sign-in rules, such as a passkey for administrators
+      - An audit log that answers “who could see this last Tuesday?”
+    stretch:
+      - A second company’s login server trusted by yours
+      - Temporary admin access that ends on its own
+    present: A diagram, the scripts and a recording of one employee’s first and last day.
+  resources:
+    - resource: keycloak-admin
+      locator: Configuring realms, identity brokering and authentication
+      role: primary
+      verified: true
+    - resource: okta-scim
+      locator: The lifecycle section
+      role: primary
+      verified: true
+    - resource: okta-saml
+      locator: The whole page
+      role: alternative
+      verified: true
+
+- id: project-access-governance
+  title: "Project: an access service for many apps"
+  area: security
+  kind: project
+  summary: One service that answers “may this person do this?” quickly, explains its answers and never forgets a removal.
+  hours: 60
+  requires: [enterprise-identity, backend-framework]
+  recommends: [distributed-systems, redis]
+  brief:
+    build: Model access as relationships, such as “Asha is an editor of this folder”. Offer check, list and explain over an API, cache the answers and connect two small apps to it.
+    shows:
+      - Check times under load, with and without the cache
+      - A removed permission that stops working within a stated time
+      - An explanation of why someone has access
+      - A quarterly review a manager could finish in ten minutes
+    stretch:
+      - Agents that act for a person with less access than that person has
+    present: The service, two connected apps and a page on the trade-off between speed and freshness.
+  resources:
+    - resource: nist-800-63
+      locator: The introduction, for terms
+      role: primary
+      verified: true
+    - resource: owasp-cheat-sheets
+      locator: The authorisation and access control sheets
+      role: primary
       verified: true

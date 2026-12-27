@@ -4,7 +4,7 @@
 
 - id: coding
   title: Coding and algorithms
-  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide, python-packaging-guide, gradle-tutorial]
+  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide, python-packaging-guide, gradle-tutorial, rosalind]
   drills:
     python-packaging-guide:
       question: "What is the difference between installing a package and importing it?"
@@ -54,10 +54,13 @@
     usaco-guide:
       question: "Use prefix sums to total positions 2 through 4 of [3, 1, 4, 2], counting from 1."
       answer: "Subtract the first prefix total, 3, from the fourth, 10. The answer is 7."
+    rosalind:
+      question: "What is the reverse complement of AACG?"
+      answer: "Reverse it to GCAA, then swap A with T and C with G. The answer is CGTT."
 
 - id: data
   title: SQL and data
-  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql]
+  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql, movielens, graphacademy-neo4j]
   drills:
     sqlbolt:
       question: "Return only the names of cities with a population above 100000."
@@ -95,10 +98,16 @@
     select-star-sql:
       question: "Compare COUNT(*) with COUNT(score) on scores 0, NULL and 8."
       answer: "The first returns three rows. The second returns two non-null values, including zero."
+    movielens:
+      question: "One person gives everything five stars. What should you do before comparing them with others?"
+      answer: "Subtract each person’s average rating first. What remains shows what they liked more than usual, which is the part you can compare."
+    graphacademy-neo4j:
+      question: "Ravi follows Asha, and Asha follows Meera. How many hops is Meera from Ravi?"
+      answer: "Two. In Cypher you can match that as a path of two FOLLOWS relationships, with no join table in between."
 
 - id: ml
   title: Machine learning and deep learning
-  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml, llm-c, nanochat, vllm-benchmarking, vllm-docs]
+  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml, llm-c, nanochat, vllm-benchmarking, vllm-docs, arena-course]
   drills:
     llm-c:
       question: "How would you check that two implementations agree on one forward pass?"
@@ -130,10 +139,13 @@
     deep-ml:
       question: "Calculate the dot product of [1, 2] and [3, 4] by hand."
       answer: "Multiply corresponding entries and add. The result is 3 + 8 = 11."
+    arena-course:
+      question: "A probe finds “truth” in a layer with 95% accuracy. Does the model use it?"
+      answer: "Not necessarily. The probe shows that the information is there. Change that direction and see whether the output changes before saying the model relies on it."
 
 - id: web
   title: Web development
-  resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden]
+  resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden, svelte-tutorial]
   drills:
     frontend-mentor:
       question: "Rebuild one card using a long title and a narrow viewport."
@@ -153,10 +165,13 @@
     grid-garden:
       question: "Place an item across the first two columns of a grid."
       answer: "Set grid-column to 1 / 3. Two columns lie between grid lines 1 and 3."
+    svelte-tutorial:
+      question: "A total depends on price and quantity. Should you update it by hand in both places?"
+      answer: "No. Declare it as derived from the two values, so that it recalculates whenever either one changes."
 
 - id: systems
   title: Systems, built from scratch
-  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame]
+  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame, perf-ninja, kernel-labs, mini-lsm]
   drills:
     nand2tetris-projects:
       question: "Build a NOT gate using one NAND gate."
@@ -182,10 +197,19 @@
     nandgame:
       question: "Make a truth table for two-input NAND."
       answer: "Only two high inputs produce zero. The other three input combinations produce one."
+    perf-ninja:
+      question: "A loop over a large matrix is slow. Would you walk it by rows or by columns, and why?"
+      answer: "By rows in C and C++, because a row sits together in memory. Each cache line then supplies several values, where walking down a column may load a new line every time."
+    kernel-labs:
+      question: "Your first module prints nothing on the terminal. Where should you look?"
+      answer: "In the kernel log, with dmesg. A module writes there because it has no terminal of its own."
+    mini-lsm:
+      question: "A key was written twice and then deleted. What does each level of the store hold?"
+      answer: "Two values and a newer delete marker. A read stops at the marker, and compaction can drop all three once nothing older remains below."
 
 - id: devops
   title: Git, DevOps and cloud
-  resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git]
+  resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git, n8n-academy]
   drills:
     learn-git-branching:
       question: "Draw two branches from the same commit and add one commit to each."
@@ -205,10 +229,13 @@
     oh-my-git:
       question: "Distinguish a working file, the staged copy and the last commit."
       answer: "Stage one edit and then make another. Only the staged version would enter a normal commit."
+    n8n-academy:
+      question: "A workflow runs every hour and copies new orders to a sheet. How do you avoid copying one twice?"
+      answer: "Remember the last order you copied, or check whether its number is already in the sheet. The schedule alone does not tell you what is new."
 
 - id: security
   title: Security
-  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop]
+  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop, atomic-red-team, malware-unicorn-re101, keycloak-start]
   drills:
     tryhackme:
       question: "Classify a lost laptop, an altered record and an outage by the security goal most directly at risk."
@@ -240,6 +267,15 @@
     juice-shop:
       question: "Which parts of a shop order should a customer be able to choose?"
       answer: "The customer can request a product and quantity. The server should determine prices and validate discounts."
+    atomic-red-team:
+      question: "You run a test and no alert appears. Name two possible reasons."
+      answer: "The machine may not be sending that kind of log, or no rule looks for it. Check that the event reached the log store before you write a new rule."
+    malware-unicorn-re101:
+      question: "You have an unknown program. What can you learn without running it?"
+      answer: "Its hash, its readable text, the system functions it imports and whether it looks packed. Those suggest what it does before you risk starting it."
+    keycloak-start:
+      question: "An app trusts your login server. Why should it still check the token’s audience?"
+      answer: "A token issued for a different app could be passed to yours. The audience says who it was meant for."
 
 - id: maths
   title: Maths, probability and quant puzzles

@@ -1169,3 +1169,489 @@
   summary: The EE paper of GATE, for M.Tech admissions and PSU jobs in electrical engineering. Mapped from the official GATE 2027 syllabus (IIT Madras). Electrical measurements is on the paper but isn't a stop here yet.
   tiers:
     hire: [linear-algebra, calculus, ordinary-differential-equations, complex-analysis, probability, circuit-analysis, electromagnetics, signals-and-systems, electrical-machines, power-systems, control-systems, analog-electronics, digital-logic, power-electronics]
+
+# Deep career paths from companies’ own job boards, December 2026.
+# Method and limits: research/postings/README.md.
+
+- id: forward-deployed-engineer
+  title: Forward deployed engineer
+  family: software
+  summary: "Works inside a customer’s team to get software, now mostly AI, doing a real job. Part engineer, part consultant, and responsible for whether it works."
+  search: forward deployed engineer
+  projects: {beginner: project-llm-tool, intermediate: project-customer-pilot, advanced: project-agent-system}
+  tiers:
+    hire: [programming-basics, python-depth, git, rest-apis, llm-basics, llm-apis, customer-discovery, demos-and-pilots, ai-agents, project-customer-pilot]
+    firstYear: [observability, cloud-basics, typescript, rag, mcp, kubernetes, llm-evaluation]
+    extra: [ci-cd, langgraph, react, docker, sql]
+  evidence:
+    postings: 60
+    region: "Global (1 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 27 companies' own job boards. Language models (65%), programming (58%), pilots (57%), customer discovery (55%) and agents (50%) are each in at least half the listings. Git and REST APIs are named less often but stay on the hiring list, because you can't work in someone else's codebase without them. 16 of the 60 are senior, staff or principal roles, and 2 are internships or graduate roles."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 1 is in India."
+    tagged: 60
+    titles: [Forward deployed engineer, Forward deployed AI engineer, Forward deployed software engineer, AI deployment engineer]
+    experience: "16 of the 60 are senior, staff or principal roles, and 2 are internships or graduate roles."
+    doing:
+      - "Sit with a customer’s engineers and managers, find the problem worth solving and agree how success will be measured."
+      - "Write production code in the customer’s own systems, often around a language model or an agent."
+      - "Take a prototype through a pilot to something people use every day."
+      - "Bring what you learn back to the product team, as code, documentation or a clear request."
+    asks:
+      - { skill: "Building with language models", listings: 39 }
+      - { skill: "Programming, mostly Python", listings: 35 }
+      - { skill: "Demos, proofs of concept and pilots", listings: 34 }
+      - { skill: "Working out what the customer needs", listings: 33 }
+      - { skill: "AI agents", listings: 30 }
+      - { skill: "Monitoring and tracing", listings: 24 }
+      - { skill: "Cloud platforms", listings: 22 }
+      - { skill: "TypeScript", listings: 15 }
+      - { skill: "Retrieval (RAG)", listings: 15 }
+      - { skill: "Kubernetes", listings: 13 }
+
+- id: solutions-engineer
+  title: Solutions engineer
+  family: infra
+  summary: "The technical person in a sale. Works out what a customer needs, shows how the product does it, and proves it in a trial."
+  search: solutions engineer
+  projects: {beginner: project-demo-app, intermediate: project-architecture-doc, advanced: project-customer-pilot}
+  tiers:
+    hire: [customer-discovery, demos-and-pilots, programming-basics, rest-apis, web-http, cloud-basics, networking, project-architecture-doc]
+    firstYear: [azure, observability, javascript, developer-education, security-fundamentals, sql]
+    extra: [llm-apis, shell-tools, enterprise-identity, product-management, kubernetes]
+  evidence:
+    postings: 60
+    region: "Global (7 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 22 companies' own job boards. Demos and pilots (72%) and some programming (50%) lead, then cloud (47%) and customer discovery (42%). Discovery is on the hiring list below half because every demo depends on it. REST APIs, HTTP and networking are there because product demos and customer questions run on them, though fewer listings name them. Identity is pushed up by several Okta listings, so it stays an extra. 26 of the 60 are senior, staff or principal roles, and 1 is an internship or graduate role."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 7 are in India."
+    tagged: 60
+    titles: [Solutions engineer, Sales engineer, Presales engineer, Technical solutions engineer]
+    experience: "26 of the 60 are senior, staff or principal roles, and 1 is an internship or graduate role."
+    doing:
+      - "Join sales calls, ask about the systems a customer already has and work out whether the product fits."
+      - "Build and give demos made for that customer."
+      - "Run a trial against success measures agreed at the start."
+      - "Answer technical and security questions, and pass requests on to the product team."
+    asks:
+      - { skill: "Demos, proofs of concept and pilots", listings: 43 }
+      - { skill: "Some programming", listings: 30 }
+      - { skill: "Cloud platforms", listings: 28 }
+      - { skill: "Azure by name, usually beside AWS and GCP", listings: 26 }
+      - { skill: "Working out what the customer needs", listings: 25 }
+      - { skill: "Monitoring and tracing", listings: 25 }
+      - { skill: "JavaScript", listings: 19 }
+      - { skill: "Talks, webinars and workshops", listings: 15 }
+      - { skill: "Identity and single sign-on", listings: 15 }
+
+- id: developer-advocate
+  title: Developer advocate
+  family: product
+  summary: "Helps other developers succeed with a product through tutorials, talks, videos and sample code, and brings their complaints back to the people who build it."
+  search: developer advocate
+  projects: {beginner: project-readme-rewrite, intermediate: project-tutorial-series, advanced: project-docs-site}
+  tiers:
+    hire: [developer-education, demos-and-pilots, technical-writing, programming-basics, git, rest-apis, project-tutorial-series]
+    firstYear: [llm-apis, ai-agents, observability, typescript, web-analytics]
+    extra: [sql, javascript, nodejs, mcp, ci-cd]
+  evidence:
+    postings: 35
+    region: "Global (none in India)"
+    collected: 2026-12
+    note: "These 35 listings come from 27 companies' own job boards. Nearly every listing asks for teaching in some form (91%) and most for demos (71%). Language models (40%) and agents (37%) come next. Programming (29%) and Git (31%) are named less than you'd expect, since listings say \"engineering background\" instead, so they stay on the hiring list with writing and REST APIs. 15 of the 35 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 35
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. None is in India."
+    tagged: 35
+    titles: [Developer advocate, Developer relations engineer, Developer evangelist, Developer experience engineer]
+    experience: "15 of the 35 are senior, staff or principal roles, and none is an internship. None is in India."
+    doing:
+      - "Write tutorials and sample code, and keep both working as the product changes."
+      - "Give talks, run workshops and record videos."
+      - "Answer questions where developers already are: GitHub, forums, chat and events."
+      - "Turn what you hear into specific requests for the product team."
+    asks:
+      - { skill: "Talks, tutorials and community", listings: 32 }
+      - { skill: "Demos and prototypes", listings: 25 }
+      - { skill: "Building with language models", listings: 14 }
+      - { skill: "AI agents", listings: 13 }
+      - { skill: "Git and GitHub", listings: 11 }
+      - { skill: "Programming", listings: 10 }
+      - { skill: "TypeScript", listings: 9 }
+      - { skill: "Measuring what content does", listings: 8 }
+
+- id: technical-program-manager
+  title: Technical program manager
+  family: product
+  summary: "Gets large technical projects finished across many teams: plans, dependencies, risks and decisions, with enough engineering to tell when something won’t work."
+  search: technical program manager
+  projects: {beginner: project-agile-board, intermediate: project-program-plan, advanced: project-ship-feature}
+  tiers:
+    hire: [program-management, agile-scrum, technical-writing, spreadsheets, jira, software-engineering, project-program-plan]
+    firstYear: [data-visualization, llm-basics, system-design, observability, product-management, cloud-basics]
+    extra: [security-compliance, ci-cd, sql, web-http]
+  evidence:
+    postings: 60
+    region: "Global, mostly senior (2 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 21 companies' own job boards. Almost every listing (97%) asks for the same thing: running work across teams. No single tool reaches a third: dashboards (25%), Jira (22%), agile methods (18%) and spreadsheets (18%) are on the lists because the job is done with them. Listings describe the technical part as \"a background in engineering\", so software engineering is on the hiring list by judgement. 39 of the 60 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 2 are in India."
+    tagged: 60
+    titles: [Technical program manager, "Program manager, infrastructure", "Technical program manager, AI", Engineering program manager]
+    experience: "39 of the 60 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Turn a goal shared by several teams into a plan with owners, milestones and dependencies."
+      - "Find what will make it late, and get a decision before it does."
+      - "Write updates that leaders and engineers can both act on."
+      - "Improve how the teams work, such as how releases or incidents are handled."
+    asks:
+      - { skill: "Running programmes across teams", listings: 58 }
+      - { skill: "Dashboards and data", listings: 15 }
+      - { skill: "Jira or a similar tool", listings: 13 }
+      - { skill: "Familiarity with language models", listings: 12 }
+      - { skill: "Agile and Scrum", listings: 11 }
+      - { skill: "Spreadsheets", listings: 11 }
+      - { skill: "Product management", listings: 10 }
+      - { skill: "Security and compliance work", listings: 9 }
+      - { skill: "Cloud platforms", listings: 9 }
+
+- id: gpu-performance-engineer
+  title: GPU and performance engineer
+  family: data
+  summary: "Makes AI and other heavy workloads run faster on real hardware. Kernels, compilers, profilers and a careful benchmark for every claim."
+  search: GPU performance engineer
+  projects: {beginner: project-profile-hot-loop, intermediate: project-cuda-kernel, advanced: project-tiny-ml-compiler}
+  tiers:
+    hire: [c-and-memory, cpp, python-depth, computer-architecture, performance-engineering, parallel-computing, inference-serving, compilers, project-cuda-kernel]
+    firstYear: [ml-compilers, machine-learning, distributed-systems, testing-debugging, pytorch, linux-kernel]
+    extra: [jax, transformers, linux-admin, concurrency]
+  evidence:
+    postings: 51
+    region: "Global (3 in India)"
+    collected: 2026-12
+    note: "These 51 listings come from 26 companies' own job boards. Performance work (78%) and C++ (61%) lead, then inference (53%), compilers (53%) and GPUs (51%). ML compilers sit right on the line (51%) and build on ordinary ones, so they come next, in the first year. Hardware architecture (39%) is on the hiring list because profiler output makes no sense without it. 17 of the 51 are senior, staff or principal roles, and 4 are internships or graduate roles."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 51
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 3 are in India."
+    tagged: 51
+    titles: [Performance engineer, GPU kernel engineer, ML compiler engineer, Machine learning performance engineer, Compiler engineer]
+    experience: "17 of the 51 are senior, staff or principal roles, and 4 are internships or graduate roles."
+    doing:
+      - "Profile a training or serving job, find what limits it and fix that first."
+      - "Write and tune kernels for the operations that cost the most."
+      - "Improve a compiler so that ordinary model code runs fast without hand tuning."
+      - "Keep benchmarks that show whether a change really helped."
+    asks:
+      - { skill: "Profiling and performance work", listings: 40 }
+      - { skill: "C++", listings: 31 }
+      - { skill: "Inference and serving", listings: 27 }
+      - { skill: "Compilers", listings: 27 }
+      - { skill: "ML compilers such as MLIR, XLA or Triton", listings: 26 }
+      - { skill: "GPUs and CUDA", listings: 26 }
+      - { skill: "Python or similar", listings: 26 }
+      - { skill: "Hardware architecture", listings: 20 }
+      - { skill: "Distributed systems", listings: 20 }
+      - { skill: "PyTorch", listings: 16 }
+
+- id: kernel-engineer
+  title: Linux kernel and systems engineer
+  family: software
+  summary: "Works underneath every other program: device drivers, bringing up new boards, scheduling, memory and debugging machines that won’t start."
+  search: linux kernel engineer
+  projects: {beginner: project-kernel-module, intermediate: project-device-driver, advanced: project-xv6-feature}
+  tiers:
+    hire: [c-and-memory, cpp, linux-admin, os-processes-memory, testing-debugging, git, linux-kernel, project-device-driver]
+    firstYear: [microcontrollers, embedded-protocols, performance-engineering, concurrency, networking, rust, shell-tools, computer-architecture]
+    extra: [embedded-linux, observability, file-systems, systems-security]
+  evidence:
+    postings: 39
+    region: "Global, mostly senior (7 in India)"
+    collected: 2026-12
+    note: "These 39 listings come from 22 companies' own job boards. Linux itself is in almost every listing (92%), then operating system internals (74%), debugging (67%), C++ (64%) and kernel or driver work (59%). C is counted with C++ because listings write \"C/C++\"; the C stop is on the hiring list since the kernel is written in it. Many of these are embedded Linux jobs at robotics, aerospace and device makers. 23 of the 39 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 39
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 7 are in India."
+    tagged: 39
+    titles: [Linux kernel engineer, Embedded Linux engineer, BSP engineer, Device driver engineer, Linux platform engineer]
+    experience: "23 of the 39 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Write drivers for hardware that nobody has supported yet."
+      - "Bring up new boards and find out why they don’t start."
+      - "Track down crashes and slow paths with traces, logs and sometimes a logic analyser."
+      - "Keep a kernel up to date, and send fixes back to the project."
+    asks:
+      - { skill: "Linux", listings: 36 }
+      - { skill: "Operating system internals", listings: 29 }
+      - { skill: "Debugging and testing", listings: 26 }
+      - { skill: "C and C++", listings: 25 }
+      - { skill: "Kernel, driver or board work", listings: 23 }
+      - { skill: "Microcontrollers and firmware", listings: 18 }
+      - { skill: "Performance work", listings: 16 }
+      - { skill: "Rust", listings: 13 }
+      - { skill: "Networking", listings: 13 }
+      - { skill: "Shell scripting", listings: 12 }
+
+- id: database-engineer
+  title: Database and storage engineer
+  family: infra
+  summary: "Builds the database, where most jobs only use one. Storage engines, query execution, replication, and keeping promises when machines fail."
+  search: database internals engineer
+  projects: {beginner: project-kv-store, intermediate: project-storage-engine, advanced: project-raft-kv}
+  tiers:
+    hire: [sql, database-internals, storage-engines, performance-engineering, distributed-systems, concurrency, observability, project-storage-engine]
+    firstYear: [rust, cpp, go, cloud-basics, kubernetes, postgresql, query-performance, linux-admin]
+    extra: [partitioning-replication, file-systems, formal-methods, java]
+  evidence:
+    postings: 60
+    region: "Global, mostly senior (2 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 35 companies' own job boards. Monitoring (63%), storage or query engines (58%) and performance (57%) are in more than half. SQL (45%), distributed systems (43%) and concurrency (38%) are on the hiring list below that line because the engine work rests on them. Rust (42%) and C++ (38%) are close to level, and most teams want one of them, so learn one properly. This is a different job from database administrator, which has its own route. 47 of the 60 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 2 are in India."
+    tagged: 60
+    titles: [Database engineer, Storage engineer, "Software engineer, query engine", Database reliability engineer, Database kernel engineer]
+    experience: "47 of the 60 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Design and build parts of a storage or query engine."
+      - "Keep data correct through crashes, upgrades and failed machines, and test that it is."
+      - "Find out why a query or a disk path is slow, and fix it for everyone."
+      - "Automate running thousands of databases: creating, upgrading, moving and recovering them."
+    asks:
+      - { skill: "Monitoring and tracing", listings: 38 }
+      - { skill: "Storage or query engine work", listings: 35 }
+      - { skill: "Performance work", listings: 34 }
+      - { skill: "Cloud platforms", listings: 29 }
+      - { skill: "SQL", listings: 27 }
+      - { skill: "Distributed systems", listings: 26 }
+      - { skill: "Rust", listings: 25 }
+      - { skill: "Kubernetes", listings: 24 }
+      - { skill: "C++", listings: 23 }
+      - { skill: "PostgreSQL", listings: 22 }
+
+- id: search-recommendation-engineer
+  title: Search and recommendations engineer
+  family: data
+  summary: "Decides what people see first: search results, feeds and suggestions, built from ranking models, fast retrieval and constant experiments."
+  search: search relevance engineer
+  projects: {beginner: project-movie-recommender, intermediate: project-search-engine, advanced: project-two-stage-ranking}
+  tiers:
+    hire: [python-depth, machine-learning, embeddings, information-retrieval, recommender-systems, experiments, project-search-engine]
+    firstYear: [query-performance, llm-apis, java, distributed-systems, sql, statistics, elasticsearch]
+    extra: [caching, feature-engineering, pytorch, data-warehousing]
+  evidence:
+    postings: 42
+    region: "Global, mostly senior (none in India)"
+    collected: 2026-12
+    note: "These 42 listings come from 21 companies' own job boards. Search (67%) and recommendations (48%) split the listings, and most jobs want one more than the other. Experiments (38%), embeddings (36%) and machine learning (36%) are on the hiring list below half because both kinds of job rest on them. Elastic, whose product is a search engine, is in the sample. 33 of the 42 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 42
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. None is in India."
+    tagged: 42
+    titles: [Search engineer, "Machine learning engineer, recommendations", Relevance engineer, Ranking engineer, "Machine learning engineer, ads ranking"]
+    experience: "33 of the 42 are senior, staff or principal roles, and none is an internship. None is in India."
+    doing:
+      - "Build retrieval that cuts millions of items to a few hundred in milliseconds."
+      - "Train and serve the models that put those in order."
+      - "Measure quality offline, then run an A/B test before anyone calls it better."
+      - "Read failed searches and bad suggestions, and fix the cause."
+    asks:
+      - { skill: "Search and retrieval", listings: 28 }
+      - { skill: "Recommendations and ranking", listings: 20 }
+      - { skill: "Programming", listings: 20 }
+      - { skill: "Fast queries and indexes", listings: 16 }
+      - { skill: "A/B tests", listings: 16 }
+      - { skill: "Language models", listings: 16 }
+      - { skill: "Embeddings and vector search", listings: 15 }
+      - { skill: "Machine learning", listings: 15 }
+      - { skill: "Java", listings: 14 }
+      - { skill: "Distributed systems", listings: 13 }
+
+- id: detection-response-engineer
+  title: Detection and response engineer
+  family: infra
+  summary: "Finds attackers who are already inside and gets them out. Writes the alerts, runs the investigation and automates what can be automated."
+  search: detection and response engineer
+  projects: {beginner: project-log-investigation, intermediate: project-incident-investigation, advanced: project-detection-lab}
+  tiers:
+    hire: [security-fundamentals, networking, linux-admin, programming-basics, threat-detection, detection-engineering, incident-management, project-incident-investigation]
+    firstYear: [digital-forensics, cloud-basics, shell-tools, kubernetes, sql, malware-analysis, splunk]
+    extra: [log-analysis, cloud-iam, ghidra, wireshark]
+  evidence:
+    postings: 58
+    region: "Global, mostly senior (5 in India)"
+    collected: 2026-12
+    note: "These 58 listings come from 39 companies' own job boards. Incident response (90%), writing detections (86%) and programming (67%) are the job. Security fundamentals (29%) and Linux (28%) are named less because these listings assume them, so both stay on the hiring list, with networking and incident management. If you are starting out, the SOC analyst path is a closer first job. 32 of the 58 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 58
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 5 are in India."
+    tagged: 58
+    titles: [Detection and response engineer, Incident response engineer, Threat detection engineer, Threat hunter, Security incident responder]
+    experience: "32 of the 58 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Write detections, test them against real techniques and remove the ones that waste people’s time."
+      - "Lead an investigation from the first alert to the written report."
+      - "Go looking for attackers that no alert has caught."
+      - "Build tools that collect evidence and take the first safe steps automatically."
+    asks:
+      - { skill: "Threat detection and incident response", listings: 52 }
+      - { skill: "Writing and tuning detections", listings: 50 }
+      - { skill: "Programming, mostly Python", listings: 39 }
+      - { skill: "Forensics and root cause", listings: 26 }
+      - { skill: "Cloud platforms", listings: 24 }
+      - { skill: "Shell scripting", listings: 21 }
+      - { skill: "Kubernetes", listings: 21 }
+      - { skill: "SQL", listings: 18 }
+      - { skill: "Malware and reverse engineering", listings: 16 }
+
+- id: grc-analyst
+  title: Security compliance (GRC) analyst
+  family: infra
+  summary: "Makes sure a company’s security promises are true and can be proved: controls, risk, audits and the evidence behind them."
+  search: GRC analyst
+  projects: {beginner: project-risk-register, intermediate: project-control-mapping, advanced: project-compliance-automation}
+  tiers:
+    hire: [security-fundamentals, security-compliance, program-management, technical-writing, spreadsheets, cloud-basics, project-control-mapping]
+    firstYear: [threat-detection, enterprise-identity, programming-basics, incident-management]
+    extra: [cloud-iam, privacy-engineering, jira, sql]
+  evidence:
+    postings: 32
+    region: "Global, mostly senior (1 in India)"
+    collected: 2026-12
+    note: "These 32 listings come from 27 companies' own job boards. Frameworks and controls (94%), running audits (72%) and security fundamentals (56%) lead. Incident response is mentioned often (69%), but as something you audit and not something you do, so it waits for the first year. \"Monitoring\" (59%) here means watching controls, so it isn't on the route. Writing and spreadsheets are on the hiring list by judgement: the work is made of them. 18 of the 32 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 32
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 1 is in India."
+    tagged: 32
+    titles: [GRC analyst, Security compliance analyst, GRC engineer, Information security risk specialist, Security assurance engineer]
+    experience: "18 of the 32 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Run audits such as SOC 2 and ISO 27001 from planning to the final report."
+      - "Keep the list of controls and risks true, with an owner for each."
+      - "Collect evidence, and increasingly write code that collects it."
+      - "Answer customers’ security questions and check suppliers."
+    asks:
+      - { skill: "Compliance frameworks and controls", listings: 30 }
+      - { skill: "Running audits and projects", listings: 23 }
+      - { skill: "Knowing how incidents are handled", listings: 22 }
+      - { skill: "Security fundamentals", listings: 18 }
+      - { skill: "Identity and access reviews", listings: 11 }
+      - { skill: "Cloud platforms", listings: 9 }
+      - { skill: "Programming", listings: 8 }
+      - { skill: "Cloud permissions", listings: 6 }
+
+- id: identity-engineer
+  title: Identity and access engineer
+  family: infra
+  summary: "Builds how people, services and now AI agents prove who they are and get only the access they need."
+  search: identity and access management engineer
+  projects: {beginner: project-oidc-login, intermediate: project-sso-lab, advanced: project-access-governance}
+  tiers:
+    hire: [programming-basics, authentication, enterprise-identity, cloud-iam, rest-apis, security-fundamentals, project-sso-lab]
+    firstYear: [ai-agents, distributed-systems, observability, cloud-basics, kubernetes, cryptography, java]
+    extra: [sql, infrastructure-as-code, security-compliance, go]
+  evidence:
+    postings: 60
+    region: "Global, mostly senior (4 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 35 companies' own job boards. Identity systems (92%), access management (87%) and programming (58%) are the core. REST APIs (38%) are on the hiring list below half because identity is delivered through them. AI agents (48%) come up in nearly half, as companies work out how agents should sign in. Okta, which sells identity, is in the sample. 49 of the 60 are senior, staff or principal roles, and none is an internship."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. 4 are in India."
+    tagged: 60
+    titles: [Identity engineer, IAM engineer, "Software engineer, identity", IAM security engineer, Identity specialist]
+    experience: "49 of the 60 are senior, staff or principal roles, and none is an internship."
+    doing:
+      - "Build and run single sign-on, multi-factor login and account creation."
+      - "Write the service that decides who may do what, and keep it fast and correct."
+      - "Remove standing access, and replace it with access that ends by itself."
+      - "Work out how software agents should be identified and limited."
+    asks:
+      - { skill: "Identity systems: SAML, OIDC, SCIM", listings: 55 }
+      - { skill: "Access management", listings: 52 }
+      - { skill: "Programming", listings: 35 }
+      - { skill: "AI agents", listings: 29 }
+      - { skill: "Distributed systems", listings: 27 }
+      - { skill: "Monitoring and tracing", listings: 23 }
+      - { skill: "REST APIs", listings: 23 }
+      - { skill: "Cloud platforms", listings: 21 }
+      - { skill: "Kubernetes", listings: 18 }
+      - { skill: "Cryptography", listings: 16 }
+
+- id: perception-engineer
+  title: Perception and autonomy engineer
+  family: hardware
+  summary: "Helps robots, drones and cars see, work out where they are and choose a safe way forward."
+  search: perception engineer autonomous
+  projects: {beginner: project-kalman-tracker, intermediate: project-slam-2d, advanced: project-autonomous-nav}
+  tiers:
+    hire: [python-depth, cpp, linear-algebra, robotics, state-estimation, computer-vision, motion-planning, ros, project-slam-2d]
+    firstYear: [deep-learning, machine-learning, performance-engineering, pytorch, testing-debugging]
+    extra: [control-systems, linux-admin, parallel-computing, signals-and-systems]
+  evidence:
+    postings: 37
+    region: "Global, mostly senior (none in India)"
+    collected: 2026-12
+    note: "These 37 listings come from 9 companies' own job boards. Robotics (84%), programming (70%), C++ (65%) and state estimation (59%) are in more than half. Computer vision (46%) is close behind. Motion planning (19%) and ROS (14%) are on the hiring list because the mapping project needs both. The listings come from only nine companies, with self-driving cars, delivery drones and factory robots mixed together, so read them as a guide. 20 of the 37 are senior, staff or principal roles, and 2 are internships or graduate roles."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 37
+    collected: 2026-12
+    method: "Every listing whose title fits this job among 22,418 open listings on 176 companies' public job boards, read on 27 December 2026. At most five per company and 60 in all, skipping managers and repeats of one role in several cities. None is in India."
+    tagged: 37
+    titles: [Perception engineer, Robotics software engineer, Autonomy engineer, Motion planning engineer, "Machine learning engineer, perception"]
+    experience: "20 of the 37 are senior, staff or principal roles, and 2 are internships or graduate roles. None is in India."
+    doing:
+      - "Combine cameras, lidar and other sensors into one picture of what is around the robot."
+      - "Train models that find and follow people, vehicles and obstacles."
+      - "Make it run on the robot’s own computer, in time, every time."
+      - "Replay recorded failures, find the cause and turn each one into a test."
+    asks:
+      - { skill: "Robotics or autonomous systems", listings: 31 }
+      - { skill: "Programming, mostly Python", listings: 26 }
+      - { skill: "C++", listings: 24 }
+      - { skill: "State estimation and sensor fusion", listings: 22 }
+      - { skill: "Computer vision", listings: 17 }
+      - { skill: "Deep learning", listings: 14 }
+      - { skill: "Machine learning", listings: 14 }
+      - { skill: "Performance work", listings: 12 }
+      - { skill: "Motion planning", listings: 7 }
+
+- id: ai-safety-engineer
+  title: AI safety and evaluations engineer
+  family: data
+  summary: "Finds out how AI models fail or can be misused before the public does, and builds the tests and defences that decide what ships."
+  search: AI safety evaluations engineer
+  projects: {beginner: project-llm-tool, intermediate: project-red-team-llm, advanced: project-interpretability}
+  tiers:
+    hire: [python-depth, statistics, machine-learning, llm-apis, llm-evaluation, ai-safety, project-red-team-llm]
+    firstYear: [ai-agents, experiments, interpretability, ai-security, pytorch]
+    extra: [reinforcement-learning, fine-tuning, transformers, data-visualization]

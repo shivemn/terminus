@@ -61,6 +61,16 @@
     - resource: game-programming-patterns
       locator: "The whole book"
       verified: true
+    - resource: git-amend-patterns
+      locator: "The videos on Strategy, Command, Observer, Flyweight and object pooling"
+      role: alternative
+      verified: true
+      why: "In Unity and C#; the ideas carry to any engine."
+    - resource: nystrom-ecs
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "By the author of Game Programming Patterns."
 
 - id: computer-graphics
   title: Computer graphics
@@ -84,6 +94,10 @@
   resources:
     - resource: learnopengl
       locator: "Getting started, Lighting and Model loading"
+      verified: true
+    - resource: yuksel-graphics
+      locator: "Lectures 5–8 and 12–20: transforms, the GPU pipeline, textures, shading and ray tracing"
+      role: alternative
       verified: true
 
 - id: project-game
@@ -137,6 +151,10 @@
       verified: true
     - resource: ethereum-docs
       locator: "Foundational topics"
+      verified: true
+    - resource: tbob-bitcoin
+      locator: "The whole video"
+      role: alternative
       verified: true
 
 - id: solidity

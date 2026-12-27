@@ -337,6 +337,11 @@
     - resource: swe-at-google
       locator: "Chapters 1–3, then 8–10 (style guides, code review, documentation)"
       verified: true
+    - resource: winters-swe-google
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "Explains why code that must last years is written differently."
 
 - id: java
   title: Java
@@ -408,6 +413,10 @@
   resources:
     - resource: playwright-docs
       locator: "Getting started, Writing tests, Locators, Fixtures"
+      verified: true
+    - resource: solntsev-flaky
+      locator: "The whole talk, for the flaky tests topic"
+      role: alternative
       verified: true
 
 - id: project-test-suite
@@ -689,6 +698,11 @@
       locator: The whole tutorial, publishing to TestPyPI
       role: primary
       verified: true
+    - resource: powell-python-expert
+      locator: "Data model methods, metaclasses, decorators, generators and context managers (4:09–1:37:52)"
+      role: alternative
+      verified: true
+      why: "Shows why these features exist, not just their syntax."
 
 - id: project-terminal-game
   title: 'Project: a classic game in the terminal'
@@ -847,6 +861,10 @@
       locator: Keep it open while you work
       role: alternative
       verified: true
+    - resource: schafer-regex
+      locator: "The whole tutorial"
+      role: alternative
+      verified: true
 
 - id: vim
   title: Vim
@@ -911,4 +929,121 @@
     - resource: gradle-tutorial
       locator: Parts 1 to 4 of the tutorial
       role: primary
+      verified: true
+    - resource: marco-maven
+      locator: "The whole video; it doesn’t cover Gradle"
+      role: alternative
+      verified: true
+
+- id: julia
+  title: Julia
+  area: programming
+  kind: tool
+  summary: A language for scientific computing that reads like Python or MATLAB and runs close to the speed of C.
+  hours: 20
+  requires: [programming-basics]
+  recommends: [linear-algebra, numerical-analysis]
+  covers:
+    - topic: Basics
+      detail: Variables, functions, loops, and arrays that start at 1.
+    - topic: Types and multiple dispatch
+      detail: Choosing a method from the types of all its arguments.
+    - topic: Arrays
+      detail: Dots for whole-array work, views and memory order.
+    - topic: Making it fast
+      detail: Type-stable functions, and avoiding global variables.
+    - topic: Packages
+      detail: Environments, plots, data frames and differential equations.
+    - topic: Many cores and GPUs
+      detail: Threads and arrays that live on a GPU.
+  resources:
+    - resource: julia-manual
+      locator: From Getting Started to Performance Tips
+      role: primary
+      verified: true
+    - resource: banas-julia
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: exercism
+      locator: The Julia track
+      role: primary
+      verified: true
+
+- id: elixir
+  title: Elixir
+  area: programming
+  kind: tool
+  summary: A functional language on the Erlang virtual machine, made for systems that serve many people at once and recover from failure.
+  hours: 25
+  requires: [programming-basics]
+  recommends: [higher-order-programming, concurrency]
+  covers:
+    - topic: Values that don’t change
+      detail: And what you do in place of updating a variable.
+    - topic: Pattern matching
+      detail: Taking data apart, and choosing a function by its shape.
+    - topic: Pipes
+      detail: Reading a transformation from top to bottom.
+    - topic: Processes and messages
+      detail: Thousands of small workers that share nothing.
+    - topic: Supervisors
+      detail: Restarting a failed part cleanly instead of guarding against everything.
+    - topic: Phoenix and LiveView
+      detail: Live pages driven from the server.
+    - topic: Mix and tests
+      detail: Projects, packages and documentation that is tested.
+  resources:
+    - resource: elixir-guide
+      locator: The getting started guide, in order
+      role: primary
+      verified: true
+    - resource: fcc-elixir
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: exercism
+      locator: The Elixir track
+      role: primary
+      verified: true
+
+- id: haskell
+  title: Haskell
+  area: programming
+  kind: tool
+  summary: Pure functional programming with a strong type system. It changes how you design programs in any language.
+  hours: 35
+  requires: [programming-basics, recursion]
+  recommends: [higher-order-programming, discrete-math]
+  covers:
+    - topic: Pure functions
+      detail: No hidden changes, and why that makes code easier to reason about.
+    - topic: Types
+      detail: Inference, your own data types, and making wrong states impossible to write.
+    - topic: Recursion, map and fold
+      detail: Building loops out of functions.
+    - topic: Type classes
+      detail: Shared behaviour, such as equality or ordering.
+    - topic: Laziness
+      detail: Values worked out only when needed, and the memory surprises.
+    - topic: Functors and monads
+      detail: One pattern for missing values, lists and input or output.
+    - topic: A real program
+      detail: Cabal, tests that generate their own examples, and reading files.
+  resources:
+    - resource: learn-you-a-haskell
+      locator: The chapters in order
+      role: primary
+      verified: true
+    - resource: hutton-haskell
+      locator: All the lectures
+      role: primary
+      verified: true
+    - resource: exercism
+      locator: The Haskell track
+      role: primary
+      verified: true
+    - resource: cis194
+      locator: The lectures and weekly homework
+      role: alternative
       verified: true

@@ -1,0 +1,329 @@
+id: change-data-capture
+title: Design change data capture
+like:
+  - Debezium
+  - Netflix DBLog
+  - Fivetran
+level: core
+group: block
+summary: See how search, caches and reports keep up with a database without slowing it down. A reader follows
+  the database’s own log of changes and passes each one on, in order, to everyone who needs it.
+lesson:
+  term: Write-ahead log
+  definition: The list of changes a database writes to disk before it updates its tables. Reading it shows every
+    change in order, without running a query.
+  question: An app saves an order and then sends an “order saved” message. It crashes between the two. What does
+    the search page show?
+  answer: Nothing, because the message was never sent, even though the order exists. Reading the database’s own
+    log avoids this. The change is in the log if the order was saved, and isn’t there if it wasn’t.
+stops:
+  - database-internals
+  - messaging
+  - data-warehousing
+  - sql
+  - partitioning-replication
+  - elasticsearch
+  - redis
+  - reliability-patterns
+diagram:
+  width: 1300
+  height: 440
+  nodes:
+    - id: app
+      name: App
+      sub: Reads and writes
+      kind: edge
+      icon: phone
+      x: 110
+      y: 70
+    - id: db
+      name: Main database
+      sub: Orders and customers
+      kind: store
+      icon: database
+      x: 380
+      y: 70
+      stop: sql
+    - id: log
+      name: Change log
+      sub: The database’s own
+      kind: store
+      icon: file
+      x: 380
+      y: 220
+      stop: database-internals
+    - id: cap
+      name: Capture service
+      sub: Follows the log
+      kind: service
+      icon: eye
+      x: 650
+      y: 220
+      stop: reliability-patterns
+    - id: pos
+      name: Saved position
+      sub: Where it got to
+      kind: store
+      icon: pin
+      x: 650
+      y: 370
+    - id: topic
+      name: Change stream
+      sub: One topic per table
+      kind: store
+      icon: queue
+      x: 920
+      y: 220
+      stop: messaging
+    - id: search
+      name: Search index
+      sub: Seconds behind
+      kind: store
+      icon: search
+      x: 1190
+      y: 70
+      stop: elasticsearch
+    - id: cache
+      name: Cache
+      sub: Old entries removed
+      kind: store
+      icon: cache
+      x: 1190
+      y: 220
+      stop: redis
+    - id: wh
+      name: Warehouse
+      sub: Full history
+      kind: store
+      icon: chart
+      x: 1190
+      y: 370
+      stop: data-warehousing
+  edges:
+    - id: w
+      from: app
+      to: db
+      pts:
+        - - 200
+          - 70
+        - - 290
+          - 70
+      label:
+        text: save
+        x: 245
+        y: 56
+        anchor: middle
+      two: true
+    - id: wal
+      from: db
+      to: log
+      pts:
+        - - 380
+          - 103
+        - - 380
+          - 187
+      label:
+        text: log it
+        x: 392
+        y: 149
+        anchor: start
+    - id: rd
+      from: log
+      to: cap
+      pts:
+        - - 470
+          - 220
+        - - 560
+          - 220
+      label:
+        text: read
+        x: 515
+        y: 206
+        anchor: middle
+    - id: ps
+      from: cap
+      to: pos
+      pts:
+        - - 650
+          - 253
+        - - 650
+          - 337
+      label:
+        text: position
+        x: 662
+        y: 299
+        anchor: start
+      two: true
+    - id: pub
+      from: cap
+      to: topic
+      pts:
+        - - 740
+          - 220
+        - - 830
+          - 220
+      label:
+        text: changes
+        x: 785
+        y: 206
+        anchor: middle
+    - id: snap
+      from: db
+      to: cap
+      pts:
+        - - 470
+          - 70
+        - - 650
+          - 70
+        - - 650
+          - 187
+      label:
+        text: old rows
+        x: 560
+        y: 56
+        anchor: middle
+    - id: s1
+      from: topic
+      to: search
+      pts:
+        - - 920
+          - 187
+        - - 920
+          - 70
+        - - 1100
+          - 70
+      label:
+        text: index
+        x: 1010
+        y: 56
+        anchor: middle
+    - id: s2
+      from: topic
+      to: cache
+      pts:
+        - - 1010
+          - 220
+        - - 1100
+          - 220
+      label:
+        text: clear
+        x: 1055
+        y: 206
+        anchor: middle
+    - id: s3
+      from: topic
+      to: wh
+      pts:
+        - - 920
+          - 253
+        - - 920
+          - 370
+        - - 1100
+          - 370
+      label:
+        text: append
+        x: 1010
+        y: 356
+        anchor: middle
+flows:
+  - id: change
+    name: A customer changes an address
+    steps:
+      - text: The app saves the new address. The database writes the change to its log first, then replies.
+        edges:
+          - w
+          - wal
+      - text: The capture service reads the log and sees the row before and after.
+        edges:
+          - rd
+      - text: It publishes the change with the customer’s id as the key, so changes to one customer stay in order.
+        edges:
+          - pub
+      - text: Search updates the entry, the cache drops its old copy and the warehouse adds a line of history.
+        edges:
+          - s1
+          - s2
+          - s3
+      - text: It saves its position after publishing. If it crashes first, it repeats a few changes and never skips
+          one.
+        edges:
+          - ps
+  - id: first
+    name: A new search index needs everything
+    steps:
+      - text: The log only goes back a few days, so older rows must be copied from the tables.
+        edges:
+          - snap
+      - text: The service copies one block of rows at a time while it keeps following the log.
+        edges:
+          - snap
+          - rd
+      - text: If a row changed while its block was being copied, the newer version from the log wins.
+        edges:
+          - pub
+      - text: When the last block is done, the index has every row and carries on with changes.
+        edges:
+          - s1
+requirements:
+  features:
+    - Send every insert, update and delete to other systems
+    - Keep changes to one row in order
+    - Fill a new system from the start
+    - Survive a change to a table’s columns
+  qualities:
+    - Adds almost no load to the main database
+    - Other systems are seconds behind, not hours
+    - No change is lost, though one may arrive twice
+numbers:
+  assumption: "Our assumption: 5,000 row changes a second, 1 KB for each change and a stream kept for 7 days."
+  rows:
+    - what: Changes
+      size: about 430 GB a day
+      how: 5,000 × 1 KB × 86,400 seconds.
+    - what: Stream storage
+      size: about 9 TB
+      how: 7 days × 430 GB × 3 copies.
+    - what: First copy
+      size: about 11 hours
+      how: 2 billion old rows at 50,000 a second.
+decisions:
+  - title: Read the log
+    text: Asking “what changed since?” misses deletes and adds load. The log has everything, but every database
+      writes it differently.
+  - title: Repeat rather than lose
+    text: Saving the position after publishing means a crash repeats some changes. Readers must handle seeing one
+      twice, for example by comparing version numbers.
+  - title: Copy in small blocks
+    text: One long copy holds the database back and must start again if it fails. Small blocks can pause and
+      continue.
+  - title: Publish events or rows?
+    text: Raw rows are easy but tie every reader to your tables. For other teams, publish a stable event you
+      design on purpose.
+breaks:
+  - what: The capture service stops for a day.
+    fix: The database keeps its log until it is read, and the disk fills up. Set a limit and an alert, and know
+      how to start again.
+  - what: Someone renames a column.
+    fix: Check changes to tables before they go live. Add the new column, move readers over and then remove the
+      old one.
+  - what: One update touches ten million rows.
+    fix: Readers fall far behind. Run it in small groups and watch the delay.
+companies:
+  - name: Netflix
+    text: DBLog reads the change log and copies existing rows at the same time. It marks the log with watermarks
+      around each block of rows, so copying needs no table locks and can pause and continue at any point.
+    links:
+      - title: "DBLog: A Watermark Based Change-Data-Capture Framework"
+        publisher: arXiv
+        year: "2020"
+        url: https://arxiv.org/abs/2010.12597
+        verified: true
+  - name: Debezium
+    text: Runs as connectors on Kafka Connect. A source connector turns a database’s log into Kafka topics, and
+      sink connectors send those on to other systems. It can also run as a separate server, without Kafka.
+    links:
+      - title: Debezium Architecture
+        publisher: Debezium
+        year: current
+        url: https://debezium.io/documentation/reference/stable/architecture.html
+        verified: true

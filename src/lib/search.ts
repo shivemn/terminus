@@ -25,6 +25,17 @@ export interface Hit {
 export const normalise = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+#]+/g, ' ').trim();
 
+/**
+ * The same sources with nothing said twice, for a smaller index. Search only
+ * asks whether a word is in there, so results don't change: repeats add nothing,
+ * and a word that is part of the title or of a longer word already matches.
+ */
+export function compactSources(doc: SearchDoc): SearchDoc {
+  const title = normalise(doc.title);
+  const words = [...new Set(normalise(doc.sources).split(' '))].filter((w) => w && !title.includes(w));
+  return { ...doc, sources: words.filter((w) => !words.some((x) => x !== w && x.includes(w))).join(' ') };
+}
+
 const fields = new WeakMap<SearchDoc, { title: string; titleWords: string[]; sources: string; summary: string }>();
 
 /** Every word in the query has to match somewhere. Title matches count most. */

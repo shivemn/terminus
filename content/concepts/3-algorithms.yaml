@@ -307,3 +307,8 @@
       locator: "Bronze, then Silver"
       verified: true
       role: alternative
+    - resource: google-mock-interview
+      locator: "The whole mock interview"
+      role: alternative
+      verified: true
+      why: "Watch how the candidate asks questions before writing any code."

@@ -30,9 +30,14 @@ export const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} 
 
 export const KIND_LABEL = { code: 'Code to read', guide: 'Course or guide', list: 'Reading list' } as const;
 
+/** Filter options for the catalogue: the kinds, plus repos that replace a paid tool. */
+export const SWAP_LABEL = 'Replaces a paid tool';
+export const repoTypes = (r: Repo) => r.swap ? `${r.kind} swap` : r.kind;
+
 export const repoAnchor = (repo: string) => 'repo-' + repo.replace('/', '-');
 
 export function repoTerms(topic: RepoTopic, repo: Repo) {
   return [topic.title, topic.summary, repo.repo, repo.language, KIND_LABEL[repo.kind], repo.learn,
+    ...(repo.swap ? ['Instead of ' + repo.swap] : []),
     ...repo.start.flatMap(file => [file.path, file.note])].join(' ');
 }

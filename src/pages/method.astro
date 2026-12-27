@@ -47,10 +47,10 @@ const REPO = 'https://github.com/shivemn/terminus';
       <h2 class="k-label"><span class="k-n">02</span>Then it's checked against real listings</h2>
       <div class="k-box">
       <ol>
-        <li>We collect real entry-level postings for the role, usually around 50, for India and 0 to 2 years of experience. They're copied by hand from job sites such as Naukri and LinkedIn and from company career pages. Nothing is scraped.</li>
+        <li>We collect real entry-level postings for the role, usually around 50, for India and 0 to 2 years of experience. They're copied by hand from job sites such as Naukri and LinkedIn and from company career pages. Specialist jobs with too few entry-level listings in India use the job-board feeds that companies publish, worldwide and at every level. Those routes say so.</li>
         <li>Each posting is tagged with the topics it asks for, and saved as one row in a spreadsheet in the repository.</li>
         <li>A script counts how often each topic is asked for. Asked for by at least half the postings suggests "to get hired", a fifth to a half suggests "first year", and less than that "good to have".</li>
-        <li>A person decides. Postings under-report some things: almost none say "data structures and algorithms", yet nearly every software interview in India tests them. When we keep something against the numbers, the role says why.</li>
+        <li>The counts are a starting point, not the answer. Postings under-report some things: almost none say "data structures and algorithms", yet nearly every software interview in India tests them. When we keep something against the numbers, the role says why.</li>
       </ol>
       <p>
         Once that's done, the role page says how many listings it was checked against and when, with a link to the
@@ -66,7 +66,7 @@ const REPO = 'https://github.com/shivemn/terminus';
       <div class="k-box">
       <p>
         Each stop points to the chapters, lectures or exercises that teach it, never just a whole book. All
-        {' '}{sections.length.toLocaleString('en-IN')} of those references have been opened by a person and the chapter or lecture
+        {' '}{sections.length.toLocaleString('en-IN')} of those references have been opened and the chapter or lecture
         checked; the site won't build if one hasn't. Every pick is free. The few paid books that are worth knowing about
         are listed as alternatives, and marked as paid.
       </p>

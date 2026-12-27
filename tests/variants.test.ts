@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { expandVariants, loadContent } from '../src/lib/content';
 import type { Role } from '../src/lib/schema';
 
+// Read once here, not inside a test: a cold disk can take longer than a test's time limit.
+const content = loadContent();
+
 const route: Role = {
   id: 'backend',
   title: 'Backend',
@@ -32,7 +35,7 @@ describe('job titles', () => {
   });
 
   it('gives every title in the content a route that exists', () => {
-    const c = loadContent();
+    const c = content;
     const ids = new Set(c.roles.map((r) => r.id));
     const titles = c.roles.filter((r) => r.variantOf);
     expect(titles.length).toBeGreaterThan(100);

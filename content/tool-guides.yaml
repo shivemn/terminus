@@ -653,3 +653,135 @@ solidity:
   exercise: "In a local simulation, create a poll with two options and one vote per address. Test an invalid option and a repeat vote."
   question: "Does one vote per address guarantee one vote per person?"
   answer: "A person may control several addresses. The rule limits each address and cannot establish a participant’s identity."
+
+postgresql:
+  intro: "Keep an application’s data in tables that stay correct when many people use them at once. PostgreSQL adds rich types, several kinds of index and a planner you can question."
+  exercise: "Write a query that finds one customer’s last five orders. Then write down which columns an index should hold, and in what order."
+  question: "Why put customer_id before order_date in the index?"
+  answer: "The search first narrows to one customer, then reads that customer’s orders already sorted by date. The other order would scan every customer’s dates."
+
+sqlite:
+  intro: "Store an app’s data in a single file, with no server to install. SQLite runs inside your program and speaks ordinary SQL."
+  exercise: "Create a file with one table of notes. Add two notes inside a transaction, then undo it and count the rows."
+  question: "How many notes remain after the undo?"
+  answer: "None. Rolling back a transaction removes everything done inside it, so both notes disappear together."
+
+duckdb:
+  intro: "Answer questions about large files without loading them into a server first. DuckDB reads only the columns a query needs."
+  exercise: "Take a sales file with ten columns. Write a query that totals the amount for each city, and list the columns it has to read."
+  question: "Why does it matter that only two columns are read?"
+  answer: "Each column is stored separately, so the other eight never leave the disk. A row-by-row file would have to be read in full."
+
+neo4j:
+  intro: "Ask questions about connections, such as who knows whom. A graph database stores each relationship directly instead of working it out with joins."
+  exercise: "Draw three people and two companies. Add WORKS_AT and KNOWS arrows, then trace who could introduce you to someone at the second company."
+  question: "Which part of the drawing would be a table in SQL?"
+  answer: "The arrows. A many-to-many link needs its own table in SQL, while here it is stored next to the things it joins."
+
+numpy:
+  intro: "Do the same calculation on a million numbers with one line. NumPy keeps them in a compact array and runs the loop in fast compiled code."
+  exercise: "Take a 3 by 4 array of marks. Subtract each column’s average from that column without a loop."
+  question: "What shape are the column averages?"
+  answer: "Four numbers, one for each column. Broadcasting stretches them down the three rows, so every mark meets its own column’s average."
+
+jax:
+  intro: "Write a calculation once, then ask for its gradient, a compiled version or a batched one. JAX does this by transforming ordinary Python functions."
+  exercise: "Write a function that returns the squared error of one prediction. Say what grad, vmap and jit would each give you back."
+  question: "What does each of the three return?"
+  answer: "Another function. grad gives the slope of the error, vmap accepts many predictions at once and jit runs the same maths after compiling it."
+
+mlflow:
+  intro: "Find out which settings produced last month’s best model. MLflow records the inputs, scores and files of every training run."
+  exercise: "List what you would need to repeat a training run exactly. Mark which items a score alone does not tell you."
+  question: "Is saving the code enough to repeat it?"
+  answer: "No. You also need the data version, the settings, the random seed and the library versions, since any of them can change the result."
+
+langgraph:
+  intro: "Build an assistant that takes several steps and can stop to ask a person. LangGraph describes the steps as a graph and saves the state between them."
+  exercise: "Draw a refund assistant with four steps: read the request, look up the order, ask for approval and pay. Mark where it must wait."
+  question: "Why save the state before asking for approval?"
+  answer: "The answer may come hours later, after a restart. With the state saved, the assistant continues from that step without looking up the order again."
+
+mcp:
+  intro: "Give an AI app access to your files or database without writing a new plug-in for each app. MCP is a common protocol between the app and small servers that offer tools."
+  exercise: "Design one tool that finds a customer’s order. Write its name, its inputs, what it returns and one error message."
+  question: "Should this tool also be able to cancel the order?"
+  answer: "Keep that separate. Reading is safe to repeat, while cancelling changes something, so it deserves its own tool and a confirmation."
+
+ollama:
+  intro: "Run a language model on your own computer. Ollama downloads it, loads it and answers on a local address your programs can call."
+  exercise: "A model has 8 billion parameters. Estimate the memory it needs at 4 bits for each one."
+  question: "Is that all the memory it will use?"
+  answer: "No. The weights take about 4 GB, and the conversation needs more on top. Longer conversations need more again."
+
+n8n:
+  intro: "Move information between apps without writing a whole program. n8n runs a workflow of small steps each time something happens."
+  exercise: "Sketch a workflow that saves form replies to a sheet and emails you about urgent ones. Mark the trigger and the branch."
+  question: "The email fails. Should the whole workflow start again?"
+  answer: "Not from the top, because the reply would be saved twice. Retry the email alone, or check whether the row already exists."
+
+github-actions:
+  intro: "Check every change automatically before it is merged. GitHub Actions runs the steps in a workflow file each time something happens in the repository."
+  exercise: "Write out a workflow in plain words: on each pull request, install, test and build. Mark which steps can use a cache."
+  question: "Should a pull request from a stranger be able to read your deployment key?"
+  answer: "No. Their code would run with it. Keep secrets for trusted branches and give each job only the access it needs."
+
+helm:
+  intro: "Install an application made of many Kubernetes files with one command. Helm fills in templates with your settings and remembers each version it installed."
+  exercise: "Take a deployment that differs only by image tag and copies between test and live. Write the two values files."
+  question: "You roll back the release. Does the database go back too?"
+  answer: "No. Helm restores the Kubernetes settings. A schema change or deleted rows need their own way back."
+
+argo-cd:
+  intro: "Make Git the only place a deployment changes. Argo CD compares the cluster with the repository and brings the two back together."
+  exercise: "Someone edits a live setting by hand at midnight. Write down what Argo CD shows, and what happens with automatic repair on."
+  question: "Can an application match Git and still be broken?"
+  answer: "Yes. Matching means the settings are the ones you wrote. If those settings are wrong, the app is in sync and unhealthy."
+
+opentelemetry:
+  intro: "Follow one slow request through ten services. OpenTelemetry records each step as a span and joins them into a single trace."
+  exercise: "A page takes 900 ms. Its trace shows three database calls of 250 ms, one after another. Suggest a change and the new time."
+  question: "What would running the calls together save?"
+  answer: "About 500 ms, if they don’t depend on each other. Three in a row take 750 ms, while three at once take roughly as long as the slowest."
+
+tailwind:
+  intro: "Style a page without naming every element. Tailwind gives you small classes that each set one thing, such as a margin or a text size."
+  exercise: "Describe a card with a title, a line of text and a button. List the spacing, colour and type choices, using one scale for all of them."
+  question: "The same twelve classes appear on every button. What should you do?"
+  answer: "Make a button component and keep the classes there. The problem is repeated markup, and a component fixes it in one place."
+
+svelte:
+  intro: "Build an interface where the page updates when a value changes. Svelte works out those updates ahead of time, when it compiles your components."
+  exercise: "Sketch a tip calculator with a bill and a percentage. Mark which values are typed in and which one is worked out."
+  question: "Should the total be stored as state?"
+  answer: "No. It always follows from the other two. Deriving it means the three values can never disagree."
+
+julia:
+  intro: "Write maths that looks like maths and still runs quickly. Julia compiles each function for the types you call it with."
+  exercise: "Write a function that adds up the squares of a list. Say what changes when the list holds whole numbers instead of decimals."
+  question: "Do you need two functions?"
+  answer: "No. One definition is enough. Julia compiles a separate fast version for each type the first time it is used."
+
+elixir:
+  intro: "Handle many connections at once and keep going when one of them crashes. Elixir runs each piece of work in its own small process."
+  exercise: "Design a chat room with one process for each user. Decide what should happen to the others when one of them fails."
+  question: "Why not catch every error inside the process?"
+  answer: "A failed process may hold bad data. Letting it stop and having a supervisor start a clean one is safer than carrying on."
+
+haskell:
+  intro: "Describe what a result is instead of the steps to reach it. In Haskell a function always gives the same answer for the same input."
+  exercise: "Write a type for a payment that is pending, paid with a date or failed with a reason. Then list the mistakes it rules out."
+  question: "Can a failed payment carry a paid date?"
+  answer: "No. The date belongs only to the paid case, so the program that mixes them does not compile."
+
+ghidra:
+  intro: "Work out what a program does when you only have the finished file. Ghidra translates machine code into readable, approximate C."
+  exercise: "Given a function that loops over text and compares each character with a stored one, write down what it probably does and what you would check."
+  question: "The decompiler names a variable iVar1. Is that from the original program?"
+  answer: "No. The original names are usually gone, so the tool makes them up. Rename them as you learn what they hold."
+
+metasploit:
+  intro: "Check whether a known weakness can really be used on a system you are allowed to test. Metasploit collects tested exploits behind one interface."
+  exercise: "Write the scope for a test of one lab machine: address, dates, what is allowed and who to call if it breaks."
+  question: "A scan finds a second machine on the same network. May you test it?"
+  answer: "Only if it is in the written scope. Note what you saw, ask the owner and wait for the answer in writing."

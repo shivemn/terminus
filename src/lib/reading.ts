@@ -132,4 +132,68 @@ export const reading: Record<string, { question: string; answer: string }> = {
     question: "Choose a design decision that reflects a constraint of its time.",
     answer: "Find evidence in a comment or implementation detail. Keep historical facts separate from your interpretation.",
   },
+  'local-ai': {
+    question: "A chat app says it works offline. How would you check that for yourself?",
+    answer: "Download a model, disconnect from the network and ask a question. Then watch the app’s connections once you are back online, because update checks and usage reports can still send data.",
+  },
+  'speech-image-video': {
+    question: "Choose one model. What goes in, what comes out, and what happens in between?",
+    answer: "Write the shape of the data at each step, such as audio, then sound features, then text pieces, then words. The step where the shape changes most is the one to read first.",
+  },
+  'creative-apps': {
+    question: "Pick one tool in an editor. What has to be remembered so that Undo works?",
+    answer: "Record what changed and its earlier value, or save the affected part of the document. Find where the code stores that before it applies the change.",
+  },
+  'sites-and-stores': {
+    question: "A customer pays, but saving the order fails. What should the shop do next?",
+    answer: "It needs a record of the payment attempt so it can finish the order or return the money. Look for the code that retries or reverses earlier steps.",
+  },
+  'office-apps': {
+    question: "Two people edit the same invoice at once. What should the second one see?",
+    answer: "The app can lock the record, warn that it changed or merge the edits. Find a version number, a timestamp or an update rule that tells you which it chose.",
+  },
+  'customer-apps': {
+    question: "Who should be able to read a customer’s phone number, and where is that checked?",
+    answer: "The check belongs on the server, for every request. Hiding a field on the page does not protect it. Look for a policy or permission check before the data is returned.",
+  },
+  'automation-apps': {
+    question: "A workflow sends an email and then crashes. What happens when it runs again?",
+    answer: "Without a record of finished steps, the email goes out twice. Look for saved step results or a unique key for each action.",
+  },
+  'analytics-apps': {
+    question: "One visitor opens a page twice. Is that one visit or two?",
+    answer: "It is two page views and usually one visitor. Find how the tool recognises a returning visitor and how long a visit lasts, since both choices change the totals.",
+  },
+  'hosting-apps': {
+    question: "You have a backup. How do you know it works?",
+    answer: "Restore it somewhere else and open the data. A backup job that reports success only proves that something was written.",
+  },
+  'storage-engines-inside': {
+    question: "The power fails halfway through a write. What does the database read first when it starts again?",
+    answer: "It replays the write-ahead log, which was saved before the main files changed. An incomplete last entry fails its checksum and is ignored.",
+  },
+  'kernel-and-speed': {
+    question: "Your change made a loop 5% faster. How do you know that is real?",
+    answer: "Repeat the measurement and compare the spread of results before and after. If the ranges overlap, you may only be seeing noise.",
+  },
+  'search-and-ranking': {
+    question: "A search returns ten good results, but the best one is ninth. Is that a problem?",
+    answer: "Yes, if people only look at the first few. Use a measure that rewards putting good results near the top, such as NDCG, as well as counting relevant ones.",
+  },
+  'defence-and-identity': {
+    question: "A detection rule fires 200 times a day and is right once. Would you keep it?",
+    answer: "Narrow it with facts that separate the real case, such as the parent program or the account. An alert nobody has time to read protects no one.",
+  },
+  'ai-safety-code': {
+    question: "A model passes every test in your set. What can you conclude?",
+    answer: "Only that it passed those tests, under those prompts. Check whether the tests appeared in its training data and try new wordings before claiming more.",
+  },
+  'robots-in-code': {
+    question: "A robot’s wheels say it moved one metre and its laser says 0.9. Which is right?",
+    answer: "Neither is exact. Combine them, giving more weight to the sensor with the smaller error. That weighting is what a Kalman filter works out.",
+  },
+  'science-computing': {
+    question: "Which part of this library is ordinary programming, and which needs the science?",
+    answer: "Reading files, storing data and testing are ordinary. Write down the few terms you had to look up; those are what to study before contributing.",
+  },
 };

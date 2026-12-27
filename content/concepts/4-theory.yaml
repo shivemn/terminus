@@ -151,3 +151,73 @@
       locator: "The courses, then the challenges"
       verified: true
       role: alternative
+
+- id: quantum-computing
+  title: Quantum computing
+  area: theory
+  summary: "What a quantum computer does differently: qubits, gates, circuits, the first algorithms, and an honest view of what today’s machines can do."
+  hours: 30
+  requires: [linear-algebra, probability]
+  recommends: [programming-basics, complexity-analysis]
+  covers:
+    - topic: Qubits
+      detail: States as vectors, measurement, and why a qubit is not “0 and 1 at once”.
+    - topic: Gates and circuits
+      detail: Hadamard, CNOT and rotations, drawn and multiplied out by hand.
+    - topic: Entanglement
+      detail: What two qubits can share, with teleportation and superdense coding.
+    - topic: First algorithms
+      detail: Deutsch–Jozsa and Grover search, and where the speed-up comes from.
+    - topic: Shor’s algorithm
+      detail: What it breaks, and why new encryption is being rolled out before such a machine exists.
+    - topic: Noise and error correction
+      detail: Why real qubits fail and what correcting them costs.
+    - topic: Running a circuit
+      detail: Writing one in Qiskit, simulating it and reading the counts.
+  resources:
+    - resource: quantum-country
+      locator: Parts I to III
+      role: primary
+      verified: true
+      why: Needs only linear algebra, and helps you remember it.
+    - resource: ibm-quantum-basics
+      locator: All the lessons
+      role: primary
+      verified: true
+    - resource: tbob-quantum
+      locator: The whole video
+      role: primary
+      verified: true
+
+- id: formal-methods
+  title: Formal methods with TLA+
+  area: theory
+  summary: Describing a design precisely enough for a computer to check every order in which things can happen, before you write the code.
+  hours: 25
+  requires: [discrete-math, concurrency]
+  recommends: [distributed-systems]
+  covers:
+    - topic: Why test a design
+      detail: Bugs that appear only in one order out of thousands.
+    - topic: States and steps
+      detail: Writing a system as a starting state and the steps it can take.
+    - topic: Invariants
+      detail: Things that must always be true, and reading the shortest path to breaking one.
+    - topic: Liveness
+      detail: Things that must happen in the end, and why fairness matters.
+    - topic: PlusCal
+      detail: Writing an algorithm in a familiar form and translating it.
+    - topic: Keeping the model small
+      detail: Choosing what to leave out so the check finishes.
+    - topic: From model to code
+      detail: What a checked model does not prove about the program.
+  resources:
+    - resource: learn-tla
+      locator: Conceptual Overview, then the Core
+      role: primary
+      verified: true
+    - resource: wayne-tla-talk
+      locator: The whole talk
+      role: primary
+      verified: true
+      why: Shows a real bug being found, which makes the effort easy to justify.

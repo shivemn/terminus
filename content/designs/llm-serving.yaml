@@ -1,0 +1,342 @@
+id: llm-serving
+title: Design a service that runs language models
+like:
+  - Claude API
+  - OpenAI API
+  - Kimi
+level: advanced
+group: block
+summary: See how thousands of people share a few expensive GPUs. The service splits reading a prompt from
+  writing the answer, groups requests token by token, and reuses work when prompts begin the same way.
+lesson:
+  term: KV cache
+  definition: Numbers the model saves for every token it has read, so it doesn’t read the whole conversation
+    again for each new word.
+  question: Two people send the same 2,000-token instructions, followed by different questions. How much can the
+    second request skip?
+  answer: The shared 2,000 tokens, if both reach a machine that has that cache. Only the new question must be
+    read. If the order is swapped, with the question first, nothing at the start matches and nothing can be
+    reused.
+stops:
+  - inference-serving
+  - transformers
+  - llm-basics
+  - scaling-load-balancing
+  - caching
+  - parallel-computing
+  - reliability-patterns
+  - observability
+diagram:
+  width: 1300
+  height: 590
+  nodes:
+    - id: app
+      name: Apps
+      sub: Send prompts
+      kind: edge
+      icon: phone
+      x: 110
+      y: 220
+      stop: llm-basics
+    - id: gw
+      name: Gateway
+      sub: Keys, limits, billing
+      kind: service
+      icon: shield
+      x: 380
+      y: 220
+      stop: scaling-load-balancing
+    - id: router
+      name: Router
+      sub: Load and cached prompts
+      kind: service
+      icon: route
+      x: 650
+      y: 220
+      stop: inference-serving
+    - id: pre
+      name: Prompt machines
+      sub: Read the prompt
+      kind: service
+      icon: gpu
+      x: 920
+      y: 70
+      stop: transformers
+    - id: kv
+      name: Shared cache
+      sub: Memory and fast disks
+      kind: store
+      icon: cache
+      x: 920
+      y: 220
+      stop: caching
+    - id: dec
+      name: Answer machines
+      sub: Write token by token
+      kind: service
+      icon: gpu
+      x: 920
+      y: 370
+      stop: parallel-computing
+    - id: w
+      name: Model files
+      sub: One copy per version
+      kind: store
+      icon: box
+      x: 920
+      y: 520
+    - id: m
+      name: Measurements
+      sub: Speed and quality
+      kind: external
+      icon: chart
+      x: 1190
+      y: 370
+      stop: observability
+  edges:
+    - id: req
+      from: app
+      to: gw
+      pts:
+        - - 200
+          - 220
+        - - 290
+          - 220
+      label:
+        text: prompt
+        x: 245
+        y: 206
+        anchor: middle
+      two: true
+    - id: adm
+      from: gw
+      to: router
+      pts:
+        - - 470
+          - 220
+        - - 560
+          - 220
+      label:
+        text: accepted
+        x: 515
+        y: 206
+        anchor: middle
+      two: true
+    - id: pf
+      from: router
+      to: pre
+      pts:
+        - - 650
+          - 187
+        - - 650
+          - 70
+        - - 830
+          - 70
+      label:
+        text: read
+        x: 740
+        y: 56
+        anchor: middle
+    - id: find
+      from: router
+      to: kv
+      pts:
+        - - 740
+          - 220
+        - - 830
+          - 220
+      label:
+        text: seen it?
+        x: 785
+        y: 206
+        anchor: middle
+      two: true
+    - id: save
+      from: pre
+      to: kv
+      pts:
+        - - 920
+          - 103
+        - - 920
+          - 187
+      label:
+        text: save
+        x: 932
+        y: 149
+        anchor: start
+    - id: load
+      from: kv
+      to: dec
+      pts:
+        - - 920
+          - 253
+        - - 920
+          - 337
+      label:
+        text: load
+        x: 932
+        y: 299
+        anchor: start
+    - id: out
+      from: dec
+      to: router
+      pts:
+        - - 830
+          - 370
+        - - 650
+          - 370
+        - - 650
+          - 253
+      label:
+        text: tokens
+        x: 740
+        y: 356
+        anchor: middle
+    - id: mm
+      from: dec
+      to: m
+      pts:
+        - - 1010
+          - 370
+        - - 1100
+          - 370
+      label:
+        text: timings
+        x: 1055
+        y: 356
+        anchor: middle
+    - id: ld
+      from: w
+      to: dec
+      pts:
+        - - 920
+          - 487
+        - - 920
+          - 403
+      label:
+        text: load model
+        x: 932
+        y: 449
+        anchor: start
+flows:
+  - id: answer
+    name: A question gets an answer
+    steps:
+      - text: An app sends a prompt. The gateway checks the key and the limits, and refuses early if there is no room.
+        edges:
+          - req
+          - adm
+      - text: The router looks for a machine group that is free and already holds the start of this prompt.
+        edges:
+          - find
+      - text: A prompt machine reads only the part that isn’t cached and saves the result.
+        edges:
+          - pf
+          - save
+      - text: An answer machine loads that cache and joins the request to the group it is already working on.
+        edges:
+          - load
+      - text: Each step writes one token for every request in the group, and streams it back at once.
+        edges:
+          - out
+          - adm
+          - req
+        reverse:
+          - adm
+          - req
+      - text: Finished requests leave the group and new ones take their place, without waiting for the longest answer.
+        edges:
+          - load
+          - mm
+  - id: release
+    name: A new model version goes out
+    steps:
+      - text: New machines load the new files while the old ones keep answering.
+        edges:
+          - ld
+      - text: The router sends them a small share of traffic. Speed and answer quality are compared on the same
+          questions.
+        edges:
+          - adm
+          - pf
+          - save
+          - load
+          - mm
+      - text: If quality drops, the router sends everything back to the old version, which is still loaded.
+        edges:
+          - adm
+        nodes:
+          - router
+          - dec
+requirements:
+  features:
+    - Take a prompt and stream back the answer
+    - Run several models and versions
+    - Limit and bill by tokens
+    - Reuse the start of repeated prompts
+  qualities:
+    - The first word appears within a second or so
+    - Expensive machines stay busy
+    - One huge prompt doesn’t freeze everyone else
+numbers:
+  assumption: "Our assumption: 1 million requests a day, with 1,000 tokens in and 300 out, on a model with 32
+    layers and 8 key-value heads of 128 numbers, stored in 16 bits."
+  rows:
+    - what: Requests at peak
+      size: about 35 a second
+      how: 1 million a day is 12 a second on average. Peak is 3 times that.
+    - what: Tokens written at peak
+      size: about 10,000 a second
+      how: 35 × 300. If one GPU writes 2,500 a second for all its users together, that is 4 GPUs plus spares.
+    - what: Cache for one request
+      size: about 170 MB
+      how: 2 × 32 × 8 × 128 × 2 bytes is 131 KB for each token, times 1,300 tokens.
+decisions:
+  - title: Group requests at every token
+    text: Waiting to fill a group wastes the GPU, and short answers would wait for long ones. Regrouping at every
+      step fixes both.
+  - title: Separate reading from writing
+    text: Reading a prompt needs arithmetic and writing needs memory speed. Splitting them stops a long prompt
+      from pausing everyone’s answer, but the cache must move across the network.
+  - title: Send repeated prompts to the same place
+    text: It saves a lot of reading. Too much of it overloads one group of machines, so weigh it against how busy
+      each one is.
+  - title: Refuse early
+    text: A clear “try again shortly” is better than accepting a request that will time out after using the GPU.
+breaks:
+  - what: The cache fills the GPU’s memory.
+    fix: Move older entries to ordinary memory or disk, and pause the newest requests until there is room.
+  - what: Quality drops but nothing fails.
+    fix: Errors and speed look normal. Run a fixed set of questions against live machines all the time, for each
+      kind of hardware.
+  - what: A router change sends requests to the wrong machines.
+    fix: Release routing changes as slowly as model changes, and record which group answered each request.
+companies:
+  - name: vLLM
+    text: Its 2023 post introduced PagedAttention, a way to manage the saved attention keys and values. The
+      authors measured up to 24 times the throughput of Hugging Face Transformers.
+    links:
+      - title: "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention"
+        publisher: vLLM
+        year: "2023"
+        url: https://vllm.ai/blog/2023-06-20-vllm
+        verified: true
+  - name: Moonshot AI
+    text: Mooncake serves Kimi. It keeps separate clusters for reading prompts and writing answers, and builds a
+      shared cache from the CPU, memory and disks the GPU cluster wasn’t fully using.
+    links:
+      - title: "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving"
+        publisher: arXiv
+        year: "2024"
+        url: https://arxiv.org/abs/2407.00079
+        verified: true
+  - name: Anthropic
+    text: Runs Claude on AWS Trainium, NVIDIA GPUs and Google TPUs. In 2025 a load-balancing change sent some
+      requests to servers set up for a longer context. At the worst hour it affected 16% of Sonnet 4 requests,
+      and because routing was sticky, some people were affected again and again.
+    links:
+      - title: A postmortem of three recent issues
+        publisher: Anthropic
+        year: "2025"
+        url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+        verified: true

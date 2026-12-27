@@ -63,7 +63,7 @@ ad-click counting.
 
 Every real-company claim comes from that company's own post, talk or docs.
 
-## 4. Deep, niche career paths
+## 4. Deep, niche career paths (13 more done 27 December; see research/postings/README.md)
 
 Add as routes, each checked against real job postings like the others:
 

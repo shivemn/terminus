@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalise, search, type SearchDoc } from '../src/lib/search';
+import { compactSources, normalise, search, type SearchDoc } from '../src/lib/search';
 import { loadContent } from '../src/lib/content';
 
 const c = loadContent();
@@ -34,6 +34,14 @@ describe('search', () => {
   it('ignores case, accents and punctuation', () => {
     expect(normalise('  Big-O, Running  TIME ')).toBe('big o running time');
     expect(top('BIG-o')).toBe('complexity-analysis');
+  });
+
+  it('gives the same results from the compact index', () => {
+    const small = docs.map(compactSources);
+    const rows = (d: SearchDoc[], q: string) => search(d, q, 50).map((h) => [h.doc.id, h.score]);
+    const words = new Set(docs.flatMap((d) => normalise(d.sources).split(' ')).filter(Boolean));
+    const queries = [...words].filter((_, i) => i % 12 === 0).flatMap((w) => [w, w.slice(0, 3), w + ' learning']);
+    for (const q of [...queries, 'three easy pieces', '6.006', 'mit algorithms']) expect(rows(small, q)).toEqual(rows(docs, q));
   });
 
   it('returns nothing for an empty query', () => {

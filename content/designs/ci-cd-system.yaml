@@ -1,0 +1,330 @@
+id: ci-cd-system
+title: Design a build and deploy system
+like:
+  - GitHub Actions
+  - GitLab CI
+  - Jenkins
+level: core
+group: block
+summary: See how a push to a repository becomes tested, deployed code. A pipeline service works out which jobs
+  to run, a queue hands them to clean machines, and only a passing build moves on to production.
+lesson:
+  term: Lease
+  definition: A job lent to a runner for a short time. The runner keeps renewing it while it works. If renewals
+    stop, someone else may take the job.
+  question: A runner takes a test job and loses power after two minutes. What happens to the job?
+  answer: Its lease runs out because nobody renews it, so the job goes back in the queue and another runner
+    starts it from the beginning. That is safe for tests. A deployment needs a check first, since half of it
+    may already have happened.
+stops:
+  - ci-cd
+  - git
+  - messaging
+  - docker
+  - sql
+  - reliability-patterns
+  - security-fundamentals
+diagram:
+  width: 1300
+  height: 590
+  nodes:
+    - id: dev
+      name: Developer
+      sub: Pushes a change
+      kind: edge
+      icon: laptop
+      x: 110
+      y: 220
+    - id: git
+      name: Git host
+      sub: Sends an event
+      kind: service
+      icon: code
+      x: 380
+      y: 220
+      stop: git
+    - id: pipe
+      name: Pipeline service
+      sub: Plans the jobs
+      kind: service
+      icon: arrows
+      x: 650
+      y: 220
+      stop: ci-cd
+    - id: db
+      name: Run database
+      sub: Jobs and results
+      kind: store
+      icon: database
+      x: 650
+      y: 70
+      stop: sql
+    - id: q
+      name: Job queue
+      sub: By size and system
+      kind: store
+      icon: queue
+      x: 920
+      y: 220
+      stop: messaging
+    - id: run
+      name: Runners
+      sub: A clean machine each
+      kind: service
+      icon: server
+      x: 920
+      y: 370
+      stop: docker
+    - id: store
+      name: Build storage
+      sub: Packages and logs
+      kind: store
+      icon: box
+      x: 650
+      y: 370
+    - id: sec
+      name: Secrets
+      sub: Short-lived access
+      kind: store
+      icon: key
+      x: 920
+      y: 520
+      stop: security-fundamentals
+    - id: prod
+      name: Production
+      sub: A few servers first
+      kind: external
+      icon: cloud
+      x: 1190
+      y: 370
+      stop: reliability-patterns
+  edges:
+    - id: push
+      from: dev
+      to: git
+      pts:
+        - - 200
+          - 220
+        - - 290
+          - 220
+      label:
+        text: push
+        x: 245
+        y: 206
+        anchor: middle
+    - id: ev
+      from: git
+      to: pipe
+      pts:
+        - - 470
+          - 220
+        - - 560
+          - 220
+      label:
+        text: event
+        x: 515
+        y: 206
+        anchor: middle
+    - id: st
+      from: pipe
+      to: db
+      pts:
+        - - 650
+          - 187
+        - - 650
+          - 103
+      label:
+        text: save
+        x: 662
+        y: 149
+        anchor: start
+      two: true
+    - id: enq
+      from: pipe
+      to: q
+      pts:
+        - - 740
+          - 220
+        - - 830
+          - 220
+      label:
+        text: jobs
+        x: 785
+        y: 206
+        anchor: middle
+      two: true
+    - id: take
+      from: q
+      to: run
+      pts:
+        - - 920
+          - 253
+        - - 920
+          - 337
+      label:
+        text: lease
+        x: 932
+        y: 299
+        anchor: start
+      two: true
+    - id: up
+      from: run
+      to: store
+      pts:
+        - - 830
+          - 370
+        - - 740
+          - 370
+      label:
+        text: files
+        x: 785
+        y: 356
+        anchor: middle
+      two: true
+    - id: tok
+      from: sec
+      to: run
+      pts:
+        - - 920
+          - 487
+        - - 920
+          - 403
+      label:
+        text: token
+        x: 932
+        y: 449
+        anchor: start
+    - id: dep
+      from: run
+      to: prod
+      pts:
+        - - 1010
+          - 370
+        - - 1100
+          - 370
+      label:
+        text: deploy
+        x: 1055
+        y: 356
+        anchor: middle
+flows:
+  - id: build
+    name: A pull request is tested
+    steps:
+      - text: A developer pushes a commit. The Git host records it and sends one event to the pipeline service.
+        edges:
+          - push
+          - ev
+      - text: The service reads the workflow file at that exact commit, works out the jobs and their order, and saves
+          the run.
+        edges:
+          - st
+      - text: Jobs that depend on nothing go into the queue. The rest wait.
+        edges:
+          - enq
+      - text: A free runner leases a job and starts it on a clean machine, so nothing is left over from the last one.
+        edges:
+          - take
+      - text: It fetches the saved packages, runs the tests and uploads the logs as it goes.
+        edges:
+          - up
+      - text: The runner reports the result. The service marks the job done and releases the jobs that were waiting
+          for it.
+        edges:
+          - take
+          - enq
+          - st
+        reverse:
+          - take
+          - enq
+  - id: deploy
+    name: A passing build goes live
+    steps:
+      - text: After the merge, the build job stores one package. Every later step uses that same package and never
+          builds it again.
+        edges:
+          - up
+      - text: The deploy job asks for access. It gets a token that works for this job only and expires within minutes.
+        edges:
+          - tok
+      - text: It updates a few servers first and watches errors and response times.
+        edges:
+          - dep
+      - text: If the numbers stay healthy it continues. If not, it puts the previous package back.
+        edges:
+          - dep
+requirements:
+  features:
+    - Run the right jobs on every push, pull request and schedule
+    - Show live logs and a clear result
+    - Keep secrets away from code that nobody has reviewed
+    - Deploy step by step, and go back quickly
+  qualities:
+    - Starts a job within seconds at a normal time of day
+    - One team’s flood of jobs doesn’t block everyone else
+    - A lost machine doesn’t lose a run
+numbers:
+  assumption: "Our assumption: 1,000 developers who each push 5 times a day, 20 jobs for each push and 6 minutes
+    for each job."
+  rows:
+    - what: Jobs
+      size: 100,000 a day
+      how: 1,000 × 5 × 20.
+    - what: Machines at the busiest time
+      size: about 2,000
+      how: 600,000 minutes of work over a 10-hour day is 1,000 at once, doubled for the peak.
+    - what: Logs
+      size: about 100 GB a day
+      how: 100,000 jobs × 1 MB each.
+decisions:
+  - title: A clean machine for every job
+    text: Slower to start than reusing one, but a job can’t be broken, or spied on, by the job before it. Keep
+      some machines warm to hide the wait.
+  - title: Runners ask for work
+    text: A runner that asks for jobs needs no open port and takes only what it can handle. The cost is a small
+      delay between checks.
+  - title: Build once
+    text: The package that was tested is the one that ships. Building again for production can pull in a different
+      dependency.
+  - title: Test the merged result
+    text: Two changes can pass alone and fail together. A merge queue tests them in order, which costs machines
+      but keeps the main branch working.
+breaks:
+  - what: Everyone pushes before lunch.
+    fix: Limit how many jobs one team can run at once, and give deployments their own queue so a fix can still go
+      out.
+  - what: A test fails one time in fifty.
+    fix: Record it as unreliable, take it out of the blocking set and give it an owner. Blind retries hide real
+      bugs.
+  - what: A pull request from a stranger edits the workflow to print secrets.
+    fix: Never give secrets to unreviewed code. Tie deployment access to the protected branch.
+companies:
+  - name: Uber
+    text: SubmitQueue tests changes in parallel before they land, so the main branch stays green through thousands
+      of commits a day. It checks whether two changes touch separate packages. For those that conflict, it
+      tests the possible orders. Letting small changes pass large ones cut the slowest waits (95th percentile)
+      by 74%.
+    links:
+      - title: Bypassing Large Diffs in SubmitQueue
+        publisher: Uber
+        year: "2023"
+        url: https://www.uber.com/blog/bypassing-large-diffs-in-submitqueue/
+        verified: true
+  - name: GitHub
+    text: Rebuilt the services behind every Actions job. The new system ran 71 million jobs a day in December
+      2025, more than three times where it started.
+    links:
+      - title: Let’s talk about GitHub Actions
+        publisher: GitHub
+        year: "2025"
+        url: https://github.blog/news-insights/product-news/lets-talk-about-github-actions/
+        verified: true
+  - name: GitLab
+    text: Runners ask GitLab for work in a loop. A job arrives with its own token, which the runner uses to fetch
+      the code and files for that job.
+    links:
+      - title: GitLab Runner
+        publisher: GitLab
+        year: current
+        url: https://docs.gitlab.com/runner/
+        verified: true

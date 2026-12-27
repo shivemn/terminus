@@ -1,5 +1,17 @@
 # Changelog
 
+## 27 December 2026
+
+- **Thirteen new routes.** Forward deployed engineer, solutions engineer, developer advocate, technical program manager, GPU performance engineer, Linux kernel engineer, database engineer, search and recommendation engineer, detection and response engineer, GRC analyst, identity engineer and perception engineer, each checked against 32 to 60 listings on companies' own job boards. AI safety engineer is a draft, because only 16 listings matched. 29 new job titles sit on these and existing routes.
+- **A Topics page.** Every study topic and project by subject, with search and filters. Until now a topic could only be reached through a role, a tool or the search box.
+- **25 new topics, 22 tools and 27 projects**, with 138 new resources. New ground includes kernels, storage engines, ML compilers, detection engineering, digital forensics, privacy, quantum computing and customer discovery.
+- **A video for every topic and tool that had none.** 82 stops had nothing to watch. Each now has a talk or course that was opened first, with the exact lectures or chapters to watch. Where a video covers only part of a topic, the page says which part.
+- **307 repos, up from 200.** All 100 from a list of free alternatives to paid tools, each with a reading exercise and checked start files, plus a shelf for specialist fields. Repos can say which paid tool they replace, and the page can filter by it. Archived and stale repos are labelled.
+- **74 designs, up from 64:** CI/CD, access control, LLM serving, vector search, fraud detection, change data capture, a DNS resolver, a secrets manager, a cluster scheduler and a feature store.
+- **62 certifications, up from 43**, each priced from the issuer's own page. Several well-known ones are missing because their price couldn't be confirmed: CISSP, CISA, PMP, AWS Security Specialty and eJPT.
+- **Kept light.** The home page now loads each job's hiring list when its card opens, so it stays under its size limit with 13 more routes. The search index lost its repeated words; its limit went from 95 to 110 kB.
+- **Fixed:** eight chapter references to Dive into Deep Learning that a new edition had renumbered; a test that failed on a cold disk; and How routes are checked, which described only one way of collecting listings. Design diagrams no longer scroll sideways on a 1280-pixel screen.
+
 ## 4 December 2026
 
 - **200 repos, picked from GitHub's most-starred of all time.** 100 more, each opened and its start files checked, in six new topics (machine learning libraries, apps built on language models, coding agents, browsers and scraping, self-hosted apps, component and chart libraries) and the existing ones: from TensorFlow, scikit-learn and the TypeScript compiler (now in Go) to Bun, Zed, Ladybird, FFmpeg, Home Assistant and Playwright. A literal top 200 would include activation scripts, VPN clients and leaked AI prompts, so those were skipped. Long repo names now wrap on phones.

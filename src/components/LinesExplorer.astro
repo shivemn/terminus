@@ -44,13 +44,14 @@ const lines = net.lines.map((l) => {
   };
 });
 
+// Hiring lists and stop titles come with the planner data, fetched when a card first opens.
 const cardData = {
   lines: Object.fromEntries(lines.map((l) => [l.id, { meets: l.meets, first: l.jobs[0]!.id }])),
   roles: Object.fromEntries(
     lines.flatMap((l) =>
       l.jobs.map((j) => {
         const r = byId.get(j.id)!;
-        return [j.id, { t: r.title, s: r.summary, l: l.id, c: r.evidence?.postings ?? 0, h: r.tiers.hire.map((id) => [id, title(id)]) }];
+        return [j.id, { t: r.title, s: r.summary, l: l.id, c: r.evidence?.postings ?? 0 }];
       }),
     ),
   ),
@@ -191,7 +192,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 
   interface LxData {
     lines: Record<string, { meets: number; first: string }>;
-    roles: Record<string, { t: string; s: string; l: string; c: number; h: [string, string][] }>;
+    roles: Record<string, { t: string; s: string; l: string; c: number }>;
   }
 
   const lx = document.querySelector<HTMLElement>('[data-lx]');
@@ -200,6 +201,8 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     const $ = <T extends Element = HTMLElement>(s: string) => lx.querySelector<T>(s)!;
     const $$ = <T extends Element = HTMLElement>(s: string) => [...lx.querySelectorAll<T>(s)];
     let nodes: ConceptNode[] = [];
+    let hireOf: Record<string, { hire: string[] }> = {};
+    let titleOf = new Map<string, string>();
     let loading = false;
     let expanded = false;
     // The ticket already contains every variant. Materialise extra rows only for a search.
@@ -305,6 +308,8 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
         loading = true;
         void import('virtual:terminus-planner').then(m => {
           nodes = m.default.concepts;
+          hireOf = m.default.roles;
+          titleOf = new Map(m.default.concepts.map((x) => [x.id, x.title]));
           fill(false);
         }).catch(() => { loading = false; });
       }
@@ -313,7 +318,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       $('[data-lx-title]').textContent = r.t;
       $('[data-lx-sum]').textContent = r.s;
       const facts: [string, string][] = [];
-      const hire = r.h.map(([id]) => id);
+      const hire = hireOf[role]?.hire ?? [];
       if (nodes.length) {
         const full = planPath(nodes, hire, new Set());
         if (known.size) {
@@ -341,9 +346,9 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
         }),
       );
       $('[data-lx-hire]').replaceChildren(
-        ...r.h.map(([id, t]) => {
+        ...hire.map((id) => {
           const li = document.createElement('li');
-          li.textContent = t;
+          li.textContent = titleOf.get(id)!;
           if (known.has(id)) {
             li.className = 'passed';
             li.title = 'Already behind you';

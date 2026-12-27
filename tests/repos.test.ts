@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../src/lib/content';
-import { PLUMB_LANGUAGES, plumbFor, startUrl } from '../src/lib/repos';
+import { PLUMB_LANGUAGES, plumbFor, repoTerms, repoTypes, startUrl } from '../src/lib/repos';
 
 const c = loadContent();
 const repos = c.repoShelves.flatMap((s) => s.topics.flatMap((t) => t.repos));
@@ -25,5 +25,16 @@ describe('repos', () => {
     expect(startUrl(r, 'src/')).toBe(`https://github.com/${r.repo}/tree/HEAD/src`);
     expect(startUrl(r, 'README.md')).toBe(`https://github.com/${r.repo}/blob/HEAD/README.md`);
     expect(startUrl(r, 'SQL Injection/README.md')).toBe(`https://github.com/${r.repo}/blob/HEAD/SQL%20Injection/README.md`);
+  });
+
+  it('finds a repo by the paid tool it replaces', () => {
+    let swaps = 0;
+    for (const t of c.repoShelves.flatMap((s) => s.topics)) for (const r of t.repos) {
+      expect(repoTypes(r).split(' ').includes('swap')).toBe(!!r.swap);
+      if (!r.swap) continue;
+      swaps++;
+      expect(repoTerms(t, r)).toContain('Instead of ' + r.swap);
+    }
+    expect(swaps).toBeGreaterThanOrEqual(100);
   });
 });

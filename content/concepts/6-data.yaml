@@ -253,6 +253,11 @@
       locator: "Pick any week’s dataset and make one chart worth sharing"
       role: alternative
       verified: true
+    - resource: munzner-vad
+      locator: "Marks and Channels, Rules of Thumb, Tables and Color (chapters 5–7 and 10)"
+      role: alternative
+      verified: true
+      why: "Lectures by the author of the standard textbook."
 
 - id: bi-tools
   title: Power BI
@@ -458,6 +463,10 @@
       locator: "Part I, chapters 1–12"
       why: "Practical, funny and written in Python."
       verified: true
+    - resource: kohavi-experiments
+      locator: "The whole talk"
+      role: alternative
+      verified: true
 
 - id: feature-engineering
   title: Feature engineering
@@ -490,6 +499,10 @@
       verified: true
     - resource: kaggle-learn
       locator: "Feature Engineering"
+      verified: true
+    - resource: apmonitor-features
+      locator: "The whole video; categorical data starts at 10:08"
+      role: alternative
       verified: true
 
 - id: project-data-science
@@ -973,5 +986,381 @@
       verified: true
     - resource: scala3-book
       locator: The chapters on domain modelling and collections
+      role: alternative
+      verified: true
+    - resource: rtjvm-scala
+      locator: "Parts 1–7"
+      role: alternative
+      verified: true
+
+- id: storage-engines
+  title: Storage engines
+  area: data
+  summary: "How a database puts bytes on disk and finds them again: logs, B-trees and LSM trees, crash recovery, and the costs you trade between."
+  hours: 45
+  requires: [database-internals, os-processes-memory]
+  recommends: [file-systems, concurrency, rust, cpp]
+  covers:
+    - topic: Append-only logs
+      detail: The simplest store that survives a crash, and why it needs an index.
+    - topic: B-trees and pages
+      detail: Fixed-size pages, splits, and a buffer pool that decides what stays in memory.
+    - topic: LSM trees
+      detail: A table in memory, sorted files on disk, and merging them in the background.
+    - topic: Compaction
+      detail: Levelled and tiered strategies, and how each trades write, read and space costs.
+    - topic: Bloom filters and block indexes
+      detail: Skipping files that cannot hold a key, and finding a block inside one that might.
+    - topic: Crash recovery
+      detail: Write-ahead logging, checksums, and what fsync does and does not promise.
+    - topic: Versions and snapshots
+      detail: Keeping old values so readers don’t wait for writers, and cleaning them up later.
+    - topic: Measuring an engine
+      detail: Read, write and space amplification, and workloads that look like real ones.
+  resources:
+    - resource: mini-lsm
+      locator: Weeks 1 to 3
+      role: primary
+      verified: true
+      why: You write the engine yourself, with a test for each step.
+    - resource: rocksdb-overview
+      locator: High Level Architecture onwards
+      role: primary
+      verified: true
+    - resource: sqlite-arch
+      locator: The whole page, for a B-tree engine to compare with
+      role: alternative
+      verified: true
+    - resource: cmu-15445
+      locator: The lectures on storage, indexes and recovery
+      role: alternative
+      verified: true
+    - resource: lsm-video
+      locator: The whole video, before you start
+      role: alternative
+      verified: true
+    - resource: ddia
+      locator: The chapter on storage and retrieval
+      role: deep-dive
+      verified: true
+
+- id: geospatial-data
+  title: Maps and geospatial data
+  area: data
+  summary: "Working with data that has a place: points, lines and shapes, satellite images, map projections and joining by location."
+  hours: 20
+  requires: [pandas]
+  recommends: [sql, data-visualization]
+  covers:
+    - topic: Vector and raster data
+      detail: Shapes with attributes against grids of values, and what each is good for.
+    - topic: Coordinates and projections
+      detail: Latitude and longitude, choosing a projection, and why distances in degrees are wrong.
+    - topic: File formats
+      detail: GeoJSON, GeoPackage, shapefiles and GeoTIFF.
+    - topic: Joining by place
+      detail: Which district holds this point, and which hospital is nearest.
+    - topic: Changing shapes
+      detail: Buffers, intersections, unions and simplifying a boundary.
+    - topic: Raster work
+      detail: Cropping, resampling and summarising a satellite image by area.
+    - topic: Making a map
+      detail: Classes, colours and labels that don’t mislead.
+    - topic: Spatial databases
+      detail: Indexes and queries in PostGIS.
+  resources:
+    - resource: geocompx-python
+      locator: Chapters 1 to 4, then 6 and 8
+      role: primary
+      verified: true
+    - resource: geodelta-geopandas
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: qgis-training
+      locator: Modules 2 to 6, to see the same work in a desktop tool
+      role: alternative
+      verified: true
+
+- id: bioinformatics-basics
+  title: Bioinformatics basics
+  area: data
+  summary: "Programming for biology: DNA as text, comparing sequences, reading sequencer output and being careful about what the statistics show."
+  hours: 30
+  requires: [python-depth]
+  recommends: [statistics, dynamic-programming, shell-tools]
+  covers:
+    - topic: DNA, RNA and proteins
+      detail: The little biology you need, and how each is written as text.
+    - topic: File formats
+      detail: FASTA, FASTQ and VCF, and what quality scores mean.
+    - topic: Comparing sequences
+      detail: Edit distance and alignment, worked by hand and then in code.
+    - topic: Searching large collections
+      detail: Short fixed-length pieces, indexes, and why exact alignment is too slow.
+    - topic: From reads to a genome
+      detail: Overlaps, assembly, and mapping reads to a reference.
+    - topic: Finding differences
+      detail: Real variants against machine errors.
+    - topic: Many tests at once
+      detail: Why thousands of comparisons give false hits, and correcting for it.
+    - topic: Repeatable pipelines
+      detail: Fixed versions, recorded steps and data others can fetch.
+  resources:
+    - resource: rosalind
+      locator: Python Village, then the first 20 problems of the Bioinformatics Stronghold
+      role: primary
+      verified: true
+      why: Explains the biology as each problem needs it.
+    - resource: langmead-dna
+      locator: All the lectures
+      role: primary
+      verified: true
+    - resource: biopython-tutorial
+      locator: Quick Start, then Sequence objects and Sequence Input/Output
+      role: alternative
+      verified: true
+
+- id: postgresql
+  title: PostgreSQL
+  area: data
+  kind: tool
+  summary: "The open-source database behind a great many products: types and indexes worth knowing, transactions, reading a query plan, and looking after a server."
+  hours: 20
+  requires: [sql]
+  recommends: [query-performance, linux-admin]
+  covers:
+    - topic: Getting set up
+      detail: Installing it, psql, roles, databases and schemas.
+    - topic: Types beyond text and numbers
+      detail: JSONB, arrays, ranges, timestamps with time zones and generated columns.
+    - topic: Indexes
+      detail: B-tree, GIN and partial indexes, and when a query ignores the one you made.
+    - topic: Reading a plan
+      detail: EXPLAIN ANALYZE, estimated against real rows, and finding the slow step.
+    - topic: Transactions and locks
+      detail: Isolation levels, how old row versions pile up, and what VACUUM does.
+    - topic: Changing a live schema
+      detail: Which changes lock a table, and doing a large one in safe steps.
+    - topic: Backups and copies
+      detail: pg_dump, continuous archiving, streaming replication and testing a restore.
+  resources:
+    - resource: postgres-tutorial
+      locator: The SQL Language, then Advanced Features
+      role: primary
+      verified: true
+    - resource: fcc-postgres
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: pgexercises
+      locator: All the sections in order
+      role: primary
+      verified: true
+    - resource: use-the-index
+      locator: The chapters on the where clause and joins
+      role: alternative
+      verified: true
+    - resource: pg-backup
+      locator: The whole chapter
+      role: deep-dive
+      verified: true
+
+- id: sqlite
+  title: SQLite
+  area: data
+  kind: tool
+  summary: A whole database in one file, built into phones, browsers and countless apps, with no server to run.
+  hours: 6
+  requires: [sql]
+  recommends: [programming-basics]
+  covers:
+    - topic: One file, no server
+      detail: What that removes, and what you give up.
+    - topic: When to choose it
+      detail: Apps, tests, small sites and data files, against many writers over a network.
+    - topic: Using it from code
+      detail: Connections, parameters and transactions in Python or another language.
+    - topic: Types
+      detail: Flexible typing, and strict tables when you want the usual rules.
+    - topic: Many readers, one writer
+      detail: Write-ahead logging, busy errors and how to wait.
+    - topic: Backing it up
+      detail: Safe copies while the program is running.
+  resources:
+    - resource: sqlite-quickstart
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: sqlite-when
+      locator: The whole page
+      role: primary
+      verified: true
+      why: The authors explain plainly when not to use it.
+    - resource: fcc-sqlite
+      locator: The whole course
+      role: primary
+      verified: true
+
+- id: duckdb
+  title: DuckDB
+  area: data
+  kind: tool
+  summary: An analytical database that runs inside your notebook and queries CSV and Parquet files directly, quickly enough for millions of rows on a laptop.
+  hours: 6
+  requires: [sql]
+  recommends: [pandas, data-warehousing]
+  covers:
+    - topic: Column storage
+      detail: Why reading two columns of fifty is fast here and slow in a row store.
+    - topic: Querying files
+      detail: Selecting straight from CSV, Parquet and JSON, one file or a whole folder.
+    - topic: With Python
+      detail: Querying a DataFrame, and getting one back.
+    - topic: Useful SQL extras
+      detail: GROUP BY ALL, EXCLUDE and friendlier dates.
+    - topic: Bigger than memory
+      detail: Spilling to disk, and how far one machine will go.
+    - topic: Where it fits
+      detail: Next to SQLite, PostgreSQL and a cloud warehouse.
+  resources:
+    - resource: duckdb-why
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: motherduck-duckdb
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: pandas-exercises
+      locator: Redo a few of them in SQL
+      role: deep-dive
+      verified: true
+
+- id: neo4j
+  title: Neo4j and graph databases
+  area: data
+  kind: tool
+  summary: Data stored as things and the relationships between them, with a query language that draws the pattern you are looking for.
+  hours: 10
+  requires: [sql]
+  recommends: [graph-algorithms]
+  covers:
+    - topic: Nodes, relationships and properties
+      detail: And how that differs from tables and joins.
+    - topic: Modelling
+      detail: Starting from the questions, and choosing what becomes a relationship.
+    - topic: Cypher
+      detail: MATCH, WHERE, CREATE and MERGE, drawn as patterns.
+    - topic: Paths
+      detail: Friends of friends, shortest routes and limiting how far a query goes.
+    - topic: Importing data
+      detail: Loading CSV files, constraints and indexes.
+    - topic: When a graph helps
+      detail: Fraud rings, permissions and recommendations, and when a table is simpler.
+  resources:
+    - resource: graphacademy-neo4j
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: neo4j-start
+      locator: What is a graph database, data modelling, then Cypher
+      role: primary
+      verified: true
+    - resource: laiture-neo4j
+      locator: The whole video
+      role: primary
+      verified: true
+
+- id: numpy
+  title: NumPy
+  area: data
+  kind: tool
+  summary: Fast arrays of numbers in Python, and the way of thinking in whole arrays that pandas, PyTorch and scikit-learn all share.
+  hours: 10
+  requires: [programming-basics]
+  recommends: [linear-algebra]
+  covers:
+    - topic: Arrays
+      detail: Shape, type and why they are faster than lists.
+    - topic: Indexing and slicing
+      detail: Views and copies, masks, and the surprise when a slice changes the original.
+    - topic: Whole-array maths
+      detail: Replacing loops with one expression.
+    - topic: Broadcasting
+      detail: How arrays of different shapes combine, and reading the error when they don’t.
+    - topic: Reducing along an axis
+      detail: Sums and means by row or by column.
+    - topic: Linear algebra and random numbers
+      detail: Products, solving systems, and seeds for repeatable results.
+  resources:
+    - resource: numpy-basics
+      locator: The whole guide
+      role: primary
+      verified: true
+    - resource: fcc-numpy
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: numpy-broadcasting
+      locator: General broadcasting rules, then the example
+      role: primary
+      verified: true
+      why: The one idea most people skip and then trip over.
+
+- id: project-kv-store
+  title: "Project: a key-value store that survives a crash"
+  area: data
+  kind: project
+  summary: An append-only log, an index in memory and a merge step, tested by killing it while it writes.
+  hours: 15
+  requires: [programming-basics, hash-tables]
+  recommends: [database-internals, file-systems]
+  brief:
+    build: Support get, put and delete. Append every change to a file with a checksum, keep an index of where the newest value lives, and rewrite the file when too much of it is old.
+    shows:
+      - A test that kills the program at random and checks nothing confirmed was lost
+      - A half-written last record ignored when it starts again
+      - File size before and after merging
+      - Speed for reads and writes, with and without fsync
+    stretch:
+      - Reading a range of keys, and what that does to your design
+    present: The repo, with a diagram of the file format.
+  resources:
+    - resource: build-your-own-x
+      locator: The guides listed under databases
+      role: primary
+      verified: true
+    - resource: rocksdb-overview
+      locator: The write-ahead log and memtable sections
+      role: alternative
+      verified: true
+
+- id: project-storage-engine
+  title: "Project: build an LSM storage engine"
+  area: data
+  kind: project
+  summary: A table in memory, sorted files on disk, compaction and snapshots, measured against RocksDB.
+  hours: 40
+  requires: [storage-engines]
+  recommends: [rust, concurrency]
+  brief:
+    build: Write it in the language you know best, or in Rust with the Mini-LSM course. Add a write-ahead log, bloom filters and one compaction strategy. Then run the same workload on RocksDB and explain the difference.
+    shows:
+      - Recovery after a crash at any point
+      - Read, write and space amplification, measured
+      - Reads that stay correct while compaction runs
+      - A comparison with RocksDB, and the main reason you are slower
+    stretch:
+      - A second compaction strategy, with a workload where each one wins
+      - Transactions with snapshot isolation
+    present: The repo, the benchmark charts and a page on the choices you made.
+  resources:
+    - resource: mini-lsm
+      locator: Weeks 1 and 2, then week 3 for the stretch
+      role: primary
+      verified: true
+    - resource: rocksdb-overview
+      locator: The whole page
       role: alternative
       verified: true

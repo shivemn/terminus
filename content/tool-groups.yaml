@@ -4,11 +4,11 @@
 
 - id: languages
   title: Languages
-  tools: [programming-basics, python-depth, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab]
+  tools: [programming-basics, python-depth, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab, julia, elixir, haskell]
 
 - id: web
   title: Web frameworks
-  tools: [html-css, react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core, ruby-rails]
+  tools: [html-css, react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core, ruby-rails, tailwind, svelte]
 
 - id: mobile
   title: Mobile
@@ -16,11 +16,15 @@
 
 - id: ml
   title: Data science and machine learning libraries
-  tools: [pandas, scikit-learn, pytorch, tensorflow, hugging-face]
+  tools: [pandas, scikit-learn, pytorch, tensorflow, hugging-face, numpy, jax, mlflow]
+
+- id: ai-tools
+  title: AI apps and automation
+  tools: [langgraph, mcp, ollama, n8n]
 
 - id: databases
   title: Databases, search and streaming
-  tools: [sql, redis, mongodb, elasticsearch, messaging]
+  tools: [sql, redis, mongodb, elasticsearch, messaging, postgresql, sqlite, duckdb, neo4j]
 
 - id: data
   title: Spreadsheets, BI and data engineering
@@ -28,7 +32,7 @@
 
 - id: devops
   title: Developer tools and DevOps
-  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex, powershell]
+  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex, powershell, github-actions, helm, argo-cd, opentelemetry]
 
 - id: cloud
   title: Cloud
@@ -44,7 +48,7 @@
 
 - id: security
   title: Security
-  tools: [wireshark, nmap, burp-suite, splunk]
+  tools: [wireshark, nmap, burp-suite, splunk, ghidra, metasploit]
 
 - id: workplace
   title: Workplace platforms

@@ -1,0 +1,331 @@
+id: feature-store
+title: Design a feature store
+like:
+  - Uber Michelangelo
+  - Feast
+  - Tecton
+level: core
+group: block
+summary: "See how a model gets the same facts in training and in the live product. One definition fills two
+  stores: a history for training, and the newest values for a prediction that can’t wait."
+lesson:
+  term: Training-serving skew
+  definition: A difference between the facts a model learned from and the facts it sees when it is used.
+  question: A model learned from “orders in the last 30 days”, worked out at midnight. The live app counts up to
+    this minute. Why might it do worse than in testing?
+  answer: The same name now means two different numbers. The model learned what midnight values predict and is
+    given something else. Use one definition, and record the values that were really used.
+stops:
+  - feature-engineering
+  - mlops
+  - data-warehousing
+  - messaging
+  - redis
+  - orchestration
+  - machine-learning
+  - ai-system-design
+diagram:
+  width: 1090
+  height: 440
+  nodes:
+    - id: src
+      name: App events
+      sub: Orders, clicks
+      kind: external
+      icon: phone
+      x: 110
+      y: 70
+      stop: messaging
+    - id: wh
+      name: Warehouse
+      sub: Years of history
+      kind: store
+      icon: database
+      x: 110
+      y: 370
+      stop: data-warehousing
+    - id: stream
+      name: Stream job
+      sub: Updates in seconds
+      kind: service
+      icon: arrows
+      x: 400
+      y: 70
+      stop: messaging
+    - id: batch
+      name: Nightly job
+      sub: Large calculations
+      kind: service
+      icon: calendar
+      x: 400
+      y: 370
+      stop: orchestration
+    - id: def
+      name: Definitions
+      sub: One for each feature
+      kind: store
+      icon: file
+      x: 400
+      y: 220
+      stop: feature-engineering
+    - id: on
+      name: Live store
+      sub: Newest value only
+      kind: store
+      icon: cache
+      x: 690
+      y: 70
+      stop: redis
+    - id: off
+      name: History store
+      sub: Every value, dated
+      kind: store
+      icon: box
+      x: 690
+      y: 370
+      stop: data-warehousing
+    - id: pred
+      name: Model server
+      sub: Needs it in 10 ms
+      kind: service
+      icon: brain
+      x: 980
+      y: 70
+      stop: ai-system-design
+    - id: train
+      name: Training
+      sub: Needs the past
+      kind: service
+      icon: chart
+      x: 980
+      y: 370
+      stop: mlops
+  edges:
+    - id: e1
+      from: src
+      to: stream
+      pts:
+        - - 200
+          - 70
+        - - 310
+          - 70
+      label:
+        text: events
+        x: 255
+        y: 56
+        anchor: middle
+    - id: e2
+      from: wh
+      to: batch
+      pts:
+        - - 200
+          - 370
+        - - 310
+          - 370
+      label:
+        text: tables
+        x: 255
+        y: 356
+        anchor: middle
+    - id: d1
+      from: def
+      to: stream
+      pts:
+        - - 400
+          - 187
+        - - 400
+          - 103
+      label:
+        text: same rule
+        x: 412
+        y: 149
+        anchor: start
+    - id: d2
+      from: def
+      to: batch
+      pts:
+        - - 400
+          - 253
+        - - 400
+          - 337
+      label:
+        text: same rule
+        x: 412
+        y: 299
+        anchor: start
+    - id: o1
+      from: stream
+      to: on
+      pts:
+        - - 490
+          - 70
+        - - 600
+          - 70
+      label:
+        text: newest
+        x: 545
+        y: 56
+        anchor: middle
+    - id: o2
+      from: batch
+      to: off
+      pts:
+        - - 490
+          - 370
+        - - 600
+          - 370
+      label:
+        text: dated
+        x: 545
+        y: 356
+        anchor: middle
+    - id: cp
+      from: off
+      to: on
+      pts:
+        - - 690
+          - 337
+        - - 690
+          - 103
+      label:
+        text: copy latest
+        x: 702
+        y: 224
+        anchor: start
+    - id: g
+      from: on
+      to: pred
+      pts:
+        - - 780
+          - 70
+        - - 890
+          - 70
+      label:
+        text: facts
+        x: 835
+        y: 56
+        anchor: middle
+      two: true
+    - id: t
+      from: off
+      to: train
+      pts:
+        - - 780
+          - 370
+        - - 890
+          - 370
+      label:
+        text: as it was then
+        x: 835
+        y: 356
+        anchor: middle
+    - id: m
+      from: train
+      to: pred
+      pts:
+        - - 980
+          - 337
+        - - 980
+          - 103
+      label:
+        text: model
+        x: 992
+        y: 224
+        anchor: start
+flows:
+  - id: live
+    name: A live prediction
+    steps:
+      - text: A customer places an order. The event reaches the stream job within a second.
+        edges:
+          - e1
+      - text: The job applies the shared definition of “orders in the last hour” and updates the newest value.
+        edges:
+          - d1
+          - o1
+      - text: The model server asks for 40 facts about this customer in one request.
+        edges:
+          - g
+      - text: It predicts, and records the exact values it used.
+        edges:
+          - g
+        nodes:
+          - pred
+  - id: train
+    name: Training a new model
+    steps:
+      - text: Each night a job works out the slower facts from the warehouse, using the same shared definitions.
+        edges:
+          - e2
+          - d2
+          - o2
+      - text: The newest values are copied to the live store.
+        edges:
+          - cp
+      - text: Training asks what each fact was at the moment of each past order, never later.
+        edges:
+          - t
+      - text: The new model is tested, then sent to the model server with the list of facts it needs.
+        edges:
+          - m
+requirements:
+  features:
+    - Define a feature once and use it in both places
+    - Give training the values as they were on a past date
+    - Let teams find and reuse features
+    - Show when a feature stops updating
+  qualities:
+    - Live reads within 10 milliseconds
+    - Training never sees the future
+    - A late job makes values old, not wrong
+numbers:
+  assumption: "Our assumption: 5 million customers, 200 features for each and 2,000 predictions a second."
+  rows:
+    - what: Live store
+      size: about 8 GB
+      how: 5 million × 200 × 8 bytes, before keys and copies.
+    - what: Live reads
+      size: about 6,000 a second
+      how: Three groups of features for each prediction.
+    - what: History
+      size: about 3 TB a year
+      how: 8 GB saved each day × 365.
+decisions:
+  - title: Two stores
+    text: One database is rarely good at both “the newest value now” and “ten million values from last March”. Two
+      stores cost more and must be kept in step.
+  - title: Work it out ahead of time
+    text: Reading a ready value is fast. A few facts, such as the distance to the shop, can only be known during
+      the request, so the same code must run in both places.
+  - title: Dates on everything
+    text: Joining by “the newest value before this order” stops a model from learning from the future.
+  - title: Do you need one at all?
+    text: With one model and nightly predictions, a table in the warehouse is enough. A feature store pays off
+      when several teams share facts or predictions must be live.
+breaks:
+  - what: The stream job stops and nobody notices.
+    fix: Every value still looks normal. Record when each one was updated, and set an alert for its age.
+  - what: Someone changes a definition in place.
+    fix: Models trained on the old meaning get worse. Make a new version and keep the old one until nothing uses
+      it.
+  - what: A new customer has no history.
+    fix: Choose a default on purpose and train with it, so that “missing” means the same in both places.
+companies:
+  - name: Uber
+    text: Michelangelo, described in 2017, has a feature store that teams use to share and find features. History
+      is kept in HDFS and worked out with Spark. For live predictions, values are served from Cassandra.
+    links:
+      - title: "Meet Michelangelo: Uber’s Machine Learning Platform"
+        publisher: Uber
+        year: "2017"
+        url: https://www.uber.com/blog/michelangelo-machine-learning-platform/
+        verified: true
+  - name: Feast
+    text: An open-source feature store. It pushes values into the online store ahead of time, so a prediction
+      reads them quickly without waiting for a calculation.
+    links:
+      - title: Overview
+        publisher: Feast
+        year: current
+        url: https://docs.feast.dev/getting-started/architecture/overview
+        verified: true

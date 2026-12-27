@@ -17,6 +17,7 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(withBase('/og.png'), Astro.site).href : withBase('/og.png');
 const NAV = [
   { href: withBase('/roles'), title: 'All roles' },
+  { href: withBase('/concepts'), title: 'Topics' },
   { href: withBase('/tools'), title: 'Tools' },
   { href: withBase('/repos'), title: 'Repos' },
   { href: withBase('/practice'), title: 'Practice' },

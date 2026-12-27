@@ -8,7 +8,7 @@ import StudyActions from '../../components/StudyActions.astro';
 import { reading } from '../../lib/reading';
 import Base from '../../layouts/Base.astro';
 import { content } from '../../lib/site';
-import { KIND_LABEL, repoTerms, githubUrl, monthName, plumbFor, repoAnchor, startUrl } from '../../lib/repos';
+import { KIND_LABEL, SWAP_LABEL, repoTerms, repoTypes, githubUrl, monthName, plumbFor, repoAnchor, startUrl } from '../../lib/repos';
 
 export function getStaticPaths() {
   return content().repoShelves.flatMap((s) => s.topics.map((t) => ({ params: { id: t.id } })));
@@ -27,7 +27,10 @@ const siblings = shelf.topics.filter((t) => t.id !== topic.id);
 const n = topic.repos.length;
 const drill = reading[topic.id];
 const languages = [...new Set(topic.repos.map(r => r.language))].sort();
-const kinds = Object.fromEntries(topic.repos.map(r => [r.kind, KIND_LABEL[r.kind]]));
+const kinds = {
+  ...Object.fromEntries(topic.repos.map(r => [r.kind, KIND_LABEL[r.kind]])),
+  ...(topic.repos.some(r => r.swap) ? { swap: SWAP_LABEL } : {}),
+};
 ---
 
 <Base title={topic.title} description={`${topic.summary} ${n} ${n === 1 ? 'repo' : 'repos'} to read, with where to start.`} wide>
@@ -62,7 +65,7 @@ const kinds = Object.fromEntries(topic.repos.map(r => [r.kind, KIND_LABEL[r.kind
       const [owner, name] = r.repo.split('/');
       const plumb = plumbFor(r);
       return (
-        <article class="repo" data-entry={r.repo} data-type={r.kind} data-text={repoTerms(topic, r)} data-language={r.language} id={repoAnchor(r.repo)}>
+        <article class="repo" data-entry={r.repo} data-type={repoTypes(r)} data-text={repoTerms(topic, r)} data-language={r.language} id={repoAnchor(r.repo)}>
           <div class="repo-main">
             <p class="owner">{owner} /</p>
             <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name}</a></h3>
@@ -82,6 +85,7 @@ const kinds = Object.fromEntries(topic.repos.map(r => [r.kind, KIND_LABEL[r.kind
           </div>
           <div class="repo-side">
             <dl class="facts">
+              {r.swap && <div><dt>Instead of</dt><dd><strong>{r.swap}</strong></dd></div>}
               <div><dt>Kind</dt><dd>{KIND_LABEL[r.kind]}</dd></div>
               <div><dt>Language</dt><dd><span class="k-tag">{r.language}</span></dd></div>
               <div><dt>Licence</dt><dd>{r.licence}</dd></div>

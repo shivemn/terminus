@@ -31,6 +31,10 @@
       locator: "Verilog tutorial"
       role: alternative
       verified: true
+    - resource: digikey-fpga
+      locator: "Parts 3–7: Verilog, clocks, state machines, modules and testbenches"
+      role: alternative
+      verified: true
 
 - id: design-verification
   title: Design verification (SystemVerilog and UVM)
@@ -88,6 +92,11 @@
       locator: "Getting started and the flow tutorial"
       why: "Free, open-source tools you can run the whole flow with on a laptop."
       verified: true
+    - resource: teman-vlsi
+      locator: "Lectures 1, 3–9 and 11: synthesis, timing, placement, routing and sign-off"
+      role: alternative
+      verified: true
+      why: "The full flow, taught step by step at university level."
 
 - id: pcb-design
   title: PCB design
@@ -112,6 +121,10 @@
   resources:
     - resource: kicad-getting-started
       locator: "The whole tutorial"
+      verified: true
+    - resource: phils-lab-kicad
+      locator: "The whole build, from schematic to manufacturing files"
+      role: alternative
       verified: true
 
 - id: project-chip-design

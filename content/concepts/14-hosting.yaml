@@ -99,6 +99,10 @@
     - resource: netlify-start
       locator: "Deploy from your repository"
       verified: true
+    - resource: netlify-dev-eze
+      locator: "The whole video, for functions and forms"
+      role: alternative
+      verified: true
 
 - id: render
   title: Render
@@ -121,6 +125,10 @@
     - resource: render-start
       locator: "Your First Render Deploy"
       verified: true
+    - resource: pretty-printed-render
+      locator: "The whole video, for web services and databases"
+      role: alternative
+      verified: true
 
 - id: neon
   title: Neon
@@ -142,6 +150,11 @@
     - resource: neon-start
       locator: "The Getting started section"
       verified: true
+    - resource: neon-branching
+      locator: "The whole video, for branching only"
+      role: alternative
+      verified: true
+      why: "From Neon itself."
 
 - id: supabase
   title: Supabase

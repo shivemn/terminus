@@ -454,6 +454,8 @@ const repoSchema = z.object({
   kind: z.enum(REPO_KINDS),
   language: z.string().min(1),
   licence: z.string().min(1),
+  /** The paid tool it can stand in for, e.g. "Figma". */
+  swap: z.string().trim().min(1).optional(),
   learn: z.string().min(1),
   start: z.array(z.object({ path: startPath, note: z.string().default('') })).min(1),
   note: z.string().optional(),

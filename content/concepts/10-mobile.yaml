@@ -26,6 +26,10 @@
     - resource: exercism
       locator: "Kotlin track"
       verified: true
+    - resource: fcc-kotlin
+      locator: "The whole course; it doesn’t cover coroutines"
+      role: alternative
+      verified: true
 
 - id: android
   title: Android development
@@ -56,6 +60,11 @@
     - resource: android-courses
       locator: "Android Basics with Compose, all units"
       verified: true
+    - resource: google-compose-basics
+      locator: "The first five videos, for Jetpack Compose only"
+      role: alternative
+      verified: true
+      why: "From the Android team."
 
 - id: project-android-app
   title: "Project: ship an Android app"

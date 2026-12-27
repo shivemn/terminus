@@ -51,7 +51,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
   <article data-area={concept.area}>
     <header class="k-head">
       <div class="k-head-id">
-        <p class="k-crumbs"><span class="area-chip">{area.title}</span>{kindLabel && <span class="kind">{kindLabel}</span>}</p>
+        <p class="k-crumbs"><a class="area-chip" href={withBase(`/concepts#${area.id}`)}>{area.title}</a>{kindLabel && <span class="kind">{kindLabel}</span>}</p>
         <h1><span class="board">{concept.title}</span></h1>
         <p class="k-lede">{concept.summary}</p>
         {shelf && <p><a href={withBase(`/tools/${concept.id}`)}>Learning just this? See your route to it</a></p>}

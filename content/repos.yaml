@@ -1,6 +1,7 @@
-# Repos worth reading: picked from GitHub's most-starred repositories of all
-# time (stars checked December 2026), keeping only the ones that teach something, plus a few
-# smaller ones (micrograd, minbpe, llm.c, SQLite) that teach one idea best. Each repo was
+# Repos worth reading, from three sources: GitHub's most-starred repositories of all
+# time (stars checked December 2026), keeping only the ones that teach something; smaller
+# ones (micrograd, minbpe, SQLite, LevelDB) that teach one idea best; and a list of 100
+# open-source tools that replace paid ones, shared by @birmeya on X in December 2026. Each repo was
 # opened: the "learn" line says what reading it gives you, and every path in
 # "start" was checked to exist. A path ending in / is a folder.
 #
@@ -8,6 +9,7 @@
 #   repo) or list (a curated list of links). Plumb explains code repos in
 #   Python, Java, JavaScript and TypeScript; see src/lib/repos.ts.
 # first: stops to know before reading, by id.
+# swap: the paid tool this can stand in for, if there is one.
 
 - id: study-plans
   title: Study plans
@@ -802,6 +804,7 @@
           kind: code
           language: Python
           licence: MIT
+          swap: Paid transcription
           learn: A complete speech recognition model you can read in an afternoon, the whole network in one file of about 350 lines.
           start:
             - path: whisper/model.py
@@ -811,6 +814,7 @@
           kind: code
           language: C++
           licence: MIT
+          swap: Hosted model APIs
           learn: How a language model runs fast on an ordinary laptop, with no Python, from loading the weights to sampling each token.
           start:
             - path: examples/simple/simple.cpp
@@ -832,6 +836,7 @@
           kind: code
           language: Python
           licence: Apache 2.0
+          swap: Paid fine-tuning services
           learn: Fine-tunes language and other models faster and with less GPU memory, using hand-written Triton kernels; it now comes as a desktop app too.
           start:
             - path: unsloth/kernels/
@@ -881,6 +886,7 @@
           kind: code
           language: Go
           licence: MIT
+          swap: Hosted model APIs
           learn: How a tool runs open models on your own laptop behind a small HTTP API, from the command line down to the model server.
           start:
             - path: server/routes.go
@@ -919,6 +925,7 @@
           kind: code
           language: Python
           licence: Its own licence
+          swap: Paid AI app builders
           learn: 'A platform for building LLM apps: visual workflows, RAG over your documents and agents, with a Python API and a web front end.'
           start:
             - path: api/core/workflow/
@@ -930,6 +937,7 @@
           kind: code
           language: Python
           licence: Its own licence
+          swap: ChatGPT Team
           learn: A ChatGPT-style interface for local and hosted models, with chats, document upload for RAG, and users and permissions.
           start:
             - path: backend/open_webui/
@@ -941,6 +949,7 @@
           kind: code
           language: Python
           licence: MIT
+          swap: Paid AI app builders
           learn: Build agents and RAG flows by connecting components on a canvas; each component is a Python class you can open and change.
           start:
             - path: src/
@@ -973,6 +982,19 @@
           start:
             - path: lib/crewai/src/crewai/
           checked: 2026-12
+        - repo: FlowiseAI/Flowise
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0, with some folders under other terms
+          swap: Paid AI app builders
+          learn: Build a model workflow by joining boxes. Read how each box is declared, then run.
+          start:
+            - path: packages/components/
+              note: the boxes
+            - path: packages/server/
+              note: running a flow
+          note: Archived by its owner in August 2026 and read-only since. Dify and Langflow, also in this topic, are the ones to use.
+          checked: 2026-12
     - id: coding-agents
       title: Coding agents and their tools
       summary: Agents that write and run code for you, and the protocol and skills that extend them.
@@ -982,6 +1004,7 @@
           kind: code
           language: Rust
           licence: Apache 2.0
+          swap: Paid coding assistants
           learn: 'OpenAI''s coding agent for the terminal: the loop that sends context to the model, runs the commands it asks for in a sandbox, and shows the changes.'
           start:
             - path: codex-rs/core/
@@ -992,6 +1015,7 @@
           kind: code
           language: TypeScript
           licence: Apache 2.0
+          swap: Paid coding assistants
           learn: An open-source coding agent for the editor, the terminal and the desktop.
           start:
             - path: apps/vscode/src/core/
@@ -1045,6 +1069,83 @@
             - path: spec-driven.md
               note: the method
             - path: templates/
+          checked: 2026-12
+        - repo: Aider-AI/aider
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          swap: Paid coding assistants
+          learn: A coding assistant in the terminal that commits each change to Git. Its map of the repository shows how to fit a large project into a prompt.
+          start:
+            - path: aider/repomap.py
+              note: choosing what the model sees
+            - path: aider/coders/
+              note: the ways it edits files
+          checked: 2026-12
+        - repo: continuedev/continue
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          swap: GitHub Copilot
+          learn: An assistant inside the editor. One core serves VS Code, JetBrains and a command line.
+          start:
+            - path: core/autocomplete/
+              note: suggesting the next lines
+            - path: core/context/
+              note: gathering what matters
+          note: Its README says it is no longer actively maintained and is read-only. Read it for the design, and use a maintained assistant.
+          checked: 2026-12
+        - repo: google-gemini/gemini-cli
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          swap: Paid coding assistants
+          learn: Google’s terminal agent. Read how the agent loop, the tools and the interface are kept in separate packages.
+          start:
+            - path: packages/core/src/
+              note: the agent and its tools
+            - path: packages/cli/
+              note: the interface
+            - path: docs/core/
+              note: how it works
+          checked: 2026-12
+        - repo: anomalyco/opencode
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Paid coding assistants
+          learn: A terminal agent that works with many model providers. Read the package that hides their differences.
+          start:
+            - path: packages/ai/src/loop.ts
+              note: the agent loop
+            - path: packages/ai/src/provider.ts
+              note: one interface over many providers
+          checked: 2026-12
+        - repo: OpenHands/OpenHands
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Devin
+          learn: A control panel for starting and watching coding agents, its own and other companies’. Read how one interface talks to agents running on your laptop, in a container or on a server.
+          start:
+            - path: docs/architecture.md
+              note: how the parts fit
+            - path: docs/ACP_AGENTS.md
+              note: connecting other agents
+            - path: electron/lib/
+              note: the desktop shell
+          checked: 2026-12
+        - repo: gptme/gptme
+          kind: code
+          language: Python
+          licence: MIT
+          swap: Paid coding assistants
+          learn: A terminal agent in readable Python. Each tool is a short module, so it is a good one to extend first.
+          start:
+            - path: gptme/tools/
+              note: one file per tool
+            - path: gptme/llm/
+              note: talking to models
           checked: 2026-12
     - id: using-llms
       title: Using LLMs well
@@ -1225,6 +1326,7 @@
           kind: code
           language: Go
           licence: Apache 2.0
+          swap: Paid HTTPS certificates
           learn: How a modern web server is put together, from modules and config to serving HTTP and getting certificates automatically.
           start:
             - path: caddy.go
@@ -1284,6 +1386,7 @@
           kind: code
           language: Go
           licence: AGPL-3.0
+          swap: Datadog dashboards
           learn: How a dashboard and alerting tool is built, with a Go backend serving an API and a TypeScript front end drawing the panels.
           start:
             - path: pkg/api/api.go
@@ -1442,6 +1545,7 @@
           kind: code
           language: TypeScript
           licence: MIT
+          swap: Paid website builders
           learn: How a React framework renders pages on the server, routes requests and links pages without a full reload.
           start:
             - path: packages/next/src/server/base-server.ts
@@ -1533,6 +1637,7 @@
           kind: code
           language: TypeScript
           licence: MIT
+          swap: Paid website builders
           learn: A site builder that renders pages to HTML at build time and ships JavaScript only for the interactive parts. This site is built with it.
           start:
             - path: packages/astro/src/core/build/
@@ -1659,6 +1764,7 @@
           kind: code
           language: TypeScript
           licence: MIT
+          swap: Miro
           learn: A whiteboard with a hand-drawn look, collaborative and end-to-end encrypted, that you can also embed in your own app.
           start:
             - path: packages/excalidraw/
@@ -1760,6 +1866,7 @@
           kind: code
           language: C
           licence: GPL-2.0
+          swap: Paid screen recorders
           learn: 'Recording and live-streaming software: capture sources feed a video mixing pipeline, then encoders and outputs, each added by plugins.'
           start:
             - path: libobs/
@@ -1938,6 +2045,7 @@
           kind: code
           language: Go
           licence: MPL-2.0
+          swap: Dropbox
           learn: 'Keeps folders in sync between your own devices with no central server: change detection, a sync protocol and device discovery.'
           start:
             - path: lib/model/
@@ -1957,6 +2065,7 @@
           kind: code
           language: JavaScript
           licence: MIT
+          swap: Paid uptime monitors
           learn: A self-hosted uptime monitor that checks sites and services on a schedule and alerts through many notification services.
           start:
             - path: server/model/monitor.js
@@ -1979,6 +2088,7 @@
           kind: code
           language: TypeScript
           licence: Apache 2.0
+          swap: Firebase
           learn: A Postgres development platform with auth, auto-generated APIs and storage; this repo holds the dashboard, docs and the Docker setup that ties the services together.
           start:
             - path: docker/docker-compose.yml
@@ -1990,6 +2100,7 @@
           kind: code
           language: TypeScript
           licence: Its own licence
+          swap: Zapier
           learn: 'Workflow automation where each step is a node; reading a few nodes shows how an app''s API is wrapped for a visual editor.'
           start:
             - path: packages/nodes-base/nodes/
@@ -2070,6 +2181,7 @@
           kind: code
           language: Python
           licence: GPL-3.0
+          swap: Image generation credits
           learn: 'Image and video generation as a graph of nodes: each node is a Python class, and the executor runs only the parts of the graph that changed.'
           start:
             - path: nodes.py
@@ -2116,6 +2228,7 @@
           kind: code
           language: Go
           licence: Apache 2.0
+          swap: Paid website builders
           learn: How a static site generator turns Markdown and templates into a whole website in milliseconds.
           start:
             - path: hugolib/site.go
@@ -2219,4 +2332,1276 @@
           start:
             - path: src/validation.cpp
             - path: src/consensus/
+          checked: 2026-12
+
+- id: open-swaps
+  title: Free alternatives to paid tools
+  note: Open-source software you can run instead of a subscription, grouped by the job it does. Each one is also a full product whose code you can read.
+  topics:
+    - id: local-ai
+      title: AI that runs on your own machine
+      summary: Chat apps and servers that run open models locally, so you can see how a model is loaded, prompted and served without an API bill.
+      first: [llm-basics]
+      repos:
+        - repo: Mintplex-Labs/anything-llm
+          kind: code
+          language: JavaScript
+          licence: MIT
+          swap: Paid document-chat apps
+          learn: "A complete document-chat app: one service reads files, another stores and searches them, and a React front end asks the questions. Follow a PDF from upload to answer."
+          start:
+            - path: collector/
+              note: turns files and links into text
+            - path: server/utils/
+              note: chat, vector stores and model providers
+          checked: 2026-12
+        - repo: janhq/jan
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          swap: ChatGPT desktop apps
+          learn: "How a desktop app wraps a local model: a web interface, a Rust shell and an extension that manages llama.cpp."
+          start:
+            - path: extensions/llamacpp-extension/
+              note: starts and talks to the model
+            - path: web-app/src/
+              note: the interface
+          checked: 2026-12
+        - repo: nomic-ai/gpt4all
+          kind: code
+          language: C++
+          licence: MIT
+          swap: ChatGPT desktop apps
+          learn: "A smaller local-chat codebase: a C++ backend that loads models, with Python and TypeScript bindings on top of it."
+          start:
+            - path: gpt4all-backend/
+              note: loading and running models
+            - path: gpt4all-bindings/python/
+              note: calling C++ from Python
+          note: The last commit was in May 2025, so read it for the structure and use a maintained app day to day.
+          checked: 2026-12
+        - repo: mudler/LocalAI
+          kind: code
+          language: Go
+          licence: MIT
+          swap: Hosted model APIs
+          learn: A server that copies a hosted model API on your own hardware. Read how one HTTP interface is put in front of many different model backends.
+          start:
+            - path: core/http/
+              note: the API layer
+            - path: core/backend/
+              note: handing requests to a model
+          checked: 2026-12
+        - repo: lutzroeder/netron
+          kind: code
+          language: JavaScript
+          licence: MIT
+          swap: Paid model viewers
+          learn: A viewer that opens neural network files from many frameworks. Each format has its own parser, which makes it a good place to learn what a saved model contains.
+          start:
+            - path: source/onnx.js
+              note: one model format, parsed
+            - path: source/view.js
+              note: drawing the graph
+          checked: 2026-12
+    - id: speech-image-video
+      title: Speech, image and video models
+      summary: Code that turns speech into text and prompts into pictures, from small inference scripts to a full studio.
+      first: [python-depth, neural-networks]
+      repos:
+        - repo: SYSTRAN/faster-whisper
+          kind: code
+          language: Python
+          licence: MIT
+          swap: Paid transcription
+          learn: Whisper speech recognition rebuilt on a faster inference engine. Small enough to read whole, and a clear lesson in what makes transcription quick.
+          start:
+            - path: faster_whisper/transcribe.py
+              note: the decoding loop
+            - path: faster_whisper/vad.py
+              note: skipping silence
+          checked: 2026-12
+        - repo: ggml-org/whisper.cpp
+          kind: code
+          language: C++
+          licence: MIT
+          swap: Paid transcription
+          learn: Speech recognition in plain C and C++ with no Python. Read it to see a transformer run on an ordinary processor.
+          start:
+            - path: src/whisper.cpp
+              note: the model, in one file
+            - path: examples/cli/
+              note: the command-line program
+          checked: 2026-12
+        - repo: m-bain/whisperX
+          kind: code
+          language: Python
+          licence: BSD-2-Clause
+          swap: Paid transcription
+          learn: Adds word-level timing and speaker labels to Whisper. A short pipeline that shows how several models are chained together.
+          start:
+            - path: whisperx/alignment.py
+              note: matching words to time
+            - path: whisperx/diarize.py
+              note: who spoke when
+          checked: 2026-12
+        - repo: invoke-ai/InvokeAI
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          swap: Image generation credits
+          learn: A full image-generation studio. Its node system shows how a long model pipeline is split into steps that can be rearranged and rerun.
+          start:
+            - path: invokeai/app/invocations/
+              note: one file per step
+            - path: invokeai/backend/
+              note: loading and running models
+          checked: 2026-12
+        - repo: upscayl/upscayl
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          swap: Paid image upscalers
+          learn: A desktop app around an image-upscaling model. Read how Electron starts a separate program, tracks progress and shows the result.
+          start:
+            - path: electron/commands/
+              note: running the upscaler
+            - path: renderer/components/
+              note: the interface
+          checked: 2026-12
+        - repo: xinntao/Real-ESRGAN
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          swap: Paid image upscalers
+          learn: The research code behind many upscaling apps, including how training images are damaged on purpose so the model learns to repair them.
+          start:
+            - path: inference_realesrgan.py
+              note: run it on one image
+            - path: realesrgan/data/
+              note: making damaged training images
+          note: The last commit was in April 2024.
+          checked: 2026-12
+        - repo: Wan-Video/Wan2.1
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          swap: Video generation credits
+          learn: "Inference code for an open video model in a few dozen files: the text encoder, the video autoencoder and the diffusion transformer."
+          start:
+            - path: generate.py
+              note: from prompt to video
+            - path: wan/modules/
+              note: the model parts
+          checked: 2026-12
+        - repo: Lightricks/LTX-Video
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          swap: Video generation credits
+          learn: Another compact video model. Compare its pipeline and scheduler with Wan to see which parts every diffusion model shares.
+          start:
+            - path: ltx_video/pipelines/
+              note: the generation loop
+            - path: ltx_video/schedulers/
+              note: how noise is removed
+          checked: 2026-12
+    - id: creative-apps
+      title: Design, drawing and media tools
+      summary: "Mature creative software, open to read: how a brush stroke, a RAW photo, a 3D scene or a video timeline is handled in code."
+      first: [programming-basics]
+      repos:
+        - repo: penpot/penpot
+          kind: code
+          language: Clojure
+          licence: MPL-2.0
+          swap: Figma
+          learn: A design tool that runs in the browser, with real-time editing and a separate rendering engine. A large functional codebase with shared front-end and back-end code.
+          start:
+            - path: common/src/
+              note: the shapes and rules both sides share
+            - path: render-wasm/src/
+              note: the drawing engine, in Rust
+            - path: docs/technical-guide/
+              note: how the parts fit
+          checked: 2026-12
+        - repo: jgraph/drawio
+          kind: code
+          language: JavaScript
+          licence: Apache 2.0
+          swap: Visio and Lucidchart
+          learn: The diagram editor many teams use for architecture drawings. It runs in the browser with no build step for the core.
+          start:
+            - path: src/main/webapp/js/
+              note: the editor
+          note: Handy for drawing your own system designs as well as for reading.
+          checked: 2026-12
+        - repo: blender/blender
+          kind: code
+          language: C++
+          licence: GPL
+          swap: Maya and 3ds Max
+          learn: Professional 3D software. Too big to read through, so follow one feature, such as a modifier, from the Python interface to the C++ that does the work.
+          start:
+            - path: source/blender/modifiers/
+              note: one file per effect on a mesh
+            - path: intern/cycles/
+              note: the path-tracing renderer
+          checked: 2026-12
+        - repo: KDE/krita
+          kind: code
+          language: C++
+          licence: GPL-3.0
+          swap: Photoshop for painting
+          learn: A digital painting program. Its design notes explain how layers, brushes and colour are kept apart.
+          start:
+            - path: libs/image/
+              note: layers and undo
+            - path: plugins/paintops/
+              note: the brush engines
+          checked: 2026-12
+        - repo: darktable-org/darktable
+          kind: code
+          language: C
+          licence: GPL-3.0
+          swap: Lightroom
+          learn: A RAW photo editor built as a chain of small processing modules. The developer notes walk you through writing one.
+          start:
+            - path: dev-doc/New_Module_Guide.md
+              note: write a module
+            - path: src/iop/
+              note: one file per photo operation
+          checked: 2026-12
+        - repo: KDE/kdenlive
+          kind: code
+          language: C++
+          licence: GPL-3.0
+          swap: Premiere Pro
+          learn: A video editor. Read how a timeline of clips is modelled so every edit can be undone.
+          start:
+            - path: src/timeline2/
+              note: the timeline and its model
+            - path: dev-docs/
+              note: notes for developers
+          checked: 2026-12
+        - repo: mifi/lossless-cut
+          kind: code
+          language: TypeScript
+          licence: GPL-2.0
+          swap: Paid video trimmers
+          learn: Cuts video without re-encoding it. A manageable Electron app that shows how to drive FFmpeg from code.
+          start:
+            - path: src/main/
+              note: running FFmpeg
+            - path: src/renderer/
+              note: the interface
+          checked: 2026-12
+        - repo: HandBrake/HandBrake
+          kind: code
+          language: C
+          licence: GPL-2.0
+          swap: Paid video converters
+          learn: A video converter with one C library and a separate app for each operating system, a clear example of splitting an engine from its interfaces.
+          start:
+            - path: libhb/
+              note: the conversion engine
+            - path: gtk/src/
+              note: the Linux app
+          checked: 2026-12
+    - id: sites-and-stores
+      title: Publishing and shop platforms
+      summary: "Content systems and shop back ends: how pages, products, orders and permissions are modelled so other people can build on them."
+      first: [web-http, sql]
+      repos:
+        - repo: TryGhost/Ghost
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Substack and Medium
+          learn: A publishing platform with memberships and newsletters. Read how posts, members and email are kept in separate services.
+          start:
+            - path: ghost/core/
+              note: the server
+            - path: koenig/
+              note: the editor
+          checked: 2026-12
+        - repo: strapi/strapi
+          kind: code
+          language: TypeScript
+          licence: MIT, with some folders under other terms
+          swap: Contentful
+          learn: "A headless content system: describe your content types and it produces the API and the editing screens."
+          start:
+            - path: packages/core/
+              note: the server and admin packages
+            - path: examples/getstarted/
+              note: a working project
+          checked: 2026-12
+        - repo: payloadcms/payload
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Contentful
+          learn: A content system configured entirely in TypeScript. Read how one config becomes database tables, an API and an admin panel.
+          start:
+            - path: packages/payload/
+              note: the core
+            - path: templates/website/
+              note: a site built with it
+          checked: 2026-12
+        - repo: medusajs/medusa
+          kind: code
+          language: TypeScript
+          licence: MIT, with some folders under other terms
+          swap: Shopify
+          learn: A shop back end split into modules such as cart, pricing and stock, joined by workflows that can undo earlier steps when a later one fails.
+          start:
+            - path: packages/modules/
+              note: one package per part of a shop
+            - path: packages/core/
+              note: the framework and workflows
+          checked: 2026-12
+        - repo: saleor/saleor
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          swap: Shopify
+          learn: A shop back end in Django with a GraphQL API. Follow a checkout from cart to order.
+          start:
+            - path: saleor/checkout/
+              note: the cart and checkout
+            - path: saleor/graphql/
+              note: the API
+          checked: 2026-12
+        - repo: WordPress/WordPress
+          kind: code
+          language: PHP
+          licence: GPL-2.0 or later
+          swap: Paid website builders
+          learn: The software behind a large share of the web. Read how plugins change its behaviour through hooks without editing the core.
+          start:
+            - path: wp-includes/plugin.php
+              note: actions and filters
+            - path: wp-settings.php
+              note: what loads, in order
+          note: This is a read-only mirror. Changes go through WordPress’s own tracker.
+          checked: 2026-12
+        - repo: vuejs/vitepress
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Paid docs hosting
+          learn: Turns Markdown into a fast documentation site. Small enough to follow a page from file to browser.
+          start:
+            - path: src/node/
+              note: the build
+            - path: src/client/
+              note: what runs in the browser
+          checked: 2026-12
+    - id: office-apps
+      title: Office, notes and documents
+      summary: Invoicing, projects, notes and file apps. Good places to study everyday business data, permissions and syncing.
+      first: [sql, rest-apis]
+      repos:
+        - repo: invoiceninja/invoiceninja
+          kind: code
+          language: PHP
+          licence: Elastic License 2.0
+          swap: FreshBooks
+          learn: Invoicing in Laravel, with one driver per payment provider. Shows how to support many gateways behind one interface.
+          start:
+            - path: app/PaymentDrivers/
+              note: one per provider
+            - path: app/Services/
+              note: the business rules
+          checked: 2026-12
+        - repo: akaunting/akaunting
+          kind: code
+          language: PHP
+          licence: Business Source Licence
+          swap: QuickBooks
+          learn: Small-business accounting in Laravel. Read how income, expenses and reports share one set of transactions.
+          start:
+            - path: app/Models/
+              note: the data
+            - path: app/Jobs/
+              note: one file per action
+          checked: 2026-12
+        - repo: kimai/kimai
+          kind: code
+          language: PHP
+          licence: AGPL-3.0
+          swap: Toggl and Harvest
+          learn: Time tracking in Symfony, tidy and well tested. Good for learning how a conventional web app is organised.
+          start:
+            - path: src/Entity/
+              note: the data
+            - path: src/Invoice/
+              note: from hours to an invoice
+          checked: 2026-12
+        - repo: makeplane/plane
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          swap: Jira and Linear
+          learn: A project tracker with a Django API and a React front end, including a separate service for live editing.
+          start:
+            - path: apps/api/
+              note: the API
+            - path: apps/live/
+              note: real-time editing
+          checked: 2026-12
+        - repo: toeverything/AFFiNE
+          kind: code
+          language: TypeScript
+          licence: MIT, with some folders under other terms
+          swap: Notion and Miro
+          learn: Documents and whiteboards on one editor. The editor framework is kept apart from the app, so you can study it alone.
+          start:
+            - path: blocksuite/
+              note: the editor framework
+            - path: packages/backend/
+              note: the server
+          checked: 2026-12
+        - repo: AppFlowy-IO/AppFlowy
+          kind: code
+          language: Dart
+          licence: AGPL-3.0
+          swap: Notion
+          learn: A notes and projects app with a Flutter interface over a Rust core. Read how the two languages talk to each other.
+          start:
+            - path: frontend/appflowy_flutter/
+              note: the interface
+            - path: frontend/rust-lib/
+              note: the core
+          checked: 2026-12
+        - repo: laurent22/joplin
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0, with some files under other terms
+          swap: Evernote
+          learn: Notes on desktop, phone and terminal from one shared library, with syncing and end-to-end encryption.
+          start:
+            - path: packages/lib/
+              note: shared by every app
+            - path: readme/dev/
+              note: how sync and encryption were designed
+          checked: 2026-12
+        - repo: nextcloud/server
+          kind: code
+          language: PHP
+          licence: AGPL-3.0
+          swap: Google Drive and Dropbox
+          learn: File storage and sharing that you host. Everything beyond the core is an app, including file sharing.
+          start:
+            - path: lib/private/Files/
+              note: the file layer
+            - path: apps/files_sharing/
+              note: sharing, as an app
+          checked: 2026-12
+        - repo: Stirling-Tools/Stirling-PDF
+          kind: code
+          language: TypeScript
+          licence: MIT, with some folders under other terms
+          swap: Adobe Acrobat
+          learn: PDF tools behind a web page, with a Java server doing the work. Each operation is a small, separate endpoint.
+          start:
+            - path: app/core/
+              note: the PDF operations, in Java
+            - path: frontend/src/
+              note: the interface
+          checked: 2026-12
+        - repo: documenso/documenso
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          swap: DocuSign
+          learn: Document signing. A focused product with written notes on its architecture and on how signing works.
+          start:
+            - path: ARCHITECTURE.md
+              note: how it is put together
+            - path: SIGNING.md
+              note: how documents are signed
+          checked: 2026-12
+    - id: customer-apps
+      title: Sales, support and business systems
+      summary: Customer records, shared inboxes, booking, forms, email campaigns and whole business suites.
+      first: [sql, rest-apis]
+      repos:
+        - repo: twentyhq/twenty
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0, with some files under other terms
+          swap: Salesforce
+          learn: A customer database where users can add their own objects and fields. Read how a schema that changes at runtime is stored and queried.
+          start:
+            - path: packages/twenty-server/
+              note: the server
+            - path: packages/twenty-front/
+              note: the interface
+          checked: 2026-12
+        - repo: chatwoot/chatwoot
+          kind: code
+          language: Ruby
+          licence: MIT, with some folders under other terms
+          swap: Intercom and Zendesk
+          learn: A shared support inbox in Rails. Email, chat and social messages all become the same kind of conversation.
+          start:
+            - path: app/models/
+              note: conversations, contacts and inboxes
+            - path: app/services/
+              note: one per channel
+          checked: 2026-12
+        - repo: calcom/cal.diy
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Calendly
+          learn: Booking software. Time zones, availability and double booking make scheduling harder than it looks, and this shows the real cases.
+          start:
+            - path: packages/features/
+              note: booking and availability
+            - path: packages/prisma/
+              note: the data model
+          note: The community edition of Cal.com. Its own README recommends it for personal, non-production use.
+          checked: 2026-12
+        - repo: formbricks/formbricks
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0, with some files under other terms
+          swap: Typeform and Qualtrics
+          learn: Surveys inside a product. The team writes down why it made each large technical choice.
+          start:
+            - path: docs/adr/
+              note: the decisions, with reasons
+            - path: packages/surveys/
+              note: showing a survey
+          checked: 2026-12
+        - repo: heyform/heyform
+          kind: code
+          language: TypeScript
+          licence: AGPL-3.0
+          swap: Typeform
+          learn: A form builder split into small packages. The renderer is a good example of drawing a page from a description of it.
+          start:
+            - path: packages/form-renderer/
+              note: from data to a form
+            - path: packages/server/
+              note: the server
+          checked: 2026-12
+        - repo: mautic/mautic
+          kind: code
+          language: PHP
+          licence: GPL-3.0
+          swap: HubSpot marketing
+          learn: Marketing automation in Symfony, one bundle per feature. Read how a campaign becomes a series of timed steps.
+          start:
+            - path: app/bundles/CampaignBundle/
+              note: campaigns
+            - path: app/bundles/EmailBundle/
+              note: sending email
+          checked: 2026-12
+        - repo: knadh/listmonk
+          kind: code
+          language: Go
+          licence: AGPL-3.0
+          swap: Mailchimp
+          learn: A mailing-list manager in one Go program and a Postgres database. Small, fast and easy to read from start to finish.
+          start:
+            - path: internal/manager/manager.go
+              note: sending a campaign at speed
+            - path: cmd/main.go
+              note: how the program starts
+          checked: 2026-12
+        - repo: zammad/zammad
+          kind: code
+          language: Ruby
+          licence: AGPL-3.0
+          swap: Zendesk
+          learn: A help desk in Rails, with clear rules about who may see or change each ticket.
+          start:
+            - path: app/models/ticket.rb
+              note: the ticket
+            - path: app/policies/
+              note: who may do what
+          checked: 2026-12
+        - repo: frappe/erpnext
+          kind: code
+          language: Python
+          licence: GPL-3.0
+          swap: Tally and SAP Business One
+          learn: Accounting, stock, buying and selling in one system. Read it to see how a sale becomes stock movements and ledger entries.
+          start:
+            - path: erpnext/accounts/
+              note: the ledger
+            - path: erpnext/stock/
+              note: stock movements
+          checked: 2026-12
+        - repo: odoo/odoo
+          kind: code
+          language: Python
+          licence: LGPL-3.0
+          swap: SAP and NetSuite
+          learn: A business suite where every feature is an add-on over a shared framework with its own database layer.
+          start:
+            - path: odoo/addons/
+              note: the base add-ons
+            - path: addons/sale/
+              note: one feature, end to end
+          checked: 2026-12
+    - id: automation-apps
+      title: Automation and internal tools
+      summary: "Workflow engines and app builders: triggers, retries, schedules and safe ways to run code that a user wrote."
+      first: [rest-apis, programming-basics]
+      repos:
+        - repo: activepieces/activepieces
+          kind: code
+          language: TypeScript
+          licence: MIT, with some folders under other terms
+          swap: Zapier
+          learn: An automation tool where each integration is a small typed package. Write one yourself to learn how connectors work.
+          start:
+            - path: packages/pieces/
+              note: the integrations
+            - path: docs/build-pieces/
+              note: how to write one
+          checked: 2026-12
+        - repo: node-red/node-red
+          kind: code
+          language: JavaScript
+          licence: Apache 2.0
+          swap: Paid IoT workflow tools
+          learn: Wire up devices and services by drawing lines between nodes. A small, stable codebase that suits hardware projects.
+          start:
+            - path: packages/node_modules/@node-red/runtime/
+              note: running a flow
+            - path: packages/node_modules/@node-red/nodes/
+              note: the built-in nodes
+          checked: 2026-12
+        - repo: windmill-labs/windmill
+          kind: code
+          language: Rust
+          licence: AGPL-3.0, Apache 2.0 and its own licence
+          swap: Retool and Airplane
+          learn: Runs scripts as jobs, with a queue in Postgres. The worker shows how untrusted scripts are run and their results stored.
+          start:
+            - path: backend/windmill-queue/
+              note: the job queue
+            - path: backend/windmill-worker/
+              note: running a job
+          checked: 2026-12
+        - repo: huginn/huginn
+          kind: code
+          language: Ruby
+          licence: MIT
+          swap: IFTTT
+          learn: Agents that watch the web and act for you, written long before AI agents. Each one is a short Ruby class.
+          start:
+            - path: app/models/agents/
+              note: one file per agent
+            - path: app/models/agent.rb
+              note: what they share
+          checked: 2026-12
+        - repo: nocodb/nocodb
+          kind: code
+          language: TypeScript
+          licence: Its own licence
+          swap: Airtable
+          learn: Puts a spreadsheet over a database. Read how filters and links between tables become SQL.
+          start:
+            - path: packages/nocodb/
+              note: the server
+            - path: packages/nc-gui/
+              note: the interface
+          checked: 2026-12
+        - repo: appsmithorg/appsmith
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0
+          swap: Retool
+          learn: A builder for internal tools, with a React editor and a Java server that connects to databases and APIs.
+          start:
+            - path: app/client/
+              note: the editor
+            - path: app/server/
+              note: the server
+          checked: 2026-12
+        - repo: ToolJet/ToolJet
+          kind: code
+          language: JavaScript
+          licence: AGPL-3.0
+          swap: Retool
+          learn: Another internal-tool builder. Compare how it describes data sources with the way Appsmith does it.
+          start:
+            - path: cli/src/commands/
+              note: making a plugin from the command line
+            - path: docs/docs/data-sources/
+              note: one page per data source
+          checked: 2026-12
+        - repo: kestra-io/kestra
+          kind: code
+          language: Java
+          licence: Apache 2.0
+          swap: Paid workflow schedulers
+          learn: Runs data workflows described in YAML. The executor, scheduler and worker are separate parts you can study one at a time.
+          start:
+            - path: executor/src/
+              note: deciding what runs next
+            - path: scheduler/src/
+              note: starting work on time
+            - path: worker/src/
+              note: doing the work
+          checked: 2026-12
+        - repo: automatisch/automatisch
+          kind: code
+          language: JavaScript
+          licence: AGPL-3.0, with some files under other terms
+          swap: Zapier
+          learn: A smaller automation tool, easier to read whole than the others here.
+          start:
+            - path: packages/backend/
+              note: triggers, actions and the queue
+            - path: packages/web/
+              note: the interface
+          checked: 2026-12
+    - id: analytics-apps
+      title: Analytics and dashboards
+      summary: Tools that collect events and answer questions about them, from a small tracking script to a full analytical database.
+      first: [sql, data-visualization]
+      repos:
+        - repo: umami-software/umami
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Google Analytics 360
+          learn: Privacy-friendly web analytics in a small codebase. Follow one page view from the browser script to the chart.
+          start:
+            - path: src/tracker/
+              note: the script on the page
+            - path: src/queries/
+              note: the questions asked of the data
+          checked: 2026-12
+        - repo: plausible/analytics
+          kind: code
+          language: Elixir
+          licence: AGPL-3.0
+          swap: Google Analytics 360
+          learn: Web analytics in Elixir with ClickHouse for storage. A good first look at Phoenix in a real product.
+          start:
+            - path: tracker/
+              note: the script on the page
+            - path: lib/plausible/
+              note: the core
+          checked: 2026-12
+        - repo: PostHog/posthog
+          kind: code
+          language: Python
+          licence: MIT, with some folders under other terms
+          swap: Mixpanel and Amplitude
+          learn: Product analytics, session replay and feature flags in one repo. Pick a single product folder and stay inside it.
+          start:
+            - path: products/product_analytics/
+              note: one product
+            - path: posthog/clickhouse/
+              note: the event tables
+          checked: 2026-12
+        - repo: matomo-org/matomo
+          kind: code
+          language: PHP
+          licence: GPL-3.0
+          swap: Google Analytics 360
+          learn: A long-running analytics platform where nearly every report is a plugin.
+          start:
+            - path: core/Tracker.php
+              note: recording a visit
+            - path: plugins/Referrers/
+              note: one report, as a plugin
+          checked: 2026-12
+        - repo: metabase/metabase
+          kind: code
+          language: Clojure
+          licence: AGPL-3.0, with a commercial folder
+          swap: Tableau and Power BI
+          learn: Lets people ask questions of a database without SQL. Read how a clicked-together question becomes a query.
+          start:
+            - path: src/metabase/
+              note: the server
+            - path: modules/drivers/
+              note: one per database
+          checked: 2026-12
+        - repo: apache/superset
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          swap: Tableau and Power BI
+          learn: Dashboards over almost any SQL database. The engine specs show how databases differ in practice.
+          start:
+            - path: superset/db_engine_specs/
+              note: one file per database
+            - path: superset-frontend/plugins/
+              note: the charts
+          checked: 2026-12
+        - repo: duckdb/duckdb
+          kind: code
+          language: C++
+          licence: MIT
+          swap: A small cloud warehouse
+          learn: "An analytical database that runs inside your program. The folders follow the path of a query: parse, plan, optimise, run."
+          start:
+            - path: src/parser/
+              note: from text to a tree
+            - path: src/optimizer/
+              note: making the plan cheaper
+            - path: src/execution/
+              note: running it
+          checked: 2026-12
+        - repo: Evidence-dev/evidence
+          kind: code
+          language: TypeScript
+          licence: MIT
+          swap: Paid reporting tools
+          learn: Reports written as Markdown and SQL, kept in Git. Shows how analysis can be reviewed like code.
+          start:
+            - path: docs/core-concepts/
+              note: the ideas
+            - path: core/src/
+              note: the engine
+          checked: 2026-12
+        - repo: getredash/redash
+          kind: code
+          language: Python
+          licence: BSD-2-Clause
+          swap: Paid SQL dashboards
+          learn: Shared SQL queries and charts in Flask. Each data source is one short file.
+          start:
+            - path: redash/query_runner/
+              note: one per data source
+            - path: redash/tasks/
+              note: running queries in the background
+          checked: 2026-12
+    - id: hosting-apps
+      title: Hosting your own apps
+      summary: Tools for deploying, backing up and running apps on a server you rent, plus back ends that come ready made.
+      first: [linux-admin, docker]
+      repos:
+        - repo: coollabsio/coolify
+          kind: code
+          language: PHP
+          licence: Apache 2.0
+          swap: Heroku and Vercel
+          learn: Deploys apps to your own servers over SSH. Read how a push becomes a build, a container and a live address.
+          start:
+            - path: app/Jobs/
+              note: the deployment steps
+            - path: templates/compose/
+              note: ready-made services
+          checked: 2026-12
+        - repo: Dokploy/dokploy
+          kind: code
+          language: TypeScript
+          licence: Apache 2.0, with some folders under other terms
+          swap: Heroku and Vercel
+          learn: A similar idea in TypeScript on Docker Swarm and Traefik. Comparing it with Coolify shows which problems every host must solve.
+          start:
+            - path: packages/server/
+              note: builds, containers and domains
+            - path: apps/dokploy/
+              note: the web panel
+          checked: 2026-12
+        - repo: gethomepage/homepage
+          kind: code
+          language: JavaScript
+          licence: GPL-3.0
+          swap: Paid status dashboards
+          learn: A start page for the services you run. Each widget is a small example of calling another API safely from a server.
+          start:
+            - path: src/widgets/
+              note: one folder per service
+            - path: docs/widgets/
+              note: how to configure them
+          checked: 2026-12
+        - repo: restic/restic
+          kind: code
+          language: Go
+          licence: BSD-2-Clause
+          swap: Backblaze and paid backup
+          learn: Encrypted backups that store each piece of data only once. The design document explains the format completely.
+          start:
+            - path: doc/design.rst
+              note: the repository format
+            - path: internal/repository/
+              note: the code that writes it
+          checked: 2026-12
+        - repo: pocketbase/pocketbase
+          kind: code
+          language: Go
+          licence: MIT
+          swap: Firebase
+          learn: "A whole back end in one file: database, accounts, files and live updates. Among the most readable Go projects here."
+          start:
+            - path: core/
+              note: collections, records and hooks
+            - path: apis/
+              note: the HTTP layer
+          note: Development moved to the author’s own Git server in October 2026, and this copy is now read-only.
+          checked: 2026-12
+        - repo: appwrite/appwrite
+          kind: code
+          language: PHP
+          licence: BSD-3-Clause
+          swap: Firebase
+          learn: A larger back-end platform made of many services. Useful for seeing how accounts, storage and functions are kept apart.
+          start:
+            - path: src/Appwrite/
+              note: the services
+            - path: app/config/
+              note: what each one offers
+          checked: 2026-12
+
+- id: deeper
+  title: Specialist fields
+  note: "Smaller sets for the harder corners of computing: storage, kernels, search, security, model safety, robots and science."
+  topics:
+    - id: storage-engines-inside
+      title: Storage engines and consensus
+      summary: How data reaches the disk and how several machines agree on it, in code you can read or build yourself.
+      first: [database-internals]
+      repos:
+        - repo: google/leveldb
+          kind: code
+          language: C++
+          licence: BSD-3-Clause
+          learn: A key-value store by Google that is small enough to read whole. The place to learn how writes are logged, sorted and merged.
+          start:
+            - path: doc/impl.md
+              note: how the files work
+            - path: db/
+              note: the engine
+          checked: 2026-12
+        - repo: meta/rocksdb
+          kind: code
+          language: C++
+          licence: Apache 2.0 or GPL-2.0
+          learn: LevelDB grown up for servers. Read it after LevelDB, looking at how compaction is chosen and scheduled.
+          start:
+            - path: db/compaction/
+              note: merging files
+            - path: examples/
+              note: using it
+          checked: 2026-12
+        - repo: skyzh/mini-lsm
+          kind: guide
+          language: Rust
+          licence: Apache 2.0
+          learn: A course that has you build a storage engine in Rust, one piece a week, with tests for each step.
+          start:
+            - path: mini-lsm-starter/
+              note: where you write code
+            - path: mini-lsm-book/
+              note: the lessons
+          checked: 2026-12
+        - repo: etcd-io/raft
+          kind: code
+          language: Go
+          licence: Apache 2.0
+          learn: The consensus library used by etcd and other systems. It leaves out storage and networking, so the algorithm stands alone.
+          start:
+            - path: doc.go
+              note: how to use it
+            - path: raft.go
+              note: the state machine
+          checked: 2026-12
+        - repo: tlaplus/Examples
+          kind: guide
+          language: TLA+
+          licence: MIT
+          learn: Short formal models of real algorithms, from river-crossing puzzles to Paxos. See how a design is checked before any code exists.
+          start:
+            - path: specifications/
+              note: one folder per model
+          checked: 2026-12
+    - id: kernel-and-speed
+      title: Kernels and fast code
+      summary: A teaching kernel, module programming, tracing tools and courses on making programs use the hardware well.
+      first: [c-and-memory, os-processes-memory]
+      repos:
+        - repo: mit-pdos/xv6-riscv
+          kind: code
+          language: C
+          licence: MIT
+          learn: A complete teaching operating system from MIT, small enough to read in a few weeks. Start here before Linux.
+          start:
+            - path: kernel/proc.c
+              note: processes and scheduling
+            - path: kernel/vm.c
+              note: page tables
+            - path: kernel/trap.c
+              note: interrupts and system calls
+          checked: 2026-12
+        - repo: sysprog21/lkmpg
+          kind: guide
+          language: C
+          licence: OSL-3.0
+          learn: The Linux Kernel Module Programming Guide with every example, kept up to date for recent kernels.
+          start:
+            - path: examples/hello-1.c
+              note: the first module
+            - path: examples/chardev.c
+              note: a character device
+          checked: 2026-12
+        - repo: iovisor/bcc
+          kind: code
+          language: C
+          licence: Apache 2.0
+          learn: Tracing tools built on eBPF that answer questions like which files a program opens or where disk time goes.
+          start:
+            - path: docs/tutorial.md
+              note: start here
+            - path: tools/
+              note: one script per question
+          checked: 2026-12
+        - repo: dendibakh/perf-ninja
+          kind: guide
+          language: C++
+          licence: No licence stated
+          learn: Short exercises in making slow code faster, each with a benchmark that tells you whether it worked.
+          start:
+            - path: labs/
+              note: grouped by bottleneck
+          checked: 2026-12
+        - repo: gpu-mode/lectures
+          kind: guide
+          language: Jupyter Notebook
+          licence: Apache 2.0
+          learn: Slides and notebooks from a community lecture series on GPU programming, from first profiles to writing kernels.
+          start:
+            - path: README.md
+              note: the list of lectures
+          checked: 2026-12
+        - repo: triton-lang/triton
+          kind: code
+          language: C++
+          licence: MIT
+          learn: A language for writing GPU kernels in Python, and the compiler underneath it. Begin with the tutorials.
+          start:
+            - path: python/tutorials/
+              note: vector add to attention
+            - path: lib/
+              note: the compiler passes
+          checked: 2026-12
+        - repo: apache/tvm
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: A compiler that turns trained models into fast code for many chips.
+          start:
+            - path: docs/
+              note: the design notes
+            - path: src/
+              note: the compiler
+          checked: 2026-12
+    - id: search-and-ranking
+      title: Search and recommendations
+      summary: The library under most search engines, research tools for testing retrieval, and worked recommender models.
+      first: [information-retrieval]
+      repos:
+        - repo: apache/lucene
+          kind: code
+          language: Java
+          licence: Apache 2.0
+          learn: The search library inside Elasticsearch and Solr. Read how text becomes an inverted index and how a match is scored.
+          start:
+            - path: lucene/core/
+              note: the index and search
+            - path: lucene/demo/
+              note: a small program that uses it
+          checked: 2026-12
+        - repo: recommenders-team/recommenders
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Worked notebooks for many recommendation methods, with shared code for splitting data and measuring results fairly.
+          start:
+            - path: examples/
+              note: from data to evaluation
+            - path: recommenders/
+              note: the shared code
+          checked: 2026-12
+        - repo: castorini/pyserini
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: Reproduces published search results with keyword and vector methods, so your own numbers have something to be compared with.
+          start:
+            - path: docs/
+              note: step-by-step reproductions
+            - path: pyserini/
+              note: the toolkit
+          checked: 2026-12
+    - id: defence-and-identity
+      title: Security, from the defender’s side
+      summary: Shared detection rules, safe attack tests, memory forensics and a full identity server.
+      first: [security-fundamentals]
+      repos:
+        - repo: SigmaHQ/sigma
+          kind: guide
+          language: YAML
+          licence: Detection Rule License 1.1
+          learn: Thousands of detection rules in one plain format. Read a few to learn what suspicious behaviour looks like in a log.
+          start:
+            - path: rules/windows/
+              note: the largest set
+            - path: rules/cloud/
+              note: cloud accounts
+          checked: 2026-12
+        - repo: redcanaryco/atomic-red-team
+          kind: guide
+          language: PowerShell
+          licence: MIT
+          learn: Small tests, each copying one attacker technique, for checking whether your alerts fire.
+          start:
+            - path: atomics/
+              note: one folder per technique
+          note: Run these only on lab machines you own.
+          checked: 2026-12
+        - repo: volatilityfoundation/volatility3
+          kind: code
+          language: Python
+          licence: Its own licence
+          learn: Reads a computer’s memory image and lists what was running. Each question is a plugin.
+          start:
+            - path: volatility3/framework/plugins/
+              note: one file per question
+            - path: doc/
+              note: the manual
+          checked: 2026-12
+        - repo: keycloak/keycloak
+          kind: code
+          language: Java
+          licence: Apache 2.0
+          swap: Okta and Auth0
+          learn: An identity server that speaks OpenID Connect and SAML. Follow a login through the flow that decides which checks to run.
+          start:
+            - path: services/src/main/java/org/keycloak/protocol/
+              note: the protocols
+            - path: docs/documentation/
+              note: the guides
+          checked: 2026-12
+    - id: ai-safety-code
+      title: Testing and understanding models
+      summary: Tools for evaluating models, probing them for weaknesses and looking inside them.
+      first: [llm-basics, python-depth]
+      repos:
+        - repo: UKGovernmentBEIS/inspect_ai
+          kind: code
+          language: Python
+          licence: MIT
+          learn: The UK AI Security Institute’s evaluation framework. A clean split between datasets, solvers and scorers.
+          start:
+            - path: examples/
+              note: small complete evaluations
+            - path: src/inspect_ai/
+              note: the framework
+          checked: 2026-12
+        - repo: TransformerLensOrg/TransformerLens
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Loads language models so you can read and change what happens at every layer.
+          start:
+            - path: demos/
+              note: start with the main demo
+            - path: transformer_lens/
+              note: the library
+          checked: 2026-12
+        - repo: NVIDIA/garak
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: Scans a language model for known weaknesses. Probes send prompts and detectors decide whether the reply was a failure.
+          start:
+            - path: garak/probes/
+              note: the attacks
+            - path: garak/detectors/
+              note: judging the replies
+          checked: 2026-12
+    - id: robots-in-code
+      title: Robots that know where they are
+      summary: Estimating position, planning a path and following it, from single-file examples to the stack real robots run.
+      first: [robotics]
+      repos:
+        - repo: rlabbe/Kalman-and-Bayesian-Filters-in-Python
+          kind: guide
+          language: Jupyter Notebook
+          licence: CC BY 4.0
+          learn: A free book in notebooks that builds up to the Kalman filter by example, with exercises and answers.
+          start:
+            - path: 01-g-h-filter.ipynb
+              note: the idea, without the maths
+            - path: 04-One-Dimensional-Kalman-Filters.ipynb
+              note: the first real filter
+          checked: 2026-12
+        - repo: AtsushiSakai/PythonRobotics
+          kind: code
+          language: Python
+          licence: MIT
+          learn: Localisation, mapping, planning and control algorithms, each in a short script that draws what it is doing.
+          start:
+            - path: PathPlanning/
+              note: A*, RRT and more
+            - path: SLAM/
+              note: mapping
+            - path: Localization/
+              note: finding your position
+          checked: 2026-12
+        - repo: ros-navigation/navigation2
+          kind: code
+          language: C++
+          licence: Apache 2.0, BSD and LGPL, by package
+          learn: The navigation system used with ROS 2. Planners, controllers and recovery behaviours are plugins you can swap.
+          start:
+            - path: nav2_planner/
+              note: finding a path
+            - path: nav2_controller/
+              note: following it
+            - path: nav2_bt_navigator/
+              note: deciding what to do next
+          checked: 2026-12
+    - id: science-computing
+      title: Quantum, biology and maps
+      summary: Python libraries for three fields where programmers are needed and the subject knowledge is learnable.
+      first: [python-depth]
+      repos:
+        - repo: Qiskit/qiskit
+          kind: code
+          language: Python
+          licence: Apache 2.0
+          learn: IBM’s toolkit for writing quantum circuits. Its transpiler, which rewrites a circuit for a real machine, is a compiler you can read.
+          start:
+            - path: qiskit/circuit/
+              note: building circuits
+            - path: qiskit/transpiler/
+              note: fitting them to hardware
+          checked: 2026-12
+        - repo: biopython/biopython
+          kind: code
+          language: Python
+          licence: Its own licence
+          learn: Reads and works with DNA and protein data. A gentle way to meet the file formats biologists use.
+          start:
+            - path: Bio/SeqIO/
+              note: reading sequences
+            - path: Doc/Tutorial/
+              note: the tutorial
+          checked: 2026-12
+        - repo: geopandas/geopandas
+          kind: code
+          language: Python
+          licence: BSD-3-Clause
+          learn: "pandas with maps: every row can hold a shape. Small, and a good example of extending an existing library."
+          start:
+            - path: geopandas/geodataframe.py
+              note: the main class
+            - path: geopandas/tools/
+              note: joining and cutting shapes
           checked: 2026-12

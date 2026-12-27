@@ -4678,3 +4678,1843 @@
   free: true
   medium: watch
   note: "Free self-paced e-learning, about 21 hours. Needs a free SAS profile."
+
+# Performance, kernels and compilers
+- id: algorithmica-hpc
+  title: Algorithms for Modern Hardware
+  author: Sergey Slotin
+  type: book
+  url: https://en.algorithmica.org/hpc/
+  free: true
+  medium: read
+  short: "HPC book"
+  note: Free online book. Later parts are still being written.
+
+- id: gregg-linux-perf
+  title: Linux Performance
+  author: Brendan Gregg
+  type: site
+  url: https://www.brendangregg.com/linuxperf.html
+  free: true
+  medium: read
+
+- id: gregg-flame
+  title: Flame Graphs
+  author: Brendan Gregg
+  type: site
+  url: https://www.brendangregg.com/flamegraphs.html
+  free: true
+  medium: read
+
+- id: gregg-tools-talk
+  title: Linux Performance Tools
+  author: Brendan Gregg
+  type: video
+  url: https://www.youtube.com/watch?v=FJW8nGV4jxY
+  free: true
+  medium: watch
+
+- id: mit-6172
+  title: Performance Engineering of Software Systems (MIT 6.172)
+  author: Charles Leiserson, Julian Shun
+  type: course
+  url: https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/
+  free: true
+  medium: watch
+  short: "6.172"
+
+- id: perf-ninja
+  title: Performance Ninja
+  author: Denis Bakhvalov
+  type: course
+  url: https://github.com/dendibakh/perf-ninja
+  free: true
+  medium: practice
+  note: Free exercises in C++, each with a benchmark.
+
+- id: llvm-kaleidoscope
+  title: "LLVM Tutorials: Kaleidoscope"
+  author: LLVM Project
+  type: site
+  url: https://llvm.org/docs/tutorial/
+  free: true
+  medium: read
+
+- id: mlir-toy
+  title: MLIR Toy Tutorial
+  author: LLVM Project
+  type: site
+  url: https://mlir.llvm.org/docs/Tutorials/Toy/
+  free: true
+  medium: read
+
+- id: torch-compile
+  title: Introduction to torch.compile
+  author: PyTorch
+  type: site
+  url: https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html
+  free: true
+  medium: read
+
+- id: mlc-course
+  title: Machine Learning Compilation
+  author: Tianqi Chen
+  type: course
+  url: https://mlc.ai/summer22/schedule
+  free: true
+  medium: watch
+  note: Recorded lectures with notes and notebooks.
+
+- id: lkmpg
+  title: The Linux Kernel Module Programming Guide
+  author: Peter Jay Salzman and others
+  type: book
+  url: https://sysprog21.github.io/lkmpg/
+  free: true
+  medium: read
+  short: "LKMPG"
+
+- id: ldd3
+  title: Linux Device Drivers, third edition
+  author: Jonathan Corbet, Alessandro Rubini, Greg Kroah-Hartman
+  type: book
+  url: https://lwn.net/Kernel/LDD3/
+  free: true
+  medium: read
+  short: "LDD3"
+  note: Free PDFs. Written for kernel 2.6.10, so check names against a current kernel.
+
+- id: kernel-labs
+  title: Linux Kernel Labs
+  author: University Politehnica of Bucharest
+  type: course
+  url: https://linux-kernel-labs.github.io/refs/heads/master/
+  free: true
+  medium: practice
+  note: Lectures and labs with starter code.
+
+- id: kernel-patches
+  title: Submitting patches
+  author: Linux kernel documentation
+  type: site
+  url: https://docs.kernel.org/process/submitting-patches.html
+  free: true
+  medium: read
+
+- id: ebpf-intro
+  title: What is eBPF?
+  author: eBPF Foundation
+  type: site
+  url: https://ebpf.io/what-is-ebpf/
+  free: true
+  medium: read
+
+
+# Storage engines, search and databases
+- id: mini-lsm
+  title: Mini-LSM
+  author: Alex Chi Z.
+  type: course
+  url: https://skyzh.github.io/mini-lsm/
+  free: true
+  medium: practice
+  note: Build a storage engine in Rust, with tests for each day.
+
+- id: rocksdb-overview
+  title: RocksDB Overview
+  author: Meta
+  type: site
+  url: https://github.com/meta/rocksdb/wiki/RocksDB-Overview
+  free: true
+  medium: read
+
+- id: lsm-video
+  title: "The Secret Sauce Behind NoSQL: LSM Tree"
+  author: ByteByteGo
+  type: video
+  url: https://www.youtube.com/watch?v=I6jB0nM9SKU
+  free: true
+  medium: watch
+
+- id: raft-talk
+  title: "Designing for Understandability: The Raft Consensus Algorithm"
+  author: Diego Ongaro
+  type: video
+  url: https://www.youtube.com/watch?v=vYp4LYbnnW8
+  free: true
+  medium: watch
+
+- id: fcc-postgres
+  title: PostgreSQL Full Course for Beginners
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=qw--VYLpxG4
+  free: true
+  medium: watch
+
+- id: sqlite-quickstart
+  title: SQLite In 5 Minutes Or Less
+  author: SQLite
+  type: site
+  url: https://sqlite.org/quickstart.html
+  free: true
+  medium: read
+
+- id: sqlite-when
+  title: Appropriate Uses For SQLite
+  author: SQLite
+  type: site
+  url: https://sqlite.org/whentouse.html
+  free: true
+  medium: read
+
+- id: sqlite-arch
+  title: Architecture of SQLite
+  author: SQLite
+  type: site
+  url: https://sqlite.org/arch.html
+  free: true
+  medium: read
+
+- id: fcc-sqlite
+  title: SQLite Databases With Python
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=byHcYRpMgI4
+  free: true
+  medium: watch
+
+- id: duckdb-why
+  title: Why DuckDB
+  author: DuckDB
+  type: site
+  url: https://duckdb.org/why_duckdb
+  free: true
+  medium: read
+
+- id: motherduck-duckdb
+  title: DuckDB Tutorial For Beginners
+  author: MotherDuck
+  type: video
+  url: https://www.youtube.com/watch?v=ZX5FdqzGT1E
+  free: true
+  medium: watch
+
+- id: neo4j-start
+  title: Getting Started with Neo4j
+  author: Neo4j
+  type: site
+  url: https://neo4j.com/docs/getting-started/
+  free: true
+  medium: read
+
+- id: graphacademy-neo4j
+  title: Neo4j Fundamentals
+  author: Neo4j GraphAcademy
+  type: course
+  url: https://graphacademy.neo4j.com/courses/neo4j-fundamentals/
+  free: true
+  medium: practice
+  note: Free, about an hour, in the browser.
+
+- id: laiture-neo4j
+  title: Neo4j Course for Beginners
+  author: Laiture
+  type: video
+  url: https://www.youtube.com/watch?v=8jNPelugC2s
+  free: true
+  medium: watch
+
+- id: anserini-start
+  title: "Anserini: Start Here"
+  author: Castorini, University of Waterloo
+  type: site
+  url: https://github.com/castorini/anserini/blob/master/docs/start-here.md
+  free: true
+  medium: read
+
+- id: pyserini-framework
+  title: A Conceptual Framework for Retrieval
+  author: Castorini, University of Waterloo
+  type: site
+  url: https://github.com/castorini/pyserini/blob/master/docs/conceptual-framework.md
+  free: true
+  medium: read
+
+- id: lucene-similarities
+  title: Lucene ranking methods
+  author: Apache Lucene
+  type: site
+  url: https://lucene.apache.org/core/10_0_0/core/org/apache/lucene/search/similarities/package-summary.html
+  free: true
+  medium: read
+
+- id: google-recsys
+  title: Recommendation Systems
+  author: Google for Developers
+  type: course
+  url: https://developers.google.com/machine-learning/recommendation/overview
+  free: true
+  medium: read
+
+- id: recsys-video
+  title: The Math Behind Recommender Systems
+  author: Art of the Problem
+  type: video
+  url: https://www.youtube.com/watch?v=n3RKsY2H-NE
+  free: true
+  medium: watch
+
+- id: movielens
+  title: MovieLens datasets
+  author: GroupLens, University of Minnesota
+  type: site
+  url: https://grouplens.org/datasets/movielens/
+  free: true
+  medium: practice
+  note: Free for research and learning. Read the licence in each download.
+
+
+# Defence, compliance and identity
+- id: nist-800-61
+  title: Incident Response Recommendations (SP 800-61r3)
+  author: NIST
+  type: book
+  url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  free: true
+  medium: read
+  short: "SP 800-61"
+
+- id: nist-800-86
+  title: Guide to Integrating Forensic Techniques into Incident Response (SP 800-86)
+  author: NIST
+  type: book
+  url: https://csrc.nist.gov/pubs/sp/800/86/final
+  free: true
+  medium: read
+  short: "SP 800-86"
+
+- id: nist-800-30
+  title: Guide for Conducting Risk Assessments (SP 800-30r1)
+  author: NIST
+  type: book
+  url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  free: true
+  medium: read
+  short: "SP 800-30"
+
+- id: nist-800-53
+  title: Security and Privacy Controls (SP 800-53r5)
+  author: NIST
+  type: book
+  url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  free: true
+  medium: read
+  short: "SP 800-53"
+
+- id: nist-csf
+  title: Cybersecurity Framework
+  author: NIST
+  type: site
+  url: https://www.nist.gov/cyberframework
+  free: true
+  medium: read
+  short: "NIST CSF"
+
+- id: nist-800-63
+  title: Digital Identity Guidelines (SP 800-63-4)
+  author: NIST
+  type: site
+  url: https://pages.nist.gov/800-63-4/
+  free: true
+  medium: read
+  short: "SP 800-63"
+
+- id: nist-ai-rmf
+  title: AI Risk Management Framework
+  author: NIST
+  type: site
+  url: https://www.nist.gov/itl/ai-risk-management-framework
+  free: true
+  medium: read
+  short: "AI RMF"
+
+- id: cis-controls
+  title: CIS Critical Security Controls
+  author: Center for Internet Security
+  type: site
+  url: https://www.cisecurity.org/controls/cis-controls-list
+  free: true
+  medium: read
+
+- id: oscal-learn
+  title: OSCAL learning resources
+  author: NIST
+  type: site
+  url: https://pages.nist.gov/OSCAL/learn/
+  free: true
+  medium: read
+
+- id: volatility-docs
+  title: Volatility 3 documentation
+  author: Volatility Foundation
+  type: site
+  url: https://volatility3.readthedocs.io/en/latest/
+  free: true
+  medium: read
+
+- id: dfir-volatility
+  title: Introduction to Memory Forensics with Volatility 3
+  author: DFIRScience
+  type: video
+  url: https://www.youtube.com/watch?v=Uk3DEgY5Ue8
+  free: true
+  medium: watch
+
+- id: sigma-docs
+  title: Sigma documentation
+  author: SigmaHQ
+  type: site
+  url: https://sigmahq.io/docs/guide/getting-started.html
+  free: true
+  medium: read
+
+- id: atomic-red-team
+  title: Atomic Red Team
+  author: Red Canary
+  type: site
+  url: https://www.atomicredteam.io/atomic-red-team
+  free: true
+  medium: practice
+  note: Run it only on lab machines you own.
+
+- id: malware-unicorn-re101
+  title: Reverse Engineering 101
+  author: Malware Unicorn
+  type: course
+  url: https://malwareunicorn.org/workshops/re101.html
+  free: true
+  medium: practice
+  short: "RE101"
+  note: Uses an isolated virtual machine. Set that up first.
+
+- id: ghidra-repo
+  title: Ghidra
+  author: National Security Agency
+  type: site
+  url: https://github.com/NationalSecurityAgency/ghidra
+  free: true
+  medium: read
+
+- id: stacksmashing-ghidra
+  title: Ghidra quickstart and tutorial
+  author: stacksmashing
+  type: video
+  url: https://www.youtube.com/watch?v=fTGTnrgjuGA
+  free: true
+  medium: watch
+
+- id: metasploit-docs
+  title: Metasploit documentation
+  author: Rapid7
+  type: site
+  url: https://docs.metasploit.com/
+  free: true
+  medium: read
+
+- id: metasploit-unleashed
+  title: Metasploit Unleashed
+  author: OffSec
+  type: course
+  url: https://www.offsec.com/metasploit-unleashed/
+  free: true
+  medium: read
+
+- id: hackersploit-metasploit
+  title: Metasploit For Beginners
+  author: HackerSploit
+  type: video
+  url: https://www.youtube.com/watch?v=8lR27r8Y_ik
+  free: true
+  medium: watch
+
+- id: okta-saml
+  title: Understanding SAML
+  author: Okta
+  type: site
+  url: https://developer.okta.com/docs/concepts/saml/
+  free: true
+  medium: read
+
+- id: okta-scim
+  title: Understanding SCIM
+  author: Okta
+  type: site
+  url: https://developer.okta.com/docs/concepts/scim/
+  free: true
+  medium: read
+
+- id: keycloak-start
+  title: "Keycloak: getting started with Docker"
+  author: Keycloak
+  type: site
+  url: https://www.keycloak.org/getting-started/getting-started-docker
+  free: true
+  medium: practice
+
+- id: keycloak-admin
+  title: Keycloak Server Administration Guide
+  author: Keycloak
+  type: site
+  url: https://www.keycloak.org/docs/latest/server_admin/
+  free: true
+  medium: read
+
+- id: webauthn-guide
+  title: WebAuthn Guide
+  author: Duo Labs
+  type: site
+  url: https://webauthn.guide/
+  free: true
+  medium: read
+
+- id: gdpr-overview
+  title: What is GDPR?
+  author: GDPR.eu
+  type: site
+  url: https://gdpr.eu/what-is-gdpr/
+  free: true
+  medium: read
+
+- id: nist-privacy
+  title: Privacy Framework
+  author: NIST
+  type: site
+  url: https://www.nist.gov/privacy-framework
+  free: true
+  medium: read
+
+- id: owasp-privacy-risks
+  title: OWASP Top 10 Privacy Risks
+  author: OWASP
+  type: site
+  url: https://owasp.org/projects/top-10-privacy-risks
+  free: true
+  medium: read
+
+- id: privacy-maths-video
+  title: Protecting Privacy with Math
+  author: minutephysics
+  type: video
+  url: https://www.youtube.com/watch?v=pT19VwBAqKA
+  free: true
+  medium: watch
+
+- id: programming-dp
+  title: Programming Differential Privacy
+  author: Joseph P. Near, Chiké Abuah
+  type: book
+  url: https://programming-dp.com/
+  free: true
+  medium: read
+  note: Every chapter can be run as Python.
+
+
+# AI safety and model internals
+- id: arena-course
+  title: ARENA
+  author: Alignment Research Engineer Accelerator
+  type: course
+  url: https://learn.arena.education/
+  free: true
+  medium: practice
+  short: "ARENA"
+  note: Free exercises in Python notebooks.
+
+- id: transformer-circuits
+  title: A Mathematical Framework for Transformer Circuits
+  author: Anthropic
+  type: site
+  url: https://transformer-circuits.pub/2021/framework/index.html
+  free: true
+  medium: read
+
+- id: tbob-llm-facts
+  title: How might LLMs store facts
+  author: 3Blue1Brown
+  type: video
+  url: https://www.youtube.com/watch?v=9-Jl0dxWQs8
+  free: true
+  medium: watch
+
+- id: ai-safety-book
+  title: Introduction to AI Safety, Ethics, and Society
+  author: Dan Hendrycks
+  type: book
+  url: https://www.aisafetybook.com/
+  free: true
+  medium: read
+
+- id: inspect-docs
+  title: Inspect
+  author: UK AI Security Institute, Meridian Labs
+  type: site
+  url: https://inspect.aisi.org.uk/
+  free: true
+  medium: read
+
+- id: garak-docs
+  title: garak documentation
+  author: NVIDIA
+  type: site
+  url: https://docs.garak.ai/garak
+  free: true
+  medium: read
+
+
+# Robots that know where they are
+- id: kalman-book
+  title: Kalman and Bayesian Filters in Python
+  author: Roger Labbe
+  type: book
+  url: https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python
+  free: true
+  medium: read
+
+- id: matlab-kalman
+  title: Understanding Kalman Filters
+  author: MATLAB
+  type: video
+  url: https://www.youtube.com/watch?v=mwn8xhgNpFY
+  free: true
+  medium: watch
+
+- id: stachniss-slam
+  title: SLAM Course
+  author: Cyrill Stachniss
+  type: course
+  url: https://www.youtube.com/playlist?list=PLgnQpQtFTOGQrZ4O5QzbIHgl3b1JHimN_
+  free: true
+  medium: watch
+
+- id: planning-algorithms
+  title: Planning Algorithms
+  author: Steven M. LaValle
+  type: book
+  url: https://lavalle.pl/planning/
+  free: true
+  medium: read
+
+- id: python-robotics
+  title: PythonRobotics textbook
+  author: Atsushi Sakai and others
+  type: site
+  url: https://atsushisakai.github.io/PythonRobotics/
+  free: true
+  medium: read
+
+- id: matlab-path-planning
+  title: Path Planning with A* and RRT
+  author: MATLAB
+  type: video
+  url: https://www.youtube.com/watch?v=QR3U1dgc5RE
+  free: true
+  medium: watch
+
+
+# Working with customers and developers
+- id: gitlab-sa
+  title: Solutions Architects Handbook
+  author: GitLab
+  type: site
+  url: https://handbook.gitlab.com/handbook/solutions-architects/
+  free: true
+  medium: read
+  note: How one company runs this job, published in full.
+
+- id: gitlab-pov
+  title: Proof of Value
+  author: GitLab
+  type: site
+  url: https://handbook.gitlab.com/handbook/solutions-architects/playbooks/pov/
+  free: true
+  medium: read
+
+- id: gitlab-demos
+  title: Demonstrations
+  author: GitLab
+  type: site
+  url: https://handbook.gitlab.com/handbook/solutions-architects/demonstrations/
+  free: true
+  medium: read
+
+- id: devadvocacy-handbook
+  title: The Developer Advocacy Handbook
+  author: Christian Heilmann
+  type: book
+  url: https://developer-advocacy.com/
+  free: true
+  medium: read
+
+- id: diataxis
+  title: Diátaxis
+  author: Daniele Procida
+  type: site
+  url: https://diataxis.fr/
+  free: true
+  medium: read
+
+- id: atlassian-pm
+  title: Project management guide
+  author: Atlassian
+  type: site
+  url: https://www.atlassian.com/work-management/project-management
+  free: true
+  medium: read
+
+- id: atlassian-raci
+  title: RACI chart
+  author: Atlassian
+  type: site
+  url: https://www.atlassian.com/work-management/project-management/raci-chart
+  free: true
+  medium: read
+
+- id: atlassian-risk
+  title: What is project risk management?
+  author: Atlassian
+  type: site
+  url: https://www.atlassian.com/work-management/project-management/project-risk-management
+  free: true
+  medium: read
+
+- id: atlassian-dependencies
+  title: Project dependencies
+  author: Atlassian
+  type: site
+  url: https://www.atlassian.com/agile/project-management/project-management-dependencies
+  free: true
+  medium: read
+
+
+# Other fields: quantum, maps, biology, cost and formal models
+- id: quantum-country
+  title: Quantum computing for the very curious
+  author: Andy Matuschak, Michael Nielsen
+  type: book
+  url: https://quantum.country/qcvc
+  free: true
+  medium: read
+  note: Has built-in review questions.
+
+- id: ibm-quantum-basics
+  title: Basics of quantum information
+  author: IBM Quantum
+  type: course
+  url: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information
+  free: true
+  medium: read
+
+- id: tbob-quantum
+  title: But what is quantum computing?
+  author: 3Blue1Brown
+  type: video
+  url: https://www.youtube.com/watch?v=RQWpF2Gb-gU
+  free: true
+  medium: watch
+
+- id: geocompx-python
+  title: Geocomputation with Python
+  author: Michael Dorman, Anita Graser, Jakub Nowosad, Robin Lovelace
+  type: book
+  url: https://py.geocompx.org/
+  free: true
+  medium: read
+
+- id: qgis-training
+  title: QGIS Training Manual
+  author: QGIS
+  type: site
+  url: https://docs.qgis.org/latest/en/docs/training_manual/
+  free: true
+  medium: read
+
+- id: geodelta-geopandas
+  title: An Absolute Beginner’s Guide to Python GeoPandas
+  author: GeoDelta Labs
+  type: video
+  url: https://www.youtube.com/watch?v=t7lliJXFt8w
+  free: true
+  medium: watch
+
+- id: rosalind
+  title: Rosalind
+  author: Rosalind
+  type: site
+  url: https://rosalind.info/problems/locations/
+  free: true
+  medium: practice
+  note: Free problems with automatic checking.
+
+- id: langmead-dna
+  title: Algorithms for DNA Sequencing
+  author: Ben Langmead
+  type: course
+  url: https://www.youtube.com/playlist?list=PL2mpR0RYFQsBiCWVJSvVAO3OJ2t7DzoHA
+  free: true
+  medium: watch
+
+- id: biopython-tutorial
+  title: Biopython Tutorial & Cookbook
+  author: Biopython
+  type: site
+  url: https://biopython.org/docs/latest/Tutorial/index.html
+  free: true
+  medium: read
+
+- id: learn-tla
+  title: Learn TLA+
+  author: Hillel Wayne
+  type: site
+  url: https://learntla.com/
+  free: true
+  medium: read
+
+- id: wayne-tla-talk
+  title: Tackling Concurrency Bugs with TLA+
+  author: Hillel Wayne
+  type: video
+  url: https://www.youtube.com/watch?v=_9B__0S21y8
+  free: true
+  medium: watch
+
+- id: finops-framework
+  title: FinOps Framework
+  author: FinOps Foundation
+  type: site
+  url: https://www.finops.org/framework/
+  free: true
+  medium: read
+
+- id: aws-cost-pillar
+  title: Cost optimization
+  author: AWS Well-Architected Framework
+  type: site
+  url: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html
+  free: true
+  medium: read
+
+
+# More tools and languages
+- id: numpy-basics
+  title: "NumPy: the absolute basics for beginners"
+  author: NumPy
+  type: site
+  url: https://numpy.org/doc/stable/user/absolute_beginners.html
+  free: true
+  medium: read
+
+- id: numpy-broadcasting
+  title: Broadcasting
+  author: NumPy
+  type: site
+  url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+  free: true
+  medium: read
+
+- id: fcc-numpy
+  title: NumPy Tutorial for Beginners
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=QUT1VHiLmmI
+  free: true
+  medium: watch
+
+- id: jax-start
+  title: How to think in JAX
+  author: JAX
+  type: site
+  url: https://docs.jax.dev/en/latest/notebooks/thinking_in_jax.html
+  free: true
+  medium: read
+
+- id: google-jax-video
+  title: Introduction to JAX
+  author: Google Cloud Tech
+  type: video
+  url: https://www.youtube.com/watch?v=0mVmRHMaOJ4
+  free: true
+  medium: watch
+
+- id: mlflow-start
+  title: "MLflow: getting started"
+  author: MLflow
+  type: site
+  url: https://mlflow.org/docs/latest/ml/getting-started/
+  free: true
+  medium: read
+
+- id: mlflow-tracking
+  title: MLflow Tracking
+  author: MLflow
+  type: site
+  url: https://mlflow.org/docs/latest/ml/tracking/
+  free: true
+  medium: read
+
+- id: codebasics-mlflow
+  title: MLflow Tutorial
+  author: codebasics
+  type: video
+  url: https://www.youtube.com/watch?v=6ngxBkx05Fs
+  free: true
+  medium: watch
+
+- id: langgraph-docs
+  title: LangGraph overview
+  author: LangChain
+  type: site
+  url: https://docs.langchain.com/oss/python/langgraph/overview
+  free: true
+  medium: read
+
+- id: langgraph-quickstart
+  title: LangGraph quickstart
+  author: LangChain
+  type: site
+  url: https://docs.langchain.com/oss/python/langgraph/quickstart
+  free: true
+  medium: read
+
+- id: fcc-langgraph
+  title: LangGraph Complete Course for Beginners
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=jGg_1h0qzaM
+  free: true
+  medium: watch
+
+- id: mcp-build-server
+  title: Build an MCP server
+  author: Model Context Protocol
+  type: site
+  url: https://modelcontextprotocol.io/docs/develop/build-server
+  free: true
+  medium: read
+
+- id: mcp-workshop
+  title: Building Agents with Model Context Protocol
+  author: Mahesh Murag, AI Engineer
+  type: video
+  url: https://www.youtube.com/watch?v=kQmXtrmQ5Zg
+  free: true
+  medium: watch
+
+- id: ollama-quickstart
+  title: Ollama quickstart
+  author: Ollama
+  type: site
+  url: https://docs.ollama.com/quickstart
+  free: true
+  medium: read
+
+- id: fcc-ollama
+  title: Ollama Course
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=GWB9ApTPTv4
+  free: true
+  medium: watch
+
+- id: n8n-docs
+  title: n8n documentation
+  author: n8n
+  type: site
+  url: https://docs.n8n.io/
+  free: true
+  medium: read
+
+- id: n8n-academy
+  title: n8n Academy
+  author: n8n
+  type: course
+  url: https://learn.n8n.io/
+  free: true
+  medium: practice
+  note: Free courses that you follow in n8n itself.
+
+- id: n8n-quickstart-video
+  title: n8n Quick Start Tutorial
+  author: n8n
+  type: video
+  url: https://www.youtube.com/watch?v=4cQWJViybAQ
+  free: true
+  medium: watch
+
+- id: gha-understand
+  title: Understanding GitHub Actions
+  author: GitHub
+  type: site
+  url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  free: true
+  medium: read
+
+- id: nana-gha
+  title: GitHub Actions Tutorial
+  author: TechWorld with Nana
+  type: video
+  url: https://www.youtube.com/watch?v=R8_veQiYBjI
+  free: true
+  medium: watch
+
+- id: helm-quickstart
+  title: Helm quickstart
+  author: Helm
+  type: site
+  url: https://helm.sh/docs/intro/quickstart/
+  free: true
+  medium: read
+
+- id: helm-templates
+  title: Helm chart template guide
+  author: Helm
+  type: site
+  url: https://helm.sh/docs/chart_template_guide/getting_started/
+  free: true
+  medium: read
+
+- id: nana-helm
+  title: What is Helm in Kubernetes?
+  author: TechWorld with Nana
+  type: video
+  url: https://www.youtube.com/watch?v=-ykwb1d0DXU
+  free: true
+  medium: watch
+
+- id: argocd-start
+  title: "Argo CD: getting started"
+  author: Argo Project
+  type: site
+  url: https://argo-cd.readthedocs.io/en/stable/getting_started/
+  free: true
+  medium: read
+
+- id: argocd-concepts
+  title: "Argo CD: core concepts"
+  author: Argo Project
+  type: site
+  url: https://argo-cd.readthedocs.io/en/stable/core_concepts/
+  free: true
+  medium: read
+
+- id: nana-argocd
+  title: ArgoCD Tutorial for Beginners
+  author: TechWorld with Nana
+  type: video
+  url: https://www.youtube.com/watch?v=MeU5_k9ssrs
+  free: true
+  medium: watch
+
+- id: otel-concepts
+  title: OpenTelemetry concepts
+  author: OpenTelemetry
+  type: site
+  url: https://opentelemetry.io/docs/concepts/
+  free: true
+  medium: read
+
+- id: otel-demo
+  title: OpenTelemetry Demo
+  author: OpenTelemetry
+  type: site
+  url: https://opentelemetry.io/docs/demo/
+  free: true
+  medium: read
+
+- id: fcc-otel
+  title: OpenTelemetry Course
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=r8UvWSX3KA8
+  free: true
+  medium: watch
+
+- id: tailwind-docs
+  title: Styling with utility classes
+  author: Tailwind CSS
+  type: site
+  url: https://tailwindcss.com/docs/styling-with-utility-classes
+  free: true
+  medium: read
+
+- id: fcc-tailwind
+  title: Learn Tailwind CSS
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=ft30zcMlFao
+  free: true
+  medium: watch
+
+- id: svelte-tutorial
+  title: Svelte tutorial
+  author: Svelte
+  type: course
+  url: https://svelte.dev/tutorial/svelte/welcome-to-svelte
+  free: true
+  medium: practice
+  note: Runs in the browser.
+
+- id: netninja-svelte
+  title: Svelte Tutorial for Beginners
+  author: Net Ninja
+  type: video
+  url: https://www.youtube.com/watch?v=zojEMeQGGHs
+  free: true
+  medium: watch
+
+- id: julia-manual
+  title: The Julia manual
+  author: The Julia Language
+  type: site
+  url: https://docs.julialang.org/en/v1/manual/getting-started/
+  free: true
+  medium: read
+
+- id: banas-julia
+  title: Julia Tutorial
+  author: Derek Banas
+  type: video
+  url: https://www.youtube.com/watch?v=sE67bP2PnOo
+  free: true
+  medium: watch
+
+- id: elixir-guide
+  title: "Elixir: introduction"
+  author: Elixir
+  type: site
+  url: https://elixir.hexdocs.pm/introduction.html
+  free: true
+  medium: read
+
+- id: fcc-elixir
+  title: Functional Programming with Elixir
+  author: freeCodeCamp
+  type: video
+  url: https://www.youtube.com/watch?v=IiIgm_yaoOA
+  free: true
+  medium: watch
+
+- id: learn-you-a-haskell
+  title: Learn You a Haskell for Great Good!
+  author: Miran Lipovača
+  type: book
+  url: https://learnyouahaskell.github.io/
+  free: true
+  medium: read
+  short: "LYAH"
+  note: An up-to-date community edition of the original.
+
+- id: cis194
+  title: Introduction to Haskell (CIS 194)
+  author: Brent Yorgey
+  type: course
+  url: https://www.cis.upenn.edu/~cis1940/spring13/
+  free: true
+  medium: read
+  short: "CIS 194"
+
+- id: hutton-haskell
+  title: Functional Programming in Haskell
+  author: Graham Hutton
+  type: course
+  url: https://www.youtube.com/playlist?list=PLF1Z-APd9zK7usPMx3LGMZEHrECUGodd3
+  free: true
+  medium: watch
+
+- id: powell-python-expert
+  title: "So you want to be a Python expert?"
+  author: "James Powell, PyData"
+  type: video
+  url: https://www.youtube.com/watch?v=cKPlPJyQrt4
+  free: true
+  medium: watch
+
+- id: sdl-rest-api
+  title: "REST API Design Like a Senior Engineer"
+  author: "System Design Lab"
+  type: video
+  url: https://www.youtube.com/watch?v=BvtIqaiabJA
+  free: true
+  medium: watch
+
+- id: yc-talk-to-users
+  title: "How to Talk to Users"
+  author: "Eric Migicovsky, Y Combinator"
+  type: video
+  url: https://www.youtube.com/watch?v=MT4Ig2uqjTc
+  free: true
+  medium: watch
+
+- id: cohan-software-demos
+  title: "How to Give Great Software Demos in Presales"
+  author: "Peter Cohan, on The Tony Moze Podcast"
+  type: video
+  url: https://www.youtube.com/watch?v=pewEUY2u3KM
+  free: true
+  medium: watch
+
+- id: procida-documentation
+  title: "What nobody tells you about documentation"
+  author: "Daniele Procida, PyCon AU"
+  type: video
+  url: https://www.youtube.com/watch?v=t4vKPhjcMZg
+  free: true
+  medium: watch
+
+- id: munzner-vad
+  title: "Visualization Analysis and Design (2021 lectures)"
+  author: "Tamara Munzner"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLT4XLHmqHJBeB5LwmRmo6ln-m7K3lGvrk
+  free: true
+  medium: watch
+
+- id: kohavi-experiments
+  title: "Online Controlled Experiments"
+  author: "Ron Kohavi, ACM"
+  type: video
+  url: https://www.youtube.com/watch?v=ZfhQ-fIg4EU
+  free: true
+  medium: watch
+
+- id: fcc-vector-db
+  title: "Vector Databases Full Course for Beginners"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=lR931Iz8Z6U
+  free: true
+  medium: watch
+
+- id: hamel-shreya-evals
+  title: "Why AI evals are the hottest new skill for product builders"
+  author: "Hamel Husain and Shreya Shankar, on Lenny’s Podcast"
+  type: video
+  url: https://www.youtube.com/watch?v=BsWxPI9UM4c
+  free: true
+  medium: watch
+
+- id: google-incident-roles
+  title: "Incident Management (class SRE implements DevOps)"
+  author: "Google Cloud Tech"
+  type: video
+  url: https://www.youtube.com/watch?v=n4y9dwinPBQ
+  free: true
+  medium: watch
+
+- id: blameless-incident-workshop
+  title: "Advanced Incident Management Workshop"
+  author: "Geoff White, Blameless"
+  type: video
+  url: https://www.youtube.com/watch?v=tSvQO0aQUAI
+  free: true
+  medium: watch
+
+- id: winters-swe-google
+  title: "Software Engineering at Google"
+  author: "Titus Winters, ACM"
+  type: video
+  url: https://www.youtube.com/watch?v=r64iT7jhp2s
+  free: true
+  medium: watch
+
+- id: modern-robotics-videos
+  title: "Modern Robotics, All Videos"
+  author: "Kevin Lynch, Northwestern Robotics"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLggLP4f-rq02vX0OQQ5vrCxbJrzamYDfx
+  free: true
+  medium: watch
+
+- id: ros2-crash-course
+  title: "ROS2 Tutorial: ROS2 Humble Crash Course"
+  author: "Robotics Back-End"
+  type: video
+  url: https://www.youtube.com/watch?v=Gg25GfA456o
+  free: true
+  medium: watch
+
+- id: electronoobs-serial
+  title: "Serial Communications Explained: UART, I2C, and SPI"
+  author: "Electronoobs"
+  type: video
+  url: https://www.youtube.com/watch?v=IyGwvGzrqp8
+  free: true
+  medium: watch
+
+- id: digikey-embedded-linux
+  title: "Introduction to Embedded Linux"
+  author: "DigiKey"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLEBQazB0HUyTpoJoZecRK6PpDG31Y7RPB
+  free: true
+  medium: watch
+
+- id: kleppmann-distributed
+  title: "Distributed Systems lecture series"
+  author: "Martin Kleppmann, University of Cambridge"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB
+  free: true
+  medium: watch
+
+- id: kuper-sharding
+  title: "CSE138 Lecture 19: quorum consistency, sharding and consistent hashing"
+  author: "Lindsey Kuper, UC Santa Cruz"
+  type: video
+  url: https://www.youtube.com/watch?v=2edhMsGlwng
+  free: true
+  medium: watch
+
+- id: apmonitor-features
+  title: "Feature Engineering"
+  author: "APMonitor.com"
+  type: video
+  url: https://www.youtube.com/watch?v=zcRhtxl4MBQ
+  free: true
+  medium: watch
+
+- id: fcc-fine-tuning
+  title: "Fine Tuning LLM Models – Generative AI Course"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=iOdFUJiB0Zc
+  free: true
+  medium: watch
+
+- id: moyou-inference
+  title: "Mastering LLM Inference Optimization"
+  author: "Mark Moyou, AI Engineer"
+  type: video
+  url: https://www.youtube.com/watch?v=9tvJ_GYJA-o
+  free: true
+  medium: watch
+
+- id: cs336
+  title: "CS336: Language Modeling from Scratch (Spring 2025)"
+  author: "Stanford Online"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_
+  free: true
+  medium: watch
+
+- id: ms-red-teaming
+  title: "AI Red Teaming 101 – Full Course"
+  author: "Microsoft Developer"
+  type: video
+  url: https://www.youtube.com/watch?v=DwFVhFdD2fs
+  free: true
+  medium: watch
+
+- id: deepmind-agi-safety
+  title: "Google DeepMind AGI Safety Course"
+  author: "Google DeepMind Safety Research"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLw9kjlF6lD5UqaZvMTbhJB8sV-yuXu5eW
+  free: true
+  medium: watch
+
+- id: tekanaid-terraform
+  title: "Terraform Tutorial for Beginners: Full Course in 1 Hour"
+  author: "TeKanAid"
+  type: video
+  url: https://www.youtube.com/watch?v=HbG3zVBVYvM
+  free: true
+  medium: watch
+
+- id: fcc-matlab
+  title: "MATLAB Crash Course for Beginners"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=7f50sQYjNRA
+  free: true
+  medium: watch
+
+- id: google-mock-interview
+  title: "How to: Work at Google — Example Coding/Engineering Interview"
+  author: "Life at Google"
+  type: video
+  url: https://www.youtube.com/watch?v=XKu_SEDAykw
+  free: true
+  medium: watch
+
+- id: fcc-latex
+  title: "LaTeX – Full Tutorial for Beginners"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=ydOTMQC7np0
+  free: true
+  medium: watch
+
+- id: schafer-regex
+  title: "Regular Expressions (Regex) Tutorial"
+  author: "Corey Schafer"
+  type: video
+  url: https://www.youtube.com/watch?v=sa-TUpSx1JA
+  free: true
+  medium: watch
+
+- id: confluent-kafka-101
+  title: "Apache Kafka 101"
+  author: "Confluent"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLa7VYi0yPIH0KbnJQcMv5N9iW8HkZHztH
+  free: true
+  medium: watch
+
+- id: mit-6622
+  title: "MIT 6.622 Power Electronics (Spring 2023)"
+  author: "MIT OpenCourseWare"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0
+  free: true
+  medium: watch
+
+- id: brunton-complex
+  title: "Engineering Math: Crash Course in Complex Analysis"
+  author: "Steve Brunton"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLMrJAkhIeNNQBRslPb7I0yTnES981R8Cg
+  free: true
+  medium: watch
+
+- id: brunton-pde
+  title: "Engineering Math: Vector Calculus and Partial Differential Equations"
+  author: "Steve Brunton"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLMrJAkhIeNNQromC4WswpU1krLOq5Ro6S
+  free: true
+  medium: watch
+
+- id: macauley-group-theory
+  title: "Visual Group Theory"
+  author: "Professor Macauley"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLwV-9DG53NDxU337smpTwm6sef4x-SCLv
+  free: true
+  medium: watch
+
+- id: mit-6046-lp
+  title: "MIT 6.046J Lecture 15: Linear Programming: LP, reductions, Simplex"
+  author: "Srinivas Devadas, MIT OpenCourseWare"
+  type: video
+  url: https://www.youtube.com/watch?v=WwMz2fJwUCg
+  free: true
+  medium: watch
+
+- id: mit-6450
+  title: "MIT 6.450 Principles of Digital Communications I"
+  author: "Lizhong Zheng and Robert Gallager, MIT OpenCourseWare"
+  type: video
+  url: https://ocw.mit.edu/courses/6-450-principles-of-digital-communications-i-fall-2006/video_galleries/video-lectures/
+  free: true
+  medium: watch
+
+- id: digikey-fpga
+  title: "Introduction to FPGA"
+  author: "DigiKey"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLEBQazB0HUyT1WmMONxRZn9NmQ_9CIKhb
+  free: true
+  medium: watch
+
+- id: teman-vlsi
+  title: "Digital VLSI Design (RTL to GDS)"
+  author: "Adi Teman"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLZU5hLL_713x0_AV_rVbay0pWmED7992G
+  free: true
+  medium: watch
+
+- id: phils-lab-kicad
+  title: "KiCad 6 STM32 PCB Design Full Tutorial"
+  author: "Phil’s Lab"
+  type: video
+  url: https://www.youtube.com/watch?v=aVUqaB0IMh4
+  free: true
+  medium: watch
+
+- id: nptel-machines-1
+  title: "Electrical Machines-I"
+  author: "NPTEL, IIT Kharagpur"
+  type: video
+  url: https://www.youtube.com/playlist?list=PL59861DBF8EC85491
+  free: true
+  medium: watch
+
+- id: plc-academy
+  title: "Free PLC Programming Training Course"
+  author: "PLC Academy"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLiirSX_7lIjvC4dg0oMs_f8O5Rbh3c3FN
+  free: true
+  medium: watch
+
+- id: fcc-a11y
+  title: "Learn Accessibility – Full a11y Tutorial"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=e2nkq3h1P68
+  free: true
+  medium: watch
+
+- id: fcc-kotlin
+  title: "Kotlin Course – Tutorial for Beginners"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=F9UC9DY-vIU
+  free: true
+  medium: watch
+
+- id: banas-cobol
+  title: "COBOL Tutorial: Learn COBOL in One Video"
+  author: "Derek Banas"
+  type: video
+  url: https://www.youtube.com/watch?v=TBs7HXI76yU
+  free: true
+  medium: watch
+
+- id: abdul-pega
+  title: "PEGA Training for Beginners"
+  author: "TechWorld with Abdul"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLdfQ60QMW2ddkgFyTHKg_Ex4-MZiKtPsZ
+  free: true
+  medium: watch
+
+- id: yuksel-graphics
+  title: "Introduction to Computer Graphics"
+  author: "Cem Yuksel"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLplnkTzzqsZTfYh4UbhLGpI5kGd5oW_Hh
+  free: true
+  medium: watch
+
+- id: tbob-bitcoin
+  title: "But how does bitcoin actually work?"
+  author: "3Blue1Brown"
+  type: video
+  url: https://www.youtube.com/watch?v=bBC-nXj3Ng4
+  free: true
+  medium: watch
+
+- id: marco-maven
+  title: "Maven Tutorial – Crash Course"
+  author: "Marco Codes"
+  type: video
+  url: https://www.youtube.com/watch?v=Xatr8AZLOsE
+  free: true
+  medium: watch
+
+- id: digikey-rtos
+  title: "Introduction to RTOS"
+  author: "DigiKey"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz
+  free: true
+  medium: watch
+
+- id: rtjvm-scala
+  title: "Scala at Light Speed"
+  author: "Rock the Code"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLmtsMNDRU0BxryRX4wiwrTZ661xcp6VPM
+  free: true
+  medium: watch
+
+- id: kotler-marketing
+  title: "Philip Kotler: Marketing"
+  author: "Chicago Humanities"
+  type: video
+  url: https://www.youtube.com/watch?v=sR-qL7QdVZQ
+  free: true
+  medium: watch
+
+- id: accounting-stuff
+  title: "Accounting Basics for Beginners"
+  author: "Accounting Stuff"
+  type: video
+  url: https://www.youtube.com/playlist?list=PL5zKSeS09l339nB6ujJPQ9Rsv99_b-aTb
+  free: true
+  medium: watch
+
+- id: sfdcfacts-admin
+  title: "Salesforce Admin – Full Course"
+  author: "SFDCFacts Academy"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLQXsHnNZgiNftAdsvhbVu0YV01mqc0zDl
+  free: true
+  medium: watch
+
+- id: fcc-rails
+  title: "Learn Ruby on Rails – Full Course"
+  author: "freeCodeCamp.org"
+  type: video
+  url: https://www.youtube.com/watch?v=fmyvWz5TUWg
+  free: true
+  medium: watch
+
+- id: young-powershell
+  title: "Microsoft PowerShell for Beginners – Video 1"
+  author: "Shane Young"
+  type: video
+  url: https://www.youtube.com/watch?v=IHrGresKu2w
+  free: true
+  medium: watch
+
+- id: playwright-vscode
+  title: "Getting Started with Playwright and VS Code"
+  author: "Playwright"
+  type: video
+  url: https://www.youtube.com/watch?v=Xz6lhEzgI5I
+  free: true
+  medium: watch
+
+- id: chapsas-k6
+  title: "Getting started with API Load Testing"
+  author: "Nick Chapsas"
+  type: video
+  url: https://www.youtube.com/watch?v=r-Jte8Y8zag
+  free: true
+  medium: watch
+
+- id: nptel-em-theory
+  title: "Electromagnetic Theory"
+  author: "NPTEL"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLbMVogVj5nJSKsAlDEbNwKZY6zD0EbGMF
+  free: true
+  medium: watch
+
+- id: nptel-transmission-lines
+  title: "Transmission Lines and EM Waves"
+  author: "NPTEL"
+  type: video
+  url: https://www.youtube.com/playlist?list=PL0925FD10648D664E
+  free: true
+  medium: watch
+
+- id: timpson-topology
+  title: "General Topology (Point Set Topology)"
+  author: "Donald Timpson"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLJWhXkxQzDF79YNILTDtdtepY-nnfkKiT
+  free: true
+  medium: watch
+
+- id: solomon-cs205a
+  title: "CS 205A: Mathematical Methods for Robotics, Vision, and Graphics"
+  author: "Justin Solomon"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLQ3UicqQtfNvQ_VzflHYKhAqZiTxOkSwi
+  free: true
+  medium: watch
+
+- id: rabi-actuarial
+  title: "Introduction to Actuarial Science: Actuarial Mathematics for the SOA FAM Exam"
+  author: "Amjad Rabi"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLPFfAnUUQRfFgVaEatRGx7Eekqft0n8qK
+  free: true
+  medium: watch
+
+- id: nptel-power-systems
+  title: "Power System Analysis"
+  author: "NPTEL, IIT Kharagpur"
+  type: video
+  url: https://www.youtube.com/playlist?list=PL36A60B630E8C7B56
+  free: true
+  medium: watch
+
+- id: google-compose-basics
+  title: "Compose Basics – MAD Skills"
+  author: "Android Developers"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLWz5rJ2EKKc-CG9riunK996aI6cRhXFDC
+  free: true
+  medium: watch
+
+- id: git-amend-patterns
+  title: "Game Programming Patterns"
+  author: "git-amend"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLnJJ5frTPwRMCCDVE_wFIt3WIj163Q81V
+  free: true
+  medium: watch
+
+- id: tcm-soc-101
+  title: "Security Operations (SOC) 101 Course"
+  author: "The Cyber Mentor"
+  type: video
+  url: https://www.youtube.com/watch?v=56NDgBOSpUg
+  free: true
+  medium: watch
+
+- id: chrome-cwv-nine
+  title: "The 9 most effective Core Web Vitals opportunities of 2023"
+  author: "Chrome for Developers"
+  type: video
+  url: https://www.youtube.com/watch?v=mdB-J6BRReo
+  free: true
+  medium: watch
+
+- id: aws-resilient-microservices
+  title: "Build resilient microservices using fault-tolerant patterns"
+  author: "AWS Events"
+  type: video
+  url: https://www.youtube.com/watch?v=NB3ei9pnHFA
+  free: true
+  medium: watch
+
+- id: java-brains-llm-design
+  title: "LLM System Design: Architecture, Workflows and Agents"
+  author: "Java Brains"
+  type: video
+  url: https://www.youtube.com/watch?v=pUsRliownT0
+  free: true
+  medium: watch
+
+- id: cagan-product-failure
+  title: "The Root Causes of Product Failure"
+  author: "Marty Cagan, Mind the Product"
+  type: video
+  url: https://www.youtube.com/watch?v=9dccd8lihpQ
+  free: true
+  medium: watch
+
+- id: solntsev-flaky
+  title: "Flaky tests"
+  author: "Andrei Solntsev, Jfokus"
+  type: video
+  url: https://www.youtube.com/watch?v=18J2_4a4Cl4
+  free: true
+  medium: watch
+
+- id: servicenow-universe-admin
+  title: "ServiceNow System Administrator Full Course"
+  author: "ServiceNow Universe"
+  type: video
+  url: https://www.youtube.com/watch?v=bFu9OncUZb0
+  free: true
+  medium: watch
+
+- id: finops-framework-2024
+  title: "How to Use the FinOps Framework 2024"
+  author: "FinOps Foundation"
+  type: video
+  url: https://www.youtube.com/watch?v=ys0WmFRYkq8
+  free: true
+  medium: watch
+
+- id: neon-branching
+  title: "Getting Started with Database Branching"
+  author: "Neon"
+  type: video
+  url: https://www.youtube.com/watch?v=UuHnFlg66Io
+  free: true
+  medium: watch
+
+- id: icaew-cdd
+  title: "AMLbites: Customer due diligence, Part 1"
+  author: "ICAEW"
+  type: video
+  url: https://www.youtube.com/watch?v=B5uGEfZXqn8
+  free: true
+  medium: watch
+
+- id: hs-tech-zos
+  title: "z/OS Tutorial for New Users 1: The Basics"
+  author: "HS Tech Channel"
+  type: video
+  url: https://www.youtube.com/watch?v=VpcajyYp0QI
+  free: true
+  medium: watch
+
+- id: supertraining-sap
+  title: "SAP ERP for Beginners"
+  author: "SuperTraining"
+  type: video
+  url: https://www.youtube.com/watch?v=vpG_XlgG82g
+  free: true
+  medium: watch
+
+- id: nystrom-ecs
+  title: "Is There More to Game Architecture than ECS?"
+  author: "Bob Nystrom, Roguelike Celebration"
+  type: video
+  url: https://www.youtube.com/watch?v=JxI3Eu5DPwE
+  free: true
+  medium: watch
+
+- id: galal-o2c
+  title: "Order to Cash (O2C) Process Overview and Accounting Entries"
+  author: "Galal Academy"
+  type: video
+  url: https://www.youtube.com/watch?v=E8Pcc9XkuQg
+  free: true
+  medium: watch
+
+- id: crafting-cases-issue-tree
+  title: "Issue Tree Example (Unusual Case Interview Problem)"
+  author: "CraftingCases"
+  type: video
+  url: https://www.youtube.com/watch?v=_-ZQkVuAhCE
+  free: true
+  medium: watch
+
+- id: seo-milestones
+  title: "Project management: milestones and project plan"
+  author: "Strategy Execution Office"
+  type: video
+  url: https://www.youtube.com/watch?v=ntbJGZjwsiY
+  free: true
+  medium: watch
+
+- id: nptel-appraisal
+  title: "Performance Evaluation and Appraisal I"
+  author: "NPTEL, IIT Kharagpur"
+  type: video
+  url: https://www.youtube.com/watch?v=bu_yh3h0n3U
+  free: true
+  medium: watch
+
+- id: pretty-printed-render
+  title: "How to Deploy a Django App and Postgres Database to Render"
+  author: "Pretty Printed"
+  type: video
+  url: https://www.youtube.com/watch?v=wczWm8j4v9w
+  free: true
+  medium: watch
+
+- id: netlify-dev-eze
+  title: "Getting started with Netlify Dev"
+  author: "Ekene Eze"
+  type: video
+  url: https://www.youtube.com/watch?v=i_XtNZHC_-o
+  free: true
+  medium: watch
+
+- id: mancinelli-reserving
+  title: "Actuarial Reserving 1: Development Method"
+  author: "Mancinelli’s Math Lab"
+  type: video
+  url: https://www.youtube.com/watch?v=22FSWCxzDHs
+  free: true
+  medium: watch
+
+- id: bin-z-frequency
+  title: "Actuarial Loss Models, Lecture 9: the (a, b, 0) Class"
+  author: "Bin Z"
+  type: video
+  url: https://www.youtube.com/watch?v=HwzxuNemdtA
+  free: true
+  medium: watch

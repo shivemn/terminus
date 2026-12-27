@@ -56,6 +56,10 @@
       locator: "The whole book"
       why: "A free, concrete account of how one product team decides, shapes and ships work."
       verified: true
+    - resource: cagan-product-failure
+      locator: "The whole talk, on discovery and working with teams"
+      role: alternative
+      verified: true
 
 - id: ux-design
   title: UX and UI design
@@ -552,5 +556,271 @@
       verified: true
     - resource: atlassian-agile
       locator: The Kanban and agile metrics pages
+      role: alternative
+      verified: true
+
+- id: customer-discovery
+  title: Customer discovery
+  area: product
+  summary: "Finding out what a customer is really trying to fix before you build or show anything: good questions, clear notes and an agreed measure of success."
+  hours: 10
+  recommends: [product-management]
+  covers:
+    - topic: Preparing for a first call
+      detail: Learning what the company does, who will be on the call and what they have already tried.
+    - topic: Asking about the problem
+      detail: Open questions about the last time it went wrong, what it cost and who noticed, before any talk of features.
+    - topic: Finding the people involved
+      detail: Who will use it, who pays for it, who can block it, and what each of them needs to see.
+    - topic: Agreeing what success means
+      detail: One or two measures, with today’s number and a target, written down and confirmed by the customer.
+    - topic: Limits and constraints
+      detail: Security reviews, data that cannot leave, existing systems and dates that cannot move.
+    - topic: Writing it up
+      detail: A one-page summary the customer corrects, so later disagreements have something to refer to.
+  resources:
+    - resource: gitlab-sa
+      locator: Role & Responsibilities, then the pages on discovery
+      role: primary
+      verified: true
+      why: A real company’s own handbook for this job.
+    - resource: gitlab-pov
+      locator: "The standard POV model: agreeing the success criteria"
+      role: alternative
+      verified: true
+    - resource: yc-talk-to-users
+      locator: "The whole talk; the five questions start at 5:56"
+      role: alternative
+      verified: true
+
+- id: demos-and-pilots
+  title: Demos and pilots
+  area: product
+  summary: Showing software so that people see their own problem being solved, then running a short trial that ends in a clear yes or no.
+  hours: 12
+  requires: [customer-discovery]
+  recommends: [technical-writing]
+  covers:
+    - topic: Building a demo around one story
+      detail: A named user, a job they need done and the shortest path through the product that does it.
+    - topic: Setting up the environment
+      detail: Realistic data, a reset button and a backup recording for when the network fails.
+    - topic: Handling questions live
+      detail: Answering what you know, saying plainly what you don’t, and sending the rest the same day.
+    - topic: Scoping a pilot
+      detail: A fixed length, a few users, agreed success measures and a named owner on each side.
+    - topic: Running it
+      detail: A weekly check against the measures, a shared list of problems and no quiet additions to the scope.
+    - topic: Closing it out
+      detail: Results against each measure, what is still missing and what it would take to go live.
+  resources:
+    - resource: gitlab-demos
+      locator: Demo Readiness, then the GitLab Flow scenario
+      role: primary
+      verified: true
+    - resource: gitlab-pov
+      locator: What is a POV?, then the standard model and its stages
+      role: primary
+      verified: true
+      why: Sets out who does what from the first call to the final decision.
+    - resource: cohan-software-demos
+      locator: "The main interview (2:49–56:47); it covers demos, not pilots"
+      role: alternative
+      verified: true
+      why: "From the author of Great Demo!"
+
+- id: developer-education
+  title: Teaching developers
+  area: product
+  summary: Tutorials, sample code, talks and videos that get another developer to a working result, and ways to tell whether they did.
+  hours: 15
+  requires: [technical-writing]
+  recommends: [programming-basics, git]
+  covers:
+    - topic: Tutorial, guide, reference or explanation
+      detail: Picking the one the reader needs, and not mixing them on a page.
+    - topic: Sample code that runs
+      detail: Small, complete, pinned to a version and tested automatically so it does not rot.
+    - topic: Finding where people get stuck
+      detail: Watching someone follow your guide, reading support questions, and counting how many reach the first working result.
+    - topic: Giving a talk
+      detail: One idea, a demo that can fail safely and slides that are readable from the back.
+    - topic: Making a short video
+      detail: Script, screen size, sound and captions.
+    - topic: Bringing feedback home
+      detail: Turning what developers tell you into specific requests the product team can act on.
+  resources:
+    - resource: diataxis
+      locator: Start here, then the pages on the four kinds of documentation
+      role: primary
+      verified: true
+    - resource: devadvocacy-handbook
+      locator: Write excellent code examples, Deliver a talk or workshop, Creating educational videos
+      role: primary
+      verified: true
+    - resource: google-tech-writing
+      locator: Technical Writing One
+      role: alternative
+      verified: true
+    - resource: procida-documentation
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "The talk behind the four kinds of documentation."
+
+- id: program-management
+  title: Running large projects
+  area: product
+  summary: "Keeping work that spans several teams moving: a plan people believe, dependencies written down, risks raised early and decisions that stick."
+  hours: 15
+  recommends: [agile-scrum]
+  covers:
+    - topic: Scope and milestones
+      detail: What is included, what is not, and a few dates that each prove something works.
+    - topic: Who decides
+      detail: One owner per decision, using a RACI chart where several teams are involved.
+    - topic: Dependencies
+      detail: What each team is waiting for, from whom and by when, and which chain sets the finish date.
+    - topic: Risks
+      detail: A short list with likelihood, impact, an owner and the sign that would trigger a response.
+    - topic: Status that says something
+      detail: What changed, what is at risk and what decision you need, in five lines.
+    - topic: When a date slips
+      detail: Cutting scope, moving the date or adding people, and what each one costs.
+    - topic: Looking back
+      detail: A review that changes how the next project runs instead of assigning blame.
+  resources:
+    - resource: atlassian-pm
+      locator: The guide’s chapters on phases, planning and tracking
+      role: primary
+      verified: true
+    - resource: atlassian-dependencies
+      locator: The whole page, including the types of dependency
+      role: primary
+      verified: true
+    - resource: atlassian-raci
+      locator: The whole page, with its example chart
+      role: alternative
+      verified: true
+    - resource: atlassian-risk
+      locator: The steps, from finding risks to monitoring them
+      role: alternative
+      verified: true
+    - resource: seo-milestones
+      locator: "The whole video: milestones, workstreams, dependencies and gate reviews"
+      role: alternative
+      verified: true
+
+- id: project-customer-pilot
+  title: "Project: run a pilot for a real user"
+  area: product
+  kind: project
+  summary: Find someone with a real problem, agree what success looks like, put a working tool in their hands for two weeks and report what happened.
+  hours: 40
+  requires: [demos-and-pilots, llm-apis]
+  recommends: [rest-apis, observability]
+  brief:
+    build: "Choose a person or small organisation you can reach: a shop, a clinic, a college office or a club. Interview them, write a one-page brief they agree to, build the smallest tool that helps and connect it to something they already use, such as a sheet, email or WhatsApp export. Let them use it for two weeks."
+    shows:
+      - The one-page brief, with a success measure agreed before you built anything
+      - A tool running on real data, with private details removed from anything you publish
+      - A log of problems and what you changed during the pilot
+      - The measure before and after, including if it didn’t move
+    stretch:
+      - A second user with the same problem, set up in under an hour
+      - A usage dashboard the user can read
+    present: A two-page case study with the numbers, a short screen recording and a sentence from the user, with their permission.
+  resources:
+    - resource: gitlab-pov
+      locator: The standard POV model, as the shape of your pilot
+      role: primary
+      verified: true
+    - resource: gitlab-sa
+      locator: Role & Responsibilities
+      role: alternative
+      verified: true
+
+- id: project-demo-app
+  title: "Project: a demo that tells one story"
+  area: product
+  kind: project
+  summary: A small app built to be shown, with believable data, a reset button and a ten-minute script.
+  hours: 12
+  requires: [demos-and-pilots, programming-basics]
+  recommends: [rest-apis, javascript]
+  brief:
+    build: Pick an API or open-source tool you know. Build a small app that solves one named person’s problem with it, fill it with realistic made-up data and write the script you would follow in front of a customer.
+    shows:
+      - One story from problem to result in under ten minutes
+      - A reset that puts the demo back in seconds
+      - A list of ten likely questions with honest answers
+      - A recording you could play if the network failed
+    stretch:
+      - A second version for a different industry, changing only the data
+    present: The recording, the repo and the script.
+  resources:
+    - resource: gitlab-demos
+      locator: Demo Readiness
+      role: primary
+      verified: true
+
+- id: project-tutorial-series
+  title: "Project: teach a tool to other developers"
+  area: product
+  kind: project
+  summary: Three connected tutorials with tested sample code, improved by watching real people follow them.
+  hours: 40
+  requires: [developer-education, git]
+  recommends: [project-readme-rewrite, ci-cd]
+  brief:
+    build: Choose a tool whose first hour is confusing. Write a getting-started guide, one practical how-to and one explanation. Keep the sample code in a repo that is tested automatically, and watch three people follow the first guide without helping them.
+    shows:
+      - Sample code that runs from a clean machine, checked in CI
+      - Notes on where each person got stuck, and what you changed
+      - Time to the first working result, before and after your changes
+      - One piece of feedback sent to the tool’s maintainers
+    stretch:
+      - A five-minute video of the first guide
+      - A talk at a local meetup or college club
+    present: The published guides, the repo and a short write-up of what the three people taught you.
+  resources:
+    - resource: diataxis
+      locator: Tutorials and how-to guides, and how they differ
+      role: primary
+      verified: true
+    - resource: devadvocacy-handbook
+      locator: Write excellent code examples
+      role: alternative
+      verified: true
+
+- id: project-program-plan
+  title: "Project: plan and run something with several teams"
+  area: product
+  kind: project
+  summary: "A plan with real dependencies, kept honest for a month: a college fest, a volunteer drive or an open-source release."
+  hours: 30
+  requires: [program-management]
+  recommends: [spreadsheets, jira]
+  brief:
+    build: Take on something that needs at least three groups of people and has a date that can’t move. Write the plan, keep a risk list and send a short status update every week until it is done.
+    shows:
+      - A plan showing which chain of work sets the finish date
+      - A risk list with owners, including one risk that came true
+      - At least four weekly updates that state a decision you needed
+      - A review afterwards that compares the plan with what happened
+    stretch:
+      - The same plan re-cut for two weeks less, with what you would drop
+    present: The plan, two of the updates and the review, with names removed.
+  resources:
+    - resource: atlassian-dependencies
+      locator: The types of dependency, and mapping them
+      role: primary
+      verified: true
+    - resource: atlassian-risk
+      locator: The steps, for your risk list
+      role: alternative
+      verified: true
+    - resource: atlassian-raci
+      locator: The example chart
       role: alternative
       verified: true

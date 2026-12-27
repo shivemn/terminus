@@ -1,0 +1,330 @@
+id: fraud-detection
+title: Design a payment fraud check
+like:
+  - Stripe Radar
+  - Razorpay
+  - Uber
+level: advanced
+group: app
+summary: See how a payment is judged in under a tenth of a second. Fresh counts and a trained model give a
+  score, people’s rules have the last word, and the truth arrives weeks later as a chargeback.
+lesson:
+  term: Base rate
+  definition: How common something is before you look at any evidence. When fraud is rare, even a good test is
+    often wrong when it raises an alarm.
+  question: Out of 100,000 payments, 100 are fraud. A check catches 90 of those and wrongly flags 1% of the good
+    ones. If a payment is flagged, is it probably fraud?
+  answer: No. It flags 90 bad payments and about 999 good ones, so roughly 1 in 12 flags is fraud. That is why
+    many flagged payments get an extra check instead of a refusal.
+stops:
+  - machine-learning
+  - feature-engineering
+  - redis
+  - messaging
+  - statistics
+  - mlops
+  - ai-system-design
+  - reliability-patterns
+diagram:
+  width: 800
+  height: 590
+  nodes:
+    - id: pay
+      name: Payment service
+      sub: Needs an answer now
+      kind: edge
+      icon: card
+      x: 110
+      y: 220
+    - id: risk
+      name: Risk service
+      sub: Has 100 ms
+      kind: service
+      icon: shield
+      x: 400
+      y: 220
+      stop: ai-system-design
+    - id: feat
+      name: Fresh counts
+      sub: Cards, devices, places
+      kind: store
+      icon: counter
+      x: 400
+      y: 70
+      stop: redis
+    - id: model
+      name: Model server
+      sub: Gives a score
+      kind: service
+      icon: brain
+      x: 690
+      y: 220
+      stop: machine-learning
+    - id: rules
+      name: Rules
+      sub: Written by people
+      kind: store
+      icon: file
+      x: 690
+      y: 70
+    - id: ev
+      name: Payment events
+      sub: Everything we knew
+      kind: store
+      icon: queue
+      x: 400
+      y: 370
+      stop: messaging
+    - id: lab
+      name: Training
+      sub: On real results
+      kind: service
+      icon: chart
+      x: 400
+      y: 520
+      stop: mlops
+    - id: truth
+      name: Bank results
+      sub: Chargebacks, weeks later
+      kind: external
+      icon: bank
+      x: 110
+      y: 520
+    - id: team
+      name: Review team
+      sub: Checks unclear cases
+      kind: external
+      icon: eye
+      x: 110
+      y: 370
+  edges:
+    - id: ask
+      from: pay
+      to: risk
+      pts:
+        - - 200
+          - 220
+        - - 310
+          - 220
+      label:
+        text: score this
+        x: 255
+        y: 206
+        anchor: middle
+      two: true
+    - id: ft
+      from: risk
+      to: feat
+      pts:
+        - - 400
+          - 187
+        - - 400
+          - 103
+      label:
+        text: counts
+        x: 412
+        y: 149
+        anchor: start
+      two: true
+    - id: sc
+      from: risk
+      to: model
+      pts:
+        - - 490
+          - 220
+        - - 600
+          - 220
+      label:
+        text: facts
+        x: 545
+        y: 206
+        anchor: middle
+      two: true
+    - id: ru
+      from: rules
+      to: model
+      pts:
+        - - 690
+          - 103
+        - - 690
+          - 187
+      label:
+        text: last word
+        x: 702
+        y: 149
+        anchor: start
+      two: true
+    - id: lg
+      from: risk
+      to: ev
+      pts:
+        - - 400
+          - 253
+        - - 400
+          - 337
+      label:
+        text: record
+        x: 412
+        y: 299
+        anchor: start
+    - id: rev
+      from: ev
+      to: team
+      pts:
+        - - 310
+          - 370
+        - - 200
+          - 370
+      label:
+        text: unclear
+        x: 255
+        y: 356
+        anchor: middle
+      two: true
+    - id: lab1
+      from: truth
+      to: lab
+      pts:
+        - - 200
+          - 520
+        - - 310
+          - 520
+      label:
+        text: was it fraud?
+        x: 255
+        y: 506
+        anchor: middle
+    - id: lab2
+      from: ev
+      to: lab
+      pts:
+        - - 400
+          - 403
+        - - 400
+          - 487
+      label:
+        text: what we saw
+        x: 412
+        y: 449
+        anchor: start
+    - id: ship
+      from: lab
+      to: model
+      pts:
+        - - 490
+          - 520
+        - - 690
+          - 520
+        - - 690
+          - 253
+      label:
+        text: new model
+        x: 702
+        y: 391
+        anchor: start
+flows:
+  - id: score
+    name: A payment is checked
+    steps:
+      - text: The payment service sends the details and waits. The whole check has 100 milliseconds.
+        edges:
+          - ask
+      - text: "The risk service reads fresh counts: how often this card, device and address appeared in the last
+          hour."
+        edges:
+          - ft
+      - text: The model turns several hundred such facts into one score.
+        edges:
+          - sc
+      - text: Rules written by people come next, such as “always review a first order above this amount”.
+        edges:
+          - ru
+          - sc
+        reverse:
+          - sc
+      - text: The answer is allow, ask for an extra step or refuse. It is recorded with every fact that was used.
+        edges:
+          - ask
+          - lg
+        reverse:
+          - ask
+      - text: The counts go up, so the next payment from the same card sees this one.
+        edges:
+          - ft
+  - id: learn
+    name: The system finds out it was wrong
+    steps:
+      - text: An unclear payment goes to a person, who decides within hours.
+        edges:
+          - rev
+      - text: Weeks later a bank reports that a payment was fraud.
+        edges:
+          - lab1
+      - text: Training joins that result with the facts recorded at the time, never with today’s counts.
+        edges:
+          - lab2
+      - text: A new model runs beside the old one without deciding anything. It takes over only if it catches more and
+          annoys fewer people.
+        edges:
+          - ship
+requirements:
+  features:
+    - Allow, challenge or refuse every payment
+    - Let people add a rule in minutes
+    - Explain each decision
+    - Learn from chargebacks and reviews
+  qualities:
+    - Answers within 100 milliseconds
+    - Few good customers are refused
+    - Payments continue if the check breaks
+numbers:
+  assumption: "Our assumption: 10 million payments a day, 1 in 1,000 of them fraud, and 500 facts for each payment."
+  rows:
+    - what: Payments at peak
+      size: about 600 a second
+      how: 10 million a day is 116 a second on average. Peak is 5 times that.
+    - what: Good payments refused
+      size: about 10,000 a day
+      how: That is what wrongly refusing just 0.1% means.
+    - what: Decision records
+      size: about 40 GB a day
+      how: 10 million × 500 facts × 8 bytes.
+decisions:
+  - title: Model and rules together
+    text: A model finds patterns that people miss. Rules respond in minutes to a new attack and are easy to
+      explain.
+  - title: Record the facts used
+    text: Working them out again later gives different numbers and a model that looks better in testing than it is.
+  - title: An extra step before a refusal
+    text: Asking for a one-time code can stop fraud and loses fewer honest buyers than a refusal.
+  - title: Decide in advance what happens in an outage
+    text: Letting payments through costs some fraud. Stopping them costs every sale. One middle way is to allow
+      small amounts with simple rules.
+breaks:
+  - what: Someone tests thousands of stolen cards with tiny payments.
+    fix: Count by device, network and shop as well as by card, and slow the shop’s checkout down.
+  - what: Refused payments never show whether they were fraud.
+    fix: Let a very small random share through, so the model doesn’t only learn from its own choices.
+  - what: A festival sale looks like an attack.
+    fix: Compare with the same shop’s past sales, and let the review team loosen a rule for a few hours.
+companies:
+  - name: Stripe
+    text: Radar looks at more than 1,000 characteristics of a payment and answers in under 100 milliseconds.
+      Stripe says it wrongly blocks 0.1% of legitimate payments, with fraud at about 1 in 1,000. In mid-2022
+      it moved from XGBoost combined with a neural network to a neural network alone, which trains faster.
+    links:
+      - title: "How we built it: Stripe Radar"
+        publisher: Stripe
+        year: current
+        url: https://stripe.dev/blog/how-we-built-it-stripe-radar
+        verified: true
+  - name: Uber
+    text: "Project RADAR combines algorithms with fraud experts and rules that people can read, so that every
+      decision can be traced. The post explains why losses aren’t known at once: a chargeback comes after the
+      payment, and the totals keep changing."
+    links:
+      - title: "Project RADAR: Intelligent Early Fraud Detection System with Humans in the Loop"
+        publisher: Uber
+        year: "2022"
+        url: https://www.uber.com/blog/project-radar-intelligent-early-fraud-detection/
+        verified: true

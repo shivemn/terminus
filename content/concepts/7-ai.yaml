@@ -87,7 +87,7 @@
       detail: Overfit one batch first, watch the loss curve, and recognise vanishing or exploding gradients.
   resources:
     - resource: d2l
-      locator: "Chapters 3–6: linear networks, multilayer perceptrons, the builders' guide"
+      locator: "Chapters 2–5: linear regression and classification, multilayer perceptrons, computation"
       verified: true
     - resource: tbob-nn
       locator: "The whole series"
@@ -122,7 +122,7 @@
       detail: Start from ImageNet weights, freeze, then fine-tune, and know when it helps.
   resources:
     - resource: d2l
-      locator: "Chapters 7–8"
+      locator: "Chapters 6–7"
       verified: true
     - resource: cs231n
       locator: "The lectures on CNNs and architectures"
@@ -150,7 +150,7 @@
       detail: Small streaming and time-series problems, and why transformers replaced them for language.
   resources:
     - resource: d2l
-      locator: "Chapters 9–10"
+      locator: "Chapter 8, Sequence Models"
       verified: true
     - resource: cs224n
       locator: "The lectures on language models and RNNs"
@@ -180,7 +180,7 @@
       detail: Write a small GPT from scratch and train it on a text file until it produces plausible text.
   resources:
     - resource: d2l
-      locator: "Chapter 11"
+      locator: "Chapters 10–11, Attention and Transformers"
       verified: true
     - resource: karpathy-zero-to-hero
       locator: "Let's build GPT, from scratch"
@@ -221,7 +221,7 @@
       detail: OpenCV for reading, transforming and pre-processing images and video.
   resources:
     - resource: d2l
-      locator: "Chapter 14"
+      locator: "Chapter 20"
       verified: true
     - resource: cs231n
       locator: "The whole course"
@@ -252,7 +252,7 @@
       detail: Script, code-mixing (Hinglish) and tokenisation costs, and models like IndicBERT built for them.
   resources:
     - resource: d2l
-      locator: "Chapters 15–16"
+      locator: "Chapters 18–19"
       verified: true
     - resource: cs224n
       locator: "The whole course"
@@ -365,7 +365,7 @@
       locator: "The whole series"
       verified: true
     - resource: d2l
-      locator: "Chapters 12–13 on optimisation and performance"
+      locator: "Chapters 9 and 13 on optimisation and performance"
       role: alternative
       verified: true
     - resource: kaggle-learn
@@ -555,6 +555,10 @@
       locator: 'The abstract and introduction, for how filtering and vector search pull in different directions'
       role: deep-dive
       verified: true
+    - resource: fcc-vector-db
+      locator: "The whole course; IVF and HNSW indexing at 1:26:00"
+      role: alternative
+      verified: true
 
 
 - id: rag
@@ -624,6 +628,11 @@
       locator: 'All four lessons: choosing a model, a minimum viable eval, iterating the prompt, evals in production'
       role: alternative
       verified: true
+    - resource: hamel-shreya-evals
+      locator: "From the live error-analysis demo to testing the judge (9:56–1:00:51)"
+      role: alternative
+      verified: true
+      why: "They work through real traces instead of describing evals in the abstract."
 
 - id: project-llm-app
   title: "Project: build an LLM app with retrieval and evals"
@@ -876,6 +885,11 @@
       locator: The overview and VeraConfig, including d_initial
       role: deep-dive
       verified: true
+    - resource: fcc-fine-tuning
+      locator: "Quantisation, LoRA and QLoRA in depth, then fine-tuning on your own data (1:39–1:20:35 and 2:20:33)"
+      role: alternative
+      verified: true
+      why: "From 2024, using Llama 2 and Gemma; the methods carry over."
 
 - id: inference-serving
   title: Serving LLMs fast and cheaply
@@ -946,6 +960,14 @@
       locator: 'The vllm bench CLI, then parameter sweeps'
       role: deep-dive
       verified: true
+    - resource: moyou-inference
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+    - resource: cs336
+      locator: "Lecture 10: Inference"
+      role: alternative
+      verified: true
 
 - id: ai-security
   title: Securing AI systems
@@ -990,6 +1012,10 @@
       locator: Every level
       role: alternative
       verified: true
+    - resource: ms-red-teaming
+      locator: "Episodes 3–7: prompt injection, attacks and guardrails (13:29–49:53)"
+      role: alternative
+      verified: true
 
 - id: multimodal
   title: Multimodal models
@@ -1020,6 +1046,10 @@
       verified: true
     - resource: hf-audio-course
       locator: The units on speech recognition and text to speech
+      role: alternative
+      verified: true
+    - resource: cs231n
+      locator: "Lecture 16: Vision and Language"
       role: alternative
       verified: true
 
@@ -1059,6 +1089,10 @@
       why: Builds one architecture up a component at a time, with the reason for each.
     - resource: yan-llm-patterns
       locator: The whole post
+      role: alternative
+      verified: true
+    - resource: java-brains-llm-design
+      locator: "The whole course, a little over 4 hours, in chapters"
       role: alternative
       verified: true
 
@@ -1175,7 +1209,7 @@
       role: primary
       verified: true
     - resource: d2l
-      locator: Chapter 11, Attention Mechanisms and Transformers
+      locator: Chapters 10–11, Attention and Transformers
       role: alternative
       verified: true
 
@@ -1355,5 +1389,584 @@
       verified: true
     - resource: yan-llm-patterns
       locator: The evals section
+      role: alternative
+      verified: true
+
+- id: ml-compilers
+  title: Compilers for machine learning
+  area: ai
+  summary: "Turning a model written in Python into fast code for a GPU or another chip: graph capture, intermediate representations, fusion and code generation."
+  hours: 35
+  requires: [compilers, neural-networks]
+  recommends: [parallel-computing, pytorch, cpp]
+  covers:
+    - topic: Capturing a graph
+      detail: Tracing Python as it runs, and what causes a graph break.
+    - topic: Intermediate representations
+      detail: Why compilers use several levels, and what MLIR dialects are.
+    - topic: Graph optimisations
+      detail: Fusing operations, folding constants and choosing a memory layout.
+    - topic: Loop transformations
+      detail: Tiling, reordering and unrolling loops to suit a cache or a GPU.
+    - topic: Generating kernels
+      detail: Writing one by hand in Triton or CUDA, and comparing it with what the compiler made.
+    - topic: Dynamic shapes
+      detail: What happens when input sizes change, and how recompiling is avoided.
+    - topic: Checking the result
+      detail: Matching numbers against the original model and measuring compile time as well as run time.
+  resources:
+    - resource: mlc-course
+      locator: Episodes 1 to 9, with the notebooks
+      role: primary
+      verified: true
+    - resource: torch-compile
+      locator: Basic Usage, Demonstrating Speedups, Graph Breaks
+      role: primary
+      verified: true
+      why: The quickest way to see a compiler change a real model.
+    - resource: mlir-toy
+      locator: Chapters 1 to 6
+      role: alternative
+      verified: true
+    - resource: llvm-kaleidoscope
+      locator: "Kaleidoscope: Implementing a Language with LLVM"
+      role: deep-dive
+      verified: true
+
+- id: information-retrieval
+  title: Search and information retrieval
+  area: ai
+  summary: "Finding the right documents in a large collection and putting the best first: inverted indexes, BM25, vectors, re-ranking and measuring quality."
+  hours: 25
+  requires: [programming-basics, statistics]
+  recommends: [elasticsearch, embeddings, hash-tables]
+  covers:
+    - topic: The retrieval problem
+      detail: Queries, documents, relevance judgements and why a test collection matters.
+    - topic: Inverted indexes
+      detail: From words to lists of documents, and combining those lists quickly.
+    - topic: Text analysis
+      detail: Tokens, stemming, synonyms and languages that do not use spaces.
+    - topic: BM25
+      detail: What term frequency, document frequency and length each add to the score.
+    - topic: Vector retrieval
+      detail: Encoding queries and documents, approximate nearest neighbours, and what exact words still catch.
+    - topic: Combining and re-ranking
+      detail: Merging keyword and vector results, then scoring a short list with a slower model.
+    - topic: Measuring quality
+      detail: Recall, MRR and NDCG offline, and clicks or interleaving with real users.
+    - topic: When search returns nothing
+      detail: Spelling, synonyms and fallbacks, and reading the queries that failed.
+  resources:
+    - resource: anserini-start
+      locator: The Retrieval Problem, then the worked example
+      role: primary
+      verified: true
+      why: Teaches the vocabulary by running a real test collection.
+    - resource: pyserini-framework
+      locator: The whole page, on how keyword and vector search relate
+      role: primary
+      verified: true
+    - resource: lucene-similarities
+      locator: Summary of the Ranking Methods
+      role: alternative
+      verified: true
+    - resource: fcc-elastic
+      locator: The whole course, for hands-on search
+      role: alternative
+      verified: true
+    - resource: movielens
+      locator: The small dataset, to practise ranking metrics
+      role: deep-dive
+      verified: true
+
+- id: recommender-systems
+  title: Recommender systems
+  area: ai
+  summary: "Choosing what to show next from millions of items: collaborative filtering, embeddings, candidate generation, ranking and the trouble with feedback loops."
+  hours: 25
+  requires: [machine-learning, pandas]
+  recommends: [embeddings, experiments, information-retrieval]
+  covers:
+    - topic: Explicit and implicit feedback
+      detail: Ratings, clicks and watch time, and why no click does not mean no interest.
+    - topic: Content-based filtering
+      detail: Matching items to what someone liked before, and its narrow results.
+    - topic: Collaborative filtering
+      detail: Using people with similar taste, with matrix factorisation worked through by hand.
+    - topic: Two-tower models
+      detail: Separate encoders for people and items, trained so that good matches sit close together.
+    - topic: Candidates, then ranking
+      detail: Cutting millions to hundreds quickly, then scoring those carefully.
+    - topic: Cold start
+      detail: New people and new items, and what to show before you know anything.
+    - topic: Evaluation
+      detail: Splitting by time, NDCG and recall, and why an offline gain can vanish in an A/B test.
+    - topic: Feedback loops
+      detail: The system learns from what it chose to show. Exploration, diversity and popularity bias.
+  resources:
+    - resource: google-recsys
+      locator: The whole course, from Background to Re-ranking
+      role: primary
+      verified: true
+      why: Short, clear and built around how production systems are split.
+    - resource: d2l
+      locator: Chapter 30, Recommender Systems
+      role: alternative
+      verified: true
+    - resource: recsys-video
+      locator: The whole video, before the course
+      role: primary
+      verified: true
+    - resource: movielens
+      locator: The small dataset first, then ml-32m
+      role: primary
+      verified: true
+
+- id: ai-safety
+  title: AI safety and red teaming
+  area: ai
+  summary: Finding out how a model can fail or be misused before other people do, measuring it fairly and deciding what is safe enough to release.
+  hours: 25
+  requires: [llm-evaluation]
+  recommends: [ai-security, reinforcement-learning, statistics]
+  covers:
+    - topic: What can go wrong
+      detail: Misuse, mistakes, and systems that pursue the wrong goal.
+    - topic: Writing a threat model
+      detail: Who might cause harm, what they could already do without the model, and what it adds.
+    - topic: Red teaming
+      detail: Planned attempts to break a model, by hand and with tools, with every attempt recorded.
+    - topic: Building an evaluation
+      detail: Clear questions, graders you have checked, and enough samples to trust the number.
+    - topic: When the test is the problem
+      detail: Leaked questions, prompts that change the score, and models that behave differently when tested.
+    - topic: Training for safety
+      detail: What preference training does, and why refusals can be both too many and too few.
+    - topic: Layers of defence
+      detail: Input and output checks, limits on tools, monitoring and a way to roll back.
+    - topic: Governance
+      detail: Using a framework such as NIST’s to record risks, owners and decisions.
+  resources:
+    - resource: inspect-docs
+      locator: Hello, Inspect, then Scorers and Agents
+      role: primary
+      verified: true
+    - resource: ai-safety-book
+      locator: "Chapters 1, 3 and 4: risks, single-agent safety and safety engineering"
+      role: primary
+      verified: true
+    - resource: arena-course
+      locator: Chapter 3, LLM Evaluations
+      role: primary
+      verified: true
+    - resource: garak-docs
+      locator: Your first scan, then Understanding detectors
+      role: alternative
+      verified: true
+    - resource: nist-ai-rmf
+      locator: The framework and its playbook
+      role: alternative
+      verified: true
+    - resource: deepmind-agi-safety
+      locator: "Parts 1–3; the last video covers dangerous capability evaluations"
+      role: alternative
+      verified: true
+      why: "A short course by a lab’s own safety team."
+
+- id: interpretability
+  title: Looking inside language models
+  area: ai
+  summary: Working out what a neural network computes, using probes, attribution, sparse autoencoders and careful experiments on its internals.
+  hours: 35
+  requires: [transformers, pytorch]
+  recommends: [linear-algebra, statistics]
+  covers:
+    - topic: The residual stream
+      detail: Reading a transformer as many parts writing to one shared space.
+    - topic: Attention heads
+      detail: What a head copies, and how two of them combine to continue a pattern.
+    - topic: Probes
+      detail: Testing whether information is present, and why that does not show it is used.
+    - topic: Changing activations
+      detail: Swapping values between runs to find the parts that matter.
+    - topic: Superposition
+      detail: More ideas than dimensions, and why single neurons are hard to name.
+    - topic: Sparse autoencoders
+      detail: Splitting activations into features you can label and test.
+    - topic: Avoiding easy stories
+      detail: Controls, ablations and trying to disprove your own explanation.
+  resources:
+    - resource: arena-course
+      locator: "Chapter 1, Transformer Interpretability: 1.1 to 1.3"
+      role: primary
+      verified: true
+      why: You build the tools before you use them.
+    - resource: transformer-circuits
+      locator: Transformer Overview, then the zero- and one-layer sections
+      role: primary
+      verified: true
+    - resource: tbob-llm-facts
+      locator: The whole video
+      role: primary
+      verified: true
+
+- id: jax
+  title: JAX
+  area: ai
+  kind: tool
+  summary: NumPy that can differentiate itself and compile for a GPU or TPU, written as pure functions you transform.
+  hours: 15
+  requires: [numpy, neural-networks]
+  recommends: [pytorch, higher-order-programming]
+  covers:
+    - topic: The NumPy interface
+      detail: What is the same, and why arrays can’t be changed in place.
+    - topic: grad
+      detail: Turning a loss function into a function that returns its gradient.
+    - topic: jit
+      detail: Compiling a function, and why printing inside it behaves oddly.
+    - topic: vmap
+      detail: Writing for one example and running it on a batch.
+    - topic: Random keys
+      detail: Passing randomness in, so results repeat.
+    - topic: Many devices
+      detail: Splitting arrays across GPUs or TPUs.
+    - topic: Libraries on top
+      detail: What Flax and Optax add for real models.
+  resources:
+    - resource: jax-start
+      locator: The whole guide
+      role: primary
+      verified: true
+    - resource: google-jax-video
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: mlc-course
+      locator: Episodes 1 and 2, for what happens underneath
+      role: deep-dive
+      verified: true
+
+- id: mlflow
+  title: MLflow
+  area: ai
+  kind: tool
+  summary: "A record of every training run: the settings, the scores, the files and the exact model that went live."
+  hours: 6
+  requires: [machine-learning]
+  recommends: [mlops, docker]
+  covers:
+    - topic: Runs and experiments
+      detail: What to record, and naming runs so you can find them.
+    - topic: Parameters, metrics and files
+      detail: Logging them by hand and automatically.
+    - topic: Comparing runs
+      detail: Finding what changed between a good run and a bad one.
+    - topic: Saving a model
+      detail: With its environment and an example input.
+    - topic: The registry
+      detail: Versions, aliases and who approved the one in use.
+    - topic: Running the server
+      detail: Where the data lives and how a team shares it.
+  resources:
+    - resource: mlflow-start
+      locator: The first quickstart
+      role: primary
+      verified: true
+    - resource: codebasics-mlflow
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: mlflow-tracking
+      locator: Concepts, then How to log
+      role: alternative
+      verified: true
+
+- id: langgraph
+  title: LangGraph
+  area: ai
+  kind: tool
+  summary: "A Python library for agents drawn as graphs: steps that share a state, can loop, can pause for a person and can pick up where they stopped."
+  hours: 12
+  requires: [llm-apis]
+  recommends: [ai-agents, python-depth]
+  covers:
+    - topic: State
+      detail: What every step can read and change, and how updates are merged.
+    - topic: Nodes and edges
+      detail: Functions as steps, and conditions that choose the next one.
+    - topic: Tools
+      detail: Letting the model call your functions, and handling a failed call.
+    - topic: Saving progress
+      detail: Checkpoints, threads and resuming after a crash.
+    - topic: Asking a person
+      detail: Pausing before an action that can’t be undone.
+    - topic: Watching it work
+      detail: Streaming steps, and tracing where time and tokens went.
+    - topic: Do you need it?
+      detail: When a plain loop is easier to read.
+  resources:
+    - resource: langgraph-docs
+      locator: The whole overview
+      role: primary
+      verified: true
+    - resource: langgraph-quickstart
+      locator: The whole quickstart
+      role: primary
+      verified: true
+    - resource: fcc-langgraph
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: anthropic-effective-agents
+      locator: The whole article, before you add a framework
+      role: alternative
+      verified: true
+
+- id: mcp
+  title: Model Context Protocol (MCP)
+  area: ai
+  kind: tool
+  summary: A shared way to connect AI apps to tools and data, so one server works with any app that speaks the protocol.
+  hours: 8
+  requires: [llm-apis]
+  recommends: [ai-agents, rest-apis]
+  covers:
+    - topic: Hosts, clients and servers
+      detail: Who starts what, and where your code sits.
+    - topic: Tools, resources and prompts
+      detail: Actions the model may take, data the app may read, and templates a person picks.
+    - topic: Writing a server
+      detail: One tool with a clear name, a described input and a useful error.
+    - topic: Local and remote
+      detail: Running over standard input and output, or over HTTP with a login.
+    - topic: Testing
+      detail: Using the inspector before you connect a model.
+    - topic: Security
+      detail: Least access, confirming risky actions, and text from a tool that tries to give orders.
+  resources:
+    - resource: mcp-docs
+      locator: What is MCP?, then the architecture page
+      role: primary
+      verified: true
+    - resource: mcp-build-server
+      locator: The whole tutorial, in the language you use
+      role: primary
+      verified: true
+    - resource: mcp-workshop
+      locator: The whole workshop
+      role: primary
+      verified: true
+
+- id: ollama
+  title: Ollama
+  area: ai
+  kind: tool
+  summary: Download and run open models on your own machine with one command, and call them from code over a local address.
+  hours: 4
+  requires: [llm-basics]
+  recommends: [shell-tools, llm-apis]
+  covers:
+    - topic: Running a model
+      detail: Pulling one, chatting, and checking what it uses.
+    - topic: Choosing a size
+      detail: Parameters, quantisation, and what fits in your memory.
+    - topic: The local API
+      detail: Calling it from code, streaming, and structured output.
+    - topic: Your own settings
+      detail: A Modelfile with a system prompt and parameters.
+    - topic: Embeddings
+      detail: Making them locally for a small search.
+    - topic: What stays private
+      detail: What leaves the machine, and what doesn’t.
+  resources:
+    - resource: ollama-quickstart
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: fcc-ollama
+      locator: The whole course
+      role: primary
+      verified: true
+
+- id: project-tiny-ml-compiler
+  title: "Project: a tiny compiler for tensor code"
+  area: ai
+  kind: project
+  summary: A compiler that takes a small model, joins operations together and produces code that beats running them one at a time.
+  hours: 70
+  requires: [ml-compilers, project-software]
+  recommends: [parallel-computing]
+  brief:
+    build: Define a small graph format with add, multiply, matrix multiply and a few others. Write passes that fold constants and fuse element-wise operations, then generate C or CUDA. Start from a two-layer network.
+    shows:
+      - The graph printed before and after each pass
+      - Generated code you can read
+      - Matching results against NumPy or PyTorch
+      - A chart of the speed-up from fusion on several sizes
+    stretch:
+      - Tiling for matrix multiplication, with the tile size chosen by measurement
+      - Capturing the graph from PyTorch
+    present: The repo, with a page that follows one small model through every pass.
+  resources:
+    - resource: mlc-course
+      locator: Episodes 2, 5 and 9
+      role: primary
+      verified: true
+    - resource: mlir-toy
+      locator: Chapters 1 to 6, for the shape of a small compiler
+      role: alternative
+      verified: true
+
+- id: project-movie-recommender
+  title: "Project: a film recommender"
+  area: ai
+  kind: project
+  summary: Two recommenders on real ratings, compared fairly with simply suggesting whatever is popular.
+  hours: 12
+  requires: [recommender-systems]
+  recommends: [data-visualization]
+  brief:
+    build: Use a MovieLens dataset. Build a popularity baseline, then matrix factorisation, and split the data by time so you never train on the future.
+    shows:
+      - Recall and NDCG for all three, on the same split
+      - Suggestions for three real users from the data, with your comments
+      - Which people it works worst for
+      - A page where someone can pick five films and get ten back
+    stretch:
+      - A two-tower model, with an honest note on whether it was worth it
+    present: A notebook, the small web page and a paragraph on what the metric hides.
+  resources:
+    - resource: movielens
+      locator: The small dataset, then ml-32m
+      role: primary
+      verified: true
+    - resource: google-recsys
+      locator: Collaborative filtering and matrix factorisation
+      role: alternative
+      verified: true
+
+- id: project-search-engine
+  title: "Project: a search engine you can measure"
+  area: ai
+  kind: project
+  summary: Keyword and vector search over a real collection, merged and scored against known right answers.
+  hours: 35
+  requires: [information-retrieval, embeddings]
+  recommends: [elasticsearch, rest-apis]
+  brief:
+    build: Choose a collection with judged queries, such as one from BEIR, or index something useful to you and judge 50 queries by hand. Write the inverted index and BM25 yourself, add vector search and merge the two.
+    shows:
+      - BM25 scores that match a known library within a small margin
+      - NDCG and recall for keyword, vector and combined search
+      - Ten failed queries, sorted by cause
+      - Response time as the collection grows
+    stretch:
+      - A re-ranking step, with its gain and its cost
+      - Handling misspelled queries
+    present: A live search box, the results table and the list of failures.
+  resources:
+    - resource: anserini-start
+      locator: The Retrieval Problem, for metrics and test collections
+      role: primary
+      verified: true
+    - resource: pyserini-framework
+      locator: The whole page
+      role: alternative
+      verified: true
+    - resource: lucene-similarities
+      locator: Summary of the Ranking Methods
+      role: alternative
+      verified: true
+
+- id: project-two-stage-ranking
+  title: "Project: a recommender fit for production"
+  area: ai
+  kind: project
+  summary: Fast candidate retrieval, a ranking model, live features and a simulated A/B test, all behind an API that answers in time.
+  hours: 70
+  requires: [recommender-systems, project-ml-service]
+  recommends: [redis, inference-serving, experiments]
+  brief:
+    build: Use a dataset with timestamps. Retrieve a few hundred candidates with embeddings, rank them with a second model, serve the result under a time limit and simulate users to test a change.
+    shows:
+      - 95th-percentile response time under load, split by stage
+      - The same feature values in training and in serving, checked by a test
+      - What is shown to someone new, and to someone with a long history
+      - A simulated A/B test with a planned sample size
+    stretch:
+      - A rule that keeps results varied, and what it costs in clicks
+      - A fallback for when the ranker is down
+    present: The running service, a diagram and a dashboard with response time and quality side by side.
+  resources:
+    - resource: google-recsys
+      locator: Retrieval, Scoring and Re-ranking
+      role: primary
+      verified: true
+    - resource: movielens
+      locator: ml-32m, for its size and timestamps
+      role: alternative
+      verified: true
+
+- id: project-red-team-llm
+  title: "Project: red-team a language model"
+  area: ai
+  kind: project
+  summary: A written threat model, a repeatable set of attacks, a checked grader and a responsible report.
+  hours: 35
+  requires: [ai-safety]
+  recommends: [ai-security, statistics]
+  brief:
+    build: Pick an open model or an app you own. Decide which harms matter, write at least 100 test prompts with some generated by a tool, run them with Inspect or garak and check the grader by hand.
+    shows:
+      - The threat model, and what you chose not to test
+      - Success rates with uncertainty, not one number
+      - How often the grader agrees with you on 50 answers
+      - One defence, tested, with what it blocks by mistake
+    stretch:
+      - The same tests against a second model
+      - Attacks spread over several turns
+    present: A report that describes the failures without publishing working instructions for harm. Tell the owner first if it isn’t yours.
+  resources:
+    - resource: inspect-docs
+      locator: Tasks, solvers and scorers
+      role: primary
+      verified: true
+    - resource: garak-docs
+      locator: Your first scan, then Reading the results
+      role: primary
+      verified: true
+    - resource: owasp-llm-top10
+      locator: The list, to choose what to test
+      role: alternative
+      verified: true
+
+- id: project-interpretability
+  title: "Project: explain one behaviour of a small model"
+  area: ai
+  kind: project
+  summary: Pick something a small language model does, find the parts responsible and test your explanation by breaking it.
+  hours: 70
+  requires: [interpretability]
+  recommends: [project-train-from-scratch]
+  brief:
+    build: Choose a narrow behaviour, such as closing brackets, continuing a repeated name or comparing two numbers. Find the heads or features involved, change them and predict what will happen before you look.
+    shows:
+      - A clear statement of the behaviour, with how often the model does it
+      - Experiments that change the internals and the effect on the output
+      - A baseline, such as random heads, for comparison
+      - What your explanation doesn’t cover
+    stretch:
+      - The same behaviour in a larger model
+      - A small model trained to show it cleanly
+    present: A notebook others can rerun and a write-up with your predictions and the results.
+  resources:
+    - resource: arena-course
+      locator: Chapter 1, sections 1.2 and 1.4
+      role: primary
+      verified: true
+    - resource: transformer-circuits
+      locator: The sections on induction heads
       role: alternative
       verified: true

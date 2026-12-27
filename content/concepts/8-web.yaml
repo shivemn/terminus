@@ -184,6 +184,10 @@
     - resource: wai-intro
       locator: "Introduction, then the linked WCAG overview"
       verified: true
+    - resource: fcc-a11y
+      locator: "The whole tutorial"
+      role: alternative
+      verified: true
 
 - id: web-performance
   title: Web performance
@@ -208,6 +212,11 @@
     - resource: webdev-perf
       locator: "The whole course"
       verified: true
+    - resource: chrome-cwv-nine
+      locator: "The whole talk, 16 minutes"
+      role: alternative
+      verified: true
+      why: "From the Chrome team. Interaction to Next Paint has since replaced First Input Delay."
 
 - id: rest-apis
   title: Designing HTTP APIs
@@ -241,6 +250,11 @@
     - resource: fcc-backend
       locator: "From Introduction to Express to the Timestamp Microservice project"
       verified: true
+    - resource: sdl-rest-api
+      locator: "From “From app screens to entities” to versioning (19:32–1:40:22)"
+      role: alternative
+      verified: true
+      why: "Designs one app’s API from scratch, so every rule lands on a real screen."
 
 - id: backend-framework
   title: A backend framework
@@ -515,6 +529,10 @@
       locator: The WebSockets API overview and its guide to writing a client
       role: alternative
       verified: true
+    - resource: sdl-rest-api
+      locator: "Idempotency keys, webhooks, OAuth and the closing comparison of REST, GraphQL and gRPC (from 1:12:59)"
+      role: alternative
+      verified: true
 
 - id: project-url-shortener
   title: 'Project: a URL shortener'
@@ -666,4 +684,75 @@
     - resource: owasp-top10
       locator: As the security checklist before you launch
       role: alternative
+      verified: true
+
+- id: tailwind
+  title: Tailwind CSS
+  area: web
+  kind: tool
+  summary: Styling with small ready-made classes in the markup, so design decisions come from one shared scale.
+  hours: 6
+  requires: [html-css]
+  recommends: [react]
+  covers:
+    - topic: Utility classes
+      detail: Spacing, colour, type and layout from a fixed scale.
+    - topic: Screens and states
+      detail: Prefixes for wide screens, hover, focus and dark mode.
+    - topic: Layout
+      detail: Flex and grid without leaving the markup.
+    - topic: Repeated markup
+      detail: Making a component instead of copying a long class list.
+    - topic: Your own theme
+      detail: Colours, fonts and spacing that match a brand.
+    - topic: What it won’t do
+      detail: Accessibility, contrast and good structure are still your job.
+  resources:
+    - resource: tailwind-docs
+      locator: The whole page, then Responsive design and Dark mode
+      role: primary
+      verified: true
+    - resource: fcc-tailwind
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: frontend-mentor
+      locator: A small card or landing page
+      role: primary
+      verified: true
+
+- id: svelte
+  title: Svelte
+  area: web
+  kind: tool
+  summary: A framework that compiles components into small, direct updates of the page, with less code to write for the same result.
+  hours: 12
+  requires: [javascript, html-css]
+  recommends: [typescript]
+  covers:
+    - topic: Components
+      detail: Markup, script and scoped styles in one file.
+    - topic: State
+      detail: Declaring it, and values worked out from other values.
+    - topic: Effects
+      detail: When you need one, and why you usually don’t.
+    - topic: Props and events
+      detail: Passing data down and actions back up.
+    - topic: Lists and forms
+      detail: Keys, bindings and checking what people type.
+    - topic: SvelteKit
+      detail: Pages, loading data and forms that work without JavaScript.
+  resources:
+    - resource: svelte-tutorial
+      locator: Basic Svelte, then Basic SvelteKit
+      role: primary
+      verified: true
+      why: You edit working examples in the browser.
+    - resource: netninja-svelte
+      locator: The whole series
+      role: primary
+      verified: true
+    - resource: mdn-learn
+      locator: The JavaScript modules you are unsure of
+      role: deep-dive
       verified: true

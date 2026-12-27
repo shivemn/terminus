@@ -25,6 +25,10 @@
       locator: "The whole learning journey"
       why: "SAP's own beginner course on procure-to-pay, plan-to-produce and order-to-cash."
       verified: true
+    - resource: galal-o2c
+      locator: "The whole video, for order to cash only"
+      role: alternative
+      verified: true
 
 - id: sap-basics
   title: SAP S/4HANA basics
@@ -52,6 +56,10 @@
       verified: true
     - resource: sap-s4-feature-scope
       locator: "Finance, Sourcing and Procurement, Sales and Manufacturing"
+      verified: true
+    - resource: supertraining-sap
+      locator: "Up to 29:22: the Fiori launchpad, business partners and sales orders"
+      role: alternative
       verified: true
 
 - id: sap-abap
@@ -109,6 +117,10 @@
     - resource: omp-cobol-course
       locator: "Course 1: data sets, JCL and TSO/ISPF chapters"
       verified: true
+    - resource: hs-tech-zos
+      locator: "The whole video: ISPF, datasets, batch jobs and z/OS UNIX"
+      role: alternative
+      verified: true
 
 - id: cobol
   title: COBOL
@@ -138,6 +150,10 @@
       verified: true
     - resource: ibm-z-xplore
       locator: "Advanced challenges: COBOL"
+      role: alternative
+      verified: true
+    - resource: banas-cobol
+      locator: "The whole tutorial; files start at 1:03:17"
       role: alternative
       verified: true
 
@@ -427,6 +443,11 @@
       locator: "The whole mission: 48 modules and 18 challenges, from Low-code defined to Using Insights"
       why: "Pega's own path to the Certified System Architect exam, with a hands-on challenge after each block."
       verified: true
+    - resource: abdul-pega
+      locator: "Days 1–14 and the case life cycle video"
+      role: alternative
+      verified: true
+      why: "Recorded on Pega 8.7, an older release."
 
 - id: project-pega-case-app
   title: 'Project: build a case management app in Pega'

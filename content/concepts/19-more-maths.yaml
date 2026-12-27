@@ -25,6 +25,10 @@
     - resource: mit-1804
       locator: "Lecture notes, topics 1–10, with the problem sets"
       verified: true
+    - resource: brunton-complex
+      locator: "Lectures 1–12; it doesn’t cover conformal maps"
+      role: alternative
+      verified: true
 
 - id: ordinary-differential-equations
   title: Ordinary differential equations
@@ -77,6 +81,10 @@
     - resource: mit-18152
       locator: "Lecture notes and problem sets"
       verified: true
+    - resource: brunton-pde
+      locator: "Videos 12–23, from the PDE overview to Laplace transforms"
+      role: alternative
+      verified: true
 
 - id: abstract-algebra
   title: Abstract algebra
@@ -104,6 +112,11 @@
       locator: "Lecture notes and problem sets"
       role: alternative
       verified: true
+    - resource: macauley-group-theory
+      locator: "Lectures 1.1–5.7 for groups, 7.1–7.5 for rings"
+      role: alternative
+      verified: true
+      why: "Draws groups as Cayley graphs before proving anything about them."
 
 - id: numerical-analysis
   title: Numerical analysis
@@ -129,6 +142,10 @@
     - resource: mit-18330
       locator: "Lecture notes and homework"
       verified: true
+    - resource: solomon-cs205a
+      locator: "Lectures 1–3, 9 and 15–18: error, linear systems, roots, interpolation, integration and ODEs"
+      role: alternative
+      verified: true
 
 - id: topology
   title: Topology
@@ -151,6 +168,11 @@
     - resource: mit-18901
       locator: "Lecture notes and problem sets"
       verified: true
+    - resource: timpson-topology
+      locator: "Lectures 5–22; quotient spaces are in lecture 13"
+      role: alternative
+      verified: true
+      why: "A first-semester course, in the same order as a textbook."
 
 - id: functional-analysis
   title: Functional analysis
@@ -202,6 +224,10 @@
       verified: true
     - resource: or-tools
       locator: "Linear optimization, then assignment"
+      role: alternative
+      verified: true
+    - resource: mit-6046-lp
+      locator: "The whole lecture"
       role: alternative
       verified: true
 
@@ -294,6 +320,11 @@
       locator: "Sample questions and solutions"
       role: alternative
       verified: true
+    - resource: rabi-actuarial
+      locator: "Parts 3–9, from interest theory to benefit reserves"
+      role: alternative
+      verified: true
+      why: "Follows this topic list almost exactly."
 
 - id: loss-models
   title: Loss models and insurance data
@@ -318,6 +349,14 @@
   resources:
     - resource: loss-data-analytics
       locator: "Chapters 1–7"
+      verified: true
+    - resource: mancinelli-reserving
+      locator: "The whole video, for reserving"
+      role: alternative
+      verified: true
+    - resource: bin-z-frequency
+      locator: "The whole lecture, for frequency models"
+      role: alternative
       verified: true
 
 - id: project-pricing-model

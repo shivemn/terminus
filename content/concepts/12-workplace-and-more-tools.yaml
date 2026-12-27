@@ -962,6 +962,11 @@
       locator: "The Admin Beginner trail, then Admin Intermediate"
       why: "Salesforce's own free training, with hands-on challenges checked in a free practice org."
       verified: true
+    - resource: sfdcfacts-admin
+      locator: "Days 1–12, 16 and 17: objects, fields, security and flows"
+      role: alternative
+      verified: true
+      why: "Skip days 13–14: Flow has replaced Workflow Rules and Process Builder."
 
 - id: servicenow
   title: ServiceNow
@@ -986,6 +991,10 @@
   resources:
     - resource: servicenow-dev
       locator: "The free developer program: its learning plans and a personal developer instance"
+      verified: true
+    - resource: servicenow-universe-admin
+      locator: "From Getting PDI to ACLs, and on from there"
+      role: alternative
       verified: true
 
 - id: project-ios-app
@@ -1129,6 +1138,10 @@
       locator: All lessons, editing the examples as you go
       role: primary
       verified: true
+    - resource: fcc-latex
+      locator: "The whole tutorial"
+      role: alternative
+      verified: true
 
 - id: aws
   title: "Amazon Web Services (AWS)"
@@ -1185,6 +1198,11 @@
       locator: "Get started, Core concepts, then Write tests"
       verified: true
       role: alternative
+    - resource: playwright-vscode
+      locator: "The whole video"
+      role: alternative
+      verified: true
+      why: "From the Playwright team."
 
 - id: load-testing
   title: "Load testing with k6 and JMeter"
@@ -1214,6 +1232,10 @@
       locator: "Getting Started, Building a Test Plan, Building a Web Test Plan"
       verified: true
       role: alternative
+    - resource: chapsas-k6
+      locator: "The whole video: stress, spike, load and soak tests in k6"
+      role: alternative
+      verified: true
 
 - id: ruby-rails
   title: "Ruby and Rails"
@@ -1242,6 +1264,11 @@
     - resource: rails-getting-started
       locator: "The whole guide"
       verified: true
+    - resource: fcc-rails
+      locator: "The whole course"
+      role: alternative
+      verified: true
+      why: "From 2020: use the official guide for the current version and for deploying."
 
 - id: powershell
   title: "PowerShell"
@@ -1262,6 +1289,10 @@
   resources:
     - resource: powershell-101
       locator: "The whole book, from Getting started"
+      verified: true
+    - resource: young-powershell
+      locator: "The whole video"
+      role: alternative
       verified: true
 
 - id: sas

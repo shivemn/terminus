@@ -538,7 +538,8 @@ async function smoke() {
 }
 
 try {
-  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 95000 };
+  // search.json is only fetched when someone opens search. Raised from 95 kB in December 2026, when 280 entries were added.
+  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 110000 };
   const allStops = JSON.parse(readFileSync(dist + '/stops.json', 'utf8'));
   const sizes = Object.entries(allStops).map(([id, expected]) => {
     const stop = readFileSync(dist + '/stops/' + id + '.json');

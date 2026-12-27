@@ -572,3 +572,250 @@
   topics: [networking, os-processes-memory, linux-admin]
   question: "A site opens by address but the same host name fails to resolve. What would you check?"
   answer: "Check the configured DNS resolver and compare the name lookup on another device. A successful connection by address narrows the problem to name resolution."
+
+- id: cks
+  title: "Certified Kubernetes Security Specialist (CKS)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
+  group: security
+  cost: exam
+  price: "US$445 for the exam alone"
+  why: "Practise locking down a Kubernetes cluster on the command line: network rules, permissions and what a container may do. Take the CKA first, because this exam requires it."
+  routes: [platform-engineer, devops-engineer, security-engineer, detection-response-engineer]
+  topics: [kubernetes, cloud-iam, security-fundamentals]
+  question: "A container is broken into. Which setting decides whether the attacker can call the Kubernetes API?"
+  answer: "The permissions of its service account. Give each workload its own account with only the access it uses, and don’t mount a token into a container that never calls the API."
+
+- id: kcsa
+  title: "Kubernetes and Cloud Native Security Associate (KCSA)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/
+  group: security
+  cost: exam
+  price: "US$250 for the exam alone"
+  why: "Learn the vocabulary of cloud security, from the cluster down to the code. It suits someone who uses Kubernetes and has to talk to a security team."
+  routes: [security-analyst, grc-analyst, devops-engineer]
+  topics: [kubernetes, security-fundamentals, security-compliance]
+  question: "An image has no known weaknesses today. Is it safe to stop scanning it?"
+  answer: "No. New weaknesses are found in old software every week. Scan again on a schedule, and know which running programs use each image."
+
+- id: lfcs
+  title: "Linux Foundation Certified System Administrator (LFCS)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/
+  group: systems
+  cost: exam
+  price: "US$445 for the exam alone"
+  why: "Prove that you can run a Linux server from the command line. Practise storage, users, services and networking until you no longer need notes."
+  routes: [system-administrator, devops-engineer, cloud-engineer, support-engineer]
+  topics: [linux-admin, shell-tools, networking]
+  question: "A service works after you start it by hand, but not after a restart. What did you miss?"
+  answer: "Enabling it. Starting a service affects only the current session, while enabling it tells the system to start it at every boot."
+
+- id: capa
+  title: "Certified Argo Project Associate (CAPA)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/certified-argo-project-associate-capa/
+  group: cloud
+  cost: exam
+  price: "US$250 for the exam alone"
+  why: "Learn the four Argo tools, including Argo CD for deployments from Git. Useful if your team already runs Kubernetes."
+  routes: [platform-engineer, devops-engineer]
+  topics: [argo-cd, kubernetes, ci-cd]
+  question: "Argo CD says an application is synced, yet users see errors. Is Argo CD wrong?"
+  answer: "Not necessarily. Synced means the cluster matches Git. Health is a separate question, and the settings in Git may be the mistake."
+
+- id: pca
+  title: "Prometheus Certified Associate (PCA)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/prometheus-certified-associate/
+  group: cloud
+  cost: exam
+  price: "US$250 for the exam alone"
+  why: "Learn to measure a running system: choosing metrics, writing queries and setting alerts that people don’t learn to ignore."
+  routes: [platform-engineer, devops-engineer, system-administrator]
+  topics: [observability, incident-management, linux-admin]
+  question: "A counter of requests falls to zero at 10:05. Did traffic stop?"
+  answer: "Perhaps not. Counters restart from zero when a program restarts. Ask for the rate of change, which Prometheus corrects for restarts."
+
+- id: otca
+  title: "OpenTelemetry Certified Associate (OTCA)"
+  issuer: "The Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/
+  group: cloud
+  cost: exam
+  price: "US$250 for the exam alone"
+  why: "Learn the open standard for traces, metrics and logs. Practise by following one request through several services."
+  routes: [platform-engineer, devops-engineer, backend-engineer]
+  topics: [opentelemetry, observability, microservices]
+  question: "A trace stops at the second of three services. What would you check first?"
+  answer: "Whether the second service passes the trace context on when it calls the third. Without that header, the third service starts a new trace of its own."
+
+- id: github-foundations
+  title: "GitHub Foundations"
+  issuer: "GitHub, through Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/
+  group: software
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Cover the everyday parts of GitHub: repositories, pull requests, issues and permissions. A gentle first exam if you are new to working in a team."
+  routes: [software-engineer, technical-writer, developer-advocate, qa-engineer]
+  topics: [git, software-engineering]
+  question: "You want someone to suggest a change to a repository they can’t write to. What do they do?"
+  answer: "They fork it, push the change to their own copy and open a pull request. You review it before anything reaches your repository."
+
+- id: github-actions-cert
+  title: "GitHub Actions"
+  issuer: "GitHub, through Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/github-actions/
+  group: cloud
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Show that you can write, share and secure workflows. Build a real one first, with tests, a cache and a deployment."
+  routes: [devops-engineer, platform-engineer, software-engineer]
+  topics: [github-actions, ci-cd, git]
+  question: "A workflow uses someone else’s action by the tag v4. What is the risk?"
+  answer: "The owner can move a tag to different code. Fixing the action to a full commit id means you run exactly the version you checked."
+
+- id: comptia-network-plus
+  title: "CompTIA Network+"
+  issuer: "CompTIA"
+  url: https://www.comptia.org/en-us/certifications/network/
+  group: systems
+  cost: exam
+  price: "Check regional exam pricing with CompTIA"
+  why: "Learn how networks are built and how to find faults in them, without tying yourself to one maker’s equipment."
+  routes: [system-administrator, support-engineer, telecom-engineer, security-analyst]
+  topics: [networking, wireshark, cloud-networking]
+  question: "A laptop has an address starting 169.254. What does that tell you?"
+  answer: "It asked for an address and got no answer, so it chose one itself. Check the cable or Wi-Fi first, and then the server that hands out addresses."
+
+- id: comptia-cysa-plus
+  title: "CompTIA CySA+"
+  issuer: "CompTIA"
+  url: https://www.comptia.org/en-us/certifications/cybersecurity-analyst/
+  group: security
+  cost: exam
+  price: "Check regional exam pricing with CompTIA"
+  why: "Practise the work of a security analyst: reading alerts, ranking weaknesses and writing up what happened. Go for Security+ or some experience first."
+  routes: [security-analyst, detection-response-engineer]
+  topics: [threat-detection, log-analysis, incident-management]
+  question: "Two weaknesses are found. One scores 9.8 on a test machine with no network, the other 7.5 on a public server. Which first?"
+  answer: "The public server. A score describes the weakness, not your situation. What it can reach, and who can reach it, decides the order."
+
+- id: btl1
+  title: "Blue Team Level 1 (BTL1)"
+  issuer: "Security Blue Team"
+  url: https://www.securityblue.team/certifications/blue-team-level-1
+  group: security
+  cost: programme
+  price: "£399 for the training and the exam"
+  why: "Learn defence by doing it: phishing emails, logs, disk evidence and a practical investigation as the exam."
+  routes: [security-analyst, detection-response-engineer]
+  topics: [threat-detection, digital-forensics, splunk]
+  question: "An email looks like phishing. What do you check without clicking anything?"
+  answer: "The headers that show where it came from, the real address behind each link and the hash of any attachment. Then find out who else received it."
+
+- id: oscp
+  title: "OffSec Certified Professional (OSCP+)"
+  issuer: "OffSec"
+  url: https://www.offsec.com/courses/pen-200/
+  group: security
+  cost: programme
+  price: "US$1,749 for the course and exam, or US$1,699 for the exam alone"
+  why: "Break into practice machines by yourself and write a professional report. It is expensive and hard, so do free labs until they feel routine."
+  routes: [penetration-tester, security-engineer]
+  topics: [metasploit, nmap, web-security, systems-security]
+  question: "You have a way in as an ordinary user. What do you look for next?"
+  answer: "A way to gain more rights: programs that run as administrator, passwords left in files, weak permissions and missing updates. Note each step, because the report needs it."
+
+- id: microsoft-sc-900
+  title: "Microsoft Security, Compliance, and Identity Fundamentals (SC-900)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/
+  group: security
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Get the vocabulary of security, identity and compliance in Microsoft’s products. A first step for people who work beside a security team."
+  routes: [grc-analyst, identity-engineer, support-engineer]
+  topics: [security-fundamentals, enterprise-identity, security-compliance]
+  question: "What is the difference between proving who you are and being allowed to do something?"
+  answer: "The first is authentication and the second is authorisation. A correct password gets you in, but a policy still decides what you can open."
+
+- id: microsoft-sc-300
+  title: "Microsoft Identity and Access Administrator (SC-300)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/
+  group: security
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Learn to run logins for a company on Microsoft Entra: single sign-on, access rules and regular reviews of who has what."
+  routes: [identity-engineer, system-administrator, security-engineer]
+  topics: [enterprise-identity, authentication, cloud-iam]
+  question: "Someone changes teams. Their new access works. What is usually forgotten?"
+  answer: "Taking away the old access. Without a review, people collect rights as they move, and one stolen account can then reach far too much."
+
+- id: microsoft-sc-200
+  title: "Microsoft Security Operations Analyst (SC-200)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/
+  group: security
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Practise finding and handling threats with Microsoft Sentinel and Defender, including writing the queries behind an alert."
+  routes: [security-analyst, detection-response-engineer]
+  topics: [threat-detection, detection-engineering, azure]
+  question: "A rule raises 300 alerts a day and none has been real. Should you turn it off?"
+  answer: "First find out what it was meant to catch and whether it can be narrowed. If nobody can say, retire it and record the gap, so the decision is on purpose."
+
+- id: neo4j-certified-professional
+  title: "Neo4j Certified Professional"
+  issuer: "Neo4j"
+  url: https://graphacademy.neo4j.com/certifications/neo4j-certification/
+  group: data-ai
+  cost: free
+  price: "Free, with free retakes after 24 hours"
+  why: "Check that you can model data as a graph and query it in Cypher. The free GraphAcademy courses cover the ground first."
+  routes: [data-engineer, backend-engineer]
+  topics: [neo4j, graph-algorithms, sql]
+  question: "Should a person’s city be a property or its own node?"
+  answer: "Make it a node if you will ask about cities, such as who lives in the same one. If it is only shown on a page, a property is simpler."
+
+- id: nvidia-genai-llm-associate
+  title: "NVIDIA Generative AI LLMs Associate (NCA-GENL)"
+  issuer: "NVIDIA"
+  url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+  group: data-ai
+  cost: exam
+  price: "US$125 per exam"
+  why: "Cover the basics of building with language models: how they work, prompting, evaluation and running them."
+  routes: [ai-engineer, ml-engineer, agentic-ai-engineer]
+  topics: [llm-basics, transformers, llm-evaluation]
+  question: "A model gives different answers to the same question. Is it broken?"
+  answer: "Usually not. Most settings pick each next word with some randomness. Lower the temperature for steadier answers, and test on many runs, not one."
+
+- id: nvidia-ai-infrastructure-associate
+  title: "NVIDIA AI Infrastructure and Operations Associate (NCA-AIIO)"
+  issuer: "NVIDIA"
+  url: https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/
+  group: data-ai
+  cost: exam
+  price: "US$125 per exam"
+  why: "Learn what a machine room for AI needs: GPUs, networks, storage, power and the software that keeps them busy."
+  routes: [platform-engineer, cloud-engineer, inference-engineer, mlops-engineer]
+  topics: [parallel-computing, inference-serving, cloud-basics]
+  question: "GPUs sit at 30% use during training. Do you need more of them?"
+  answer: "Probably not. They may be waiting for data or for each other. Look at storage, the network and how the data is loaded before you buy anything."
+
+- id: gcp-ml-engineer
+  title: "Google Cloud Professional Machine Learning Engineer"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/machine-learning-engineer
+  group: data-ai
+  cost: exam
+  price: "US$200 per exam, plus tax where it applies"
+  why: "Practise taking a model from an idea to something that runs and is watched on Google Cloud. Google suggests three or more years in the industry first."
+  routes: [ml-engineer, mlops-engineer, ai-engineer]
+  topics: [mlops, machine-learning, gcp]
+  question: "A model was accurate at launch and is worse three months later. No code changed. Why?"
+  answer: "The world changed. People, prices or products are different from the training data. Compare today’s inputs with those used in training, then retrain and test."

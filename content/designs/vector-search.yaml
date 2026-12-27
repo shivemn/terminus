@@ -1,0 +1,299 @@
+id: vector-search
+title: Design a vector search service
+like:
+  - Spotify recommendations
+  - Google Lens
+  - Pinterest visual search
+level: advanced
+group: block
+summary: See how a service finds the most similar songs, pictures or paragraphs among 100 million. It turns
+  each one into a list of numbers and searches a map of neighbours instead of comparing them all.
+lesson:
+  term: Recall
+  definition: The share of the true nearest neighbours that a fast, approximate search managed to find.
+  question: The ten closest songs are known. The fast search returns ten songs, and eight of them are on that
+    list. What is its recall?
+  answer: "Eight out of ten, or 80%. Searching more of the map would find the others and take longer. Whether
+    80% is enough depends on the product: fine for suggestions, poor for finding a duplicate."
+stops:
+  - embeddings
+  - information-retrieval
+  - rag
+  - caching
+  - partitioning-replication
+  - scaling-load-balancing
+  - messaging
+diagram:
+  width: 1030
+  height: 440
+  nodes:
+    - id: app
+      name: Search page
+      sub: Words or a picture
+      kind: edge
+      icon: search
+      x: 110
+      y: 220
+    - id: api
+      name: Search service
+      sub: Asks, merges, filters
+      kind: service
+      icon: server
+      x: 380
+      y: 220
+      stop: scaling-load-balancing
+    - id: emb
+      name: Embedding model
+      sub: Turns input to numbers
+      kind: service
+      icon: brain
+      x: 380
+      y: 70
+      stop: embeddings
+    - id: shard
+      name: Index servers
+      sub: Each holds one part
+      kind: service
+      icon: spider
+      x: 650
+      y: 220
+      stop: information-retrieval
+    - id: meta
+      name: Item details
+      sub: Price, language, rights
+      kind: store
+      icon: database
+      x: 380
+      y: 370
+    - id: src
+      name: New items
+      sub: Added and changed
+      kind: external
+      icon: upload
+      x: 920
+      y: 370
+    - id: build
+      name: Index builder
+      sub: Makes a new index
+      kind: service
+      icon: arrows
+      x: 920
+      y: 220
+    - id: files
+      name: Index files
+      sub: Versions, ready to load
+      kind: store
+      icon: box
+      x: 920
+      y: 70
+  edges:
+    - id: ask
+      from: app
+      to: api
+      pts:
+        - - 200
+          - 220
+        - - 290
+          - 220
+      label:
+        text: query
+        x: 245
+        y: 206
+        anchor: middle
+      two: true
+    - id: em
+      from: api
+      to: emb
+      pts:
+        - - 380
+          - 187
+        - - 380
+          - 103
+      label:
+        text: to numbers
+        x: 392
+        y: 149
+        anchor: start
+      two: true
+    - id: fan
+      from: api
+      to: shard
+      pts:
+        - - 470
+          - 220
+        - - 560
+          - 220
+      label:
+        text: to all parts
+        x: 515
+        y: 206
+        anchor: middle
+      two: true
+    - id: fil
+      from: api
+      to: meta
+      pts:
+        - - 380
+          - 253
+        - - 380
+          - 337
+      label:
+        text: details
+        x: 392
+        y: 299
+        anchor: start
+      two: true
+    - id: new
+      from: src
+      to: build
+      pts:
+        - - 920
+          - 337
+        - - 920
+          - 253
+      label:
+        text: items
+        x: 932
+        y: 299
+        anchor: start
+    - id: wr
+      from: build
+      to: files
+      pts:
+        - - 920
+          - 187
+        - - 920
+          - 103
+      label:
+        text: new version
+        x: 932
+        y: 149
+        anchor: start
+    - id: ld
+      from: files
+      to: shard
+      pts:
+        - - 830
+          - 70
+        - - 650
+          - 70
+        - - 650
+          - 187
+      label:
+        text: load
+        x: 740
+        y: 56
+        anchor: middle
+    - id: fresh
+      from: build
+      to: shard
+      pts:
+        - - 830
+          - 220
+        - - 740
+          - 220
+      label:
+        text: just added
+        x: 785
+        y: 206
+        anchor: middle
+flows:
+  - id: find
+    name: Someone searches with a picture
+    steps:
+      - text: The page sends a picture. The service asks the model to turn it into a list of numbers.
+        edges:
+          - ask
+          - em
+      - text: It sends those numbers to every index server at once, because the closest items could be on any of them.
+        edges:
+          - fan
+      - text: Each server walks from neighbour to closer neighbour and returns its best 100.
+        edges:
+          - fan
+        reverse:
+          - fan
+      - text: The service joins the lists, looks up the details and drops anything that is sold out or not allowed.
+        edges:
+          - fil
+      - text: It returns the best 20 that are left.
+        edges:
+          - ask
+        reverse:
+          - ask
+  - id: refresh
+    name: The catalogue changes
+    steps:
+      - text: New items arrive all day. The builder turns them into numbers with the same model.
+        edges:
+          - new
+      - text: They go straight into a small extra index, so they can be found within minutes.
+        edges:
+          - fresh
+      - text: Each night the builder makes a full new index and tests its recall on known answers.
+        edges:
+          - wr
+      - text: Servers load the new version one by one, and the old one stays ready in case it is worse.
+        edges:
+          - ld
+requirements:
+  features:
+    - Find the most similar items to words, a picture or another item
+    - Filter by details such as price and language
+    - Show new items within minutes
+    - Change the model without going offline
+  qualities:
+    - Answers in under 100 milliseconds
+    - Recall is measured, not assumed
+    - Memory cost stays under control
+numbers:
+  assumption: "Our assumption: 100 million items, 768 numbers for each and 2,000 searches a second."
+  rows:
+    - what: Raw numbers
+      size: about 307 GB
+      how: 100 million × 768 × 4 bytes.
+    - what: Compressed
+      size: about 10 GB
+      how: 100 million × 96 bytes, with some loss of accuracy.
+    - what: Neighbour links
+      size: about 13 GB
+      how: 32 links for each item × 4 bytes × 100 million.
+decisions:
+  - title: Approximate search
+    text: Comparing with all 100 million is exact and far too slow. A neighbour map checks a few thousand and
+      finds most of the right ones.
+  - title: Compress, then check again
+    text: Search the small versions first, then compare the best few hundred using the full numbers from disk.
+  - title: Join keyword search
+    text: Vectors miss exact names and product codes. Run both and merge the lists.
+  - title: Rebuild instead of editing forever
+    text: Deleting from a neighbour map leaves holes. A fresh index each night is simpler, with a small one for
+      today’s items.
+breaks:
+  - what: The filter removes almost everything.
+    fix: Ask for more candidates, or search only inside the allowed group when it is small.
+  - what: The model changes.
+    fix: Numbers from two models can’t be compared. Build a complete second index and switch both together.
+  - what: One index server is slow.
+    fix: Every search waits for the slowest part. Keep two copies of each part and ask the second when the first
+      is late.
+companies:
+  - name: Spotify
+    text: Voyager, released in 2023, is its successor to Annoy for nearest-neighbour search. It builds on hnswlib,
+      which Spotify found ten times faster than Annoy. Many Spotify systems search in memory, so they have no
+      separate database cluster to run.
+    links:
+      - title: "Introducing Voyager: Spotify’s New Nearest-Neighbor Search Library"
+        publisher: Spotify
+        year: "2023"
+        url: https://engineering.atspotify.com/2023/10/introducing-voyager-spotifys-new-nearest-neighbor-search-library
+        verified: true
+  - name: Meta
+    text: Faiss was built for collections of a billion vectors. The 2017 post reports searches 8.5 times faster
+      than the best published before it, and explains the trade between speed, memory and accuracy.
+    links:
+      - title: "Faiss: A library for efficient similarity search"
+        publisher: Meta
+        year: "2017"
+        url: https://engineering.fb.com/2017/03/29/data-infrastructure/faiss-a-library-for-efficient-similarity-search/
+        verified: true

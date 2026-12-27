@@ -1,0 +1,318 @@
+id: access-control
+title: Design an access control service
+like:
+  - Google Drive sharing
+  - GitHub permissions
+  - Notion
+level: advanced
+group: block
+summary: See how one service answers “may this person open this?” for every app in a company. It stores access
+  as relationships, follows them through groups and folders, and never lets a removed person back in through
+  an old copy.
+lesson:
+  term: Relationship tuple
+  definition: One fact about access, such as “Asha is an editor of the folder Budget”. Permissions are worked
+    out by following these facts.
+  question: Asha is in the group Finance, and Finance can view the folder Budget. The file Q3 is inside Budget.
+    Can Asha view Q3?
+  answer: Yes. The service follows file to folder, folder to group and group to person. No fact mentions Asha
+    and Q3 together, so removing Asha from Finance removes the access everywhere at once.
+stops:
+  - authentication
+  - enterprise-identity
+  - caching
+  - graph-algorithms
+  - partitioning-replication
+  - distributed-systems
+  - messaging
+diagram:
+  width: 1030
+  height: 653
+  nodes:
+    - id: app
+      name: Apps
+      sub: Docs, mail, photos
+      kind: edge
+      icon: file
+      x: 110
+      y: 283
+      stop: enterprise-identity
+    - id: check
+      name: Check servers
+      sub: Follow relationships
+      kind: service
+      icon: shield
+      x: 380
+      y: 283
+      stop: graph-algorithms
+    - id: cache
+      name: Check cache
+      sub: Recent answers
+      kind: store
+      icon: cache
+      x: 380
+      y: 133
+      stop: caching
+    - id: rules
+      name: Rules
+      sub: What each role allows
+      kind: store
+      icon: lock
+      x: 380
+      y: 433
+    - id: db
+      name: Relationship store
+      sub: Copies in each region
+      kind: store
+      icon: database
+      x: 650
+      y: 283
+      stop: partitioning-replication
+    - id: log
+      name: Change log
+      sub: Every edit, in order
+      kind: store
+      icon: queue
+      x: 650
+      y: 433
+      stop: messaging
+    - id: idx
+      name: Group index
+      sub: Nested groups, flattened
+      kind: service
+      icon: users
+      x: 920
+      y: 283
+      stop: graph-algorithms
+    - id: audit
+      name: Audit
+      sub: Who had access, when
+      kind: external
+      icon: eye
+      x: 650
+      y: 583
+  edges:
+    - id: ask
+      from: app
+      to: check
+      pts:
+        - - 200
+          - 283
+        - - 290
+          - 283
+      label:
+        text: may Asha?
+        x: 245
+        y: 269
+        anchor: middle
+      two: true
+    - id: ca
+      from: check
+      to: cache
+      pts:
+        - - 380
+          - 250
+        - - 380
+          - 166
+      label:
+        text: recent?
+        x: 392
+        y: 212
+        anchor: start
+      two: true
+    - id: ru
+      from: check
+      to: rules
+      pts:
+        - - 380
+          - 316
+        - - 380
+          - 400
+      label:
+        text: rules
+        x: 392
+        y: 362
+        anchor: start
+      two: true
+    - id: rd
+      from: check
+      to: db
+      pts:
+        - - 470
+          - 283
+        - - 560
+          - 283
+      label:
+        text: read
+        x: 515
+        y: 269
+        anchor: middle
+      two: true
+    - id: wr
+      from: app
+      to: db
+      pts:
+        - - 110
+          - 250
+        - - 110
+          - 50
+        - - 650
+          - 50
+        - - 650
+          - 250
+      label:
+        text: share or remove
+        x: 380
+        y: 36
+        anchor: middle
+      two: true
+    - id: ch
+      from: db
+      to: log
+      pts:
+        - - 650
+          - 316
+        - - 650
+          - 400
+      label:
+        text: changes
+        x: 662
+        y: 362
+        anchor: start
+    - id: fl
+      from: log
+      to: idx
+      pts:
+        - - 740
+          - 433
+        - - 920
+          - 433
+        - - 920
+          - 316
+      label:
+        text: groups
+        x: 830
+        y: 419
+        anchor: middle
+    - id: gi
+      from: idx
+      to: db
+      pts:
+        - - 830
+          - 283
+        - - 740
+          - 283
+      label:
+        text: members
+        x: 785
+        y: 269
+        anchor: middle
+    - id: au
+      from: log
+      to: audit
+      pts:
+        - - 650
+          - 466
+        - - 650
+          - 550
+      label:
+        text: history
+        x: 662
+        y: 512
+        anchor: start
+flows:
+  - id: check
+    name: Someone opens a file
+    steps:
+      - text: "The app asks: may Asha view this file? It includes the version stamp saved with the file."
+        edges:
+          - ask
+      - text: A check server looks for a recent answer that is at least as new as that stamp.
+        edges:
+          - ca
+      - text: "If there is none, it reads the rules: viewers include editors, and a file inherits from its folder."
+        edges:
+          - ru
+      - text: It reads the relationships for the file, its folder and the groups named there, several at a time.
+        edges:
+          - rd
+      - text: It stops at the first path that reaches Asha, saves the answer and replies.
+        edges:
+          - ca
+          - ask
+        reverse:
+          - ask
+  - id: remove
+    name: Someone loses access
+    steps:
+      - text: The owner removes the Finance group from a folder. The app writes that change and gets a version stamp
+          back.
+        edges:
+          - wr
+      - text: The change goes into the log, in the same order for every region.
+        edges:
+          - ch
+      - text: The group index updates its flattened lists, and the audit record is kept.
+        edges:
+          - fl
+          - gi
+          - au
+      - text: The next edit to the file saves the new stamp. A check with that stamp can’t use an answer from before
+          the removal.
+        edges:
+          - ask
+          - rd
+requirements:
+  features:
+    - Answer whether a person may do something to an item
+    - List who can reach an item, and why
+    - Support groups inside groups, and folders inside folders
+    - Keep a record of every change
+  qualities:
+    - Answers in a few milliseconds, because every page waits for it
+    - A removal is never undone by an old copy
+    - Says no when it can’t find out
+numbers:
+  assumption: "Our assumption: 20 million people, 1 billion files, 50 pages a day for each person and 10 checks
+    for each page."
+  rows:
+    - what: Checks
+      size: about 350,000 a second at peak
+      how: 20 million × 50 × 10 is 10 billion a day, or 116,000 a second on average. Peak is 3 times that.
+    - what: Relationships
+      size: about 5 billion
+      how: Five for each file, on average.
+    - what: Storage
+      size: about 500 GB before copies
+      how: 5 billion × 100 bytes.
+decisions:
+  - title: Relationships, not a list for each file
+    text: Changing one group changes access to a million files at once. The cost is following links at read time.
+  - title: Version stamps
+    text: Reading the newest data everywhere is slow. A stamp says how fresh an answer must be, so most checks can
+      use a nearby copy.
+  - title: Flatten large groups ahead of time
+    text: Following ten levels of groups on every request is slow. A separate index keeps them flattened, at the
+      price of extra work on each change.
+  - title: One shared service
+    text: Every app gets the same rules and one audit trail. It also means this service must be more reliable than
+      any app that uses it.
+breaks:
+  - what: A celebrity’s file is opened by millions at once.
+    fix: Join identical checks that arrive together, so one lookup answers them all.
+  - what: A group contains a group that contains the first group.
+    fix: Refuse the change that closes the loop, and limit the depth of every check.
+  - what: The service is unreachable.
+    fix: Refuse access by default. For low-risk pages, an app may use an answer it saved seconds ago.
+companies:
+  - name: Google
+    text: Zanzibar decides access for Calendar, Cloud, Drive, Maps, Photos and YouTube. The 2019 paper reports
+      trillions of access control lists, millions of checks a second, 95% answered in under 10 milliseconds
+      and more than 99.999% availability over three years. Its answers respect the order in which people made
+      their changes.
+    links:
+      - title: "Zanzibar: Google’s Consistent, Global Authorization System"
+        publisher: Google
+        year: "2019"
+        url: https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/
+        verified: true

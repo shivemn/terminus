@@ -1,14 +1,14 @@
 ---
 import { withBase } from '../../lib/base';
 import Catalogue from '../../components/Catalogue.astro';
-import { KIND_LABEL, repoAnchor, repoTerms } from '../../lib/repos';
+import { KIND_LABEL, SWAP_LABEL, repoAnchor, repoTerms, repoTypes } from '../../lib/repos';
 import Base from '../../layouts/Base.astro';
 import { content, listOf } from '../../lib/site';
 
 const c = content();
 const sectionAreas: Record<string, string> = {
   'study-plans': 'foundations', algorithms: 'algorithms', 'system-design': 'systems',
-  craft: 'programming', ai: 'ai', 'real-code': 'infra',
+  craft: 'programming', ai: 'ai', 'real-code': 'infra', 'open-swaps': 'product', deeper: 'security',
 };
 const shelves = c.repoShelves;
 const title = (id: string) => c.concepts.find((x) => x.id === id)!.title;
@@ -34,7 +34,7 @@ const name = (repo: string) => repo.split('/')[1];
     </dl>
   </header>
 
-  <Catalogue kind="repos" unit="repos" placeholder="Search a repo, topic or file" types={KIND_LABEL} languages={languages} />
+  <Catalogue kind="repos" unit="repos" placeholder="Search a repo, topic or file" types={{ ...KIND_LABEL, swap: SWAP_LABEL }} languages={languages} />
   <nav class="k-chips" aria-label="Shelves">
     {shelves.map((s) => <a class="k-chip" data-jump={'shelf-' + s.id} data-total={s.topics.reduce((n, t) => n + t.repos.length, 0)} data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
   </nav>
@@ -55,7 +55,7 @@ const name = (repo: string) => repo.split('/')[1];
                 <p class="k-card-s">{t.summary}</p>
                 <ul class="names">
                   {t.repos.map(r => (
-                    <li data-entry={r.repo} data-language={r.language} data-type={r.kind} data-text={repoTerms(t, r)}>
+                    <li data-entry={r.repo} data-language={r.language} data-type={repoTypes(r)} data-text={repoTerms(t, r)}>
                       <a href={withBase('/repos/' + t.id + '#' + repoAnchor(r.repo))} title={r.repo}>{name(r.repo)}</a>
                     </li>
                   ))}

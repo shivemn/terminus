@@ -404,6 +404,10 @@
     - resource: kafka-docs
       locator: "Introduction, then Design"
       verified: true
+    - resource: confluent-kafka-101
+      locator: "The videos on topics, partitioning, brokers, replication, producers and consumers"
+      role: alternative
+      verified: true
 
 - id: microcontrollers
   title: Microcontrollers
@@ -471,6 +475,10 @@
     - resource: wokwi
       locator: "Wire up I2C and SPI sensors in the simulator"
       verified: true
+    - resource: electronoobs-serial
+      locator: "The whole video; it doesn’t cover CAN"
+      role: alternative
+      verified: true
 
 - id: rtos
   title: Real-time operating systems
@@ -498,6 +506,10 @@
       verified: true
     - resource: wokwi
       locator: "ESP32 projects using FreeRTOS tasks and queues"
+      verified: true
+    - resource: digikey-rtos
+      locator: "Parts 1–11"
+      role: alternative
       verified: true
 
 - id: embedded-linux
@@ -542,6 +554,11 @@
       locator: The whole guide, then Creating Your Own General Layer
       role: alternative
       verified: true
+    - resource: digikey-embedded-linux
+      locator: "Parts 1–7, from Buildroot to Yocto"
+      role: alternative
+      verified: true
+      why: "Builds a bootable image, then patches the device tree."
 
 - id: project-embedded
   title: "Project: build a working device"
@@ -728,6 +745,15 @@
       locator: Sharding, Consistent Hashing and CAP Theorem in core concepts
       role: alternative
       verified: true
+    - resource: kleppmann-distributed
+      locator: "Lectures 5.1–5.3 and 7.3: replication, quorums and eventual consistency"
+      role: alternative
+      verified: true
+      why: "By the author of Designing Data-Intensive Applications."
+    - resource: kuper-sharding
+      locator: "The parts on sharding and consistent hashing"
+      role: alternative
+      verified: true
 
 - id: microservices
   title: Microservices and their patterns
@@ -813,5 +839,299 @@
       verified: true
     - resource: microservices-io
       locator: 'The reliability patterns: circuit breaker and its neighbours'
+      role: alternative
+      verified: true
+    - resource: aws-resilient-microservices
+      locator: "The whole talk: circuit breakers, sagas and fault injection"
+      role: alternative
+      verified: true
+
+- id: performance-engineering
+  title: Performance engineering
+  area: systems
+  summary: "Finding out where a program spends its time and making it faster: honest measurement, profilers, memory layout and knowing when to stop."
+  hours: 40
+  requires: [computer-architecture, c-and-memory]
+  recommends: [os-processes-memory, cpp, linux-admin]
+  covers:
+    - topic: Measuring honestly
+      detail: Warm-up, repeated runs, noise, and comparing distributions instead of single numbers.
+    - topic: Profilers
+      detail: Sampling with perf, reading a flame graph, and telling time on the processor from time spent waiting.
+    - topic: Caches and memory layout
+      detail: Cache lines, locality, arrays of structures against structures of arrays, and false sharing.
+    - topic: Branches and pipelines
+      detail: Mispredictions, dependency chains and why the same work can take different time.
+    - topic: Vectorised code
+      detail: What the compiler does for you, how to check, and when to write it by hand.
+    - topic: Latency and throughput
+      detail: Queues, tail latency, and why an average hides the slow requests.
+    - topic: A method for whole systems
+      detail: Going through use, saturation and errors for each resource before guessing.
+    - topic: Knowing when to stop
+      detail: Setting a target first, and leaving code alone once it is met.
+  resources:
+    - resource: algorithmica-hpc
+      locator: "Part I: Performance Engineering"
+      role: primary
+      verified: true
+      why: Short chapters that each explain one hardware effect and measure it.
+    - resource: mit-6172
+      locator: The lecture videos, starting with the introduction and matrix multiplication
+      role: primary
+      verified: true
+    - resource: perf-ninja
+      locator: The labs in order, one bottleneck at a time
+      role: primary
+      verified: true
+    - resource: gregg-linux-perf
+      locator: The tools and documentation sections
+      role: alternative
+      verified: true
+    - resource: gregg-flame
+      locator: Summary, then the variations you need
+      role: alternative
+      verified: true
+    - resource: gregg-tools-talk
+      locator: The whole talk
+      role: alternative
+      verified: true
+
+- id: linux-kernel
+  title: Linux kernel development
+  area: systems
+  summary: "Writing code that runs inside Linux: modules, device drivers, locking, memory, tracing with eBPF, and getting a patch accepted."
+  hours: 60
+  requires: [c-and-memory, os-processes-memory]
+  recommends: [concurrency, linux-admin, embedded-linux, git]
+  covers:
+    - topic: Building and booting a kernel
+      detail: Configuring, compiling and running it in a virtual machine, so a crash costs nothing.
+    - topic: Modules
+      detail: Loading and removing code at run time, parameters, and reading the kernel log.
+    - topic: Character devices
+      detail: Giving a driver a file that programs can open, read and write.
+    - topic: Talking to user space
+      detail: System calls, /proc and /sys, ioctl, and copying memory safely across the boundary.
+    - topic: Interrupts and deferred work
+      detail: What may run in an interrupt handler, and where to put everything else.
+    - topic: Locking
+      detail: Spinlocks, mutexes, RCU, and why sleeping while holding a spinlock hangs the machine.
+    - topic: Memory in the kernel
+      detail: kmalloc, pages, DMA, and allocation flags for places that cannot wait.
+    - topic: Debugging and tracing
+      detail: Reading an oops, ftrace, and small eBPF programs that watch a running kernel.
+    - topic: Sending a patch
+      detail: One change per patch, a message that explains why, the style checker and the right mailing list.
+  resources:
+    - resource: lkmpg
+      locator: Chapters 1 to 3, then the parts on memory and interrupt handlers
+      role: primary
+      verified: true
+      why: Every example is a complete module that builds on a recent kernel.
+    - resource: kernel-labs
+      locator: Kernel modules, Kernel API, Character device drivers, I/O access and interrupts
+      role: primary
+      verified: true
+    - resource: bootlin-kernel
+      locator: The slides on modules, the device model and memory
+      role: alternative
+      verified: true
+    - resource: ldd3
+      locator: Chapters 1 to 10
+      role: deep-dive
+      verified: true
+    - resource: ebpf-intro
+      locator: Introduction to eBPF, then how programs are loaded and verified
+      role: alternative
+      verified: true
+    - resource: kernel-patches
+      locator: The whole page before your first patch
+      role: alternative
+      verified: true
+    - resource: gregg-tools-talk
+      locator: The whole talk
+      role: alternative
+      verified: true
+
+- id: project-profile-hot-loop
+  title: "Project: make a slow program fast"
+  area: systems
+  kind: project
+  summary: Take a slow program, measure it properly and make it at least five times faster, with evidence for each step.
+  hours: 15
+  requires: [performance-engineering]
+  recommends: [cpp]
+  brief:
+    build: "Choose something with a clear hot spot: matrix multiplication, parsing a large log or resizing an image. Write a benchmark first. Then change one thing at a time and keep the profile that led you to it."
+    shows:
+      - A benchmark that reports the spread as well as the average
+      - A flame graph from before and after
+      - At least four changes with the gain from each, including one that didn’t help
+      - Tests showing that the answers did not change
+    stretch:
+      - A version using vector instructions, compared with what the compiler produced
+    present: A write-up with the charts, and a repo anyone can rerun.
+  resources:
+    - resource: algorithmica-hpc
+      locator: The chapters on profiling and on matrix multiplication
+      role: primary
+      verified: true
+    - resource: gregg-flame
+      locator: The instructions for your language
+      role: alternative
+      verified: true
+
+- id: project-cuda-kernel
+  title: "Project: write and tune a GPU kernel"
+  area: systems
+  kind: project
+  summary: One model operation written by hand for a GPU, tuned with a profiler and compared with the library version.
+  hours: 40
+  requires: [parallel-computing, performance-engineering]
+  recommends: [pytorch, ml-compilers]
+  brief:
+    build: Implement matrix multiplication, softmax or attention in CUDA or Triton, on a free cloud GPU if you don’t have one. Compare it with PyTorch for several sizes and explain the gap.
+    shows:
+      - Correct output against PyTorch, within a stated tolerance
+      - Time and memory for at least five input sizes
+      - Profiler output that explains the biggest cost
+      - What you tried, in order, with the effect of each change
+    stretch:
+      - A fused version of two operations
+      - The same kernel run in half precision
+    present: The repo, one chart of speed against size and a page on what limits it.
+  resources:
+    - resource: gpu-mode-lectures
+      locator: The early lectures on profiling and on writing kernels
+      role: primary
+      verified: true
+    - resource: cuda-guide
+      locator: The programming model and performance sections
+      role: alternative
+      verified: true
+
+- id: project-kernel-module
+  title: "Project: a Linux kernel module"
+  area: systems
+  kind: project
+  summary: A small module that creates a device file, handles several readers safely and unloads cleanly.
+  hours: 15
+  requires: [linux-kernel]
+  brief:
+    build: "In a virtual machine, write a character device that acts as a small message queue: programs write lines to it and others read them in order. Block readers when it is empty."
+    shows:
+      - It loads, works and unloads twenty times with a clean kernel log
+      - Several readers and writers at once, with no lost or repeated messages
+      - Every error path frees what it allocated
+    stretch:
+      - A setting under /sys that changes the queue’s size
+      - A short eBPF or ftrace trace of it in use
+    present: The repo, a script that runs the tests in a virtual machine and a page on the locking.
+  resources:
+    - resource: lkmpg
+      locator: The chapters on character devices and on blocking processes
+      role: primary
+      verified: true
+    - resource: kernel-labs
+      locator: The character device drivers lab
+      role: alternative
+      verified: true
+
+- id: project-device-driver
+  title: "Project: write a driver for real hardware"
+  area: systems
+  kind: project
+  summary: A driver for a cheap sensor or display on a small Linux board, using the kernel’s own frameworks.
+  hours: 50
+  requires: [linux-kernel, embedded-protocols]
+  recommends: [embedded-linux, project-kernel-module]
+  brief:
+    build: Pick an I²C or SPI part that costs a few hundred rupees and a board such as a Raspberry Pi. Read the datasheet, describe the part in the device tree and write a driver that uses the matching kernel framework, such as IIO for sensors.
+    shows:
+      - The device tree entry and the driver finding it on its own
+      - Readings compared with another instrument or a known value
+      - What happens when the part is unplugged while in use
+      - A clean run of the kernel’s style checker
+    stretch:
+      - Interrupts in place of polling
+      - A patch sent to a mailing list for review
+    present: The repo, a photo, a chart of real readings and the lines of the datasheet that mattered.
+  resources:
+    - resource: kernel-labs
+      locator: The labs on device drivers, I/O access and the device model
+      role: primary
+      verified: true
+    - resource: bootlin-kernel
+      locator: The slides on the device model, I²C and device tree
+      role: primary
+      verified: true
+    - resource: kernel-patches
+      locator: The whole page, if you send it
+      role: alternative
+      verified: true
+
+- id: project-xv6-feature
+  title: "Project: add a feature to a teaching kernel"
+  area: systems
+  kind: project
+  summary: "Change how a small operating system really works: copy-on-write memory, a new scheduler or files mapped into memory."
+  hours: 70
+  requires: [os-processes-memory, c-and-memory]
+  recommends: [linux-kernel, concurrency]
+  brief:
+    build: Take xv6 and add two features. Copy-on-write fork is a good first one. For the second, try a priority scheduler, memory-mapped files or a lock that scales better. Write tests before the code.
+    shows:
+      - All the original tests still pass
+      - New tests that fail on the old kernel and pass on yours
+      - A measurement of the improvement
+      - A page explaining one bug that took a long time to find
+    stretch:
+      - A network driver, following the MIT lab
+    present: A branch with small commits and a write-up of the design. Keep course solutions private if you follow a course that asks for it.
+  resources:
+    - resource: xv6-labs
+      locator: The copy-on-write, lock and mmap labs
+      role: primary
+      verified: true
+    - resource: ostep
+      locator: The chapters on the ideas you use
+      role: alternative
+      verified: true
+
+- id: project-raft-kv
+  title: "Project: a replicated database"
+  area: systems
+  kind: project
+  summary: Several copies of a store that agree through Raft and keep the right answers while machines and networks fail.
+  hours: 80
+  requires: [distributed-systems, storage-engines]
+  recommends: [go, formal-methods]
+  brief:
+    build: Implement leader election, log replication, persistence and snapshots, then put a key-value store on top. Test it by cutting connections, delaying messages and restarting nodes at random.
+    shows:
+      - Thousands of randomised fault tests with no wrong answers
+      - A client that retries without doing the same write twice
+      - How long the cluster is unavailable after its leader dies
+      - A bug your tests found, and how you traced it
+    stretch:
+      - Splitting keys across several groups
+      - A TLA+ model of one part
+    present: The repo, a fault-test report and a diagram of a leader change. Follow the course’s rules on publishing solutions.
+  resources:
+    - resource: mit-6824-labs
+      locator: The Raft and key-value labs
+      role: primary
+      verified: true
+    - resource: raft-site
+      locator: The paper and the visualisation
+      role: primary
+      verified: true
+    - resource: maelstrom
+      locator: The workloads, for testing
+      role: alternative
+      verified: true
+    - resource: raft-talk
+      locator: The whole talk
       role: alternative
       verified: true

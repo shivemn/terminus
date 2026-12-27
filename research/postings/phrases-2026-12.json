@@ -1,0 +1,242 @@
+{
+  "_note": "Version d (27 December 2026), for the batch of routes read from company job boards. Same as version c, plus phrases for the stops those routes added. Generic words that sit in nearly every listing's boilerplate ('privacy', 'alignment', 'cross-functional', 'discovery', 'conference') only count in a phrase that names the skill.",
+  "extends": "phrases-2026-11c.json",
+  "add": {
+    "customer-discovery": [
+      "(customer|technical) discovery",
+      "discovery (call|session|workshop|phase|process)",
+      "customer requirements",
+      "scop(e|ing) (the )?(project|engagement|solution|work)",
+      "customer needs",
+      "business (problem|outcome)s?",
+      "trusted advis"
+    ],
+    "demos-and-pilots": [
+      "\\bdemos?\\b",
+      "demonstrat(e|ing|ions?) (the |our )?(product|platform|solution|technical|value)",
+      "proofs?[- ]of[- ](concept|value)",
+      "\\bpocs?\\b",
+      "\\bpilots?\\b",
+      "\\brfps?\\b",
+      "prototyp"
+    ],
+    "developer-education": [
+      "conference talks?",
+      "speak(ing)? at",
+      "meetups?",
+      "webinars?",
+      "tutorials?",
+      "hackathons?",
+      "sample (code|app)",
+      "developer communit",
+      "public speaking",
+      "blog posts?"
+    ],
+    "program-management": [
+      "program(me)? management",
+      "milestones?",
+      "dependenc(y|ies)",
+      "risk (management|mitigation)",
+      "status (report|update)",
+      "project plan"
+    ],
+    "performance-engineering": [
+      "profil(e|ing|er)",
+      "performance (optimi[sz]|tuning|analysis|engineering|bottleneck|benchmark)",
+      "low[- ]latency",
+      "\\bflame ?graph",
+      "\\bsimd\\b",
+      "benchmarking"
+    ],
+    "ml-compilers": [
+      "\\bmlir\\b",
+      "\\bllvm\\b",
+      "\\bxla\\b",
+      "\\btvm\\b",
+      "ml compiler",
+      "machine learning compiler",
+      "torch\\.compile",
+      "\\btriton\\b"
+    ],
+    "linux-kernel": [
+      "linux kernel",
+      "kernel (development|module|driver|space|internals|patch|programming)",
+      "device drivers?",
+      "\\bebpf\\b",
+      "\\bbsp\\b",
+      "device tree",
+      "upstream"
+    ],
+    "storage-engines": [
+      "storage engines?",
+      "\\blsm\\b",
+      "b-?trees?",
+      "\\brocksdb\\b",
+      "write[- ]ahead",
+      "\\bwal\\b",
+      "compaction",
+      "columnar",
+      "on-disk",
+      "transaction(al)? (storage|processing)",
+      "query (engine|execution|optimi[sz])"
+    ],
+    "information-retrieval": [
+      "information retrieval",
+      "\\bbm25\\b",
+      "learning[- ]to[- ]rank",
+      "search (relevance|quality|ranking|engine|infrastructure|system)",
+      "(dense|document|vector) retrieval",
+      "\\bndcg\\b",
+      "query understanding",
+      "\\blucene\\b"
+    ],
+    "recommender-systems": [
+      "recommend(er|ation)s?( system| engine| model)?",
+      "personali[sz]ation",
+      "collaborative filtering",
+      "two[- ]tower",
+      "candidate generation",
+      "ranking (model|system)s?"
+    ],
+    "detection-engineering": [
+      "detection engineering",
+      "detection(s)? (rules?|logic|content|as[- ]code|and response|& response)",
+      "\\bsigma\\b",
+      "\\byara\\b",
+      "threat hunt",
+      "\\bedr\\b",
+      "false positives?",
+      "detections\\b"
+    ],
+    "digital-forensics": [
+      "forensics?",
+      "\\bdfir\\b",
+      "memory (analysis|forensic)",
+      "disk (image|forensic)",
+      "chain of custody",
+      "root cause analysis"
+    ],
+    "malware-analysis": [
+      "malware",
+      "reverse engineer",
+      "\\bghidra\\b",
+      "\\bida pro\\b",
+      "disassembl"
+    ],
+    "security-compliance": [
+      "\\bgrc\\b",
+      "soc ?2",
+      "iso ?27001",
+      "\\bnist\\b",
+      "fedramp",
+      "\\bpci\\b",
+      "security (controls?|framework|audit)",
+      "risk assessments?",
+      "compliance framework",
+      "\\bhipaa\\b"
+    ],
+    "enterprise-identity": [
+      "\\bsaml\\b",
+      "\\boidc\\b",
+      "openid",
+      "\\boauth",
+      "\\bscim\\b",
+      "\\bsso\\b",
+      "single sign",
+      "\\bokta\\b",
+      "entra",
+      "active directory",
+      "identity provider",
+      "access (governance|reviews?|management)",
+      "privileged access"
+    ],
+    "ai-safety": [
+      "ai safety",
+      "(ai|model|scalable|superalignment) alignment",
+      "alignment (research|science|team)",
+      "red[- ]team(ing)? (of )?(models?|llms?|ai)",
+      "jailbreak",
+      "model misuse",
+      "dangerous capabilit",
+      "catastrophic",
+      "safety evaluations?"
+    ],
+    "interpretability": [
+      "interpretab",
+      "mechanistic",
+      "sparse autoencoder",
+      "explainab"
+    ],
+    "state-estimation": [
+      "state estimation",
+      "\\bslam\\b",
+      "kalman",
+      "sensor fusion",
+      "locali[sz]ation",
+      "\\blidar\\b",
+      "odometry",
+      "(sensor|camera) calibration"
+    ],
+    "motion-planning": [
+      "motion planning",
+      "path planning",
+      "trajectory (planning|optimi|generation|prediction)",
+      "\\bmpc\\b",
+      "behaviou?r planning",
+      "planning and control",
+      "controls? (algorithms|theory|engineer)"
+    ],
+    "privacy-engineering": [
+      "privacy engineer",
+      "privacy[- ](by[- ]design|preserving|enhancing)",
+      "differential privacy",
+      "\\bdpias?\\b"
+    ],
+    "opentelemetry": [
+      "opentelemetry",
+      "\\botel\\b"
+    ],
+    "postgresql": [
+      "postgres"
+    ],
+    "mcp": [
+      "\\bmcp\\b",
+      "model context protocol"
+    ],
+    "langgraph": [
+      "langgraph",
+      "langchain"
+    ],
+    "github-actions": [
+      "github actions"
+    ],
+    "helm": [
+      "\\bhelm\\b"
+    ],
+    "argo-cd": [
+      "argo ?cd",
+      "gitops"
+    ],
+    "ghidra": [
+      "ghidra"
+    ],
+    "metasploit": [
+      "metasploit"
+    ],
+    "jax": [
+      "\\bjax\\b"
+    ],
+    "numpy": [
+      "\\bnumpy\\b"
+    ],
+    "parallel-computing": [
+      "\\bcuda\\b",
+      "\\brocm\\b",
+      "\\bgpus?\\b",
+      "\\bopencl\\b",
+      "\\btriton\\b",
+      "\\bmetal\\b shader"
+    ]
+  },
+  "remove": {}
+}

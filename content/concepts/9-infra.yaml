@@ -239,6 +239,10 @@
     - resource: terraform-tutorials
       locator: "Get Started track for your cloud"
       verified: true
+    - resource: tekanaid-terraform
+      locator: "Labs 1–9: commands, state, variables and modules"
+      role: alternative
+      verified: true
 
 - id: project-deploy-pipeline
   title: "Project: containerise an app and deploy it with CI"
@@ -402,6 +406,14 @@
     - resource: sre-book
       locator: "Chapters 14 and 15, Managing incidents and Postmortem culture"
       role: deep-dive
+      verified: true
+    - resource: google-incident-roles
+      locator: "The whole video, for the roles"
+      role: alternative
+      verified: true
+    - resource: blameless-incident-workshop
+      locator: "The whole workshop, for states and severity levels"
+      role: alternative
       verified: true
 
 - id: log-analysis
@@ -845,5 +857,224 @@
       verified: true
     - resource: pg-backup
       locator: The whole chapter, for your fallback
+      role: alternative
+      verified: true
+
+- id: finops
+  title: Cloud cost management
+  area: infra
+  summary: Knowing what a cloud bill is made of, who spent it and which changes save money without hurting the product.
+  hours: 12
+  requires: [cloud-basics]
+  recommends: [spreadsheets, observability, cloud-architecture]
+  covers:
+    - topic: Reading a bill
+      detail: Compute, storage, network and the small lines that grow.
+    - topic: Who owns it
+      detail: Accounts, tags, and shared costs split in a way people accept.
+    - topic: Cost per customer or request
+      detail: A unit that shows whether growth is healthy.
+    - topic: Sizing
+      detail: Matching machines to real use, and scaling down as well as up.
+    - topic: Paying less for the same
+      detail: Commitments, spot capacity and storage classes, with the risk each one carries.
+    - topic: Surprises
+      detail: Budgets, alerts and finding what changed when a bill jumps.
+    - topic: Working with teams
+      detail: Showing engineers the cost of their own service while they can still change it.
+  resources:
+    - resource: finops-framework
+      locator: Principles, Phases, then Domains
+      role: primary
+      verified: true
+    - resource: aws-cost-pillar
+      locator: All the design principles and practices
+      role: primary
+      verified: true
+    - resource: aws-well-architected
+      locator: The cost optimisation pillar in context
+      role: alternative
+      verified: true
+    - resource: finops-framework-2024
+      locator: "The whole session, on how the framework fits together"
+      role: alternative
+      verified: true
+
+- id: n8n
+  title: n8n
+  area: infra
+  kind: tool
+  summary: "Connect apps by drawing a workflow: something happens, data passes through steps, and code is there when the boxes aren’t enough."
+  hours: 8
+  requires: [rest-apis]
+  recommends: [llm-apis, docker]
+  covers:
+    - topic: Triggers
+      detail: A schedule, a form, or a webhook from another app.
+    - topic: Items
+      detail: How data moves between steps, and why a step may run several times.
+    - topic: Expressions and code
+      detail: Small transformations without leaving the workflow.
+    - topic: Calling any API
+      detail: The HTTP step, logins and paging through results.
+    - topic: When a step fails
+      detail: Retries, an error workflow and not doing the same thing twice.
+    - topic: AI steps
+      detail: A model with tools, inside limits you set.
+    - topic: Hosting it
+      detail: Running it in Docker, saving credentials and backing it up.
+  resources:
+    - resource: n8n-academy
+      locator: Essentials, then Integrations
+      role: primary
+      verified: true
+    - resource: n8n-quickstart-video
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: n8n-docs
+      locator: The pages for the steps you use
+      role: primary
+      verified: true
+
+- id: github-actions
+  title: GitHub Actions
+  area: infra
+  kind: tool
+  summary: Run tests, builds and deployments from your repository whenever something changes.
+  hours: 8
+  requires: [git]
+  recommends: [ci-cd, docker]
+  covers:
+    - topic: Workflows, jobs and steps
+      detail: Reading the file, and what runs at the same time.
+    - topic: Triggers
+      detail: Pushes, pull requests, schedules and running by hand.
+    - topic: Using other people’s actions
+      detail: Fixing them to an exact version, and why that matters.
+    - topic: Caching and artifacts
+      detail: Saving time between runs and passing files between jobs.
+    - topic: A matrix
+      detail: The same tests on several versions.
+    - topic: Secrets and permissions
+      detail: The smallest token that works, and logging in to a cloud without a stored key.
+    - topic: Finding out why it failed
+      detail: Reading logs and repeating the step locally.
+  resources:
+    - resource: gha-understand
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: nana-gha
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: github-skills
+      locator: The courses on GitHub Actions
+      role: primary
+      verified: true
+
+- id: helm
+  title: Helm
+  area: infra
+  kind: tool
+  summary: "Packages for Kubernetes: install an app with its settings, upgrade it and go back if it breaks."
+  hours: 6
+  requires: [kubernetes]
+  recommends: [ci-cd]
+  covers:
+    - topic: Charts and releases
+      detail: The package, and one installation of it.
+    - topic: Values
+      detail: Changing settings without touching the templates.
+    - topic: Templates
+      detail: Conditions, loops and checking what they produce.
+    - topic: Upgrading and going back
+      detail: What is recorded, and what a rollback can’t undo.
+    - topic: Dependencies
+      detail: Charts that need other charts.
+    - topic: Secrets
+      detail: Why they don’t belong in a values file.
+  resources:
+    - resource: helm-quickstart
+      locator: The whole page
+      role: primary
+      verified: true
+    - resource: nana-helm
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: helm-templates
+      locator: The guide, from getting started to flow control
+      role: alternative
+      verified: true
+
+- id: argo-cd
+  title: Argo CD
+  area: infra
+  kind: tool
+  summary: Keeps a Kubernetes cluster matching what is written in Git, and shows you when it doesn’t.
+  hours: 6
+  requires: [kubernetes, git]
+  recommends: [helm, ci-cd]
+  covers:
+    - topic: GitOps
+      detail: Git as the record of what should be running.
+    - topic: Applications
+      detail: Pointing at a folder, a chart and a cluster.
+    - topic: Sync and health
+      detail: "Two different questions: does it match, and does it work?"
+    - topic: Automatic repair
+      detail: Undoing manual changes, and when not to.
+    - topic: Order
+      detail: Running a migration before the new version starts.
+    - topic: Many clusters
+      detail: One pattern for several environments.
+  resources:
+    - resource: argocd-start
+      locator: The whole guide
+      role: primary
+      verified: true
+    - resource: nana-argocd
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: argocd-concepts
+      locator: The whole page
+      role: alternative
+      verified: true
+
+- id: opentelemetry
+  title: OpenTelemetry
+  area: infra
+  kind: tool
+  summary: One open standard for traces, metrics and logs, so you can measure a system once and send the results to any tool.
+  hours: 8
+  requires: [observability]
+  recommends: [microservices, docker]
+  covers:
+    - topic: Traces and spans
+      detail: Following one request through every service it touches.
+    - topic: Passing the context on
+      detail: How the next service knows it is part of the same request.
+    - topic: Automatic and manual
+      detail: What you get for free, and the few spans worth adding yourself.
+    - topic: Metrics and logs
+      detail: Linking a slow chart to the exact request behind it.
+    - topic: The collector
+      detail: Receiving, filtering and forwarding, in one place.
+    - topic: Sampling
+      detail: Keeping the interesting traces without paying for all of them.
+  resources:
+    - resource: otel-concepts
+      locator: Observability primer, Signals and Sampling
+      role: primary
+      verified: true
+    - resource: fcc-otel
+      locator: The whole course
+      role: primary
+      verified: true
+    - resource: otel-demo
+      locator: Run the demo, then follow one feature-flag scenario
       role: alternative
       verified: true

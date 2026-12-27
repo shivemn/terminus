@@ -27,6 +27,10 @@
     - resource: bain-case-interview
       locator: "Coffee Shop Co. and FashionCo. practice cases"
       verified: true
+    - resource: crafting-cases-issue-tree
+      locator: "The whole video, for issue trees"
+      role: alternative
+      verified: true
 
 - id: process-improvement
   title: Process improvement (Lean and Six Sigma)
@@ -74,6 +78,11 @@
     - resource: mit-15810
       locator: "Lecture notes"
       verified: true
+    - resource: kotler-marketing
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "By the author of the standard marketing textbook."
 
 - id: web-analytics
   title: Web analytics (Google Analytics 4)
@@ -145,6 +154,10 @@
   resources:
     - resource: mit-15660
       locator: "Lecture notes"
+      verified: true
+    - resource: nptel-appraisal
+      locator: "Lecture 7, for performance management only"
+      role: alternative
       verified: true
 
 - id: project-business-case

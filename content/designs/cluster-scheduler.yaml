@@ -1,0 +1,313 @@
+id: cluster-scheduler
+title: Design a cluster scheduler
+like:
+  - Kubernetes
+  - Google Borg
+  - Meta Twine
+level: advanced
+group: block
+summary: See how thousands of machines are used as if they were one. You say what should be running, and
+  controllers and a scheduler keep choosing machines, starting programs and replacing the ones that fail.
+lesson:
+  term: Desired state
+  definition: What you want to be true, written down. Software keeps comparing it with what is true and fixes
+    the difference.
+  question: You ask for five copies of a program. A machine with two of them dies. Nobody is awake. What happens?
+  answer: The controller counts three and wants five, so it creates two more, and the scheduler finds them
+    machines. It doesn’t need to know why they disappeared, so the same loop also handles a crash or a
+    deletion.
+stops:
+  - kubernetes
+  - distributed-systems
+  - docker
+  - reliability-patterns
+  - os-processes-memory
+  - greedy-algorithms
+  - observability
+diagram:
+  width: 1030
+  height: 440
+  nodes:
+    - id: user
+      name: Engineer
+      sub: Asks for 5 copies
+      kind: edge
+      icon: laptop
+      x: 110
+      y: 220
+    - id: api
+      name: API server
+      sub: Checks and saves
+      kind: service
+      icon: shield
+      x: 380
+      y: 220
+      stop: kubernetes
+    - id: store
+      name: State store
+      sub: Wanted and actual
+      kind: store
+      icon: database
+      x: 380
+      y: 70
+      stop: distributed-systems
+    - id: ctl
+      name: Controllers
+      sub: Fix the difference
+      kind: service
+      icon: sync
+      x: 380
+      y: 370
+      stop: reliability-patterns
+    - id: sched
+      name: Scheduler
+      sub: Chooses a machine
+      kind: service
+      icon: brain
+      x: 650
+      y: 70
+      stop: greedy-algorithms
+    - id: agent
+      name: Machine agent
+      sub: One on each machine
+      kind: service
+      icon: server
+      x: 920
+      y: 220
+      stop: os-processes-memory
+    - id: box
+      name: Containers
+      sub: Your programs
+      kind: service
+      icon: box
+      x: 920
+      y: 370
+      stop: docker
+    - id: img
+      name: Image store
+      sub: Packaged programs
+      kind: store
+      icon: file
+      x: 920
+      y: 70
+  edges:
+    - id: ask
+      from: user
+      to: api
+      pts:
+        - - 200
+          - 220
+        - - 290
+          - 220
+      label:
+        text: run this
+        x: 245
+        y: 206
+        anchor: middle
+      two: true
+    - id: sv
+      from: api
+      to: store
+      pts:
+        - - 380
+          - 187
+        - - 380
+          - 103
+      label:
+        text: save
+        x: 392
+        y: 149
+        anchor: start
+      two: true
+    - id: ct
+      from: api
+      to: ctl
+      pts:
+        - - 380
+          - 253
+        - - 380
+          - 337
+      label:
+        text: watch and fix
+        x: 392
+        y: 299
+        anchor: start
+      two: true
+    - id: pick
+      from: api
+      to: sched
+      pts:
+        - - 470
+          - 198
+        - - 515
+          - 198
+        - - 515
+          - 70
+        - - 560
+          - 70
+      label:
+        text: waiting work
+        x: 527
+        y: 138
+        anchor: start
+      two: true
+    - id: go
+      from: api
+      to: agent
+      pts:
+        - - 470
+          - 220
+        - - 830
+          - 220
+      label:
+        text: start / healthy
+        x: 650
+        y: 206
+        anchor: middle
+      two: true
+    - id: pull
+      from: img
+      to: agent
+      pts:
+        - - 920
+          - 103
+        - - 920
+          - 187
+      label:
+        text: download
+        x: 932
+        y: 149
+        anchor: start
+    - id: run
+      from: agent
+      to: box
+      pts:
+        - - 920
+          - 253
+        - - 920
+          - 337
+      label:
+        text: start, watch
+        x: 932
+        y: 299
+        anchor: start
+      two: true
+flows:
+  - id: deploy
+    name: Someone starts a new program
+    steps:
+      - text: An engineer asks for five copies, each with 2 processors and 4 GB. The API server checks the request and
+          saves it.
+        edges:
+          - ask
+          - sv
+      - text: A controller sees that none exist and creates five entries with no machine yet.
+        edges:
+          - ct
+      - text: The scheduler removes the machines that can’t fit a copy, scores the rest and picks one for each.
+        edges:
+          - pick
+      - text: The agent on each chosen machine sees its new work, downloads the program and starts it.
+        edges:
+          - go
+          - pull
+          - run
+      - text: It reports that the program is healthy, and traffic can begin.
+        edges:
+          - go
+        reverse:
+          - go
+  - id: fail
+    name: A machine dies
+    steps:
+      - text: The agent’s regular signal stops. After a short wait, the machine is marked as lost.
+        edges:
+          - go
+          - sv
+        reverse:
+          - go
+      - text: A controller counts two copies too few and creates two more.
+        edges:
+          - ct
+      - text: The scheduler places them on other machines, away from the remaining copies.
+        edges:
+          - pick
+      - text: If the old machine comes back, its agent sees that the work was moved and stops its copies.
+        edges:
+          - go
+          - run
+requirements:
+  features:
+    - Run programs with stated needs for processor and memory
+    - Replace what fails without asking anyone
+    - Move work to a new version step by step
+    - Share machines between teams fairly
+  qualities:
+    - Chooses a machine within seconds
+    - Programs keep running if the scheduler stops
+    - Machines are well used without slowing each other
+numbers:
+  assumption: "Our assumption: 10,000 machines, 20 containers on each and a signal from every machine every 10 seconds."
+  rows:
+    - what: Containers
+      size: 200,000
+      how: 10,000 × 20.
+    - what: Health signals
+      size: 1,000 a second
+      how: 10,000 ÷ 10.
+    - what: State
+      size: about 2 GB
+      how: 200,000 × 10 KB, small enough to keep in memory.
+    - what: Placements
+      size: about 11 a second
+      how: If a fifth of the containers are replaced each hour. A large release needs far more.
+decisions:
+  - title: Wanted state, not commands
+    text: A lost command is lost for ever. A saved wish is checked again and again, so one missed message does no
+      harm.
+  - title: Remove, then score
+    text: Quick yes-or-no checks cut the list first. Slower scoring runs only on what is left.
+  - title: Pack tightly or spread out?
+    text: Packing saves machines. Spreading limits what one failure can take down. Spread the copies of one
+      program, and pack different programs together.
+  - title: Let the store see one writer’s view
+    text: Everything goes through the API server, so checks and permissions live in one place. It must be
+      protected from overload.
+breaks:
+  - what: A cable cut hides a thousand healthy machines.
+    fix: Don’t replace everything at once. If many machines vanish together, slow down and let a person look.
+  - what: Programs ask for far more than they use.
+    fix: Compare requests with real use, suggest better numbers and lend the spare room to work that can be
+      stopped.
+  - what: Urgent work arrives and nothing is free.
+    fix: Give work a priority and stop the least important first, with time to finish cleanly.
+companies:
+  - name: Google
+    text: The 2015 paper describes Borg running hundreds of thousands of jobs, in clusters of up to tens of
+      thousands of machines. It reaches high use through admission control, tight packing, promising more than
+      exists and sharing machines between jobs.
+    links:
+      - title: Large-scale cluster management at Google with Borg
+        publisher: Google
+        year: "2015"
+        url: https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
+        verified: true
+  - name: Meta
+    text: Twine ran containers on millions of servers in 2019. Its scheduler is split into parts that each look
+      after some of the jobs, while one allocator chooses servers for a whole region. A separate Resource
+      Broker records every server and its maintenance.
+    links:
+      - title: "Twine: Efficient, reliable cluster management"
+        publisher: Meta
+        year: "2019"
+        url: https://engineering.fb.com/2019/06/06/data-center-engineering/twine/
+        verified: true
+  - name: Kubernetes
+    text: Its scheduler picks a machine in two steps. Filtering finds the machines where a pod fits, and scoring
+      ranks those that are left.
+    links:
+      - title: Kubernetes Scheduler
+        publisher: Kubernetes
+        year: current
+        url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+        verified: true

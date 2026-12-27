@@ -38,3 +38,17 @@ Some routes are second jobs, not first ones, and India has too few listings for 
 **Agentic AI engineer (26 listings, India, entry level).** Naukri, 0 years, searched for "agentic AI engineer" (7 pages) and "AI agent developer" (2 pages). All 159 listings were opened; 26 counted, because only those had agents in the title or key skills and were engineering roles. Sales, teaching, testing, senior and staff roles were left out. Version c of the phrase list adds an "AI agents" set (agentic, LangGraph, CrewAI, AutoGen, tool calling, MCP) and counts "LLM" under LLM APIs rather than under transformers.
 
 **Harness engineer: no route.** Across 4,129 open listings on the job boards of 23 AI companies (OpenAI, Anthropic, Cognition, Cursor, Replit, Perplexity, Cohere and others) on 15 November 2026, one title used the word "harness", and it was a product manager. It isn't a job title yet, so its topics went into the AI agents stop instead.
+
+## December 2026: 12 specialist routes, 594 listings
+
+Forward deployed, solutions, GPU performance, kernel, database, search and recommendation, detection and response, identity and perception engineers, developer advocate, technical program manager and GRC analyst.
+
+- **Where:** the public Greenhouse, Ashby and Lever job boards of 176 companies, read on 27 December 2026: 22,418 open listings. Naukri was **not** searched first this time, which the November method asks for. India may have entry-level listings for some of these jobs, so check there at the next review.
+- **Which listings:** those whose title names the job, at most five per company and 60 per route, skipping managers and repeats of one role in several cities.
+- **How they were tagged:** by `phrases-2026-12.json`, which extends the November lists. It adds phrases for these fields and drops words that matched company blurbs. A script did the tagging, so a listing can carry a tag from a passing mention.
+- **Level:** worked out from the title. Most of these are second or third jobs. Each route's note gives its own count of senior roles.
+- **Weakest sample:** perception engineer has 37 listings but only nine companies.
+
+**AI safety engineer: still a draft.** Only 16 listings from 8 companies matched, under the 20 a route needs. They are saved in `ai-safety-engineer.csv`.
+
+**No route:** privacy, cryptography, quantum computing, bioinformatics, geospatial, FinOps and formal methods. They went in as study topics, some with a job title, because there were too few listings to back a route.

@@ -1434,3 +1434,162 @@
   title: "Low-latency C++ developer"
   extends: quant-developer
   summary: "Writes trading and market-data systems in C++ where every microsecond counts, tuning memory, threads and the network path."
+
+# Specialist titles. Each one was found in the open listings on company job
+# boards read on 27 December 2026 (see research/postings/README.md).
+- id: threat-hunter
+  title: "Threat hunter"
+  extends: detection-response-engineer
+  adds: [splunk, digital-forensics]
+  summary: "Searches a company’s logs and machines for attackers that no alert has caught, then turns what they find into new detections."
+- id: threat-intelligence-analyst
+  title: "Threat intelligence analyst"
+  extends: detection-response-engineer
+  adds: [technical-writing, malware-analysis]
+  summary: "Tracks who is attacking companies like yours and how, and writes it up so that other teams can act on it."
+- id: digital-forensics-engineer
+  title: "Digital forensics engineer"
+  extends: detection-response-engineer
+  drops: [kubernetes]
+  adds: [digital-forensics, file-systems]
+  summary: "Collects evidence from computers, phones and cloud accounts after an incident, and explains what happened."
+- id: grc-engineer
+  title: "GRC engineer"
+  extends: grc-analyst
+  adds: [programming-basics, cloud-iam, sql]
+  summary: "Writes the code behind security compliance: checks that run every day and evidence that collects itself."
+- id: it-auditor
+  title: "IT auditor"
+  extends: grc-analyst
+  drops: [privacy-engineering]
+  adds: [sql, incident-management]
+  summary: "Tests whether a company’s technology controls work as described, and reports the gaps."
+- id: identity-access-analyst
+  title: "Identity and access analyst"
+  extends: identity-engineer
+  drops: [distributed-systems, java]
+  adds: [security-compliance]
+  summary: "Looks after who has access to what: requests, reviews, joiners and leavers, and accounts nobody owns any more."
+- id: privacy-engineer
+  title: "Privacy engineer"
+  extends: security-engineer
+  adds: [privacy-engineering, sql]
+  summary: "Builds products that collect less data, delete it when asked and can prove both."
+- id: application-security-engineer
+  title: "Application security engineer"
+  extends: security-engineer
+  adds: [authentication, testing-debugging, burp-suite]
+  summary: "Works with developers to find and fix security problems in a product before it ships."
+- id: offensive-security-engineer
+  title: "Offensive security engineer"
+  extends: penetration-tester
+  adds: [metasploit, cloud-iam]
+  summary: "Attacks a company’s own systems, with permission, the way a real intruder would, and shows how to stop it."
+- id: cryptography-engineer
+  title: "Cryptography engineer"
+  extends: security-engineer
+  adds: [cryptography, abstract-algebra, rust]
+  summary: "Builds and reviews the code that keeps data secret and signatures honest, including the move to post-quantum encryption."
+- id: presales-engineer
+  title: "Presales engineer"
+  extends: solutions-engineer
+  adds: [technical-writing]
+  summary: "Supports a sales team with technical answers, demos and written proposals before a customer signs."
+- id: implementation-consultant
+  title: "Implementation consultant"
+  extends: solutions-engineer
+  drops: [observability]
+  adds: [sql, business-processes]
+  summary: "Sets a product up for a new customer: settings, data, integrations and training."
+- id: ai-solutions-architect
+  title: "AI solutions architect"
+  extends: solutions-engineer
+  adds: [llm-apis, rag, ai-system-design]
+  summary: "Helps customers design systems around language models, and says when a simpler answer would do."
+- id: ai-automation-engineer
+  title: "AI automation engineer"
+  extends: forward-deployed-engineer
+  drops: [kubernetes]
+  adds: [n8n, mcp]
+  summary: "Automates office work with language models, workflow tools and a little code."
+- id: technical-project-manager
+  title: "Technical project manager"
+  extends: technical-program-manager
+  adds: [web-http]
+  summary: "Runs one technical project from plan to launch, on time and with no surprises."
+- id: developer-experience-engineer
+  title: "Developer experience engineer"
+  extends: platform-engineer
+  adds: [developer-education, technical-writing]
+  summary: "Makes other engineers faster: build tools, documentation and the path from an idea to production."
+- id: ml-compiler-engineer
+  title: "ML compiler engineer"
+  extends: gpu-performance-engineer
+  drops: [linux-kernel]
+  adds: [ml-compilers]
+  summary: "Builds the compiler that turns model code into fast programs for a GPU or a custom AI chip."
+- id: hpc-engineer
+  title: "HPC engineer"
+  extends: gpu-performance-engineer
+  drops: [ml-compilers]
+  adds: [distributed-systems, linux-admin]
+  summary: "Runs and speeds up large scientific and AI workloads on clusters of machines."
+- id: storage-engineer
+  title: "Storage engineer"
+  extends: database-engineer
+  drops: [postgresql]
+  adds: [partitioning-replication, file-systems]
+  summary: "Builds systems that keep huge amounts of data safe and quick to reach."
+- id: database-reliability-engineer
+  title: "Database reliability engineer (DBRE)"
+  extends: database-administrator
+  adds: [postgresql, observability, infrastructure-as-code]
+  summary: "Keeps production databases fast and recoverable, with code doing the routine work."
+- id: recommendation-systems-engineer
+  title: "Recommendation systems engineer"
+  extends: search-recommendation-engineer
+  drops: [elasticsearch]
+  adds: [feature-engineering, pytorch]
+  summary: "Builds the models and services that choose what to suggest next."
+- id: ranking-engineer
+  title: "Ranking engineer"
+  extends: search-recommendation-engineer
+  adds: [statistics, feature-engineering]
+  summary: "Trains the models that decide the order of ads, posts or products, and tests every change on real traffic."
+- id: autonomy-engineer
+  title: "Autonomy engineer"
+  extends: perception-engineer
+  adds: [control-systems, testing-debugging]
+  summary: "Writes the software that lets a car, drone or robot act without someone steering."
+- id: motion-planning-engineer
+  title: "Motion planning engineer"
+  extends: perception-engineer
+  drops: [deep-learning]
+  adds: [control-systems, optimization]
+  summary: "Works out a safe, smooth path for a robot or vehicle, many times a second."
+- id: ai-red-team-engineer
+  title: "AI red team engineer"
+  extends: ai-safety-engineer
+  drops: [reinforcement-learning]
+  adds: [ai-security]
+  summary: "Tries to make AI systems misbehave before anyone else does, and reports exactly how."
+- id: ai-evaluations-engineer
+  title: "AI evaluations engineer"
+  extends: ai-safety-engineer
+  adds: [experiments]
+  summary: "Designs the tests that decide whether a model is good enough and safe enough to release."
+- id: geospatial-developer
+  title: "Geospatial (GIS) developer"
+  extends: data-analyst
+  adds: [programming-basics, geospatial-data, postgresql]
+  summary: "Builds maps and tools from location data, for cities, farming, delivery or defence."
+- id: bioinformatics-engineer
+  title: "Bioinformatics engineer"
+  extends: data-engineer
+  adds: [bioinformatics-basics, statistics]
+  summary: "Builds pipelines that turn sequencer output into results that biologists can trust."
+- id: finops-engineer
+  title: "FinOps engineer"
+  extends: cloud-engineer
+  adds: [finops, spreadsheets]
+  summary: "Works out where a company’s cloud money goes and how to spend less of it."

@@ -1,0 +1,309 @@
+id: dns-resolver
+title: Design a DNS resolver
+like:
+  - 1.1.1.1
+  - Google Public DNS
+  - Quad9
+level: core
+group: block
+summary: See how a name such as example.com becomes an address in a few milliseconds. A resolver answers most
+  questions from memory and otherwise asks three kinds of server in turn, starting at the root of the
+  internet.
+lesson:
+  term: Time to live
+  definition: How long an answer may be reused, in seconds. The owner of the name chooses it.
+  question: A site’s record may be kept for 3,600 seconds. The site moves to a new address. How long might some
+    people still go to the old one?
+  answer: Up to an hour, since a resolver that fetched the record a moment before the move may keep it that
+    long. Owners lower the number a day ahead, move, and then raise it again.
+stops:
+  - networking
+  - caching
+  - scaling-load-balancing
+  - cryptography
+  - partitioning-replication
+  - reliability-patterns
+diagram:
+  width: 1030
+  height: 440
+  nodes:
+    - id: dev
+      name: Your device
+      sub: Asks for a name
+      kind: edge
+      icon: laptop
+      x: 110
+      y: 220
+    - id: any
+      name: Nearest site
+      sub: One address, many places
+      kind: service
+      icon: globe
+      x: 380
+      y: 220
+      stop: networking
+    - id: mem
+      name: Memory
+      sub: Answers still fresh
+      kind: store
+      icon: cache
+      x: 380
+      y: 70
+      stop: caching
+    - id: res
+      name: Resolver
+      sub: Asks step by step
+      kind: service
+      icon: search
+      x: 650
+      y: 220
+      stop: scaling-load-balancing
+    - id: check
+      name: Signature check
+      sub: DNSSEC
+      kind: service
+      icon: shield
+      x: 650
+      y: 370
+      stop: cryptography
+    - id: root
+      name: Root servers
+      sub: Know who runs .com
+      kind: external
+      icon: star
+      x: 920
+      y: 70
+    - id: tld
+      name: .com servers
+      sub: Know who runs the name
+      kind: external
+      icon: server
+      x: 920
+      y: 220
+    - id: auth
+      name: The name’s servers
+      sub: Know the address
+      kind: external
+      icon: pin
+      x: 920
+      y: 370
+      stop: partitioning-replication
+  edges:
+    - id: q
+      from: dev
+      to: any
+      pts:
+        - - 200
+          - 220
+        - - 290
+          - 220
+      label:
+        text: example.com?
+        x: 245
+        y: 206
+        anchor: middle
+      two: true
+    - id: c
+      from: any
+      to: mem
+      pts:
+        - - 380
+          - 187
+        - - 380
+          - 103
+      label:
+        text: seen it?
+        x: 392
+        y: 149
+        anchor: start
+      two: true
+    - id: miss
+      from: any
+      to: res
+      pts:
+        - - 470
+          - 220
+        - - 560
+          - 220
+      label:
+        text: not found
+        x: 515
+        y: 206
+        anchor: middle
+      two: true
+    - id: r
+      from: res
+      to: root
+      pts:
+        - - 650
+          - 187
+        - - 650
+          - 70
+        - - 830
+          - 70
+      label:
+        text: who has .com?
+        x: 740
+        y: 56
+        anchor: middle
+      two: true
+    - id: t
+      from: res
+      to: tld
+      pts:
+        - - 740
+          - 220
+        - - 830
+          - 220
+      label:
+        text: who has it?
+        x: 785
+        y: 206
+        anchor: middle
+      two: true
+    - id: a
+      from: res
+      to: auth
+      pts:
+        - - 740
+          - 243
+        - - 785
+          - 243
+        - - 785
+          - 370
+        - - 830
+          - 370
+      label:
+        text: address?
+        x: 797
+        y: 311
+        anchor: start
+      two: true
+    - id: s
+      from: res
+      to: check
+      pts:
+        - - 650
+          - 253
+        - - 650
+          - 337
+      label:
+        text: verify
+        x: 662
+        y: 299
+        anchor: start
+      two: true
+flows:
+  - id: cold
+    name: The first person asks
+    steps:
+      - text: A device sends the name. The network carries it to the closest site that shares the resolver’s address.
+        edges:
+          - q
+      - text: The site looks in its memory and finds nothing.
+        edges:
+          - c
+          - miss
+      - text: The resolver asks a root server who looks after .com. It sends only that part of the name.
+        edges:
+          - r
+      - text: It asks a .com server who looks after example.com.
+        edges:
+          - t
+      - text: It asks that name’s own server and gets the address, with a time to live.
+        edges:
+          - a
+      - text: It checks the signature if there is one, keeps the answer and replies.
+        edges:
+          - s
+          - miss
+          - c
+          - q
+        reverse:
+          - miss
+          - q
+  - id: warm
+    name: Everyone else asks
+    steps:
+      - text: The next question finds the answer in memory, so nothing else needs to be asked.
+        edges:
+          - q
+          - c
+      - text: The reply goes back in a few milliseconds.
+        edges:
+          - q
+        reverse:
+          - q
+      - text: For a popular name, the resolver fetches a fresh copy just before the old one expires, so nobody has to
+          wait.
+        edges:
+          - miss
+          - a
+requirements:
+  features:
+    - Turn names into addresses and other records
+    - Remember answers for as long as the owner allows
+    - Check signatures
+    - Offer encrypted questions
+  qualities:
+    - Answers from memory in a few milliseconds
+    - Works even when some servers on the way don’t
+    - Shares as little as possible about who asked what
+numbers:
+  assumption: "Our assumption: 10 million people making 1,000 lookups a day each, with 90% answered from memory."
+  rows:
+    - what: Questions at peak
+      size: about 350,000 a second
+      how: 10 billion a day is 116,000 a second on average. Peak is 3 times that.
+    - what: Asked elsewhere
+      size: about 35,000 a second
+      how: The 10% that aren’t in memory.
+    - what: Memory
+      size: about 10 GB
+      how: 50 million records × 200 bytes.
+decisions:
+  - title: One address in many places
+    text: The network sends each person to a nearby site, and if a site goes down they reach the next one. You
+      can’t choose exactly who goes where.
+  - title: Share memory inside a site
+    text: If each server keeps its own answers, the same question misses many times. Sharing them raises the hit
+      rate and adds a short trip.
+  - title: Serve a slightly old answer in an emergency
+    text: If the name’s servers are down, an answer that has just expired is usually better than none. Limit how
+      long you do it.
+  - title: Send less of the name
+    text: Asking the root only about .com hides the rest from it. A few old servers handle this badly and need a
+      second try.
+breaks:
+  - what: Someone asks for millions of names that don’t exist.
+    fix: Remember “no such name” as well, limit questions to each outside server and drop repeated failures.
+  - what: A forged answer arrives first.
+    fix: Use random ports and ids so it is hard to guess, and check signatures where they exist.
+  - what: The resolver breaks and the whole internet seems down.
+    fix: Roll changes out one site at a time, and have devices set up with a second resolver.
+companies:
+  - name: Cloudflare
+    text: 1.1.1.1 launched in 2018 and sends other servers only as much of a name as they need. It first ran on
+      Knot Resolver. A 2023 post explains why Cloudflare moved to BigPineapple, its own platform in Rust, and
+      how every server in a data centre runs the same software.
+    links:
+      - title: Introducing DNS Resolver, 1.1.1.1 (not a joke)
+        publisher: Cloudflare
+        year: "2018"
+        url: https://blog.cloudflare.com/dns-resolver-1-1-1-1/
+        verified: true
+      - title: How Rust and Wasm power Cloudflare’s 1.1.1.1
+        publisher: Cloudflare
+        year: "2023"
+        url: https://blog.cloudflare.com/big-pineapple-intro/
+        verified: true
+  - name: Google
+    text: Explains that answers missing from memory cause most of the delay. In its crawler’s experience, name
+      servers that reply take 130 ms on average, and 4–6% of requests simply time out, which brings the true
+      average to 300–400 ms.
+    links:
+      - title: Performance Benefits
+        publisher: Google
+        year: current
+        url: https://developers.google.com/speed/public-dns/docs/performance
+        verified: true

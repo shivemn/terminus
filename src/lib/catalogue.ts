@@ -55,7 +55,7 @@ export function catalogue() {
 
   const form = root.querySelector('form');
   const entries = [...document.querySelectorAll<HTMLElement>('[data-entry]')].map(el => ({
-    el, id: el.dataset.entry!, type: el.dataset.type, language: el.dataset.language, roles: el.dataset.roles?.split(' '),
+    el, id: el.dataset.entry!, types: el.dataset.type?.split(' '), language: el.dataset.language, roles: el.dataset.roles?.split(' '),
     text: normalise(el.dataset.text ?? ''), skills: el.dataset.skills?.split('|') ?? [],
   }));
   const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
@@ -77,8 +77,8 @@ export function catalogue() {
     const words = normalise(q).split(' ').filter(Boolean);
     const filtering = !!(words.length || type || language || role || status);
     let shown = 0;
-    for (const { el, id, text, type: tag, language: lang, roles, skills } of entries) {
-      const show = matches(text, words) && (!type || tag === type) && (!language || lang === language)
+    for (const { el, id, text, types, language: lang, roles, skills } of entries) {
+      const show = matches(text, words) && (!type || types?.includes(type) === true) && (!language || lang === language)
         && (!role || roles?.includes(role) === true)
         && (!status || (status === 'todo' ? !lists.done.has(id) : lists[status as keyof Lists].has(id)));
       el.hidden = !show;

@@ -137,6 +137,11 @@
     - resource: pysdr
       locator: "Digital modulation, noise and link budgets chapters"
       verified: true
+    - resource: mit-6450
+      locator: "Lectures 11–20: signal space, Nyquist, noise, detection and wireless"
+      role: alternative
+      verified: true
+      why: "Digital only. For analog modulation, use the reading."
 
 - id: electromagnetics
   title: Electromagnetics
@@ -161,6 +166,14 @@
     - resource: ellingson-em
       locator: "Chapters 1–3 and 9; then Volume 2 for waveguides and antennas"
       verified: true
+    - resource: nptel-em-theory
+      locator: "Lectures 6–11, 24–25 and 29–34: statics, Maxwell’s equations and waves"
+      role: alternative
+      verified: true
+    - resource: nptel-transmission-lines
+      locator: "Lectures 1–7 and 43–50: transmission lines, the Smith chart and antennas"
+      role: alternative
+      verified: true
 
 - id: electrical-machines
   title: Electrical machines
@@ -184,6 +197,10 @@
   resources:
     - resource: mit-6685
       locator: "Course notes, chapters 1–7"
+      verified: true
+    - resource: nptel-machines-1
+      locator: "Lectures 1–8 for transformers, 21–32 for DC machines; it stops before AC motors"
+      role: alternative
       verified: true
 
 - id: power-systems
@@ -210,6 +227,10 @@
     - resource: mit-6061
       locator: "The course textbook and problem sets"
       verified: true
+    - resource: nptel-power-systems
+      locator: "Lectures 1–8, 16–22, 25–30 and 33–40: lines, power flow, faults and stability"
+      role: alternative
+      verified: true
 
 - id: power-electronics
   title: Power electronics
@@ -234,6 +255,10 @@
   resources:
     - resource: mit-6334
       locator: "Lecture notes and problem sets"
+      verified: true
+    - resource: mit-6622
+      locator: "Lectures 1–8, 15–19 and 24–27"
+      role: alternative
       verified: true
 
 - id: plc-scada
@@ -263,6 +288,10 @@
     - resource: openplc-getting-started
       locator: "Basics 01 and 02 for the editor and runtime, then 03 for Arduino or 04 for Raspberry Pi and Modbus"
       verified: true
+    - resource: plc-academy
+      locator: "Videos 1–8: ladder logic, timers and counters"
+      role: alternative
+      verified: true
 
 - id: robotics
   title: Robotics fundamentals
@@ -288,6 +317,11 @@
     - resource: modern-robotics
       locator: "Chapters 2–6, 10 and 11, with the videos"
       verified: true
+    - resource: modern-robotics-videos
+      locator: "Chapters 2–6, 8, 10, 11 and 13"
+      role: alternative
+      verified: true
+      why: "Short videos that follow the free textbook chapter by chapter."
 
 - id: ros
   title: ROS 2
@@ -313,6 +347,10 @@
   resources:
     - resource: ros2-tutorials
       locator: "Beginner: CLI tools and Beginner: client libraries"
+      verified: true
+    - resource: ros2-crash-course
+      locator: "The whole course: nodes, topics and services"
+      role: alternative
       verified: true
 
 - id: project-robot
@@ -831,5 +869,154 @@
       verified: true
     - resource: octave-docs
       locator: The getting-started chapters, if you use Octave
+      role: alternative
+      verified: true
+    - resource: fcc-matlab
+      locator: "The whole course; it doesn’t cover Simulink"
+      role: alternative
+      verified: true
+
+- id: state-estimation
+  title: State estimation
+  area: electrical
+  summary: "Working out where something is and how fast it moves from sensors that are each a little wrong: Kalman filters, particle filters and SLAM."
+  hours: 35
+  requires: [linear-algebra, probability, programming-basics]
+  recommends: [control-systems, signals-and-systems, numerical-analysis]
+  covers:
+    - topic: Belief as a distribution
+      detail: "Predict, then update: Bayes’ rule on a robot in a corridor."
+    - topic: The Kalman filter
+      detail: One dimension by hand, then matrices, and what the gain decides.
+    - topic: Nonlinear problems
+      detail: Extended and unscented filters, and when each one fails.
+    - topic: Particle filters
+      detail: Many guesses, weighted and resampled, for beliefs with more than one peak.
+    - topic: Combining sensors
+      detail: Wheels, inertial sensors, GPS, cameras and lidar, with different rates and delays.
+    - topic: Localisation and SLAM
+      detail: Finding yourself on a map, then building the map at the same time.
+    - topic: Checking a filter
+      detail: Whether the errors match what the filter claims, and spotting overconfidence.
+    - topic: Calibration and time
+      detail: Where each sensor sits, and why a few milliseconds matter.
+  resources:
+    - resource: kalman-book
+      locator: Notebooks 01 to 08, then 10 to 12
+      role: primary
+      verified: true
+      why: Builds the idea in code before showing the matrices.
+    - resource: matlab-kalman
+      locator: The series, from part 1
+      role: primary
+      verified: true
+    - resource: stachniss-slam
+      locator: The lectures on Bayes filters, EKF SLAM and graph-based SLAM
+      role: alternative
+      verified: true
+    - resource: python-robotics
+      locator: Localization, then SLAM
+      role: alternative
+      verified: true
+
+- id: motion-planning
+  title: Motion planning
+  area: electrical
+  summary: "Getting a robot or vehicle from here to there without hitting anything: search, sampling, trajectories and replanning as the world changes."
+  hours: 25
+  requires: [graph-algorithms, linear-algebra]
+  recommends: [robotics, control-systems, optimization]
+  covers:
+    - topic: Configuration space
+      detail: Turning a robot with a shape into a point among grown obstacles.
+    - topic: Grid search
+      detail: Dijkstra and A*, and how a good heuristic saves work.
+    - topic: Sampling
+      detail: RRT, RRT* and roadmaps for spaces too large for a grid.
+    - topic: Paths and trajectories
+      detail: Adding time, speed and acceleration limits to a line on a map.
+    - topic: Vehicles that can’t move sideways
+      detail: Turning circles, and curves a car can follow.
+    - topic: Following the path
+      detail: Pure pursuit, and replanning when something moves into the way.
+    - topic: Safety
+      detail: Stopping distances, uncertainty, and what to do when there is no path.
+  resources:
+    - resource: planning-algorithms
+      locator: Chapters 2, 4 and 5
+      role: primary
+      verified: true
+    - resource: matlab-path-planning
+      locator: The whole video
+      role: primary
+      verified: true
+    - resource: python-robotics
+      locator: Path Planning, then Path Tracking
+      role: primary
+      verified: true
+      why: Each algorithm is a short script that draws what it is doing.
+    - resource: modern-robotics
+      locator: Chapter 10, Motion Planning
+      role: alternative
+      verified: true
+
+- id: project-kalman-tracker
+  title: "Project: track something with a Kalman filter"
+  area: electrical
+  kind: project
+  summary: Turn noisy readings from a phone, a ball on video or a GPS log into a smooth, honest estimate.
+  hours: 15
+  requires: [state-estimation]
+  recommends: [data-visualization]
+  brief:
+    build: "Record your own data: a GPS walk, a phone’s motion sensors or a ball filmed from the side. Write the filter from scratch, then tune it and show how sure it is at each moment."
+    shows:
+      - Raw readings, the estimate and its uncertainty on one chart
+      - A check that the errors are as large as the filter says they are
+      - What happens when readings stop for a few seconds
+      - The effect of trusting the sensor too much and too little
+    stretch:
+      - A second sensor, with a different rate
+    present: A notebook with your own data and a short animation.
+  resources:
+    - resource: kalman-book
+      locator: Notebooks 04 to 08
+      role: primary
+      verified: true
+    - resource: matlab-kalman
+      locator: The series, from part 1
+      role: alternative
+      verified: true
+
+- id: project-slam-2d
+  title: "Project: map a room with a robot"
+  area: electrical
+  kind: project
+  summary: Build a map and find your place on it at the same time, in simulation or on a small robot, then plan a path through it.
+  hours: 45
+  requires: [state-estimation, motion-planning, ros]
+  recommends: [cpp, project-kalman-tracker, computer-vision]
+  brief:
+    build: Use a simulated robot with a laser scanner, or a public recording if you have no robot. Write scan matching and a pose graph or a particle filter, then plan a route on the finished map.
+    shows:
+      - The map with and without closing the loop
+      - Position error against the true path
+      - What happens in a long, featureless corridor
+      - A route planned and followed on your own map
+    stretch:
+      - The same code on a real robot
+      - A camera added to the laser
+    present: A video, the maps, the error chart and a page comparing your result with an existing package.
+  resources:
+    - resource: stachniss-slam
+      locator: The lectures on graph-based SLAM
+      role: primary
+      verified: true
+    - resource: python-robotics
+      locator: SLAM and Path Planning
+      role: primary
+      verified: true
+    - resource: ros2-tutorials
+      locator: The tutorials on nodes, topics and transforms
       role: alternative
       verified: true

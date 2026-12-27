@@ -2,7 +2,7 @@
 // first time someone focuses it.
 import { toolTerms } from '../lib/tools';
 import { designTerms } from '../lib/designs';
-import type { SearchDoc } from '../lib/search';
+import { compactSources, type SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
 import { plumbFor, repoAnchor } from '../lib/repos';
 import { withBase } from '../lib/base';
@@ -79,5 +79,5 @@ export function GET() {
         label: 'Repos',
       });
     }
-  return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json' } });
+  return new Response(JSON.stringify(docs.map(compactSources)), { headers: { 'Content-Type': 'application/json' } });
 }
