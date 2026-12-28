@@ -188,6 +188,10 @@
       locator: "The whole tutorial"
       role: alternative
       verified: true
+    - resource: wai-before-after
+      locator: "Audit the inaccessible pages yourself, then open the evaluation reports"
+      role: alternative
+      verified: true
 
 - id: web-performance
   title: Web performance
@@ -217,6 +221,10 @@
       role: alternative
       verified: true
       why: "From the Chrome team. Interaction to Next Paint has since replaced First Input Delay."
+    - resource: hpbn
+      locator: "Primer on Web Performance and Optimizing Application Delivery"
+      role: alternative
+      verified: true
 
 - id: rest-apis
   title: Designing HTTP APIs
@@ -294,6 +302,11 @@
     - resource: cs50-web
       locator: "Lectures 3–4, Django, SQL, models and migrations"
       verified: true
+    - resource: realworld
+      locator: "Build the backend to its API spec, then compare with others’"
+      role: alternative
+      verified: true
+      why: "One app, one spec and over 100 versions to learn from."
 
 - id: web-security
   title: Web security
@@ -531,6 +544,10 @@
       verified: true
     - resource: sdl-rest-api
       locator: "Idempotency keys, webhooks, OAuth and the closing comparison of REST, GraphQL and gRPC (from 1:12:59)"
+      role: alternative
+      verified: true
+    - resource: grpc-python-basics
+      locator: "Define the service, generate the code, then call it"
       role: alternative
       verified: true
 

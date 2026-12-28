@@ -69,6 +69,10 @@
     - resource: nana-docker
       locator: "The whole video"
       verified: true
+    - resource: play-with-docker
+      locator: "Docker for Beginners – Linux, then Stage 1: The Basics"
+      role: alternative
+      verified: true
 
 - id: kubernetes
   title: Kubernetes
@@ -213,6 +217,14 @@
     - resource: piyush-grafana
       locator: "The whole video"
       verified: true
+    - resource: art-of-slos
+      locator: "Write SLIs for a service you run"
+      role: alternative
+      verified: true
+    - resource: sre-workbook
+      locator: "Chapters 2, 4 and 5: SLOs, monitoring and alerting"
+      role: alternative
+      verified: true
 
 
 - id: infrastructure-as-code
@@ -243,6 +255,11 @@
       locator: "Labs 1–9: commands, state, variables and modules"
       role: alternative
       verified: true
+    - resource: terraform-docker-start
+      locator: "All seven tutorials, on your own machine"
+      role: alternative
+      verified: true
+      why: "Uses Docker in place of a cloud account, so there is no bill."
 
 - id: project-deploy-pipeline
   title: "Project: containerise an app and deploy it with CI"
@@ -324,6 +341,14 @@
       verified: true
     - resource: aws-ccp
       locator: "Cloud Practitioner Essentials: the networking, security and architecture modules"
+      role: alternative
+      verified: true
+    - resource: flaws-cloud
+      locator: "All the levels; the hints explain each mistake"
+      role: alternative
+      verified: true
+    - resource: big-iam-challenge
+      locator: "Challenges 1–6; read each policy before you try anything"
       role: alternative
       verified: true
 
@@ -413,6 +438,23 @@
       verified: true
     - resource: blameless-incident-workshop
       locator: "The whole workshop, for states and severity levels"
+      role: alternative
+      verified: true
+    - resource: wheel-of-misfortune
+      locator: "Run one scenario with a friend as game master"
+      role: alternative
+      verified: true
+    - resource: pagerduty-response
+      locator: "The whole guide"
+      role: alternative
+      verified: true
+      why: "A cut-down version of what PagerDuty uses itself."
+    - resource: post-mortems-list
+      locator: "Read five from different sections and note what they share"
+      role: alternative
+      verified: true
+    - resource: sre-workbook
+      locator: "Chapters 9 and 10: incident response and postmortems"
       role: alternative
       verified: true
 
@@ -1043,6 +1085,10 @@
       locator: The whole page
       role: alternative
       verified: true
+    - resource: argocd-example-apps
+      locator: "guestbook, then blue-green"
+      role: alternative
+      verified: true
 
 - id: opentelemetry
   title: OpenTelemetry
@@ -1076,5 +1122,9 @@
       verified: true
     - resource: otel-demo
       locator: Run the demo, then follow one feature-flag scenario
+      role: alternative
+      verified: true
+    - resource: otel-python-start
+      locator: "Instrument the sample app, then add a span of your own"
       role: alternative
       verified: true

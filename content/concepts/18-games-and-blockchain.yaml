@@ -37,6 +37,10 @@
     - resource: godot-step-by-step
       locator: "The whole section"
       verified: true
+    - resource: unity-essentials
+      locator: "The first step if you have never opened Unity"
+      role: alternative
+      verified: true
 
 - id: game-programming
   title: Game programming patterns
@@ -99,6 +103,15 @@
       locator: "Lectures 5–8 and 12–20: transforms, the GPU pipeline, textures, shading and ray tracing"
       role: alternative
       verified: true
+    - resource: raytracing-weekend
+      locator: "Book 1; write every line yourself"
+      role: alternative
+      verified: true
+    - resource: tinyrenderer
+      locator: "From Bresenham’s line drawing to Shading"
+      role: alternative
+      verified: true
+      why: "A software renderer in 500 lines of C++, which shows what a graphics API does for you."
 
 - id: project-game
   title: "Project: a small finished game"

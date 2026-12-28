@@ -6518,3 +6518,819 @@
   url: https://www.youtube.com/watch?v=HwzxuNemdtA
   free: true
   medium: watch
+
+- id: mit-1802-psets
+  title: "18.02SC Multivariable Calculus: problem sets"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+  free: true
+  medium: practice
+
+- id: cvxpy-examples
+  title: "CVXPY examples"
+  author: "The CVXPY authors"
+  type: site
+  url: https://www.cvxpy.org/examples/index.html
+  free: true
+  medium: practice
+
+- id: mit-18445-psets
+  title: "18.445 Introduction to Stochastic Processes: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-18s096-psets
+  title: "18.S096 Mathematics with Applications in Finance: problem sets"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-18100a-psets
+  title: "18.100A Real Analysis: assignments and exams"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/assignments-and-exams/
+  free: true
+  medium: practice
+
+- id: mit-18303-psets
+  title: "18.303 Linear Partial Differential Equations: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-18701-psets
+  title: "18.701 Algebra I: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-18330-psets
+  title: "18.330 Introduction to Numerical Analysis: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/pages/assignments/
+  free: true
+  medium: practice
+
+- id: pi-base
+  title: "π-Base"
+  author: "The π-Base community"
+  type: site
+  url: https://topology.pi-base.org/
+  free: true
+  medium: practice
+
+- id: mit-18102-psets
+  title: "18.102 Introduction to Functional Analysis: assignments and exams"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/pages/assignments-and-exams/
+  free: true
+  medium: practice
+
+- id: mit-18650-psets
+  title: "18.650 Statistics for Applications: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/pages/assignments/
+  free: true
+  medium: practice
+
+- id: think-bayes
+  title: "Think Bayes"
+  author: "Allen B. Downey"
+  type: book
+  url: https://allendowney.github.io/ThinkBayes2/
+  free: true
+  medium: practice
+
+- id: openintro-labs
+  title: "OpenIntro statistical software labs"
+  author: "OpenIntro"
+  type: site
+  url: https://www.openintro.org/book/statlabs/
+  free: true
+  medium: practice
+
+- id: natural-number-game
+  title: "Natural Number Game"
+  author: "Lean community"
+  type: site
+  url: "https://adam.math.hhu.de/#/g/leanprover-community/nng4"
+  free: true
+  medium: practice
+
+- id: software-foundations
+  title: "Software Foundations"
+  author: "Benjamin C. Pierce and others"
+  type: book
+  url: https://softwarefoundations.cis.upenn.edu/
+  free: true
+  medium: practice
+
+- id: turingmachine-io
+  title: "Turing machine visualization"
+  author: "turingmachine.io"
+  type: site
+  url: https://turingmachine.io/
+  free: true
+  medium: practice
+
+- id: mit-18404-psets
+  title: "18.404J Theory of Computation: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/pages/assignments/
+  free: true
+  medium: practice
+
+- id: falstad-circuit
+  title: "Circuit Simulator"
+  author: "Paul Falstad"
+  type: site
+  url: https://www.falstad.com/circuit/
+  free: true
+  medium: practice
+
+- id: mit-6002-psets
+  title: "6.002 Circuits and Electronics: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/pages/assignments/
+  free: true
+  medium: practice
+
+- id: adi-electronics-labs
+  title: "Electronics I and II labs"
+  author: "Analog Devices"
+  type: site
+  url: https://wiki.analog.com/university/courses/electronics/labs
+  free: true
+  medium: practice
+
+- id: mit-6003-psets
+  title: "6.003 Signals and Systems: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-6685-psets
+  title: "6.685 Electric Machines: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-6061-psets
+  title: "6.061 Electric Power Systems: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-6334-psets
+  title: "6.334 Power Electronics: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-6013-psets
+  title: "6.013 Electromagnetics and Applications: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/pages/assignments/
+  free: true
+  medium: practice
+
+- id: mit-602-psets
+  title: "6.02 Digital Communication Systems: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-02-introduction-to-eecs-ii-digital-communication-systems-fall-2012/pages/assignments/
+  free: true
+  medium: practice
+
+- id: python-control-examples
+  title: "Python Control Systems Library: examples"
+  author: "python-control developers"
+  type: site
+  url: https://python-control.readthedocs.io/en/latest/examples.html
+  free: true
+  medium: practice
+
+- id: modern-robotics-code
+  title: "Modern Robotics code library"
+  author: "NxRLab"
+  type: site
+  url: https://github.com/NxRLab/ModernRobotics
+  free: true
+  medium: practice
+
+- id: orfs-tutorial
+  title: "OpenROAD Flow Scripts tutorial"
+  author: "The OpenROAD Project"
+  type: site
+  url: https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html
+  free: true
+  medium: practice
+
+- id: tinytapeout-guide
+  title: "Tiny Tapeout digital design guide"
+  author: "Tiny Tapeout"
+  type: site
+  url: https://tinytapeout.com/digital_design/
+  free: true
+  medium: practice
+
+- id: raytracing-weekend
+  title: "Ray Tracing in One Weekend"
+  author: "Peter Shirley, Trevor David Black and Steve Hollasch"
+  type: book
+  url: https://raytracing.github.io/
+  free: true
+  medium: practice
+
+- id: tinyrenderer
+  title: "Tiny Renderer"
+  author: "ssloy"
+  type: site
+  url: https://haqr.eu/tinyrenderer/
+  free: true
+  medium: practice
+
+- id: malware-traffic-exercises
+  title: "Traffic analysis exercises"
+  author: "Malware-Traffic-Analysis.net"
+  type: site
+  url: https://www.malware-traffic-analysis.net/training-exercises.html
+  free: true
+  medium: practice
+
+- id: dfir-madness-001
+  title: "The Case of the Stolen Szechuan Sauce"
+  author: "DFIR Madness"
+  type: site
+  url: https://dfirmadness.com/the-stolen-szechuan-sauce/
+  free: true
+  medium: practice
+
+- id: linddun-go
+  title: "LINDDUN GO"
+  author: "LINDDUN"
+  type: site
+  url: https://linddun.org/go/
+  free: true
+  medium: practice
+
+- id: flaws-cloud
+  title: "flAWS"
+  author: "Scott Piper"
+  type: site
+  url: http://flaws.cloud/
+  free: true
+  medium: practice
+
+- id: big-iam-challenge
+  title: "The Big IAM Challenge"
+  author: "Wiz"
+  type: site
+  url: https://bigiamchallenge.com/challenge/1
+  free: true
+  medium: practice
+
+- id: az104-labs
+  title: "AZ-104 Azure Administrator labs"
+  author: "Microsoft Learning"
+  type: course
+  url: https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/
+  free: true
+  medium: practice
+
+- id: play-with-docker
+  title: "Play with Docker Classroom"
+  author: "Docker"
+  type: site
+  url: https://training.play-with-docker.com/
+  free: true
+  medium: practice
+
+- id: terraform-docker-start
+  title: "Terraform: Get Started – Docker"
+  author: "HashiCorp"
+  type: course
+  url: https://developer.hashicorp.com/terraform/tutorials/docker-get-started
+  free: true
+  medium: practice
+
+- id: jenkins-maven-tutorial
+  title: "Build a Java app with Maven"
+  author: "Jenkins"
+  type: site
+  url: https://www.jenkins.io/doc/tutorials/build-a-java-app-with-maven/
+  free: true
+  medium: practice
+
+- id: argocd-example-apps
+  title: "Argo CD example apps"
+  author: "Argo Project"
+  type: site
+  url: https://github.com/argoproj/argocd-example-apps
+  free: true
+  medium: practice
+
+- id: online-boutique
+  title: "Online Boutique"
+  author: "Google Cloud"
+  type: site
+  url: https://github.com/GoogleCloudPlatform/microservices-demo
+  free: true
+  medium: practice
+
+- id: wheel-of-misfortune
+  title: "Wheel of Misfortune"
+  author: "Pavlos Ratis"
+  type: site
+  url: https://github.com/dastergon/wheel-of-misfortune
+  free: true
+  medium: practice
+
+- id: art-of-slos
+  title: "The Art of SLOs"
+  author: "Google"
+  type: course
+  url: https://sre.google/resources/practices-and-processes/art-of-slos/
+  free: true
+  medium: practice
+
+- id: sre-classroom-pubsub
+  title: "SRE Classroom: Distributed PubSub"
+  author: "Google"
+  type: course
+  url: https://sre.google/classroom/distributed-pubsub/
+  free: true
+  medium: practice
+
+- id: otel-python-start
+  title: "OpenTelemetry Python: Getting Started"
+  author: "OpenTelemetry"
+  type: site
+  url: https://opentelemetry.io/docs/languages/python/getting-started/
+  free: true
+  medium: practice
+
+- id: numpy-100
+  title: "100 numpy exercises"
+  author: "Nicolas P. Rougier"
+  type: site
+  url: https://github.com/rougier/numpy-100
+  free: true
+  medium: practice
+
+- id: jaffle-shop-duckdb
+  title: "jaffle_shop on DuckDB"
+  author: "dbt Labs"
+  type: site
+  url: https://github.com/dbt-labs/jaffle_shop_duckdb
+  free: true
+  medium: practice
+
+- id: mongo-playground
+  title: "Mongo playground"
+  author: "mongoplayground.net"
+  type: site
+  url: https://mongoplayground.net/
+  free: true
+  medium: practice
+
+- id: confluent-tutorials
+  title: "Kafka and Flink tutorials"
+  author: "Confluent"
+  type: site
+  url: https://developer.confluent.io/tutorials/
+  free: true
+  medium: practice
+
+- id: qgis-tutorials
+  title: "QGIS Tutorials and Tips"
+  author: "Ujaval Gandhi"
+  type: site
+  url: https://www.qgistutorials.com/en/
+  free: true
+  medium: practice
+
+- id: cs188-projects
+  title: "CS 188 Pac-Man projects"
+  author: "UC Berkeley"
+  type: course
+  url: https://inst.eecs.berkeley.edu/~cs188/archive/sp24/projects/
+  free: true
+  medium: practice
+
+- id: uvadlc
+  title: "UvA Deep Learning Tutorials"
+  author: "Phillip Lippe"
+  type: course
+  url: https://uvadlc-notebooks.readthedocs.io/en/latest/
+  free: true
+  medium: practice
+
+- id: dlsys-homework
+  title: "Deep Learning Systems homeworks"
+  author: "Carnegie Mellon University"
+  type: course
+  url: https://dlsyscourse.org/assignments/
+  free: true
+  medium: practice
+
+- id: rag-from-scratch
+  title: "RAG From Scratch"
+  author: "LangChain"
+  type: course
+  url: https://github.com/langchain-ai/rag-from-scratch
+  free: true
+  medium: practice
+
+- id: inspect-tutorial
+  title: "Inspect tutorial"
+  author: "UK AI Security Institute"
+  type: site
+  url: https://inspect.aisi.org.uk/tutorial.html
+  free: true
+  medium: practice
+
+- id: mcp-for-beginners
+  title: "MCP for Beginners"
+  author: "Microsoft"
+  type: course
+  url: https://github.com/microsoft/mcp-for-beginners
+  free: true
+  medium: practice
+
+- id: langchain-academy
+  title: "Introduction to LangGraph: notebooks"
+  author: "LangChain"
+  type: course
+  url: https://github.com/langchain-ai/langchain-academy
+  free: true
+  medium: practice
+
+- id: transformer-explainer
+  title: "Transformer Explainer"
+  author: "Polo Club, Georgia Tech"
+  type: site
+  url: https://poloclub.github.io/transformer-explainer/
+  free: true
+  medium: practice
+
+- id: pennylane-codebook
+  title: "PennyLane Codebook"
+  author: "PennyLane"
+  type: course
+  url: https://pennylane.ai/codebook
+  free: true
+  medium: practice
+
+- id: the-internet
+  title: "The Internet"
+  author: "Sauce Labs"
+  type: site
+  url: https://github.com/saucelabs/the-internet
+  free: true
+  medium: practice
+
+- id: restful-booker
+  title: "Restful-Booker"
+  author: "Mark Winteringham"
+  type: site
+  url: https://restful-booker.herokuapp.com/
+  free: true
+  medium: practice
+
+- id: samman-katas
+  title: "Kata descriptions"
+  author: "Samman Technical Coaching Society"
+  type: site
+  url: https://sammancoaching.org/kata_descriptions/index.html
+  free: true
+  medium: practice
+
+- id: cucumber-10-minutes
+  title: "Cucumber 10-minute tutorial"
+  author: "Cucumber"
+  type: site
+  url: https://cucumber.io/docs/guides/10-minute-tutorial/
+  free: true
+  medium: practice
+
+- id: wai-before-after
+  title: "Before and After Demonstration"
+  author: "W3C Web Accessibility Initiative"
+  type: site
+  url: https://www.w3.org/WAI/demos/bad/
+  free: true
+  medium: practice
+
+- id: vue-tutorial
+  title: "Vue tutorial"
+  author: "Vue.js"
+  type: site
+  url: https://vuejs.org/tutorial/
+  free: true
+  medium: practice
+
+- id: djangogirls-tutorial
+  title: "Django Girls Tutorial"
+  author: "Django Girls"
+  type: course
+  url: https://tutorial.djangogirls.org/en/
+  free: true
+  medium: practice
+
+- id: realworld
+  title: "RealWorld"
+  author: "RealWorld contributors"
+  type: site
+  url: https://github.com/realworld-apps/realworld
+  free: true
+  medium: practice
+
+- id: grpc-python-basics
+  title: "gRPC Python basics tutorial"
+  author: "gRPC"
+  type: site
+  url: https://grpc.io/docs/languages/python/basics/
+  free: true
+  medium: practice
+
+- id: openvim
+  title: "OpenVim"
+  author: "openvim.com"
+  type: site
+  url: https://openvim.com/
+  free: true
+  medium: practice
+
+- id: swirl
+  title: "swirl"
+  author: "swirl"
+  type: course
+  url: https://swirlstats.com/students.html
+  free: true
+  medium: practice
+
+- id: unity-essentials
+  title: "Unity Essentials"
+  author: "Unity"
+  type: course
+  url: https://learn.unity.com/pathway/unity-essentials
+  free: true
+  medium: practice
+
+- id: android-basics-compose
+  title: "Android Basics with Compose"
+  author: "Google"
+  type: course
+  url: https://developer.android.com/courses/android-basics-compose/course
+  free: true
+  medium: practice
+
+- id: fred
+  title: "FRED"
+  author: "Federal Reserve Bank of St. Louis"
+  type: site
+  url: https://fred.stlouisfed.org/
+  free: true
+  medium: practice
+
+- id: mit-1402-psets
+  title: "14.02 Principles of Macroeconomics: problem sets"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/pages/problem-sets/
+  free: true
+  medium: practice
+
+- id: mit-1401sc-psets
+  title: "14.01SC Principles of Microeconomics: problem sets"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/
+  free: true
+  medium: practice
+
+- id: mit-15401-psets
+  title: "15.401 Finance Theory I: problem sets"
+  author: "Andrew Lo, MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/problem-sets/
+  free: true
+  medium: practice
+
+- id: mit-15501-psets
+  title: "15.501 Financial and Managerial Accounting: assignments"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/pages/assignments/
+  free: true
+  medium: practice
+
+- id: simpy-examples
+  title: "SimPy examples"
+  author: "SimPy"
+  type: site
+  url: https://simpy.readthedocs.io/en/latest/examples/index.html
+  free: true
+  medium: practice
+
+- id: slp3
+  title: "Speech and Language Processing (3rd edition draft)"
+  author: "Dan Jurafsky and James H. Martin"
+  type: book
+  url: https://web.stanford.edu/~jurafsky/slp3/
+  free: true
+  medium: read
+
+- id: colah-lstm
+  title: "Understanding LSTM Networks"
+  author: "Christopher Olah"
+  type: site
+  url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+  free: true
+  medium: read
+
+- id: annotated-transformer
+  title: "The Annotated Transformer"
+  author: "Harvard NLP"
+  type: site
+  url: https://nlp.seas.harvard.edu/annotated-transformer/
+  free: true
+  medium: read
+
+- id: jax-scaling-book
+  title: "How To Scale Your Model"
+  author: "Jacob Austin and others, Google DeepMind"
+  type: book
+  url: https://jax-ml.github.io/scaling-book/
+  free: true
+  medium: read
+
+- id: rlhf-book
+  title: "Reinforcement Learning from Human Feedback"
+  author: "Nathan Lambert"
+  type: book
+  url: https://rlhfbook.com/
+  free: true
+  medium: read
+
+- id: hpbn
+  title: "High Performance Browser Networking"
+  author: "Ilya Grigorik"
+  type: book
+  url: https://hpbn.co/
+  free: true
+  medium: read
+
+- id: beej-network
+  title: "Beej’s Guide to Network Programming"
+  author: "Brian “Beej Jorgensen” Hall"
+  type: book
+  url: https://beej.us/guide/bgnet/
+  free: true
+  medium: read
+
+- id: building-secure-reliable
+  title: "Building Secure and Reliable Systems"
+  author: "Google"
+  type: book
+  url: https://google.github.io/building-secure-and-reliable-systems/raw/toc.html
+  free: true
+  medium: read
+
+- id: pagerduty-response
+  title: "Incident Response Guide"
+  author: "PagerDuty"
+  type: site
+  url: https://docs.pagerduty.com/ops-guides/incident-response-guide
+  free: true
+  medium: read
+
+- id: post-mortems-list
+  title: "A List of Post-mortems"
+  author: "Dan Luu"
+  type: site
+  url: https://github.com/danluu/post-mortems
+  free: true
+  medium: read
+
+- id: sre-workbook
+  title: "The Site Reliability Workbook"
+  author: "Google"
+  type: book
+  url: https://sre.google/workbook/table-of-contents/
+  free: true
+  medium: read
+
+- id: selenium-page-objects
+  title: "Page object models"
+  author: "Selenium"
+  type: site
+  url: https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/
+  free: true
+  medium: read
+
+- id: aws-compute-guide
+  title: "Choosing an AWS compute service"
+  author: "AWS"
+  type: site
+  url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html
+  free: true
+  medium: read
+
+- id: mit-18102-notes
+  title: "18.102 Introduction to Functional Analysis: lecture notes"
+  author: "Casey Rodriguez and Richard Melrose"
+  type: course
+  url: https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/pages/lecture-notes-and-readings/
+  free: true
+  medium: read
+
+- id: kent-sas
+  title: "SAS Tutorials"
+  author: "Kent State University Libraries"
+  type: site
+  url: https://libguides.library.kent.edu/SAS
+  free: true
+  medium: read
+
+- id: nist-process-control
+  title: "Process or Product Monitoring and Control"
+  author: "NIST"
+  type: book
+  url: https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm
+  free: true
+  medium: read
+
+- id: ga-how-it-works
+  title: "How Google Analytics works"
+  author: "Google"
+  type: site
+  url: https://support.google.com/analytics/answer/12159447?hl=en
+  free: true
+  medium: read
+
+- id: google-seo-starter
+  title: "SEO Starter Guide"
+  author: "Google"
+  type: site
+  url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=en
+  free: true
+  medium: read
+
+- id: untools-issue-trees
+  title: "Issue trees"
+  author: "Untools"
+  type: site
+  url: https://untools.co/issue-trees/
+  free: true
+  medium: read
+
+- id: geographic-data-science
+  title: "Geographic Data Science with Python"
+  author: "Sergio J. Rey, Dani Arribas-Bel and Levi J. Wolf"
+  type: book
+  url: https://geographicdata.science/book/
+  free: true
+  medium: read
+
+- id: robotic-manipulation
+  title: "Robotic Manipulation"
+  author: "MIT"
+  type: book
+  url: https://manipulation.csail.mit.edu/
+  free: true
+  medium: read
+
+- id: paper-trail-distsys
+  title: "Distributed systems theory for the distributed systems engineer"
+  author: "Paper Trail"
+  type: site
+  url: https://www.the-paper-trail.org/post/2014-08-09-distributed-systems-theory-for-the-distributed-systems-engineer/
+  free: true
+  medium: read

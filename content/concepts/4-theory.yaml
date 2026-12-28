@@ -26,6 +26,10 @@
       locator: "The lectures on finite automata and context-free grammars"
       role: alternative
       verified: true
+    - resource: mit-18404-psets
+      locator: "Problem Sets 1–6, from the 2nd edition of Sipser"
+      role: alternative
+      verified: true
 
 - id: computability
   title: Computability and complexity
@@ -50,6 +54,14 @@
       verified: true
     - resource: erickson-models
       locator: "Chapters on Turing machines and undecidability"
+      verified: true
+    - resource: turingmachine-io
+      locator: "The built-in examples and exercises"
+      role: alternative
+      verified: true
+    - resource: mit-18404-psets
+      locator: "Problem Sets 1–6, from the 2nd edition of Sipser"
+      role: alternative
       verified: true
 
 - id: interpreters
@@ -188,6 +200,10 @@
       locator: The whole video
       role: primary
       verified: true
+    - resource: pennylane-codebook
+      locator: "Introduction to Quantum Computing, then Single-Qubit Gates"
+      role: alternative
+      verified: true
 
 - id: formal-methods
   title: Formal methods with TLA+
@@ -221,3 +237,11 @@
       role: primary
       verified: true
       why: Shows a real bug being found, which makes the effort easy to justify.
+    - resource: natural-number-game
+      locator: "A first taste of proving things in Lean"
+      role: alternative
+      verified: true
+    - resource: software-foundations
+      locator: "Volume 1, Logical Foundations; the Rocq prover checks your answers"
+      role: alternative
+      verified: true

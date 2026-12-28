@@ -155,6 +155,14 @@
     - resource: cs224n
       locator: "The lectures on language models and RNNs"
       verified: true
+    - resource: slp3
+      locator: "Chapter 14: RNNs and LSTMs"
+      role: alternative
+      verified: true
+    - resource: colah-lstm
+      locator: "The whole post, for LSTMs and GRUs"
+      role: alternative
+      verified: true
 
 - id: transformers
   title: Attention and transformers
@@ -197,6 +205,19 @@
       locator: 'train_gpt2.c, the 1,000-line CPU version, then reproducing GPT-2 (124M) from the quick start'
       role: deep-dive
       verified: true
+    - resource: transformer-explainer
+      locator: "Type a sentence and follow one token through"
+      role: alternative
+      verified: true
+    - resource: slp3
+      locator: "Chapter 7: Transformers and Pretraining"
+      role: alternative
+      verified: true
+    - resource: annotated-transformer
+      locator: "The whole page, with the code running"
+      role: alternative
+      verified: true
+      why: "The original paper as working code."
 
 - id: computer-vision
   title: Computer vision
@@ -261,6 +282,11 @@
       locator: "Chapters 1–4, then the fine-tuning chapters"
       role: alternative
       verified: true
+    - resource: slp3
+      locator: "Chapters 2–7, then 18 for tagging"
+      role: alternative
+      verified: true
+      why: "Free, and still being updated."
 
 - id: generative-models
   title: Generative models
@@ -333,6 +359,10 @@
     - resource: udl-notebooks
       locator: "Notebooks for chapter 19"
       verified: true
+    - resource: rlhf-book
+      locator: "Chapter 6, for reinforcement learning on language models"
+      role: alternative
+      verified: true
 
 - id: deep-learning
   title: Deep learning in practice
@@ -375,6 +405,15 @@
       locator: 'The whole post: become one with the data, a dumb baseline first, overfit, regularise, tune'
       role: deep-dive
       verified: true
+    - resource: uvadlc
+      locator: "The Deep Learning 1 notebooks in PyTorch"
+      role: alternative
+      verified: true
+    - resource: dlsys-homework
+      locator: "Homeworks 0–4, on Colab or GitHub"
+      role: alternative
+      verified: true
+      why: "You build the library itself, not just a model on top of one."
 
 - id: mlops
   title: Putting models into production
@@ -559,6 +598,10 @@
       locator: "The whole course; IVF and HNSW indexing at 1:26:00"
       role: alternative
       verified: true
+    - resource: slp3
+      locator: "Chapter 5: Embeddings"
+      role: alternative
+      verified: true
 
 
 - id: rag
@@ -592,6 +635,10 @@
       verified: true
     - resource: openai-bootcamp-rag
       locator: The whole recording
+      role: alternative
+      verified: true
+    - resource: rag-from-scratch
+      locator: "The five notebooks in order; swap in your own documents"
       role: alternative
       verified: true
 
@@ -633,6 +680,10 @@
       role: alternative
       verified: true
       why: "They work through real traces instead of describing evals in the abstract."
+    - resource: inspect-tutorial
+      locator: "Benchmarks, then Custom Scorers"
+      role: alternative
+      verified: true
 
 - id: project-llm-app
   title: "Project: build an LLM app with retrieval and evals"
@@ -726,6 +777,10 @@
       locator: "The whole course"
       role: alternative
       why: "Mausam's IIT Delhi course, which follows the same topics in an Indian classroom."
+      verified: true
+    - resource: cs188-projects
+      locator: "Project 1 (Search) to Project 4 (Bayes Nets and HMMs)"
+      role: alternative
       verified: true
 
 - id: ai-agents
@@ -890,6 +945,11 @@
       role: alternative
       verified: true
       why: "From 2024, using Llama 2 and Gemma; the methods carry over."
+    - resource: rlhf-book
+      locator: "Chapters 1–3 for the overview, then chapter 5 on reward models"
+      role: alternative
+      verified: true
+      why: "Free online and kept up to date."
 
 - id: inference-serving
   title: Serving LLMs fast and cheaply
@@ -968,6 +1028,11 @@
       locator: "Lecture 10: Inference"
       role: alternative
       verified: true
+    - resource: jax-scaling-book
+      locator: "Sections 4 and 7: Transformer maths and inference"
+      role: alternative
+      verified: true
+      why: "Lets you work out what a model will cost before you run it."
 
 - id: ai-security
   title: Securing AI systems
@@ -1479,6 +1544,10 @@
       locator: The small dataset, to practise ranking metrics
       role: deep-dive
       verified: true
+    - resource: slp3
+      locator: "Chapter 11: Information Retrieval and RAG"
+      role: alternative
+      verified: true
 
 - id: recommender-systems
   title: Recommender systems
@@ -1647,6 +1716,15 @@
       locator: Episodes 1 and 2, for what happens underneath
       role: deep-dive
       verified: true
+    - resource: uvadlc
+      locator: "The Deep Learning 1 (JAX+Flax) notebooks"
+      role: alternative
+      verified: true
+      why: "The same lessons in PyTorch and in JAX."
+    - resource: jax-scaling-book
+      locator: "Sections 9 and 10: profiling and programming TPUs"
+      role: alternative
+      verified: true
 
 - id: mlflow
   title: MLflow
@@ -1723,6 +1801,10 @@
       locator: The whole article, before you add a framework
       role: alternative
       verified: true
+    - resource: langchain-academy
+      locator: "The notebooks for modules 1 and 2"
+      role: alternative
+      verified: true
 
 - id: mcp
   title: Model Context Protocol (MCP)
@@ -1757,6 +1839,10 @@
     - resource: mcp-workshop
       locator: The whole workshop
       role: primary
+      verified: true
+    - resource: mcp-for-beginners
+      locator: "Build your first server, in the language you know"
+      role: alternative
       verified: true
 
 - id: ollama

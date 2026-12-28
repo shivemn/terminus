@@ -31,6 +31,10 @@
       locator: "The whole video, for issue trees"
       role: alternative
       verified: true
+    - resource: untools-issue-trees
+      locator: "The whole page"
+      role: alternative
+      verified: true
 
 - id: process-improvement
   title: Process improvement (Lean and Six Sigma)
@@ -54,6 +58,10 @@
   resources:
     - resource: mit-16660
       locator: "All lectures"
+      verified: true
+    - resource: nist-process-control
+      locator: "Section 6.1, on process control and capability"
+      role: alternative
       verified: true
 
 - id: marketing-fundamentals
@@ -108,6 +116,10 @@
     - resource: skillshop-ga4
       locator: "The whole learning plan"
       verified: true
+    - resource: ga-how-it-works
+      locator: "The whole page, for how tracking works"
+      role: alternative
+      verified: true
 
 - id: digital-marketing
   title: Digital marketing
@@ -131,6 +143,10 @@
   resources:
     - resource: hubspot-inbound
       locator: "The whole course"
+      verified: true
+    - resource: google-seo-starter
+      locator: "The whole guide, for the SEO topic"
+      role: alternative
       verified: true
 
 - id: hr-fundamentals

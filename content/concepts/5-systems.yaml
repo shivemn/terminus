@@ -31,6 +31,10 @@
       locator: "All levels, from gates to a working computer"
       verified: true
       role: alternative
+    - resource: tinytapeout-guide
+      locator: "Logic gates, then the logic puzzles"
+      role: alternative
+      verified: true
 
 - id: computer-architecture
   title: How a computer runs a program
@@ -210,6 +214,15 @@
     - resource: tryhackme
       locator: "The Pre Security path"
       verified: true
+    - resource: hpbn
+      locator: "Networking 101: latency, TCP, UDP and TLS"
+      role: alternative
+      verified: true
+      why: "Explains why pages are slow, starting from the wire."
+    - resource: beej-network
+      locator: "Chapters 2–7, for writing your own socket code"
+      role: alternative
+      verified: true
 
 - id: web-http
   title: The web and HTTP
@@ -238,6 +251,10 @@
       verified: true
     - resource: cs50-web
       locator: "Lecture 3, Django (it opens with how HTTP works)"
+      verified: true
+    - resource: hpbn
+      locator: "Brief History of HTTP, HTTP/1.X and HTTP/2"
+      role: alternative
       verified: true
 
 - id: distributed-systems
@@ -297,6 +314,10 @@
       locator: "The guide, from echo to broadcast to Raft"
       role: alternative
       verified: true
+    - resource: paper-trail-distsys
+      locator: "The whole post, as a reading order for the papers"
+      role: alternative
+      verified: true
 
 - id: systems-security
   title: Systems security
@@ -328,6 +349,10 @@
       verified: true
     - resource: picoctf
       locator: "picoGym: Binary Exploitation, then Reverse Engineering"
+      verified: true
+    - resource: building-secure-reliable
+      locator: "Chapters 1, 2 and 4"
+      role: alternative
       verified: true
 
 - id: system-design
@@ -372,6 +397,10 @@
       locator: "The system design videos"
       why: "Short, well-drawn explanations of one building block at a time."
       verified: true
+    - resource: sre-classroom-pubsub
+      locator: "The design exercise, with numbers for every part"
+      role: alternative
+      verified: true
 
 - id: messaging
   title: Kafka and message queues
@@ -406,6 +435,14 @@
       verified: true
     - resource: confluent-kafka-101
       locator: "The videos on topics, partitioning, brokers, replication, producers and consumers"
+      role: alternative
+      verified: true
+    - resource: sre-classroom-pubsub
+      locator: "Design the kind of system you have been using"
+      role: alternative
+      verified: true
+    - resource: confluent-tutorials
+      locator: "Pick one Kafka tutorial and run it end to end"
       role: alternative
       verified: true
 
@@ -796,6 +833,11 @@
       locator: The videos on microservice patterns
       role: alternative
       verified: true
+    - resource: online-boutique
+      locator: "Run it on any Kubernetes cluster, then trace one order through the services"
+      role: alternative
+      verified: true
+      why: "Eleven services in several languages, talking over gRPC."
 
 - id: reliability-patterns
   title: Designing for failure
@@ -843,6 +885,14 @@
       verified: true
     - resource: aws-resilient-microservices
       locator: "The whole talk: circuit breakers, sagas and fault injection"
+      role: alternative
+      verified: true
+    - resource: art-of-slos
+      locator: "The workshop’s hands-on part, on choosing SLIs and SLOs"
+      role: alternative
+      verified: true
+    - resource: post-mortems-list
+      locator: "The Config Errors and Database sections"
       role: alternative
       verified: true
 
@@ -894,6 +944,10 @@
       verified: true
     - resource: gregg-tools-talk
       locator: The whole talk
+      role: alternative
+      verified: true
+    - resource: jax-scaling-book
+      locator: "Sections 1 and 12: rooflines and GPUs"
       role: alternative
       verified: true
 

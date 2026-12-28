@@ -85,6 +85,10 @@
       locator: "Videos 12–23, from the PDE overview to Laplace transforms"
       role: alternative
       verified: true
+    - resource: mit-18303-psets
+      locator: "Problem Sets 1–6, with solutions"
+      role: alternative
+      verified: true
 
 - id: abstract-algebra
   title: Abstract algebra
@@ -117,6 +121,10 @@
       role: alternative
       verified: true
       why: "Draws groups as Cayley graphs before proving anything about them."
+    - resource: mit-18701-psets
+      locator: "Problem Sets 1–11, from Artin’s Algebra"
+      role: alternative
+      verified: true
 
 - id: numerical-analysis
   title: Numerical analysis
@@ -146,6 +154,10 @@
       locator: "Lectures 1–3, 9 and 15–18: error, linear systems, roots, interpolation, integration and ODEs"
       role: alternative
       verified: true
+    - resource: mit-18330-psets
+      locator: "Assignments 1–8; no solutions"
+      role: alternative
+      verified: true
 
 - id: topology
   title: Topology
@@ -173,6 +185,11 @@
       role: alternative
       verified: true
       why: "A first-semester course, in the same order as a textbook."
+    - resource: pi-base
+      locator: "Search for spaces by their properties, and guess before you look"
+      role: alternative
+      verified: true
+      why: "A searchable database of counterexamples."
 
 - id: functional-analysis
   title: Functional analysis
@@ -197,6 +214,14 @@
   resources:
     - resource: mit-18102
       locator: "All lectures"
+      verified: true
+    - resource: mit-18102-psets
+      locator: "Assignments 1–10 and the midterm; no solutions"
+      role: alternative
+      verified: true
+    - resource: mit-18102-notes
+      locator: "The full set of notes; the course has no textbook"
+      role: alternative
       verified: true
 
 - id: linear-programming
@@ -261,6 +286,10 @@
     - resource: mit-15071
       locator: "Unit 9: Integer optimization"
       role: deep-dive
+      verified: true
+    - resource: simpy-examples
+      locator: "Bank Renege and Machine Shop"
+      role: alternative
       verified: true
 
 - id: project-optimization

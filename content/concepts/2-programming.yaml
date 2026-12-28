@@ -276,6 +276,10 @@
       locator: "Lecture 7, Testing, debugging, exceptions and assertions"
       role: alternative
       verified: true
+    - resource: samman-katas
+      locator: "Pick one and do it test-first in 30 to 60 minutes"
+      role: alternative
+      verified: true
 
 - id: c-and-memory
   title: C and memory
@@ -342,6 +346,10 @@
       role: alternative
       verified: true
       why: "Explains why code that must last years is written differently."
+    - resource: samman-katas
+      locator: "Do the same kata again from scratch and compare"
+      role: alternative
+      verified: true
 
 - id: java
   title: Java
@@ -416,6 +424,23 @@
       verified: true
     - resource: solntsev-flaky
       locator: "The whole talk, for the flaky tests topic"
+      role: alternative
+      verified: true
+    - resource: the-internet
+      locator: "Automate the Form Authentication, Dynamic Loading and Drag and Drop pages"
+      role: alternative
+      verified: true
+      why: "An app full of the awkward things real sites do."
+    - resource: restful-booker
+      locator: "Write API tests, and look for the bugs left in on purpose"
+      role: alternative
+      verified: true
+    - resource: cucumber-10-minutes
+      locator: "For the BDD topic, in Java, Kotlin, JavaScript or Ruby"
+      role: alternative
+      verified: true
+    - resource: selenium-page-objects
+      locator: "The whole page, for the page objects topic"
       role: alternative
       verified: true
 
@@ -897,6 +922,10 @@
       verified: true
     - resource: vim-quickref
       locator: Keep it open while you learn
+      role: alternative
+      verified: true
+    - resource: openvim
+      locator: "The interactive tutorial, then Practice"
       role: alternative
       verified: true
 

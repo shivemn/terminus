@@ -67,6 +67,10 @@
       locator: "The whole course, about 12 hours; chapters let you skip the lab set-up"
       role: alternative
       verified: true
+    - resource: malware-traffic-exercises
+      locator: "Write up an exercise as an incident report"
+      role: alternative
+      verified: true
 
 - id: project-ctf
   title: "Project: work through beginner CTFs"
@@ -323,6 +327,10 @@
       locator: The recommendations on detecting and responding
       role: alternative
       verified: true
+    - resource: dfir-madness-001
+      locator: "Case 001; try it before reading the write-ups"
+      role: alternative
+      verified: true
 
 - id: malware-analysis
   title: Malware analysis
@@ -514,6 +522,11 @@
       locator: The framework’s core
       role: alternative
       verified: true
+    - resource: linddun-go
+      locator: "Play the 33 cards against a system you know"
+      role: alternative
+      verified: true
+      why: "Privacy threat modelling as a card game."
 
 - id: ghidra
   title: Ghidra

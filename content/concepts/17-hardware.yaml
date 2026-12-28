@@ -97,6 +97,14 @@
       role: alternative
       verified: true
       why: "The full flow, taught step by step at university level."
+    - resource: orfs-tutorial
+      locator: "The complete RTL-to-GDS run"
+      role: alternative
+      verified: true
+    - resource: tinytapeout-guide
+      locator: "Start here before the OpenROAD tutorial"
+      role: alternative
+      verified: true
 
 - id: pcb-design
   title: PCB design

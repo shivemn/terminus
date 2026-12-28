@@ -26,6 +26,11 @@
     - resource: mit-6042-psets
       locator: "Problem sets 1–2, on proofs and induction"
       verified: true
+    - resource: natural-number-game
+      locator: "Play from the first world"
+      role: alternative
+      verified: true
+      why: "Proofs as a game: the computer accepts each step or it doesn’t."
 
 - id: discrete-math
   title: Discrete maths
@@ -208,6 +213,10 @@
     - resource: mit-1802
       locator: "The whole course"
       verified: true
+    - resource: mit-1802-psets
+      locator: "The problem sets in each part, with solutions"
+      role: alternative
+      verified: true
 
 - id: optimization
   title: Optimisation
@@ -237,6 +246,11 @@
     - resource: ee364a
       locator: "The whole course"
       verified: true
+    - resource: cvxpy-examples
+      locator: "Basic examples, then Machine learning"
+      role: alternative
+      verified: true
+      why: "Turns convex problems on paper into a few lines of Python."
 
 - id: stochastic-processes
   title: Stochastic processes
@@ -270,6 +284,10 @@
       locator: 'Discrete time Markov chains and Continuous time Markov chains, then Brownian motion; solutions are at the back'
       role: alternative
       verified: true
+    - resource: mit-18445-psets
+      locator: "Assignments 4 and 5, with solutions; 1–3 use exercises from Levin, Peres and Wilmer"
+      role: alternative
+      verified: true
 
 
 - id: stochastic-calculus
@@ -299,6 +317,10 @@
       verified: true
     - resource: lorig-notes
       locator: 'Stochastic calculus, SDEs and PDEs, and Jump diffusions'
+      role: alternative
+      verified: true
+    - resource: mit-18s096-psets
+      locator: "Problem Sets 8 and 9"
       role: alternative
       verified: true
 
@@ -333,5 +355,9 @@
       verified: true
     - resource: nptel-real-analysis
       locator: "The whole course"
+      role: alternative
+      verified: true
+    - resource: mit-18100a-psets
+      locator: "Assignments 1–12, the midterm and the final; no solutions"
       role: alternative
       verified: true

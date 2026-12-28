@@ -136,6 +136,11 @@
     - resource: fcc-r
       locator: "The whole video"
       verified: true
+    - resource: swirl
+      locator: "Install it in R and take a first course"
+      role: alternative
+      verified: true
+      why: "Teaches R inside R."
 
 # Web frameworks
 
@@ -166,6 +171,10 @@
       verified: true
     - resource: gray-django
       locator: "The whole video"
+      verified: true
+    - resource: djangogirls-tutorial
+      locator: "The whole tutorial"
+      role: alternative
       verified: true
 
 - id: fastapi
@@ -281,6 +290,10 @@
       verified: true
     - resource: traversy-vue
       locator: "The whole video"
+      verified: true
+    - resource: vue-tutorial
+      locator: "Every step, in the browser"
+      role: alternative
       verified: true
 
 - id: nextjs
@@ -494,6 +507,11 @@
     - resource: lamba-dbt
       locator: "The whole video"
       verified: true
+    - resource: jaffle-shop-duckdb
+      locator: "Clone it, build it, then add a model and a test"
+      role: alternative
+      verified: true
+      why: "Runs on your laptop, with no warehouse to pay for."
 
 - id: snowflake
   title: Snowflake
@@ -551,6 +569,10 @@
       verified: true
     - resource: dj-jenkins
       locator: "The whole video"
+      verified: true
+    - resource: jenkins-maven-tutorial
+      locator: "The whole tutorial, then break a test and watch the build fail"
+      role: alternative
       verified: true
 
 - id: ansible
@@ -638,6 +660,10 @@
     - resource: savill-az900
       locator: "The whole video"
       verified: true
+    - resource: az104-labs
+      locator: "Labs 01–11, which need an Azure account; delete what you create"
+      role: alternative
+      verified: true
 
 - id: gcp
   title: Google Cloud
@@ -694,6 +720,10 @@
     - resource: fcc-selenium
       locator: "The whole video"
       verified: true
+    - resource: the-internet
+      locator: "Form Authentication, then Dynamic Loading"
+      role: alternative
+      verified: true
 
 - id: postman
   title: Postman
@@ -720,6 +750,10 @@
       verified: true
     - resource: fcc-postman
       locator: "The whole video"
+      verified: true
+    - resource: restful-booker
+      locator: "Create, read, update and delete a booking"
+      role: alternative
       verified: true
 
 - id: junit
@@ -803,6 +837,11 @@
     - resource: joe-wireshark
       locator: "The whole video"
       verified: true
+    - resource: malware-traffic-exercises
+      locator: "Start with the most recent exercise and work back"
+      role: alternative
+      verified: true
+      why: "Traffic from real malware, so open the files in a virtual machine."
 
 - id: nmap
   title: Nmap
@@ -1169,6 +1208,10 @@
     - resource: aws-cloud-practitioner-essentials
       locator: "The whole course"
       verified: true
+    - resource: aws-compute-guide
+      locator: "The whole guide, for the EC2 and Lambda topics"
+      role: alternative
+      verified: true
 
 - id: playwright
   title: "Playwright and Cypress"
@@ -1203,6 +1246,10 @@
       role: alternative
       verified: true
       why: "From the Playwright team."
+    - resource: the-internet
+      locator: "The same pages, so you can compare the two tools"
+      role: alternative
+      verified: true
 
 - id: load-testing
   title: "Load testing with k6 and JMeter"
@@ -1316,4 +1363,8 @@
   resources:
     - resource: sas-programming-1
       locator: "The whole course"
+      verified: true
+    - resource: kent-sas
+      locator: "The Data Step, Importing Excel Files and Merging Datasets"
+      role: alternative
       verified: true

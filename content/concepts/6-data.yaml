@@ -593,6 +593,10 @@
     - resource: netninja-mongodb
       locator: "The whole playlist"
       verified: true
+    - resource: mongo-playground
+      locator: "Paste sample documents and write find and aggregate queries"
+      role: alternative
+      verified: true
 
 - id: tableau
   title: Tableau
@@ -691,6 +695,11 @@
       locator: "The whole course"
       why: "Famous for teaching how to think about models, not just how to fit them."
       verified: true
+    - resource: think-bayes
+      locator: "The exercises in each chapter’s notebook"
+      role: alternative
+      verified: true
+      why: "A whole book you can run and change in the browser."
 
 - id: statistical-inference
   title: "Mathematical statistics: estimation and testing"
@@ -722,6 +731,10 @@
       locator: "The whole course"
       role: alternative
       verified: true
+    - resource: mit-18650-psets
+      locator: "Problem Sets 1–11; no solutions"
+      role: alternative
+      verified: true
 
 - id: linear-models
   title: Linear models and regression theory
@@ -750,6 +763,11 @@
       locator: "The lectures on linear regression"
       role: alternative
       verified: true
+    - resource: openintro-labs
+      locator: "The Linear Regression and Multiple Regression labs"
+      role: alternative
+      verified: true
+      why: "The same labs in R, SAS, Stata and other tools."
 
 - id: multivariate-analysis
   title: Multivariate analysis
@@ -1081,6 +1099,14 @@
       locator: Modules 2 to 6, to see the same work in a desktop tool
       role: alternative
       verified: true
+    - resource: qgis-tutorials
+      locator: "Making a Map, then Performing Spatial Joins"
+      role: alternative
+      verified: true
+    - resource: geographic-data-science
+      locator: "Part I: Building Blocks"
+      role: alternative
+      verified: true
 
 - id: bioinformatics-basics
   title: Bioinformatics basics
@@ -1307,6 +1333,10 @@
       role: primary
       verified: true
       why: The one idea most people skip and then trip over.
+    - resource: numpy-100
+      locator: "All 100; try each before opening its solution"
+      role: alternative
+      verified: true
 
 - id: project-kv-store
   title: "Project: a key-value store that survives a crash"

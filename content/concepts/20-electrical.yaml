@@ -27,6 +27,15 @@
     - resource: mit-6002
       locator: "Lectures 1–7, 13–16"
       verified: true
+    - resource: falstad-circuit
+      locator: "Build the circuit you just solved and compare"
+      role: alternative
+      verified: true
+      why: "Runs in the browser."
+    - resource: mit-6002-psets
+      locator: "Homework 1–11; no solutions"
+      role: alternative
+      verified: true
 
 - id: analog-electronics
   title: Analog electronics
@@ -53,6 +62,14 @@
       verified: true
     - resource: mit-6002
       locator: "Lectures 8–12, 17–25"
+      verified: true
+    - resource: falstad-circuit
+      locator: "Change a value and watch the waveform move"
+      role: alternative
+      verified: true
+    - resource: adi-electronics-labs
+      locator: "Pre-Lab Circuit Simulation, then Electronics I; the labs are written for the ADALM2000 board"
+      role: alternative
       verified: true
 
 - id: signals-and-systems
@@ -82,6 +99,10 @@
     - resource: pysdr
       locator: "Frequency domain, sampling and filters chapters"
       verified: true
+    - resource: mit-6003-psets
+      locator: "The homework sets, with solutions"
+      role: alternative
+      verified: true
 
 - id: control-systems
   title: Control systems
@@ -109,6 +130,10 @@
       verified: true
     - resource: mit-res6010
       locator: "Lectures 1–12"
+      verified: true
+    - resource: python-control-examples
+      locator: "Run an example, then retune its controller"
+      role: alternative
       verified: true
 
 - id: communication-systems
@@ -142,6 +167,10 @@
       role: alternative
       verified: true
       why: "Digital only. For analog modulation, use the reading."
+    - resource: mit-602-psets
+      locator: "The problem sets, with Python files to work in"
+      role: alternative
+      verified: true
 
 - id: electromagnetics
   title: Electromagnetics
@@ -174,6 +203,10 @@
       locator: "Lectures 1–7 and 43–50: transmission lines, the Smith chart and antennas"
       role: alternative
       verified: true
+    - resource: mit-6013-psets
+      locator: "The problem sets; most have solutions"
+      role: alternative
+      verified: true
 
 - id: electrical-machines
   title: Electrical machines
@@ -200,6 +233,10 @@
       verified: true
     - resource: nptel-machines-1
       locator: "Lectures 1–8 for transformers, 21–32 for DC machines; it stops before AC motors"
+      role: alternative
+      verified: true
+    - resource: mit-6685-psets
+      locator: "The problem sets, with solutions"
       role: alternative
       verified: true
 
@@ -231,6 +268,10 @@
       locator: "Lectures 1–8, 16–22, 25–30 and 33–40: lines, power flow, faults and stability"
       role: alternative
       verified: true
+    - resource: mit-6061-psets
+      locator: "Problem Sets 1–11, with solutions; set 7 comes with a simple load flow program"
+      role: alternative
+      verified: true
 
 - id: power-electronics
   title: Power electronics
@@ -258,6 +299,10 @@
       verified: true
     - resource: mit-6622
       locator: "Lectures 1–8, 15–19 and 24–27"
+      role: alternative
+      verified: true
+    - resource: mit-6334-psets
+      locator: "Homework 0–10; some problems come from the course textbook"
       role: alternative
       verified: true
 
@@ -322,6 +367,14 @@
       role: alternative
       verified: true
       why: "Short videos that follow the free textbook chapter by chapter."
+    - resource: modern-robotics-code
+      locator: "Solve a chapter’s exercise by hand, then check it with the matching function"
+      role: alternative
+      verified: true
+    - resource: robotic-manipulation
+      locator: "Chapters 2 and 3: robot arms, then basic pick and place"
+      role: alternative
+      verified: true
 
 - id: ros
   title: ROS 2
@@ -957,6 +1010,10 @@
       why: Each algorithm is a short script that draws what it is doing.
     - resource: modern-robotics
       locator: Chapter 10, Motion Planning
+      role: alternative
+      verified: true
+    - resource: robotic-manipulation
+      locator: "Chapter 6: Motion Planning"
       role: alternative
       verified: true
 

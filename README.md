@@ -36,7 +36,7 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 - **A designs page** with 74 worked system designs, from a URL shortener and a load balancer to UPI payments, ride hailing and ad serving, each drawn as a diagram whose request flows you can follow step by step.
 - **A certifications page** with 62 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
 - **Ten starting points, nothing assumed:** CS or IT, maths or stats, electronics, electrical, other engineering or science graduates; commerce, economics or any other degree; or no degree yet. Or start from a job you already do. Until you pick one, the route starts from the very beginning.
-- **One shared graph** of 184 concepts, 113 tools and 182 projects, linked to 767 resources, all but three of them free.
+- **One shared graph** of 184 concepts, 113 tools and 182 projects, linked to 869 resources, all but three of them free.
 - **Read, watch, practise.** Each stop has one pick of each. Open a stop to see them, along with why it's on your route and what it leads to.
 - **Ticking off progress.** What you finish counts for every role. Each stop can say why it's there, and you can skip what you already know.
 - **A map of the route,** drawn by a layout algorithm written for this project.

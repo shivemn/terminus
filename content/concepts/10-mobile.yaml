@@ -65,6 +65,10 @@
       role: alternative
       verified: true
       why: "From the Android team."
+    - resource: android-basics-compose
+      locator: "Unit 1, then build as you go"
+      role: alternative
+      verified: true
 
 - id: project-android-app
   title: "Project: ship an Android app"
