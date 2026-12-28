@@ -212,7 +212,7 @@ const num = () => String(++k).padStart(2, '0');
 </script>
 
 <style>
-  .design [id] { scroll-margin-top: 84px; }
+  .design [id] { scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
   .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .actions[hidden] { display: none; }
   .design .k-card:hover { transform: none; box-shadow: var(--card-shadow); }

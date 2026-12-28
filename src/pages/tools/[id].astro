@@ -241,7 +241,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
   .chip:hover { background: var(--yellow); color: var(--on-yellow); transform: translateY(-2px); }
 
   /* Sections, numbered like the home page */
-  section { margin-top: clamp(64px, 8vw, 96px); scroll-margin-top: 80px; }
+  section { margin-top: clamp(64px, 8vw, 96px); scroll-margin-top: calc(var(--head-h, 64px) + 20px); }
   .sec-label {
     display: flex; align-items: center; gap: 12px;
     font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase;

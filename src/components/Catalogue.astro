@@ -60,7 +60,7 @@ const { kind, unit, placeholder, types, languages, roles } = Astro.props;
     :is([data-catalogue="practice"], [data-catalogue="roles"]) output { grid-row: 3; grid-column: 1; }
     [data-catalogue] button { justify-self: end; }
   }
-  [data-entry], .repo { scroll-margin-top: 86px; }
+  [data-entry], .repo { scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
   [data-catalogue] select { text-overflow: ellipsis; }
   [data-catalogue] button, .study-action { font-weight: 650; cursor: pointer; box-shadow: var(--chip-shadow); }
   [data-catalogue] button:hover, .study-action:hover { background: var(--tint); }

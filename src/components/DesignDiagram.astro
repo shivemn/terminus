@@ -207,7 +207,7 @@ function describe(step: typeof d.flows[number]['steps'][number]) {
   .controls button:hover:enabled { background: var(--platform); }
   .controls button:disabled { opacity: .5; cursor: default; }
   .view-map { display: none; }
-  .canvas { scroll-margin-top: 88px; }
+  .canvas { scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
   .dia-grid > div { min-width: 0; }
   .link-mark { fill: var(--ink); font: bold 12px var(--text); }
   .steps li { counter-increment: s; border-bottom: 1px solid var(--rule); }

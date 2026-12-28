@@ -308,6 +308,21 @@ async function checkCatalogues() {
   await p.locator('.cert-note a[href$="#certificate-ckad"]').click();
   await p.waitForURL(/#certificate-ckad$/);
   console.log('Certification fees, filtering, preparation, saved items, comparison and role links passed');
+  // A link to one card or group must land below the header, also where the header wraps onto two rows.
+  const size = p.viewportSize();
+  for (const width of [375, 820, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    for (const id of ['resource-rpa-challenge', 'practice-office', 'interviews']) {
+      await p.goto('about:blank');
+      await open('/practice/#' + id);
+      await p.waitForFunction(id => {
+        const gap = document.getElementById(id).getBoundingClientRect().top - document.querySelector('.masthead').getBoundingClientRect().bottom;
+        return gap >= 0 && gap < 60;
+      }, id, { timeout: 8000 }).catch(() => assert.fail('Link to #' + id + ' lands in the wrong place at ' + width));
+    }
+  }
+  if (size) await p.setViewportSize(size);
+  console.log('Links to one practice place land below the header');
   await open('/repos/');
   await search.fill('ossu');
   await p.locator('[data-entry="ossu/computer-science"] a').click();
