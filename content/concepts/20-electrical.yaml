@@ -971,6 +971,11 @@
       locator: Localization, then SLAM
       role: alternative
       verified: true
+    - resource: roboracer-labs
+      locator: "Lab 5, on SLAM and pure pursuit"
+      role: alternative
+      verified: true
+      why: "A small self-driving racing car, and the labs come with solutions."
 
 - id: motion-planning
   title: Motion planning
@@ -1014,6 +1019,10 @@
       verified: true
     - resource: robotic-manipulation
       locator: "Chapter 6: Motion Planning"
+      role: alternative
+      verified: true
+    - resource: roboracer-labs
+      locator: "Lab 6, on motion planning, then lab 7"
       role: alternative
       verified: true
 

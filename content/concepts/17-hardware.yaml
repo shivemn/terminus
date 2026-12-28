@@ -134,6 +134,10 @@
       locator: "The whole build, from schematic to manufacturing files"
       role: alternative
       verified: true
+    - resource: kicad-week
+      locator: "The individual assignment: design a small microcontroller board and pass the design rule check"
+      role: alternative
+      verified: true
 
 - id: project-chip-design
   title: "Project: a small design, verified"

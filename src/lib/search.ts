@@ -3,7 +3,8 @@
 // until someone actually types.
 
 export interface SearchDoc {
-  id: string;
+  /** Left out of search.json for anything with its own href, which already says where to go. */
+  id?: string;
   title: string;
   area: string;
   summary: string;

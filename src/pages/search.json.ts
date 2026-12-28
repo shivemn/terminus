@@ -79,5 +79,6 @@ export function GET() {
         label: 'Repos',
       });
     }
-  return new Response(JSON.stringify(docs.map(compactSources)), { headers: { 'Content-Type': 'application/json' } });
+  const compact = docs.map(compactSources).map(({ id, ...doc }) => (doc.href ? doc : { id, ...doc }));
+  return new Response(JSON.stringify(compact), { headers: { 'Content-Type': 'application/json' } });
 }

@@ -29,14 +29,14 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 - **A network map** on the home page: every job is a terminus, each family of jobs is a line, and the stops that lines share are interchanges where one career can change to another.
 - **Switching jobs.** Start from "Already working as" a job you have, and the route leaves out everything that job already covers.
 - **What the job looks like** on every job role: live searches on Naukri, LinkedIn and Indeed, and for five roles a summary of real entry-level listings.
-- **A practice page** with 108 free places to practise in fifteen groups, each listing the stops it tests.
+- **A practice page** with 273 free places to practise in nineteen groups, each listing the stops it tests.
 - **A topics page** listing every study topic and project by subject, with filters for length, prerequisites, video and practice.
 - **A tools page** with 131 tools on fifteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust and Ruby, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP, Pega and SAS. Each tool page has the three picks and the route to it from your background.
 - **A repos page** with 307 GitHub repositories grouped into 49 topics, most of them picked because they teach something: study plans and small projects, algorithms, system design, languages, security, AI from scratch to production, coding agents, scraping and documents, self-hosted apps, UI libraries, free alternatives to paid tools, and famous codebases from Linux, CPython and SQLite to Kubernetes, VS Code and React. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
 - **A designs page** with 74 worked system designs, from a URL shortener and a load balancer to UPI payments, ride hailing and ad serving, each drawn as a diagram whose request flows you can follow step by step.
 - **A certifications page** with 62 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
 - **Ten starting points, nothing assumed:** CS or IT, maths or stats, electronics, electrical, other engineering or science graduates; commerce, economics or any other degree; or no degree yet. Or start from a job you already do. Until you pick one, the route starts from the very beginning.
-- **One shared graph** of 184 concepts, 113 tools and 182 projects, linked to 869 resources, all but three of them free.
+- **One shared graph** of 184 concepts, 113 tools and 182 projects, linked to 953 resources, all but three of them free.
 - **Read, watch, practise.** Each stop has one pick of each. Open a stop to see them, along with why it's on your route and what it leads to.
 - **Ticking off progress.** What you finish counts for every role. Each stop can say why it's there, and you can skip what you already know.
 - **A map of the route,** drawn by a layout algorithm written for this project.

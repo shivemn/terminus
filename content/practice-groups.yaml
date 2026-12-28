@@ -4,7 +4,7 @@
 
 - id: coding
   title: Coding and algorithms
-  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide, python-packaging-guide, gradle-tutorial, rosalind, openvim, android-basics-compose]
+  resources: [leetcode-150, neetcode-150, grind75, cses-problemset, codeforces, exercism, project-euler, rustlings, type-challenges, go-by-example, regexone, codewars, advent-of-code, usaco-guide, python-packaging-guide, gradle-tutorial, rosalind, openvim, pskoans, s-99, odin-rails]
   drills:
     python-packaging-guide:
       question: "What is the difference between installing a package and importing it?"
@@ -60,13 +60,19 @@
     openvim:
       question: "In Vim’s normal mode, what does d2w do?"
       answer: "Deletes from the cursor across two words: an operator, a count and a motion."
-    android-basics-compose:
-      question: "A Compose screen shows a counter kept in a plain variable. Why doesn’t it update?"
-      answer: "Compose redraws when state it reads changes. Hold the count with remember and mutableStateOf."
+    pskoans:
+      question: "Why does Get-Process | Sort-Object CPU work without cutting up any text?"
+      answer: "PowerShell passes objects down the pipe, so CPU is a property and not a column of text."
+    s-99:
+      question: "How would you add up a Scala list without a var or a loop?"
+      answer: "Fold it: xs.foldLeft(0)(_ + _). The running total is passed along and never changed."
+    odin-rails:
+      question: "A Rails page lists 50 posts and runs 51 queries. What is it called, and what is the fix?"
+      answer: "An N+1 query. Load the related records up front with includes."
 
 - id: data
   title: SQL and data
-  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql, movielens, graphacademy-neo4j, numpy-100, jaffle-shop-duckdb, mongo-playground, confluent-tutorials, qgis-tutorials, swirl]
+  resources: [sqlbolt, pgexercises, leetcode-sql50, hackerrank-sql, kaggle-learn, pandas-exercises, tidytuesday, kaggle-datasets, datalemur, sql-murder-mystery, sqlzoo, select-star-sql, movielens, graphacademy-neo4j, numpy-100, jaffle-shop-duckdb, mongo-playground, confluent-tutorials, qgis-tutorials, swirl, elastic-querydsl, snowflake-20-minutes, databricks-etl, wiseowl-excel, dbt-dimensional, pyspark-exercises, airflow-pipeline, ab-sample-size, redis-challenge, little-book-multivariate, sqlite-fiddle, ucla-sas]
   drills:
     sqlbolt:
       question: "Return only the names of cities with a population above 100000."
@@ -128,10 +134,46 @@
     swirl:
       question: "What does c(1, 2, 3) * 2 give in R?"
       answer: "2 4 6. Arithmetic works on the whole vector."
+    elastic-querydsl:
+      question: "A search needs the word “pasta” and only recipes marked vegetarian. Which part should be a filter?"
+      answer: "Vegetarian. It is a yes or no test, so it needs no score and can be cached."
+    snowflake-20-minutes:
+      question: "A Snowflake warehouse is left running overnight with no queries. Does it cost anything?"
+      answer: "Yes. You pay while it runs, so set it to suspend itself after a few idle minutes."
+    databricks-etl:
+      question: "A pipeline loads new files every hour. What stops it loading the same file twice?"
+      answer: "A checkpoint. It records which files are done, so a rerun carries on from there."
+    wiseowl-excel:
+      question: "A VLOOKUP returns column 4. Someone inserts a column and the answers change. Why, and what is safer?"
+      answer: "The 4 is fixed but the data moved. XLOOKUP points at the column itself."
+    dbt-dimensional:
+      question: "What do you decide first when you design a fact table?"
+      answer: "What one row means, such as one product on one order. Every number in it has to fit that."
+    pyspark-exercises:
+      question: "You filter a Spark DataFrame and nothing seems to run. Is it broken?"
+      answer: "No. Spark waits until you ask for a result, such as count() or a write."
+    airflow-pipeline:
+      question: "A load fails halfway and Airflow retries it. How do you avoid duplicate rows?"
+      answer: "Make the task safe to repeat, for example by loading into a staging table and then upserting."
+    ab-sample-size:
+      question: "You want to detect an effect half as big. Roughly how many more people do you need?"
+      answer: "About four times as many."
+    redis-challenge:
+      question: "A rate limiter does INCR and then EXPIRE. What if the program stops between the two?"
+      answer: "The key never expires, so the user stays blocked. Do both in one step, with a script or a transaction."
+    little-book-multivariate:
+      question: "One column is in rupees and another in years. Why standardise before finding principal components?"
+      answer: "The rupee column varies by far bigger numbers, so it would dominate the first component."
+    sqlite-fiddle:
+      question: "EXPLAIN QUERY PLAN says SCAN for a search on email. What would make it say SEARCH?"
+      answer: "An index on email. SQLite can then jump to the row and not read the whole table."
+    ucla-sas:
+      question: "You merge two SAS datasets with BY id and get an error about order. What is missing?"
+      answer: "PROC SORT. Both datasets have to be sorted by id first."
 
 - id: ml
   title: Machine learning and deep learning
-  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml, llm-c, nanochat, vllm-benchmarking, vllm-docs, arena-course, cs188-projects, uvadlc, dlsys-homework, rag-from-scratch, inspect-tutorial, mcp-for-beginners, langchain-academy, transformer-explainer]
+  resources: [kaggle-competitions, udl-notebooks, learnpytorch-exercises, hf-agents-course, smol-course, deep-ml, llm-c, nanochat, vllm-benchmarking, vllm-docs, arena-course, cs188-projects, uvadlc, dlsys-homework, rag-from-scratch, inspect-tutorial, mcp-for-beginners, langchain-academy, transformer-explainer, keras-examples, nlp-transformers-notebooks, pytorch-char-rnn, dvc-start, claude-cookbooks, openai-cookbook, qdrant-first-search, clip-notebooks, litellm-quickstart, mlir-tutorial, mlflow-tuning, ollama-python-examples]
   drills:
     llm-c:
       question: "How would you check that two implementations agree on one forward pass?"
@@ -190,10 +232,46 @@
     transformer-explainer:
       question: "You raise the temperature before sampling. What happens to the probabilities?"
       answer: "They flatten, so less likely tokens are picked more often."
+    keras-examples:
+      question: "Training accuracy is 99% and validation accuracy is 71%. What does that suggest, and what would you try?"
+      answer: "Overfitting. Try more data or augmentation, dropout, or stopping earlier."
+    nlp-transformers-notebooks:
+      question: "You fine-tune a model with one tokenizer and serve it with another. What goes wrong?"
+      answer: "The token numbers mean different words, so the output is nonsense. Save and load the two together."
+    pytorch-char-rnn:
+      question: "Gradients shrink to 0.9 of their size at every step. How much is left after 100 steps?"
+      answer: "About 0.00003. Early inputs barely affect learning, which is the problem LSTMs ease."
+    dvc-start:
+      question: "Last month’s model was better and you have its code. What else do you need to rebuild it?"
+      answer: "The exact data, the settings and the library versions. Code alone won’t give the same model."
+    claude-cookbooks:
+      question: "A model has to return JSON that your code reads. What do you do besides asking for JSON?"
+      answer: "Ask for a set schema where the API supports it, check the reply against it, and handle the ones that fail."
+    openai-cookbook:
+      question: "A model asks to call your refund tool. Who runs it, and what should be checked first?"
+      answer: "Your code runs it, not the model. Check the arguments and whether this user is allowed."
+    qdrant-first-search:
+      question: "You change to a new embedding model. Can you keep the vectors you already stored?"
+      answer: "No. Vectors from different models can’t be compared, so embed everything again."
+    clip-notebooks:
+      question: "How can CLIP sort photos into classes it was never trained to sort?"
+      answer: "It turns the photo and a sentence for each class into vectors, then picks the closest sentence."
+    litellm-quickstart:
+      question: "Your only model provider goes down for an hour. How would a gateway help?"
+      answer: "It can send requests to a second model. Test that model’s answers first, because prompts don’t always carry over."
+    mlir-tutorial:
+      question: "Why would a compiler fuse a multiply and an add that run one after the other over the same array?"
+      answer: "One loop reads the data once. Two loops load it from memory twice."
+    mlflow-tuning:
+      question: "You try 200 settings and pick the best score on the test set. What is wrong with that score?"
+      answer: "It is too hopeful. Choose on a validation set and use the test set once, at the end."
+    ollama-python-examples:
+      question: "Why does a local model forget your last message unless you send it again?"
+      answer: "Each call starts fresh. Your program has to send the earlier messages every time."
 
 - id: web
   title: Web development
-  resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden, svelte-tutorial, wai-before-after, vue-tutorial, djangogirls-tutorial, realworld, grpc-python-basics]
+  resources: [frontend-mentor, fcc-rwd, fcc-backend, javascript30, flexbox-froggy, grid-garden, svelte-tutorial, wai-before-after, vue-tutorial, djangogirls-tutorial, realworld, grpc-python-basics, full-stack-fastapi, ms-learn-web-api, angular-challenges, vercel-academy-nextjs, petclinic, curl-exercises, devtools-performance, supabase-user-app, firestore-codelab]
   drills:
     frontend-mentor:
       question: "Rebuild one card using a long title and a narrow viewport."
@@ -231,10 +309,37 @@
     grpc-python-basics:
       question: "You need to remove a field from a protobuf message. What must you not do later?"
       answer: "Reuse its field number. Old data would be read as the new field, so mark the number reserved."
+    full-stack-fastapi:
+      question: "A request body is missing a required field. Where should FastAPI catch it?"
+      answer: "In the Pydantic model. FastAPI returns a 422 before your function runs."
+    ms-learn-web-api:
+      question: "A PUT request has id 7 in the address and id 9 in the body. What should the API return?"
+      answer: "400 Bad Request. The two disagree, so it can’t tell which item to change."
+    angular-challenges:
+      question: "A component subscribes to a stream and is then removed from the page. What can go wrong?"
+      answer: "The subscription can keep running and leak memory. Use the async pipe, or end it when the component goes."
+    vercel-academy-nextjs:
+      question: "A Next.js page only shows data and never reacts to clicks. Should it be a client component?"
+      answer: "No. Leave it as a server component, so its code isn’t sent to the browser."
+    petclinic:
+      question: "A Spring controller holds the SQL and the business rules. What would you move, and where?"
+      answer: "Data access to a repository and rules to a service. Each part can then be tested alone."
+    curl-exercises:
+      question: "curl shows a 301 and stops. Which flag makes it follow the redirect?"
+      answer: "-L. Without it, curl prints the redirect and doesn’t open the new address."
+    devtools-performance:
+      question: "Every frame reads an element’s position and then changes its style, for hundreds of elements. Why is it slow?"
+      answer: "Each read after a change forces the browser to lay the page out again. Do all the reads first, then all the changes."
+    supabase-user-app:
+      question: "Anyone can see the public key in a Supabase web app. What protects the rows?"
+      answer: "Row Level Security. Each policy decides which rows a signed-in user can read or change."
+    firestore-codelab:
+      question: "A Firestore rule allows anyone to write. The app only shows an edit button to owners. Is that safe?"
+      answer: "No. Anyone can call the database directly, so the rule itself has to check the owner."
 
 - id: systems
   title: Systems, built from scratch
-  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame, perf-ninja, kernel-labs, mini-lsm, software-foundations, turingmachine-io, mit-18404-psets, sre-classroom-pubsub, pennylane-codebook]
+  resources: [nand2tetris-projects, ostep-homework, xv6-labs, bustub, mit-6824-labs, maelstrom, build-your-own-x, nandgame, perf-ninja, kernel-labs, mini-lsm, software-foundations, turingmachine-io, mit-18404-psets, sre-classroom-pubsub, pennylane-codebook, cs149-assignment-1, load-balancer-challenge, caching-proxy, tinykv]
   drills:
     nand2tetris-projects:
       question: "Build a NOT gate using one NAND gate."
@@ -284,10 +389,36 @@
     pennylane-codebook:
       question: "You apply a Hadamard gate to |0⟩ and measure. What do you see?"
       answer: "0 or 1, each half the time. A second Hadamard before measuring would give 0 every time."
+    cs149-assignment-1:
+      question: "90% of a program can run in parallel. What is the most it can speed up, with endless cores?"
+      answer: "10 times. The other 10% still takes as long as before."
+    load-balancer-challenge:
+      question: "Some requests take 10 ms and some take 5 seconds. Why can round robin overload one server?"
+      answer: "It counts requests, not work. Sending to the server with the fewest open requests copes better."
+    caching-proxy:
+      question: "A caching proxy keys its entries on the path alone. How could one user see another’s page?"
+      answer: "If the page depends on who is signed in, both share one entry. Don’t cache it, or add the user to the key."
+    tinykv:
+      question: "Five copies of the data use Raft. How many can fail with writes still working?"
+      answer: "Two. A write needs three of the five to agree."
+
+- id: mobile
+  title: Mobile apps
+  resources: [android-basics-compose, flutter-tutorial, expo-tutorial]
+  drills:
+    android-basics-compose:
+      question: "A Compose screen shows a counter kept in a plain variable. Why doesn’t it update?"
+      answer: "Compose redraws when state it reads changes. Hold the count with remember and mutableStateOf."
+    flutter-tutorial:
+      question: "A counter changes in a Flutter widget but the screen doesn’t. What was probably forgotten?"
+      answer: "setState. It tells Flutter to build the widget again with the new value."
+    expo-tutorial:
+      question: "A React Native screen shows 5,000 rows with map() and stutters. What should it use?"
+      answer: "FlatList. It draws only the rows near the screen."
 
 - id: devops
   title: Git, DevOps and cloud
-  resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git, n8n-academy, az104-labs, play-with-docker, terraform-docker-start, jenkins-maven-tutorial, argocd-example-apps, online-boutique, wheel-of-misfortune, art-of-slos, otel-python-start]
+  resources: [learn-git-branching, github-skills, killercoda-k8s, devops-exercises, sadservers, oh-my-git, n8n-academy, az104-labs, play-with-docker, terraform-docker-start, jenkins-maven-tutorial, argocd-example-apps, online-boutique, wheel-of-misfortune, art-of-slos, otel-python-start, ansible-for-devops-examples, nginx-playground, cloud-resume-challenge, cloud-run-codelab, github-pages-skill, workers-tutorials, netlify-examples, render-fastapi, neon-workflow, subnet-practice, architectural-katas, focus-sample-data, helm-examples]
   drills:
     learn-git-branching:
       question: "Draw two branches from the same commit and add one commit to each."
@@ -337,10 +468,49 @@
     otel-python-start:
       question: "One request passes through three services. What ties their spans into one trace?"
       answer: "A shared trace ID, passed along in the request headers."
+    ansible-for-devops-examples:
+      question: "You run the same playbook twice. What should the second run report?"
+      answer: "No changes. If it reports some, a task isn’t checking the current state first."
+    nginx-playground:
+      question: "A config has location / and location /api/. Which one answers /api/users?"
+      answer: "location /api/. nginx picks the longest matching prefix."
+    cloud-resume-challenge:
+      question: "A CV site is only HTML and CSS. Why not run it on a virtual machine?"
+      answer: "Storage and a CDN cost less, need no patching and handle a rush of visitors."
+    cloud-run-codelab:
+      question: "A Cloud Run service saves uploads to its own disk. What will happen to them?"
+      answer: "They disappear when the container stops. Put them in Cloud Storage."
+    github-pages-skill:
+      question: "A project site opens at name.github.io/shop/ but its /style.css link breaks. Why?"
+      answer: "A leading slash points to the root of the domain. The path needs /shop/ in front."
+    workers-tutorials:
+      question: "A Worker counts visits in a global variable. Why is the total wrong?"
+      answer: "Many copies run around the world and restart often. Keep the count in storage they all share."
+    netlify-examples:
+      question: "A form on a static Netlify site needs a secret API key to send email. Where does the key go?"
+      answer: "In an environment variable used by a function. Anything in the page can be read by visitors."
+    render-fastapi:
+      question: "An app works on your laptop, but Render says no open port was found. What do you check?"
+      answer: "That it listens on 0.0.0.0 and on the port Render gives it, not on localhost."
+    neon-workflow:
+      question: "Why test a migration on a branch of the real database and not on an empty one?"
+      answer: "Real rows can break it, with nulls, duplicates or sheer size. An empty table won’t."
+    subnet-practice:
+      question: "How many addresses are in a /28, and how many can you use in an AWS subnet?"
+      answer: "16, and 11 of them. AWS keeps five in every subnet."
+    architectural-katas:
+      question: "A brief asks for zero downtime. What would you ask before adding a second region?"
+      answer: "What an hour of downtime costs them. A second region adds a lot of cost and work."
+    focus-sample-data:
+      question: "A bill has a list cost and an effective cost. Which one shows what discounts saved you?"
+      answer: "You need both. The gap between them is the saving."
+    helm-examples:
+      question: "A helm upgrade breaks the app. What is the quickest way back?"
+      answer: "helm rollback with the last good revision. helm history lists them."
 
 - id: testing
   title: Testing software
-  resources: [the-internet, restful-booker, samman-katas, cucumber-10-minutes]
+  resources: [the-internet, restful-booker, samman-katas, cucumber-10-minutes, gilded-rose, quickpizza]
   drills:
     the-internet:
       question: "A test clicks a button that appears after two seconds, and fails now and then. How do you fix it?"
@@ -354,10 +524,16 @@
     cucumber-10-minutes:
       question: "Which part of Given, When, Then holds the check?"
       answer: "Then. Given sets the scene and When does the one thing being tested."
+    gilded-rose:
+      question: "You inherit untested code whose rules you don’t fully know. What should the first tests check?"
+      answer: "What it does today, even if that looks odd. Then a change you didn’t mean to make will show up."
+    quickpizza:
+      question: "The average response is 200 ms but some users complain. Which number would you check?"
+      answer: "A high percentile, such as p95 or p99. An average hides the slow requests."
 
 - id: security
   title: Security
-  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop, atomic-red-team, malware-unicorn-re101, keycloak-start, malware-traffic-exercises, dfir-madness-001, linddun-go, flaws-cloud, big-iam-challenge]
+  resources: [tryhackme, overthewire, picoctf, portswigger-academy, cryptopals, ethernaut, portswigger-llm, gandalf, cryptohack, juice-shop, atomic-red-team, malware-unicorn-re101, keycloak-start, malware-traffic-exercises, dfir-madness-001, linddun-go, flaws-cloud, big-iam-challenge, csf-profile, nmap-examples, splunk-bots]
   drills:
     tryhackme:
       question: "Classify a lost laptop, an altered record and an outage by the security goal most directly at risk."
@@ -413,10 +589,19 @@
     big-iam-challenge:
       question: "One IAM policy allows an action and another denies it. Which wins?"
       answer: "The explicit deny."
+    csf-profile:
+      question: "An auditor asks for proof that leavers lose access within a day. What would you show?"
+      answer: "Leaving dates beside the times the accounts were closed, for a sample of people. A policy alone isn’t proof."
+    nmap-examples:
+      question: "A port shows as filtered. How is that different from closed?"
+      answer: "A closed port replied to say nothing is listening. A filtered one gave no useful reply, often because of a firewall."
+    splunk-bots:
+      question: "A Splunk search over all time is slow. What are the first two things to narrow?"
+      answer: "The time range and the index. Then add a sourcetype."
 
 - id: maths
   title: Maths, probability and quant puzzles
-  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools, matlab-onramp, learnlatex, mit-1802-psets, cvxpy-examples, mit-18445-psets, mit-18100a-psets, mit-18303-psets, mit-18701-psets, mit-18330-psets, pi-base, mit-18102-psets, mit-18650-psets, think-bayes, openintro-labs, natural-number-game]
+  resources: [khan-math, mit-6042-psets, mit-1806sc, brainstellar, or-tools, matlab-onramp, learnlatex, mit-1802-psets, cvxpy-examples, mit-18445-psets, mit-18100a-psets, mit-18303-psets, mit-18701-psets, mit-18330-psets, pi-base, mit-18102-psets, mit-18650-psets, think-bayes, openintro-labs, natural-number-game, mit-1804-psets, mit-1803-psets, lda-short-course]
   drills:
     learnlatex:
       question: "Typeset a fraction whose numerator is the sum of a and b and whose denominator is c."
@@ -478,10 +663,19 @@
     natural-number-game:
       question: "n + 0 = n holds by definition. Why does 0 + n = n need a proof?"
       answer: "Addition is defined by recursion on the right-hand number, so 0 + n takes induction on n."
+    mit-1804-psets:
+      question: "What is the integral of 1/z once anticlockwise around the unit circle? And of 1/z²?"
+      answer: "2πi for 1/z, and 0 for 1/z². Only the 1/z term leaves a residue."
+    mit-1803-psets:
+      question: "Solve y′ = −2y with y(0) = 3."
+      answer: "y = 3e^(−2t). It decays, halving about every 0.35 units of time."
+    lda-short-course:
+      question: "A policy has a deductible of ₹500. What does it pay on losses of ₹300 and ₹1,200?"
+      answer: "Nothing on the first and ₹700 on the second."
 
 - id: finance
   title: Finance
-  resources: [quantconnect, soa-exam-p, soa-exam-fm, ibm-amlsim, mit-18s096-psets, fred, mit-1402-psets, mit-1401sc-psets, mit-15401-psets, mit-15501-psets]
+  resources: [quantconnect, soa-exam-p, soa-exam-fm, ibm-amlsim, mit-18s096-psets, fred, mit-1402-psets, mit-1401sc-psets, mit-15401-psets, mit-15501-psets, mit-1432-psets, mit-15433-assignments, ofac-search]
   drills:
     ibm-amlsim:
       question: "In a synthetic payments sample, what does one row represent and how would you count unique accounts?"
@@ -513,6 +707,15 @@
     mit-15501-psets:
       question: "You buy a machine for 100 in cash. What happens to profit that day?"
       answer: "Nothing. One asset replaces another; the cost reaches profit later, as depreciation."
+    mit-1432-psets:
+      question: "People with more schooling earn more. Why can’t you read the effect of schooling straight off that?"
+      answer: "Ability and family background affect both. You need something that changes schooling alone."
+    mit-15433-assignments:
+      question: "A stock costs ₹100, pays no dividend, and money costs 5% a year. What is a fair one-year forward price?"
+      answer: "₹105. At any other price you could borrow, buy and lock in a profit, or do the reverse."
+    ofac-search:
+      question: "A customer’s name matches a sanctions list at 85%. Do you block them straight away?"
+      answer: "Hold and check first. Compare date of birth, country and ID, then record why you cleared or escalated it."
 
 - id: design
   title: Design
@@ -530,7 +733,7 @@
 
 - id: embedded
   title: Embedded, chips and robotics
-  resources: [wokwi, hdlbits, eda-playground, openplc-getting-started, ros2-tutorials, yocto-quick-build, modern-robotics-code, orfs-tutorial, tinytapeout-guide]
+  resources: [wokwi, hdlbits, eda-playground, openplc-getting-started, ros2-tutorials, yocto-quick-build, modern-robotics-code, orfs-tutorial, tinytapeout-guide, kicad-week, roboracer-labs]
   drills:
     wokwi:
       question: "A simulated light is on for 250 ms and off for 750 ms. Find its period and duty cycle."
@@ -559,6 +762,12 @@
     tinytapeout-guide:
       question: "Which two-input gate gives 1 only when its inputs differ?"
       answer: "XOR."
+    kicad-week:
+      question: "A board passes the design rule check. Does that mean it will work?"
+      answer: "No. It means the factory can make it. The circuit can still be wrong."
+    roboracer-labs:
+      question: "RRT finds a path quickly, but it wanders. What does RRT* add?"
+      answer: "It keeps reconnecting nearby points through cheaper routes, so the path gets shorter with time."
 
 - id: electrical
   title: Circuits and electrical engineering
@@ -597,7 +806,7 @@
 
 - id: games-web3
   title: Games and smart contracts
-  resources: [godot-first-2d-game, cryptozombies, raytracing-weekend, tinyrenderer, unity-essentials]
+  resources: [godot-first-2d-game, cryptozombies, raytracing-weekend, tinyrenderer, unity-essentials, 20-games, blockchain-demo]
   drills:
     godot-first-2d-game:
       question: "Move a character at 100 pixels per second. How far should it move in 0.25 seconds?"
@@ -614,6 +823,38 @@
     unity-essentials:
       question: "Why multiply movement by the time since the last frame?"
       answer: "So that speed is the same on fast and slow computers."
+    20-games:
+      question: "A game moves the player 5 pixels every frame. Why is it faster on a better computer?"
+      answer: "More frames mean more steps. Multiply speed by the time since the last frame."
+    blockchain-demo:
+      question: "Someone changes an old block and mines it again. Why isn’t that enough?"
+      answer: "Every later block points to the old hash, so they all have to be mined again, faster than everyone else."
+
+- id: office
+  title: Business software
+  resources: [camunda-bpmn, sap-s4-trial, sap-rap100, rpa-challenge, pega-case-life-cycle, trailhead-object, servicenow-sdk-examples]
+  drills:
+    camunda-bpmn:
+      question: "Two managers must both approve an invoice, in any order. Which BPMN gateway fits?"
+      answer: "A parallel gateway. An exclusive one would send it to only one of them."
+    sap-s4-trial:
+      question: "Goods arrive for a purchase order but no invoice has come. What has changed in SAP?"
+      answer: "Stock has gone up, and the amount owed waits in a clearing account until the invoice is matched."
+    sap-rap100:
+      question: "An ABAP loop runs one SELECT for each of 10,000 rows. What would you do?"
+      answer: "Read them in one SELECT with a join, then loop over the result."
+    rpa-challenge:
+      question: "The form’s fields move after every submission. How should the robot find them?"
+      answer: "By their labels, not by their place on the screen."
+    pega-case-life-cycle:
+      question: "A request can be sent back for more details. Is that a new case or a step in the same one?"
+      answer: "The same case, in another stage. A new case would lose its history and its deadline."
+    trailhead-object:
+      question: "Sales staff must give a reason when they mark a deal lost. What enforces it?"
+      answer: "A validation rule. It blocks the save when the stage is lost and the reason is blank."
+    servicenow-sdk-examples:
+      question: "A rule must hold however a record is changed. Client script or business rule?"
+      answer: "A business rule. It runs on the server, so imports and API calls can’t skip it."
 
 - id: mainframe
   title: Mainframes
@@ -625,7 +866,7 @@
 
 - id: business
   title: Cases and business
-  resources: [mckinsey-interviewing, bain-case-interview, exponent-questions, simpy-examples]
+  resources: [mckinsey-interviewing, bain-case-interview, exponent-questions, simpy-examples, good-docs-templates, interview-method, pre-mortem, scrum-with-jira, mit-2830-psets, ads-transparency, ga4-demo, r-for-hr]
   drills:
     mckinsey-interviewing:
       question: "Revenue stayed flat while profit fell. What would you ask for first?"
@@ -639,6 +880,30 @@
     simpy-examples:
       question: "Ten people arrive an hour and each stays 30 minutes. How many are there on average?"
       answer: "Five, by Little’s law: 10 × 0.5."
+    good-docs-templates:
+      question: "A tutorial stops to explain three other ways to do step 2. What would you change?"
+      answer: "Keep one path to a working result and move the choices to another page."
+    interview-method:
+      question: "“Would you use an app that does this?” What is a better question?"
+      answer: "“Tell me about the last time you did this.” What people did tells you more than what they think they would do."
+    pre-mortem:
+      question: "A task that isn’t on the critical path slips by a day. Does the project finish late?"
+      answer: "Only if the task had less than a day of slack."
+    scrum-with-jira:
+      question: "Halfway through a sprint, a manager adds a big task. What should happen?"
+      answer: "The team and product owner decide what comes out to make room, or it waits for the next sprint."
+    mit-2830-psets:
+      question: "A stable process follows a normal curve. How often will a point fall outside the three-sigma limits by chance?"
+      answer: "About 3 times in 1,000. So one such point is worth looking into."
+    ads-transparency:
+      question: "One ad gets 5% clicks and 1% of those buy. Another gets 2% clicks and 4% buy. Which sells more per 1,000 views?"
+      answer: "The second: 0.8 sales against 0.5."
+    ga4-demo:
+      question: "Traffic doubled and sales stayed flat. Where would you look first?"
+      answer: "Conversion rate by channel. The new visitors may be from one source that doesn’t buy."
+    r-for-hr:
+      question: "A team averages 200 people and 6 leave in a month. What is the monthly turnover?"
+      answer: "3%. Divide the leavers by the average headcount."
 
 - id: aptitude
   title: Aptitude and quick maths

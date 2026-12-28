@@ -163,6 +163,10 @@
       locator: "The whole post, for LSTMs and GRUs"
       role: alternative
       verified: true
+    - resource: pytorch-char-rnn
+      locator: "This tutorial, then the next one, which generates names"
+      role: alternative
+      verified: true
 
 - id: transformers
   title: Attention and transformers
@@ -287,6 +291,11 @@
       role: alternative
       verified: true
       why: "Free, and still being updated."
+    - resource: nlp-transformers-notebooks
+      locator: "The text classification and named entity recognition chapters"
+      role: alternative
+      verified: true
+      why: "Code from the O’Reilly book. Most chapters need a GPU, so open them in Colab."
 
 - id: generative-models
   title: Generative models
@@ -448,6 +457,10 @@
     - resource: mlops-zoomcamp
       locator: "All modules"
       verified: true
+    - resource: dvc-start
+      locator: "Data versioning, then Data Pipelines and Metrics"
+      role: alternative
+      verified: true
 
 - id: project-ml-service
   title: "Project: train, evaluate and serve a model"
@@ -560,6 +573,14 @@
       locator: 'Your first API call, then the agent loop, tool use, thinking, MCP and context management'
       role: alternative
       verified: true
+    - resource: claude-cookbooks
+      locator: "Classification, then tool use. Calling the API costs money after any free credit"
+      role: alternative
+      verified: true
+    - resource: openai-cookbook
+      locator: "The examples on structured outputs and function calling. Calling the API costs money"
+      role: alternative
+      verified: true
 
 - id: embeddings
   title: Embeddings and vector search
@@ -602,6 +623,11 @@
       locator: "Chapter 5: Embeddings"
       role: alternative
       verified: true
+    - resource: qdrant-first-search
+      locator: "The whole tutorial, then swap in your own 20 texts"
+      role: alternative
+      verified: true
+      why: "Runs on your own computer, with no account."
 
 
 - id: rag
@@ -1117,6 +1143,10 @@
       locator: "Lecture 16: Vision and Language"
       role: alternative
       verified: true
+    - resource: clip-notebooks
+      locator: "Interacting with CLIP, then try it on ten photos of your own"
+      role: alternative
+      verified: true
 
 - id: ai-system-design
   title: Designing AI systems
@@ -1160,6 +1190,11 @@
       locator: "The whole course, a little over 4 hours, in chapters"
       role: alternative
       verified: true
+    - resource: litellm-quickstart
+      locator: "Start the gateway, add two models and a key with a budget, then make one model fail"
+      role: alternative
+      verified: true
+      why: "A working model gateway on your own computer."
 
 - id: project-kaggle-baseline
   title: 'Project: beat a baseline on a Kaggle competition'
@@ -1497,6 +1532,11 @@
       locator: "Kaleidoscope: Implementing a Language with LLVM"
       role: deep-dive
       verified: true
+    - resource: mlir-tutorial
+      locator: "The first four articles, up to defining a new dialect"
+      role: alternative
+      verified: true
+      why: "Each article comes with code that builds."
 
 - id: information-retrieval
   title: Search and information retrieval
@@ -1760,6 +1800,10 @@
       locator: Concepts, then How to log
       role: alternative
       verified: true
+    - resource: mlflow-tuning
+      locator: "The whole tutorial, then find the best run in the UI"
+      role: alternative
+      verified: true
 
 - id: langgraph
   title: LangGraph
@@ -1874,6 +1918,10 @@
     - resource: fcc-ollama
       locator: The whole course
       role: primary
+      verified: true
+    - resource: ollama-python-examples
+      locator: "chat-stream.py, chat-with-history.py, then tools.py"
+      role: alternative
       verified: true
 
 - id: project-tiny-ml-compiler

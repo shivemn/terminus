@@ -63,6 +63,10 @@
       locator: "Section 6.1, on process control and capability"
       role: alternative
       verified: true
+    - resource: mit-2830-psets
+      locator: "Assignments 3 to 5, on control charts and process capability, with data and solutions"
+      role: alternative
+      verified: true
 
 - id: marketing-fundamentals
   title: Marketing fundamentals
@@ -91,6 +95,11 @@
       role: alternative
       verified: true
       why: "By the author of the standard marketing textbook."
+    - resource: ads-transparency
+      locator: "Pick two rivals, then work out from their ads who each is selling to and what it promises"
+      role: alternative
+      verified: true
+      why: "Real ads running now, searchable by company."
 
 - id: web-analytics
   title: Web analytics (Google Analytics 4)
@@ -120,6 +129,11 @@
       locator: "The whole page, for how tracking works"
       role: alternative
       verified: true
+    - resource: ga4-demo
+      locator: "Find the top three channels by purchases, then where people leave the checkout"
+      role: alternative
+      verified: true
+      why: "Real data from Google’s own shop. Needs a Google account."
 
 - id: digital-marketing
   title: Digital marketing
@@ -148,6 +162,10 @@
       locator: "The whole guide, for the SEO topic"
       role: alternative
       verified: true
+    - resource: ads-transparency
+      locator: "Compare the ads of three brands in one market: the offer, the words and the format"
+      role: alternative
+      verified: true
 
 - id: hr-fundamentals
   title: HR fundamentals
@@ -173,6 +191,10 @@
       verified: true
     - resource: nptel-appraisal
       locator: "Lecture 7, for performance management only"
+      role: alternative
+      verified: true
+    - resource: r-for-hr
+      locator: "Chapter 46, on monthly and yearly turnover, with its sample data"
       role: alternative
       verified: true
 

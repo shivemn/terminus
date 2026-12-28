@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026
+
+- **Practice for every topic and tool.** The last 97 without any now have some: 85 more places, each with an exercise and answer. They include Spring PetClinic, Stanford’s parallel computing assignment, Splunk’s Boss of the SOC data, a self-driving racing car course, the RPA Challenge and a live SAP trial. The page now lists 273 places, with new groups for mobile apps and business software. Pages say when something needs an account, runs out or costs money.
+- **Fixed:** the Exponent question bank has moved to Aced, so the link and name changed.
+- **A smaller search index.** Results that carry their own link no longer repeat it as an id.
+
 ## 27 December 2026
 
 - **Thirteen new routes.** Forward deployed engineer, solutions engineer, developer advocate, technical program manager, GPU performance engineer, Linux kernel engineer, database engineer, search and recommendation engineer, detection and response engineer, GRC analyst, identity engineer and perception engineer, each checked against 32 to 60 listings on companies' own job boards. AI safety engineer is a draft, because only 16 listings matched. 29 new job titles sit on these and existing routes.

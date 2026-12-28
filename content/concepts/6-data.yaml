@@ -164,6 +164,11 @@
       locator: "The whole video"
       role: alternative
       verified: true
+    - resource: wiseowl-excel
+      locator: "Lookup functions, then pivot tables and charts"
+      role: alternative
+      verified: true
+      why: "128 exercises, sorted by skill."
 
 
 - id: pandas
@@ -320,6 +325,10 @@
     - resource: de-zoomcamp
       locator: "Module on data warehousing"
       verified: true
+    - resource: dbt-dimensional
+      locator: "Parts 1 to 7, from the source tables to a finished star schema"
+      role: alternative
+      verified: true
 
 - id: spark
   title: Large-scale processing with Spark
@@ -351,6 +360,10 @@
       locator: "Module on batch processing"
       role: alternative
       verified: true
+    - resource: pyspark-exercises
+      locator: "All 11 lessons, checking each against its solution"
+      role: alternative
+      verified: true
 
 - id: orchestration
   title: Pipelines and scheduling
@@ -379,6 +392,10 @@
       verified: true
     - resource: de-zoomcamp
       locator: "Module on workflow orchestration"
+      role: alternative
+      verified: true
+    - resource: airflow-pipeline
+      locator: "The whole tutorial, then run the same day twice and check for duplicates"
       role: alternative
       verified: true
 
@@ -465,6 +482,10 @@
       verified: true
     - resource: kohavi-experiments
       locator: "The whole talk"
+      role: alternative
+      verified: true
+    - resource: ab-sample-size
+      locator: "The sample size calculator, then the chi-squared test and sequential sampling pages"
       role: alternative
       verified: true
 
@@ -563,6 +584,10 @@
       verified: true
     - resource: wds-redis
       locator: "The whole video"
+      verified: true
+    - resource: redis-challenge
+      locator: "All the steps, testing your server with redis-cli"
+      role: alternative
       verified: true
 
 - id: mongodb
@@ -795,6 +820,10 @@
     - resource: nptel-multivariate
       locator: "The whole course"
       verified: true
+    - resource: little-book-multivariate
+      locator: "The main chapter in R, from reading the data to principal component analysis"
+      role: alternative
+      verified: true
 
 - id: project-dbt-models
   title: 'Project: model a business''s data with dbt'
@@ -1008,6 +1037,14 @@
       verified: true
     - resource: rtjvm-scala
       locator: "Parts 1–7"
+      role: alternative
+      verified: true
+    - resource: s-99
+      locator: "P01 to P28, on lists, without using var"
+      role: alternative
+      verified: true
+    - resource: exercism
+      locator: "The Scala track"
       role: alternative
       verified: true
 
@@ -1227,6 +1264,11 @@
       locator: The whole course
       role: primary
       verified: true
+    - resource: sqlite-fiddle
+      locator: "Make two tables, then use EXPLAIN QUERY PLAN before and after adding an index"
+      role: alternative
+      verified: true
+      why: "SQLite running in your browser, with nothing to install."
 
 - id: duckdb
   title: DuckDB

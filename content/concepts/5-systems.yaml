@@ -256,6 +256,11 @@
       locator: "Brief History of HTTP, HTTP/1.X and HTTP/2"
       role: alternative
       verified: true
+    - resource: curl-exercises
+      locator: "All 21 exercises, against httpbin.org"
+      role: alternative
+      verified: true
+      why: "Short and repetitive on purpose, so the headers and methods stick."
 
 - id: distributed-systems
   title: Distributed systems
@@ -665,6 +670,11 @@
       locator: 'Lectures 3, 4, 8 and 9: getting started, memory architecture, the performance checklist and reductions'
       role: primary
       verified: true
+    - resource: cs149-assignment-1
+      locator: "Program 1 with threads, then the SIMD programs"
+      role: alternative
+      verified: true
+      why: "Little code and a lot of measuring."
 
 - id: scaling-load-balancing
   title: Scaling and load balancing
@@ -702,6 +712,10 @@
     - resource: bytebytego
       locator: The videos on load balancing and rate limiting
       role: primary
+      verified: true
+    - resource: load-balancer-challenge
+      locator: "All the steps, including the health checks"
+      role: alternative
       verified: true
 
 - id: caching
@@ -741,6 +755,10 @@
     - resource: bytebytego
       locator: The videos on caching strategies
       role: primary
+      verified: true
+    - resource: caching-proxy
+      locator: "Meet every requirement, then add an expiry time"
+      role: alternative
       verified: true
 
 - id: partitioning-replication
@@ -791,6 +809,11 @@
       locator: "The parts on sharding and consistent hashing"
       role: alternative
       verified: true
+    - resource: tinykv
+      locator: "Standalone KV and Raft KV, then Multi-raft KV. This takes weeks"
+      role: alternative
+      verified: true
+      why: "A real storage system with the middle left out for you."
 
 - id: microservices
   title: Microservices and their patterns

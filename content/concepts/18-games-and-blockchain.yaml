@@ -75,6 +75,11 @@
       role: alternative
       verified: true
       why: "By the author of Game Programming Patterns."
+    - resource: 20-games
+      locator: "Start with Pong, then keep input, rules and drawing apart in each new game"
+      role: alternative
+      verified: true
+      why: "Copy ten small classics, each a bit harder than the last."
 
 - id: computer-graphics
   title: Computer graphics
@@ -169,6 +174,11 @@
       locator: "The whole video"
       role: alternative
       verified: true
+    - resource: blockchain-demo
+      locator: "Hash, Block, Blockchain, Distributed, then Tokens"
+      role: alternative
+      verified: true
+      why: "Change one letter and watch the chain break."
 
 - id: solidity
   title: Smart contracts in Solidity

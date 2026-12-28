@@ -180,6 +180,11 @@
       locator: 'The whole course: compute, global infrastructure, networking, storage, databases, security, pricing and the Well-Architected pillars'
       role: alternative
       verified: true
+    - resource: cloud-resume-challenge
+      locator: "Pick one cloud and do the steps after the certificate"
+      role: alternative
+      verified: true
+      why: "One project that touches storage, DNS, functions, a database and CI/CD."
 
 
 - id: observability
@@ -315,6 +320,11 @@
       locator: "Cloud Practitioner Essentials: the networking, security and architecture modules"
       role: alternative
       verified: true
+    - resource: subnet-practice
+      locator: "Ten problems in a row without a mistake"
+      role: alternative
+      verified: true
+      why: "It makes a new problem each time and marks it."
 
 - id: cloud-iam
   title: Identity and access in the cloud
@@ -380,6 +390,11 @@
       locator: "Cloud Practitioner Essentials: the networking, security and architecture modules"
       role: alternative
       verified: true
+    - resource: architectural-katas
+      locator: "Draw one kata for a cloud, then list what fails, what it costs and what you gave up"
+      role: alternative
+      verified: true
+      why: "Short briefs to design for, alone or in a group."
 
 - id: project-cloud-app
   title: "Project: run a three-tier app on the cloud"
@@ -941,6 +956,11 @@
       locator: "The whole session, on how the framework fits together"
       role: alternative
       verified: true
+    - resource: focus-sample-data
+      locator: "Load the billing data, then find the top five services and any cost with no tags"
+      role: alternative
+      verified: true
+      why: "Anonymised real cloud bills, from several providers."
 
 - id: n8n
   title: n8n
@@ -1048,6 +1068,10 @@
       verified: true
     - resource: helm-templates
       locator: The guide, from getting started to flow control
+      role: alternative
+      verified: true
+    - resource: helm-examples
+      locator: "Install hello-world, change a value, upgrade it, then roll back"
       role: alternative
       verified: true
 

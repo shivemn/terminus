@@ -29,6 +29,11 @@
       locator: "The whole video, for order to cash only"
       role: alternative
       verified: true
+    - resource: camunda-bpmn
+      locator: "Draw each scenario yourself, then compare it with the model"
+      role: alternative
+      verified: true
+      why: "Common situations, each with a worked diagram."
 
 - id: sap-basics
   title: SAP S/4HANA basics
@@ -61,6 +66,11 @@
       locator: "Up to 29:22: the Fiori launchpad, business partners and sales orders"
       role: alternative
       verified: true
+    - resource: sap-s4-trial
+      locator: "The guided tours for sales and procurement. The trial lasts 30 days and asks for your details"
+      role: alternative
+      verified: true
+      why: "A live SAP system with sample data."
 
 - id: sap-abap
   title: ABAP
@@ -89,6 +99,14 @@
       verified: true
     - resource: abap-keyword-docs
       locator: "ABAP for beginners, then the statements you meet"
+      verified: true
+    - resource: sap-rap100
+      locator: "The exercises in order, on a free ABAP trial account"
+      role: alternative
+      verified: true
+    - resource: exercism
+      locator: "The ABAP track"
+      role: alternative
       verified: true
 
 - id: mainframe-zos
@@ -185,6 +203,11 @@
     - resource: uipath-studio-docs
       locator: "Introduction, Workflow design and Automation best practices"
       verified: true
+    - resource: rpa-challenge
+      locator: "Input Forms first, then Invoice Extraction"
+      role: alternative
+      verified: true
+      why: "The usual first test for a robot, and it times you."
 
 - id: project-automation
   title: "Project: automate a real office task"
@@ -448,6 +471,10 @@
       role: alternative
       verified: true
       why: "Recorded on Pega 8.7, an older release."
+    - resource: pega-case-life-cycle
+      locator: "The whole challenge, from the first stage to the last"
+      role: alternative
+      verified: true
 
 - id: project-pega-case-app
   title: 'Project: build a case management app in Pega'

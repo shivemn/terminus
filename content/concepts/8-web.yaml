@@ -225,6 +225,11 @@
       locator: "Primer on Web Performance and Optimizing Application Delivery"
       role: alternative
       verified: true
+    - resource: devtools-performance
+      locator: "The whole tutorial, using its slow demo page"
+      role: alternative
+      verified: true
+      why: "You record a slow page, find the cause and fix it."
 
 - id: rest-apis
   title: Designing HTTP APIs
@@ -473,6 +478,11 @@
     - resource: telusko-spring
       locator: "The whole video"
       verified: true
+    - resource: petclinic
+      locator: "Run it, then add a field to an owner, from the database to the form, with a test"
+      role: alternative
+      verified: true
+      why: "The Spring team’s own sample app."
 
 - id: nodejs
   title: Node.js and Express

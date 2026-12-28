@@ -30,6 +30,10 @@
       locator: "Scrum, Kanban and the other Agile Coach guides"
       role: alternative
       verified: true
+    - resource: scrum-with-jira
+      locator: "Run one real two-week sprint on your own project, with a review and a retrospective"
+      role: alternative
+      verified: true
 
 - id: product-management
   title: Product management
@@ -58,6 +62,10 @@
       verified: true
     - resource: cagan-product-failure
       locator: "The whole talk, on discovery and working with teams"
+      role: alternative
+      verified: true
+    - resource: exponent-questions
+      locator: "The Product Manager questions: answer five out loud before reading the replies"
       role: alternative
       verified: true
 
@@ -133,6 +141,10 @@
       verified: true
     - resource: fcc-tech-writing
       locator: "The whole video"
+      verified: true
+    - resource: good-docs-templates
+      locator: "Use the how-to and reference templates to document a small tool you use"
+      role: alternative
       verified: true
 
 - id: project-product-teardown
@@ -592,6 +604,10 @@
       locator: "The whole talk; the five questions start at 5:56"
       role: alternative
       verified: true
+    - resource: interview-method
+      locator: "Follow the steps with two people, and write down their exact words"
+      role: alternative
+      verified: true
 
 - id: demos-and-pilots
   title: Demos and pilots
@@ -628,6 +644,10 @@
       role: alternative
       verified: true
       why: "From the author of Great Demo!"
+    - resource: online-boutique
+      locator: "Run the shop, then give a ten-minute demo to someone who plays a shop owner"
+      role: alternative
+      verified: true
 
 - id: developer-education
   title: Teaching developers
@@ -667,6 +687,10 @@
       role: alternative
       verified: true
       why: "The talk behind the four kinds of documentation."
+    - resource: good-docs-templates
+      locator: "Use the tutorial template, then watch someone follow it without helping"
+      role: alternative
+      verified: true
 
 - id: program-management
   title: Running large projects
@@ -710,6 +734,11 @@
       locator: "The whole video: milestones, workstreams, dependencies and gate reviews"
       role: alternative
       verified: true
+    - resource: pre-mortem
+      locator: "Run the whole play on a real project with three or more people, then give each risk an owner"
+      role: alternative
+      verified: true
+      why: "An hour, with instructions and templates."
 
 - id: project-customer-pilot
   title: "Project: run a pilot for a real user"

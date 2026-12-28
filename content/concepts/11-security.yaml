@@ -422,6 +422,11 @@
       locator: Key concepts, then Creating a Control Catalog
       role: deep-dive
       verified: true
+    - resource: csf-profile
+      locator: "Fill in current and target columns for a small company you know, then rank the gaps"
+      role: alternative
+      verified: true
+      why: "The spreadsheet that real programmes start from."
 
 - id: enterprise-identity
   title: Enterprise identity

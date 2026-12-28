@@ -204,6 +204,11 @@
     - resource: fcc-fastapi
       locator: "The whole video"
       verified: true
+    - resource: full-stack-fastapi
+      locator: "Run it locally, then add one new model with its routes and tests"
+      role: alternative
+      verified: true
+      why: "A complete app from the FastAPI team, with sign-in, a database and tests."
 
 - id: aspnet-core
   title: ASP.NET Core
@@ -232,6 +237,10 @@
       verified: true
     - resource: casal-aspnet
       locator: "The whole video"
+      verified: true
+    - resource: ms-learn-web-api
+      locator: "All nine units, writing the code as you go"
+      role: alternative
       verified: true
 
 - id: angular
@@ -265,6 +274,11 @@
       locator: "The whole video"
       role: alternative
       verified: true
+    - resource: angular-challenges
+      locator: "Start with the Angular challenges, then try RxJS and NgRx"
+      role: alternative
+      verified: true
+      why: "Real problems, with other people’s solutions to compare."
 
 - id: vue
   title: Vue
@@ -325,6 +339,10 @@
     - resource: jsm-nextjs
       locator: "The whole video"
       verified: true
+    - resource: vercel-academy-nextjs
+      locator: "The whole course, building as you go"
+      role: alternative
+      verified: true
 
 # Mobile
 
@@ -356,6 +374,10 @@
     - resource: fcc-flutter
       locator: "The whole course, or its first half for the basics"
       verified: true
+    - resource: flutter-tutorial
+      locator: "Every page, building each small app"
+      role: alternative
+      verified: true
 
 - id: react-native
   title: React Native
@@ -384,6 +406,11 @@
     - resource: fcc-react-native
       locator: "The whole video"
       verified: true
+    - resource: expo-tutorial
+      locator: "The whole tutorial, run on your own phone"
+      role: alternative
+      verified: true
+      why: "One app that runs on Android, iOS and the web."
 
 # Data and ML
 
@@ -449,6 +476,11 @@
       locator: "The beginner and advanced quickstarts"
       role: alternative
       verified: true
+    - resource: keras-examples
+      locator: "Three computer vision examples: run each one, then change one layer and compare"
+      role: alternative
+      verified: true
+      why: "Short, working programs you can open in Colab."
 
 - id: elasticsearch
   title: Elasticsearch
@@ -477,6 +509,10 @@
       verified: true
     - resource: fcc-elastic
       locator: "The whole video"
+      verified: true
+    - resource: elastic-querydsl
+      locator: "The whole tutorial, which builds search for a cooking blog"
+      role: alternative
       verified: true
 
 - id: dbt
@@ -541,6 +577,10 @@
     - resource: bailey-snowflake
       locator: "The whole video"
       verified: true
+    - resource: snowflake-20-minutes
+      locator: "The whole tutorial, on a free trial account"
+      role: alternative
+      verified: true
 
 # DevOps and cloud
 
@@ -602,6 +642,10 @@
     - resource: wagh-ansible
       locator: "The whole video"
       verified: true
+    - resource: ansible-for-devops-examples
+      locator: "first-ansible-playbook, nodejs, then nodejs-role"
+      role: alternative
+      verified: true
 
 - id: nginx
   title: Nginx
@@ -630,6 +674,11 @@
     - resource: nana-nginx
       locator: "The whole video"
       verified: true
+    - resource: nginx-playground
+      locator: "Edit the config and send requests: serve a file, proxy one path, then add a header"
+      role: alternative
+      verified: true
+      why: "Try a config in the browser and see the reply."
 
 - id: azure
   title: Microsoft Azure
@@ -690,6 +739,14 @@
       verified: true
     - resource: piyush-gcp
       locator: "The whole video"
+      verified: true
+    - resource: cloud-resume-challenge
+      locator: "The Google Cloud version"
+      role: alternative
+      verified: true
+    - resource: cloud-run-codelab
+      locator: "The whole codelab. Delete the project afterwards so nothing is billed"
+      role: alternative
       verified: true
 
 # Testing
@@ -782,6 +839,10 @@
     - resource: fcc-junit
       locator: "The whole video"
       verified: true
+    - resource: gilded-rose
+      locator: "The Java version: write the tests before you change any code"
+      role: alternative
+      verified: true
 
 - id: pytest
   title: pytest
@@ -808,6 +869,15 @@
       verified: true
     - resource: fcc-pytest
       locator: "The whole video"
+      verified: true
+    - resource: gilded-rose
+      locator: "The Python version: write the tests before you change any code"
+      role: alternative
+      verified: true
+      why: "Messy code that you have to make safe to change."
+    - resource: samman-katas
+      locator: "Any two katas, written test first"
+      role: alternative
       verified: true
 
 # Security
@@ -868,6 +938,11 @@
     - resource: joe-nmap
       locator: "The whole video"
       verified: true
+    - resource: nmap-examples
+      locator: "The scanme.nmap.org examples only. You may scan that host lightly, but no one else’s"
+      role: alternative
+      verified: true
+      why: "Includes a server you have permission to scan."
 
 - id: splunk
   title: Splunk
@@ -893,6 +968,10 @@
       verified: true
     - resource: gupta-splunk
       locator: "The whole video"
+      verified: true
+    - resource: splunk-bots
+      locator: "Load the dataset into Splunk, then answer the version 1 questions. The full download is 6.1 GB"
+      role: alternative
       verified: true
 
 - id: burp-suite
@@ -951,6 +1030,10 @@
     - resource: supercreator-figma
       locator: "The whole video"
       verified: true
+    - resource: daily-ui
+      locator: "Do the first five prompts in Figma, using components and auto layout"
+      role: alternative
+      verified: true
 
 - id: jira
   title: Jira
@@ -975,6 +1058,10 @@
       verified: true
     - resource: stratvert-jira
       locator: "The whole video"
+      verified: true
+    - resource: scrum-with-jira
+      locator: "Follow every step on a free Jira site"
+      role: alternative
       verified: true
 
 - id: salesforce
@@ -1006,6 +1093,11 @@
       role: alternative
       verified: true
       why: "Skip days 13–14: Flow has replaced Workflow Rules and Process Builder."
+    - resource: trailhead-object
+      locator: "All eight steps, in a free practice org"
+      role: alternative
+      verified: true
+      why: "Fields, formulas, record types and validation rules, checked as you go."
 
 - id: servicenow
   title: ServiceNow
@@ -1033,6 +1125,10 @@
       verified: true
     - resource: servicenow-universe-admin
       locator: "From Getting PDI to ACLs, and on from there"
+      role: alternative
+      verified: true
+    - resource: servicenow-sdk-examples
+      locator: "Hello World, then the business rule and client script examples, on a free developer instance"
       role: alternative
       verified: true
 
@@ -1212,6 +1308,10 @@
       locator: "The whole guide, for the EC2 and Lambda topics"
       role: alternative
       verified: true
+    - resource: cloud-resume-challenge
+      locator: "The AWS version, from the static site to CI/CD"
+      role: alternative
+      verified: true
 
 - id: playwright
   title: "Playwright and Cypress"
@@ -1283,6 +1383,11 @@
       locator: "The whole video: stress, spike, load and soak tests in k6"
       role: alternative
       verified: true
+    - resource: quickpizza
+      locator: "Run it on your own computer, then write a k6 script that ramps up until it slows"
+      role: alternative
+      verified: true
+      why: "A demo app made to be load tested."
 
 - id: ruby-rails
   title: "Ruby and Rails"
@@ -1316,6 +1421,15 @@
       role: alternative
       verified: true
       why: "From 2020: use the official guide for the current version and for deploying."
+    - resource: odin-rails
+      locator: "The Ruby and Ruby on Rails courses, doing every project"
+      role: alternative
+      verified: true
+      why: "Long, but you finish with real apps."
+    - resource: exercism
+      locator: "The Ruby track, for the language itself"
+      role: alternative
+      verified: true
 
 - id: powershell
   title: "PowerShell"
@@ -1339,6 +1453,14 @@
       verified: true
     - resource: young-powershell
       locator: "The whole video"
+      role: alternative
+      verified: true
+    - resource: pskoans
+      locator: "The koans in order, fixing one failing test at a time"
+      role: alternative
+      verified: true
+    - resource: exercism
+      locator: "The PowerShell track"
       role: alternative
       verified: true
 
@@ -1366,5 +1488,9 @@
       verified: true
     - resource: kent-sas
       locator: "The Data Step, Importing Excel Files and Merging Datasets"
+      role: alternative
+      verified: true
+    - resource: ucla-sas
+      locator: "Inputting raw data, then merging data files. Run them in the free SAS OnDemand for Academics"
       role: alternative
       verified: true

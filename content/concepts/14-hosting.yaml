@@ -24,6 +24,10 @@
     - resource: gh-pages-video
       locator: "The whole video"
       verified: true
+    - resource: github-pages-skill
+      locator: "The whole exercise. It takes under an hour"
+      role: alternative
+      verified: true
 
 - id: cloudflare
   title: Cloudflare Pages and Workers
@@ -50,6 +54,10 @@
       verified: true
     - resource: cf-workers-course
       locator: "The whole course"
+      verified: true
+    - resource: workers-tutorials
+      locator: "The React SPA with an API, then the Comments API"
+      role: alternative
       verified: true
 
 - id: vercel
@@ -78,6 +86,10 @@
     - resource: vercel-walkthrough
       locator: "The whole video"
       verified: true
+    - resource: vercel-academy-nextjs
+      locator: "The lessons on deploying the app"
+      role: alternative
+      verified: true
 
 - id: netlify
   title: Netlify
@@ -101,6 +113,10 @@
       verified: true
     - resource: netlify-dev-eze
       locator: "The whole video, for functions and forms"
+      role: alternative
+      verified: true
+    - resource: netlify-examples
+      locator: "Deploy one static example, then one that uses serverless functions"
       role: alternative
       verified: true
 
@@ -129,6 +145,10 @@
       locator: "The whole video, for web services and databases"
       role: alternative
       verified: true
+    - resource: render-fastapi
+      locator: "The whole guide, then push a change and watch it deploy"
+      role: alternative
+      verified: true
 
 - id: neon
   title: Neon
@@ -155,6 +175,10 @@
       role: alternative
       verified: true
       why: "From Neon itself."
+    - resource: neon-workflow
+      locator: "Make a branch, run a risky migration on it, then compare it with the parent"
+      role: alternative
+      verified: true
 
 - id: supabase
   title: Supabase
@@ -182,6 +206,11 @@
     - resource: pedrotech-supabase
       locator: "The whole video"
       verified: true
+    - resource: supabase-user-app
+      locator: "The whole tutorial, on a free project"
+      role: alternative
+      verified: true
+      why: "Uses the database, sign-in and file storage in one small app."
 
 - id: firebase
   title: Firebase
@@ -207,6 +236,10 @@
       verified: true
     - resource: fcc-firebase
       locator: "The whole video"
+      verified: true
+    - resource: firestore-codelab
+      locator: "The whole codelab, up to the security rules"
+      role: alternative
       verified: true
 
 - id: databricks
@@ -234,6 +267,10 @@
       verified: true
     - resource: codebasics-databricks
       locator: "The whole video, on the free edition"
+      verified: true
+    - resource: databricks-etl
+      locator: "The whole tutorial. Free Edition has serverless compute only, so skip creating a cluster"
+      role: alternative
       verified: true
 
 - id: hugging-face
@@ -267,4 +304,8 @@
       verified: true
     - resource: assemblyai-hf
       locator: "The whole video"
+      verified: true
+    - resource: nlp-transformers-notebooks
+      locator: "The first two chapters, using the PyTorch code"
+      role: alternative
       verified: true

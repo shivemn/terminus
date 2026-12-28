@@ -3002,10 +3002,10 @@
   short: "Zetamac"
   note: "Two-minute mental arithmetic drills, the warm-up most trading interviews expect."
 - id: exponent-questions
-  title: "Exponent interview questions"
-  author: "Exponent"
+  title: "Aced interview questions"
+  author: "Aced, formerly Exponent"
   type: site
-  url: https://www.tryexponent.com/questions
+  url: https://www.aced.io/questions
   free: true
   medium: practice
   note: "Product, design and engineering questions people were asked, with community answers. Browsing is free."
@@ -3644,7 +3644,7 @@
   type: site
   url: https://support.google.com/analytics/answer/6367342
   free: true
-  medium: read
+  medium: practice
   note: Real data from the Google Merchandise Store; any Google account can open it.
 
 - id: ga4-url-builder
@@ -7334,3 +7334,675 @@
   url: https://www.the-paper-trail.org/post/2014-08-09-distributed-systems-theory-for-the-distributed-systems-engineer/
   free: true
   medium: read
+
+- id: full-stack-fastapi
+  title: "Full Stack FastAPI Template"
+  author: "FastAPI"
+  type: site
+  url: "https://github.com/fastapi/full-stack-fastapi-template"
+  free: true
+  medium: practice
+
+- id: ms-learn-web-api
+  title: "Create a web API with ASP.NET Core controllers"
+  author: "Microsoft Learn"
+  type: course
+  url: "https://learn.microsoft.com/en-us/training/modules/build-web-api-aspnet-core/"
+  free: true
+  medium: practice
+
+- id: angular-challenges
+  title: "Angular Challenges"
+  author: "Angular Challenges"
+  type: site
+  url: "https://angular-challenges.vercel.app/"
+  free: true
+  medium: practice
+
+- id: vercel-academy-nextjs
+  title: "Build with Next.js"
+  author: "Vercel Academy"
+  type: course
+  url: "https://vercel.com/academy/nextjs-foundations"
+  free: true
+  medium: practice
+
+- id: petclinic
+  title: "Spring PetClinic"
+  author: "Spring"
+  type: site
+  url: "https://github.com/spring-projects/spring-petclinic"
+  free: true
+  medium: practice
+
+- id: curl-exercises
+  title: "21 curl exercises"
+  author: "Julia Evans"
+  type: site
+  url: "https://jvns.ca/blog/2019/08/27/curl-exercises/"
+  free: true
+  medium: practice
+
+- id: devtools-performance
+  title: "Analyze runtime performance"
+  author: "Chrome for Developers"
+  type: site
+  url: "https://developer.chrome.com/docs/devtools/performance?hl=en"
+  free: true
+  medium: practice
+
+- id: supabase-user-app
+  title: "Build a User Management App with React"
+  author: "Supabase"
+  type: site
+  url: "https://supabase.com/docs/guides/getting-started/tutorials/with-react"
+  free: true
+  medium: practice
+
+- id: firestore-codelab
+  title: "Cloud Firestore Web Codelab"
+  author: "Firebase"
+  type: course
+  url: "https://firebase.google.com/codelabs/firestore-web?hl=en"
+  free: true
+  medium: practice
+
+- id: flutter-tutorial
+  title: "Flutter tutorial"
+  author: "The Flutter team"
+  type: course
+  url: "https://docs.flutter.dev/learn/pathway/tutorial"
+  free: true
+  medium: practice
+
+- id: expo-tutorial
+  title: "Tutorial: Using React Native and Expo"
+  author: "Expo"
+  type: course
+  url: "https://docs.expo.dev/tutorial/introduction/"
+  free: true
+  medium: practice
+
+- id: keras-examples
+  title: "Keras code examples"
+  author: "Keras"
+  type: site
+  url: "https://keras.io/examples/"
+  free: true
+  medium: practice
+
+- id: nlp-transformers-notebooks
+  title: "Transformers Notebooks"
+  author: "nlp-with-transformers"
+  type: site
+  url: "https://github.com/nlp-with-transformers/notebooks"
+  free: true
+  medium: practice
+
+- id: pytorch-char-rnn
+  title: "Classifying Names with a Character-Level RNN"
+  author: "PyTorch"
+  type: site
+  url: "https://docs.pytorch.org/tutorials/intermediate/char_rnn_classification_tutorial.html"
+  free: true
+  medium: practice
+
+- id: dvc-start
+  title: "Get Started with DVC"
+  author: "DVC"
+  type: site
+  url: "https://doc.dvc.org/start"
+  free: true
+  medium: practice
+
+- id: claude-cookbooks
+  title: "Claude Cookbooks"
+  author: "Anthropic"
+  type: site
+  url: "https://github.com/anthropics/claude-cookbooks"
+  free: true
+  medium: practice
+
+- id: openai-cookbook
+  title: "OpenAI Cookbook"
+  author: "OpenAI"
+  type: site
+  url: "https://github.com/openai/openai-cookbook"
+  free: true
+  medium: practice
+
+- id: qdrant-first-search
+  title: "Semantic Search 101: Run Qdrant Locally"
+  author: "Qdrant"
+  type: site
+  url: "https://qdrant.tech/documentation/tutorials-basics/search-beginners-local/"
+  free: true
+  medium: practice
+
+- id: clip-notebooks
+  title: "CLIP notebooks"
+  author: "OpenAI"
+  type: site
+  url: "https://github.com/openai/CLIP/tree/main/notebooks"
+  free: true
+  medium: practice
+
+- id: litellm-quickstart
+  title: "LiteLLM Quickstart"
+  author: "LiteLLM"
+  type: site
+  url: "https://docs.litellm.ai/docs/proxy/docker_quick_start"
+  free: true
+  medium: practice
+
+- id: mlir-tutorial
+  title: "MLIR For Beginners"
+  author: "j2kun"
+  type: site
+  url: "https://github.com/j2kun/mlir-tutorial"
+  free: true
+  medium: practice
+
+- id: mlflow-tuning
+  title: "Tracking Hyperparameter Tuning with MLflow"
+  author: "MLflow"
+  type: site
+  url: "https://mlflow.org/docs/latest/ml/getting-started/hyperparameter-tuning/"
+  free: true
+  medium: practice
+
+- id: ollama-python-examples
+  title: "Ollama Python examples"
+  author: "Ollama"
+  type: site
+  url: "https://github.com/ollama/ollama-python/tree/main/examples"
+  free: true
+  medium: practice
+
+- id: elastic-querydsl
+  title: "Get started with Query DSL search and filters"
+  author: "Elastic"
+  type: site
+  url: "https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-filter-tutorial"
+  free: true
+  medium: practice
+
+- id: snowflake-20-minutes
+  title: "Snowflake in 20 minutes"
+  author: "Snowflake"
+  type: site
+  url: "https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes"
+  free: true
+  medium: practice
+
+- id: databricks-etl
+  title: "Build an ETL pipeline with Apache Spark"
+  author: "Databricks"
+  type: site
+  url: "https://docs.databricks.com/aws/en/getting-started/etl-quick-start"
+  free: true
+  medium: practice
+
+- id: wiseowl-excel
+  title: "Free Excel exercises"
+  author: "Wise Owl Training"
+  type: site
+  url: "https://www.wiseowl.co.uk/excel/exercises/standard/"
+  free: true
+  medium: practice
+
+- id: dbt-dimensional
+  title: "dbt dimensional modelling tutorial"
+  author: "Data Engineer Camp"
+  type: site
+  url: "https://github.com/Data-Engineer-Camp/dbt-dimensional-modelling"
+  free: true
+  medium: practice
+
+- id: pyspark-exercises
+  title: "Pyspark Exercises"
+  author: "areibman"
+  type: site
+  url: "https://github.com/areibman/pyspark_exercises"
+  free: true
+  medium: practice
+
+- id: airflow-pipeline
+  title: "Building a Simple Data Pipeline"
+  author: "Apache Airflow"
+  type: site
+  url: "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/pipeline.html"
+  free: true
+  medium: practice
+
+- id: ab-sample-size
+  title: "Evan’s Awesome A/B Tools"
+  author: "Evan Miller"
+  type: site
+  url: "https://www.evanmiller.org/ab-testing/sample-size.html"
+  free: true
+  medium: practice
+
+- id: redis-challenge
+  title: "Build Your Own Redis Server"
+  author: "Coding Challenges"
+  type: site
+  url: "https://codingchallenges.fyi/challenges/challenge-redis/"
+  free: true
+  medium: practice
+
+- id: little-book-multivariate
+  title: "A Little Book of R for Multivariate Analysis"
+  author: "Avril Coghlan"
+  type: book
+  url: "https://little-book-of-r-for-multivariate-analysis.readthedocs.io/en/latest/"
+  free: true
+  medium: practice
+
+- id: sqlite-fiddle
+  title: "SQLite Fiddle"
+  author: "SQLite"
+  type: site
+  url: "https://sqlite.org/fiddle/"
+  free: true
+  medium: practice
+
+- id: ucla-sas
+  title: "SAS Learning Modules"
+  author: "UCLA Statistical Consulting"
+  type: site
+  url: "https://stats.oarc.ucla.edu/sas/modules/"
+  free: true
+  medium: practice
+
+- id: pskoans
+  title: "PowerShell Koans"
+  author: "PSKoans"
+  type: site
+  url: "https://github.com/PowerShellOrg/PSKoans"
+  free: true
+  medium: practice
+
+- id: s-99
+  title: "S-99: Ninety-Nine Scala Problems"
+  author: "Pip! Gold"
+  type: site
+  url: "https://aperiodic.net/pip/scala/s-99/"
+  free: true
+  medium: practice
+
+- id: odin-rails
+  title: "Full Stack Ruby on Rails"
+  author: "The Odin Project"
+  type: course
+  url: "https://www.theodinproject.com/paths/full-stack-ruby-on-rails"
+  free: true
+  medium: practice
+
+- id: gilded-rose
+  title: "Gilded Rose Refactoring Kata"
+  author: "Emily Bache"
+  type: site
+  url: "https://github.com/emilybache/GildedRose-Refactoring-Kata"
+  free: true
+  medium: practice
+
+- id: quickpizza
+  title: "QuickPizza"
+  author: "Grafana Labs"
+  type: site
+  url: "https://github.com/grafana/quickpizza"
+  free: true
+  medium: practice
+
+- id: ansible-for-devops-examples
+  title: "Ansible for DevOps examples"
+  author: "Jeff Geerling"
+  type: site
+  url: "https://github.com/geerlingguy/ansible-for-devops"
+  free: true
+  medium: practice
+
+- id: nginx-playground
+  title: "nginx playground"
+  author: "Julia Evans"
+  type: site
+  url: "https://nginx-playground.wizardzines.com/"
+  free: true
+  medium: practice
+
+- id: cloud-resume-challenge
+  title: "The Cloud Resume Challenge"
+  author: "The Cloud Resume Challenge"
+  type: site
+  url: "https://cloudresumechallenge.dev/docs/the-challenge/"
+  free: true
+  medium: practice
+
+- id: cloud-run-codelab
+  title: "Deploy and run a container with Cloud Run"
+  author: "Google Codelabs"
+  type: course
+  url: "https://codelabs.developers.google.com/codelabs/cloud-run-hello?hl=en"
+  free: true
+  medium: practice
+
+- id: github-pages-skill
+  title: "GitHub Pages exercise"
+  author: "GitHub Skills"
+  type: course
+  url: "https://github.com/skills/github-pages"
+  free: true
+  medium: practice
+
+- id: workers-tutorials
+  title: "Cloudflare Workers tutorials"
+  author: "Cloudflare"
+  type: site
+  url: "https://developers.cloudflare.com/workers/tutorials/"
+  free: true
+  medium: practice
+
+- id: netlify-examples
+  title: "Netlify Examples"
+  author: "Netlify"
+  type: site
+  url: "https://github.com/netlify/examples"
+  free: true
+  medium: practice
+
+- id: render-fastapi
+  title: "Deploy a FastAPI App"
+  author: "Render"
+  type: site
+  url: "https://render.com/docs/deploy-fastapi"
+  free: true
+  medium: practice
+
+- id: neon-workflow
+  title: "Database branching workflow primer"
+  author: "Neon"
+  type: site
+  url: "https://neon.com/docs/get-started/workflow-primer"
+  free: true
+  medium: practice
+
+- id: subnet-practice
+  title: "Practice and Learn Subnetting"
+  author: "subnetipv4.com"
+  type: site
+  url: "https://subnetipv4.com/"
+  free: true
+  medium: practice
+
+- id: architectural-katas
+  title: "Architectural Katas"
+  author: "Ted Neward"
+  type: site
+  url: "https://www.architecturalkatas.com/"
+  free: true
+  medium: practice
+
+- id: focus-sample-data
+  title: "FOCUS sample data"
+  author: "FinOps Foundation"
+  type: site
+  url: "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS-Sample-Data/tree/main/FOCUS-1.0"
+  free: true
+  medium: practice
+
+- id: helm-examples
+  title: "Helm example charts"
+  author: "Helm"
+  type: site
+  url: "https://github.com/helm/examples"
+  free: true
+  medium: practice
+
+- id: cs149-assignment-1
+  title: "CS149 Assignment 1: Performance Analysis"
+  author: "Stanford CS149"
+  type: site
+  url: "https://github.com/stanford-cs149/asst1"
+  free: true
+  medium: practice
+
+- id: load-balancer-challenge
+  title: "Build Your Own Load Balancer"
+  author: "Coding Challenges"
+  type: site
+  url: "https://codingchallenges.fyi/challenges/challenge-load-balancer/"
+  free: true
+  medium: practice
+
+- id: caching-proxy
+  title: "Caching Proxy"
+  author: "roadmap.sh"
+  type: site
+  url: "https://roadmap.sh/projects/caching-server"
+  free: true
+  medium: practice
+
+- id: tinykv
+  title: "The TinyKV Course"
+  author: "PingCAP"
+  type: course
+  url: "https://github.com/talent-plan/tinykv"
+  free: true
+  medium: practice
+
+- id: csf-profile
+  title: "CSF 2.0 Organizational Profile template"
+  author: "NIST"
+  type: site
+  url: "https://www.nist.gov/cyberframework/profiles"
+  free: true
+  medium: practice
+
+- id: nmap-examples
+  title: "Nmap examples"
+  author: "Nmap"
+  type: site
+  url: "https://nmap.org/book/man-examples.html"
+  free: true
+  medium: practice
+
+- id: splunk-bots
+  title: "Boss of the SOC dataset, version 1"
+  author: "Splunk"
+  type: site
+  url: "https://github.com/splunk/botsv1"
+  free: true
+  medium: practice
+
+- id: mit-1804-psets
+  title: "18.04 Complex Variables: problem sets"
+  author: "MIT OpenCourseWare"
+  type: site
+  url: "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-fall-1999/pages/assignments/"
+  free: true
+  medium: practice
+
+- id: mit-1803-psets
+  title: "18.03 Differential Equations: problem sets"
+  author: "MIT OpenCourseWare"
+  type: site
+  url: "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/assignments/"
+  free: true
+  medium: practice
+
+- id: lda-short-course
+  title: "Loss Data Analytics: Short Course"
+  author: "Actuarial Community"
+  type: course
+  url: "https://openacttexts.github.io/LDACourse1/"
+  free: true
+  medium: practice
+
+- id: mit-1432-psets
+  title: "14.32 Econometrics: problem sets"
+  author: "MIT OpenCourseWare"
+  type: site
+  url: "https://ocw.mit.edu/courses/14-32-econometrics-spring-2007/pages/assignments/"
+  free: true
+  medium: practice
+
+- id: mit-15433-assignments
+  title: "15.433 Investments: assignments"
+  author: "MIT OpenCourseWare"
+  type: site
+  url: "https://ocw.mit.edu/courses/15-433-investments-spring-2003/pages/assignments/"
+  free: true
+  medium: practice
+
+- id: ofac-search
+  title: "Sanctions List Search"
+  author: "US Treasury, OFAC"
+  type: site
+  url: "https://sanctionssearch.ofac.treas.gov/"
+  free: true
+  medium: practice
+
+- id: kicad-week
+  title: "Electronics Design: weekly assignment"
+  author: "MIT Center for Bits and Atoms"
+  type: site
+  url: "https://academy.cba.mit.edu/classes/electronics_design/index.html"
+  free: true
+  medium: practice
+
+- id: roboracer-labs
+  title: "RoboRacer course labs"
+  author: "RoboRacer"
+  type: course
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/assignments/labs/index.html"
+  free: true
+  medium: practice
+
+- id: 20-games
+  title: "The 20 Games Challenge"
+  author: "The 20 Games Challenge"
+  type: site
+  url: "https://20_games_challenge.gitlab.io/challenge/"
+  free: true
+  medium: practice
+
+- id: blockchain-demo
+  title: "Blockchain Demo"
+  author: "Anders Brownworth"
+  type: site
+  url: "https://andersbrownworth.com/blockchain/"
+  free: true
+  medium: practice
+
+- id: good-docs-templates
+  title: "Good Docs Project templates"
+  author: "The Good Docs Project"
+  type: site
+  url: "https://www.thegooddocsproject.dev/template"
+  free: true
+  medium: practice
+
+- id: interview-method
+  title: "Design Kit: Interview"
+  author: "IDEO.org"
+  type: site
+  url: "https://www.designkit.org/methods/interview.html"
+  free: true
+  medium: practice
+
+- id: pre-mortem
+  title: "Pre-mortem play"
+  author: "Atlassian Team Playbook"
+  type: site
+  url: "https://www.atlassian.com/team-playbook/plays/pre-mortem"
+  free: true
+  medium: practice
+
+- id: scrum-with-jira
+  title: "Learn scrum with Jira"
+  author: "Atlassian"
+  type: course
+  url: "https://www.atlassian.com/agile/tutorials/how-to-do-scrum-with-jira"
+  free: true
+  medium: practice
+
+- id: mit-2830-psets
+  title: "2.830J Control of Manufacturing Processes: assignments"
+  author: "MIT OpenCourseWare"
+  type: site
+  url: "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/assignments/"
+  free: true
+  medium: practice
+
+- id: ads-transparency
+  title: "Ads Transparency Centre"
+  author: "Google"
+  type: site
+  url: "https://adstransparency.google.com/?region=IN"
+  free: true
+  medium: practice
+
+- id: r-for-hr
+  title: "R for HR"
+  author: "David E. Caughlin"
+  type: book
+  url: "https://rforhr.com/"
+  free: true
+  medium: practice
+
+- id: camunda-bpmn
+  title: "BPMN examples"
+  author: "Camunda"
+  type: site
+  url: "https://camunda.com/bpmn/examples/"
+  free: true
+  medium: practice
+
+- id: sap-s4-trial
+  title: "SAP S/4HANA Cloud trial"
+  author: "SAP"
+  type: site
+  url: "https://www.sap.com/products/erp/s4hana/trial.html"
+  free: true
+  medium: practice
+
+- id: sap-rap100
+  title: "RAP100: Build Fiori apps with ABAP"
+  author: "SAP"
+  type: course
+  url: "https://github.com/SAP-samples/abap-platform-rap100"
+  free: true
+  medium: practice
+
+- id: rpa-challenge
+  title: "RPA Challenge"
+  author: "RPA Challenge"
+  type: site
+  url: "https://rpachallenge.com/"
+  free: true
+  medium: practice
+
+- id: pega-case-life-cycle
+  title: "Challenge: Designing a Case Life Cycle"
+  author: "Pega Academy"
+  type: site
+  url: "https://academy.pega.com/challenge/designing-case-life-cycle/v1"
+  free: true
+  medium: practice
+
+- id: trailhead-object
+  title: "Customize a Salesforce Object"
+  author: "Salesforce Trailhead"
+  type: course
+  url: "https://trailhead.salesforce.com/content/learn/projects/customize-a-salesforce-object"
+  free: true
+  medium: practice
+
+- id: servicenow-sdk-examples
+  title: "ServiceNow SDK examples"
+  author: "ServiceNow"
+  type: site
+  url: "https://github.com/ServiceNow/sdk-examples"
+  free: true
+  medium: practice

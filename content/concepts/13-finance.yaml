@@ -96,6 +96,10 @@
     - resource: lambert-econometrics
       locator: "The whole playlist"
       verified: true
+    - resource: mit-1432-psets
+      locator: "Sets 1 to 6. There are no solutions. The data is in SAS files, which pandas and R can also open"
+      role: alternative
+      verified: true
 
 - id: financial-markets
   title: Financial markets
@@ -122,6 +126,10 @@
       verified: true
     - resource: shiller-markets
       locator: "The whole course"
+      verified: true
+    - resource: mit-15433-assignments
+      locator: "Assignments 1 and 5, on capital markets and performance, both with solutions"
+      role: alternative
       verified: true
 
 - id: accounting
@@ -223,6 +231,10 @@
     - resource: mit-18s096
       locator: "Lectures 19–20: Black-Scholes, risk-neutral valuation"
       verified: true
+    - resource: mit-15433-assignments
+      locator: "Assignment 3 on futures, which has solutions, then 4 on option simulation"
+      role: alternative
+      verified: true
 
 - id: portfolio-theory
   title: Portfolio theory and factor models
@@ -282,6 +294,10 @@
       verified: true
     - resource: mit-18s096
       locator: "Lectures 7 and 9: Value at Risk, volatility modelling"
+      verified: true
+    - resource: mit-18s096-psets
+      locator: "Problem sets 5 and 6, on volatility and portfolio theory"
+      role: alternative
       verified: true
 
 - id: project-financial-model
@@ -658,6 +674,15 @@
       role: alternative
       verified: true
       why: "From a UK supervisor, so use the RBI direction for Indian rules."
+    - resource: ofac-search
+      locator: "Search a common name at 100%, then lower the Minimum Name Score and see how many extra people match"
+      role: alternative
+      verified: true
+      why: "The real screening tool, open to anyone."
+    - resource: ibm-amlsim
+      locator: "The sample folder: find the accounts that pass money in a circle"
+      role: alternative
+      verified: true
 
 - id: project-transaction-monitoring
   title: 'Project: flag suspicious transactions with rules'

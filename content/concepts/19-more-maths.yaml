@@ -29,6 +29,10 @@
       locator: "Lectures 1–12; it doesn’t cover conformal maps"
       role: alternative
       verified: true
+    - resource: mit-1804-psets
+      locator: "Problem sets 1 to 9, all with solutions"
+      role: alternative
+      verified: true
 
 - id: ordinary-differential-equations
   title: Ordinary differential equations
@@ -56,6 +60,10 @@
       verified: true
     - resource: diffyqs
       locator: "Chapters 0–3, 6 and 7"
+      verified: true
+    - resource: mit-1803-psets
+      locator: "Part II of each set, which has full solutions, with the linked Mathlets"
+      role: alternative
       verified: true
 
 - id: partial-differential-equations
@@ -385,6 +393,10 @@
       verified: true
     - resource: bin-z-frequency
       locator: "The whole lecture, for frequency models"
+      role: alternative
+      verified: true
+    - resource: lda-short-course
+      locator: "The exercises after each video, marked in your browser"
       role: alternative
       verified: true
 
