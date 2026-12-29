@@ -28,8 +28,11 @@ import {
   type Variant,
   startupsSchema,
   skillNamesSchema,
+  lessonSetSchema,
+  EXERCISE_LEVELS,
   type Content,
 } from './schema';
+import { exerciseId } from './lessons';
 import { START_WITH, designStops, diagramProblems } from './designs';
 import { examDrills } from './exams';
 import { reading } from './reading';
@@ -239,6 +242,33 @@ export function checkContent(c: Content): string[] {
     if (!roleIds.has(id)) problems.push(`job-sites.yaml names unknown role "${id}"`);
     for (const k of s.kinds) if (!kinds.has(k)) problems.push(`job-sites.yaml: "${id}" names unknown startup posting kind "${k}"`);
   }
+  problems.push(...lessonProblems(c));
+  return problems;
+}
+
+/** Lessons have to match the stop they teach, and their exercises have to get harder. */
+function lessonProblems(c: Content): string[] {
+  const problems: string[] = [];
+  const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
+  for (const [id, set] of Object.entries(c.lessons ?? {})) {
+    const label = `lessons/${id}.yaml`;
+    const stop = c.concepts.find((x) => x.id === id);
+    if (!stop) {
+      problems.push(`${label} names no known stop`);
+      continue;
+    }
+    if (!tools.has(id)) problems.push(`${label}: only stops on the tools page can have lessons so far`);
+    const topics = set.lessons.map((l) => l.topic);
+    if (topics.join('|') !== stop.covers.map((x) => x.topic).join('|')) problems.push(`${label}: lessons must match what the stop covers, in the same order`);
+    for (const q of set.checkpoint.questions) if (!topics.includes(q.lesson)) problems.push(`${label}: checkpoint names unknown lesson "${q.lesson}"`);
+    const ladders = [...set.lessons.map((l) => ({ at: l.topic, of: l.practise })), { at: 'interview', of: set.interview.questions }];
+    for (const { at, of } of ladders) {
+      const levels = of.map((x) => EXERCISE_LEVELS.indexOf(x.level));
+      if (levels.some((x, i) => i > 0 && x < levels[i - 1]!)) problems.push(`${label}: exercises in "${at}" should get harder, not easier`);
+    }
+    const titles = ladders.flatMap((l) => l.of.map((x) => exerciseId(x)));
+    for (const t of new Set(titles.filter((x, i) => titles.indexOf(x) !== i))) problems.push(`${label}: exercise listed twice: ${t}`);
+  }
   return problems;
 }
 
@@ -326,6 +356,12 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
       .sort()
       .flatMap((f) => parseList(designSchema, [readYaml(join(root, 'designs', f))], `designs/${f}`, problems))
       .map(d => ({ ...d, stops: designStops(d) })),
+    lessons: Object.fromEntries(readdirSync(join(root, 'lessons'))
+      .filter((f) => f.endsWith('.yaml'))
+      .flatMap((f) => {
+        const set = parseOne(lessonSetSchema, readYaml(join(root, 'lessons', f)), `lessons/${f}`, problems);
+        return set ? [[f.replace(/\.yaml$/, ''), set] as const] : [];
+      })),
     repoShelves: parseList(repoShelfSchema, readYaml(join(root, 'repos.yaml')), 'repos.yaml', problems),
     jobSites: parseOne(z.record(z.string(), jobSitesSchema), readYaml(join(root, 'job-sites.yaml')), 'job-sites.yaml', problems) ?? {},
     skillNames: parseOne(skillNamesSchema, readYaml(join(root, 'skill-names.yaml')), 'skill-names.yaml', problems)!,

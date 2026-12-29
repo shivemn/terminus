@@ -32,7 +32,7 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 - **A practice page** with 273 free places to practise in nineteen groups, each listing the stops it tests.
 - **A topics page** listing every study topic and project by subject, with filters for length, prerequisites, video and practice.
 - **Match a job** (prototype): choose a job title or paste an ad, share a résumé without personal details or tick what you know, and get a route through only the missing stops. It runs in the browser, so nothing you paste is uploaded or saved.
-- **A tools page** with 131 tools on fifteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust and Ruby, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP, Pega and SAS. Each tool page has the three picks and the route to it from your background.
+- **A tools page** with 131 tools on fifteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust and Ruby, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP, Pega and SAS. Each tool page has the three picks and the route to it from your background. SQL also has nine step-by-step lessons with exercises and a checkpoint.
 - **A repos page** with 307 GitHub repositories grouped into 49 topics, most of them picked because they teach something: study plans and small projects, algorithms, system design, languages, security, AI from scratch to production, coding agents, scraping and documents, self-hosted apps, UI libraries, free alternatives to paid tools, and famous codebases from Linux, CPython and SQLite to Kubernetes, VS Code and React. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
 - **A designs page** with 74 worked system designs, from a URL shortener and a load balancer to UPI payments, ride hailing and ad serving, each drawn as a diagram whose request flows you can follow step by step.
 - **A certifications page** with 62 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
@@ -66,6 +66,7 @@ npm run dev                          # http://localhost:4321
 npm test                             # engine, layout and search tests, including property tests
 npm run validate                     # checks content/ for typos, unknown ids and prerequisite loops
 npm run validate -- --gaps           # also lists stops missing a read, watch or practise pick
+npm run lessons                      # runs the SQL in content/lessons/ and writes in each result
 npm run evidence -- backend-engineer # counts tagged job postings for a role
 npm run build                        # validate, then build the static site into dist/
 npm run check-links                  # every resource URL still answers (needs the internet)

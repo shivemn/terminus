@@ -1,0 +1,52 @@
+---
+// A query, and the table it returns. Used by the step-by-step lessons.
+import type { Table } from '../lib/schema';
+
+interface Props {
+  sql?: string;
+  result?: Table;
+  caption?: string;
+  empty?: string;
+}
+const { sql, result, caption = 'Result', empty = 'No rows.' } = Astro.props;
+// Keywords are bold and text in quotes isn't touched, so 'NEW' doesn't look like one.
+const parts = sql?.split(/('[^']*'|\b[A-Z][A-Z_]+\b)/) ?? [];
+const isKeyword = (s: string) => /^[A-Z][A-Z_]+$/.test(s);
+---
+
+{sql && <pre class="sql"><code>{parts.map((s) => isKeyword(s) ? <b>{s}</b> : s)}</code></pre>}
+{result && (
+  <div class="rows" tabindex="0" role="region" aria-label={caption}>
+    <table>
+      <caption>{caption}</caption>
+      <thead><tr>{result.columns.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+      <tbody>
+        {result.rows.map((row) => <tr>{row.map((v) => <td class={typeof v === 'number' ? 'n' : undefined}>{v === null ? <i>NULL</i> : v}</td>)}</tr>)}
+        {result.rows.length === 0 && <tr><td colspan={result.columns.length}><i>{empty}</i></td></tr>}
+      </tbody>
+    </table>
+  </div>
+)}
+
+<style>
+  .sql {
+    margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-left: 4px solid var(--line, var(--ink));
+    font: 400 0.88rem/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2;
+  }
+  .sql code { font: inherit; }
+  .sql b { font-weight: 750; }
+  .rows { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-size: 0.88rem; color: var(--ink-2); padding-bottom: 4px; }
+  th, td { padding: 5px 14px 5px 0; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+  td + td, th + th { padding-left: 14px; }
+  .n { text-align: right; }
+  i { color: var(--ink-2); }
+  @media (max-width: 760px) {
+    table { font-size: 0.86rem; }
+    th, td { padding-right: 7px; }
+    td + td, th + th { padding-left: 7px; }
+    .sql { padding: 12px; font-size: 0.82rem; }
+  }
+</style>

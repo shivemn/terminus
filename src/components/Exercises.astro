@@ -1,0 +1,41 @@
+---
+// A ladder of exercises, easiest first, each with a tick that stays in this browser.
+import { exerciseId } from '../lib/lessons';
+import type { Exercise } from '../lib/schema';
+
+interface Props { items: Exercise[] }
+const { items } = Astro.props;
+const LEVEL = { 'warm-up': 'Warm-up', core: 'Core', stretch: 'Stretch' } as const;
+---
+
+<ol class="exercises">
+  {items.map((x) => (
+    <li>
+      <input type="checkbox" data-task={exerciseId(x)} data-enhance hidden aria-label={`Done: ${x.title}, ${x.by}`} />
+      <div>
+        <p class="ex-t">
+          {x.url ? <a href={x.url} rel="noopener">{x.title} <span aria-hidden="true">&nearr;</span></a> : x.title}
+          <span class="ex-l" data-level={x.level}>{LEVEL[x.level]}</span>
+        </p>
+        <p>{x.ask}</p>
+        <p class="ex-by">{x.by}</p>
+        {x.answer && <details><summary>Show an answer</summary><p>{x.answer}</p></details>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .exercises { list-style: none; margin: 0; padding: 0; display: grid; }
+  li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  li > div { min-width: 0; }
+  input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+  input[hidden] { display: none; }
+  .ex-t { font-weight: 700; overflow-wrap: anywhere; }
+  .ex-l { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1.5px solid var(--ink); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+  .ex-l[data-level='core'] { background: var(--tint); }
+  .ex-l[data-level='stretch'] { background: var(--yellow); color: var(--on-yellow); }
+  .ex-by { font-size: 0.9rem; color: var(--ink-2); }
+  summary { cursor: pointer; padding-block: 6px; font-weight: 650; }
+</style>

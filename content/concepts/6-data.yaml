@@ -7,6 +7,8 @@
   covers:
     - topic: SELECT basics
       detail: Filtering, sorting and limiting rows.
+    - topic: NULLs
+      detail: Three-valued logic and the bugs it causes.
     - topic: Joins
       detail: Inner, left and full joins, and getting the join condition right.
     - topic: Aggregation
@@ -15,8 +17,6 @@
       detail: Breaking a query into readable steps.
     - topic: Window functions
       detail: Running totals, ranks and comparing rows with their neighbours.
-    - topic: NULLs
-      detail: Three-valued logic and the bugs it causes.
     - topic: Changing data
       detail: INSERT, UPDATE, DELETE and transactions.
     - topic: Schema design

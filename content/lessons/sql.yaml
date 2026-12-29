@@ -1,0 +1,977 @@
+# Step-by-step lessons for SQL. One per topic in the stop's `covers`, in the same order.
+# Every query here is run by tests/lessons.test.ts, and its result has to match.
+checked: 2026-12-28
+intro: Nine short lessons on one small shop. Each has an idea, a query that works, a mistake to avoid and exercises that get harder. SQLite and PostgreSQL give the same results unless a lesson says otherwise.
+
+data:
+  note: Five customers and seven orders. Every lesson uses them, so spend a minute reading the rows. Chitra has no city, and Esha has never ordered.
+  setup: |-
+    CREATE TABLE customers (
+      id INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      city TEXT
+    );
+    CREATE TABLE orders (
+      id INTEGER PRIMARY KEY,
+      customer_id INTEGER NOT NULL REFERENCES customers (id),
+      placed_on DATE NOT NULL,
+      amount INTEGER NOT NULL,
+      coupon TEXT
+    );
+    INSERT INTO customers (id, name, city) VALUES
+      (1, 'Asha', 'Mumbai'),
+      (2, 'Ben', 'Pune'),
+      (3, 'Chitra', NULL),
+      (4, 'Dev', 'Mumbai'),
+      (5, 'Esha', 'Pune');
+    INSERT INTO orders (id, customer_id, placed_on, amount, coupon) VALUES
+      (101, 1, '2026-01-05', 500, 'NEW'),
+      (102, 2, '2026-01-06', 300, NULL),
+      (103, 1, '2026-01-09', 700, NULL),
+      (104, 3, '2026-01-12', 300, 'NEW'),
+      (105, 4, '2026-01-15', 900, NULL),
+      (106, 1, '2026-02-02', 200, 'SALE'),
+      (107, 2, '2026-02-10', 800, NULL);
+  tables: [ customers, orders ]
+  rows:
+    customers:
+      columns: [ id, name, city ]
+      rows:
+        - [ 1, Asha, Mumbai ]
+        - [ 2, Ben, Pune ]
+        - [ 3, Chitra, null ]
+        - [ 4, Dev, Mumbai ]
+        - [ 5, Esha, Pune ]
+    orders:
+      columns: [ id, customer_id, placed_on, amount, coupon ]
+      rows:
+        - [ 101, 1, 2026-01-05, 500, NEW ]
+        - [ 102, 2, 2026-01-06, 300, null ]
+        - [ 103, 1, 2026-01-09, 700, null ]
+        - [ 104, 3, 2026-01-12, 300, NEW ]
+        - [ 105, 4, 2026-01-15, 900, null ]
+        - [ 106, 1, 2026-02-02, 200, SALE ]
+        - [ 107, 2, 2026-02-10, 800, null ]
+
+lessons:
+  - topic: SELECT basics
+    idea:
+      - SELECT names the columns you want, FROM names the table, and WHERE keeps only the rows that pass a test. ORDER BY sorts what's left and LIMIT cuts it short.
+      - The database doesn't work in the order you write. It finds the table, filters the rows, works out the columns, sorts them, then applies the limit. That's why standard SQL won't let WHERE use a name you made up in SELECT.
+      - A table has no order of its own. Without ORDER BY, rows can come back in any order, and that order can change.
+    example:
+      ask: Which three orders were the biggest?
+      sql: |-
+        SELECT id, amount
+        FROM orders
+        ORDER BY amount DESC, id
+        LIMIT 3;
+      result:
+        columns: [ id, amount ]
+        rows:
+          - [ 105, 900 ]
+          - [ 107, 800 ]
+          - [ 103, 700 ]
+      why: The second sort column, id, settles ties. Without it, two orders for the same amount could swap places between runs.
+    mistake:
+      ask: Orders over 400 placed by customer 1 or customer 2.
+      sql: |-
+        SELECT id, customer_id, amount
+        FROM orders
+        WHERE customer_id = 1
+          OR customer_id = 2 AND amount > 400
+        ORDER BY id;
+      result:
+        columns: [ id, customer_id, amount ]
+        rows:
+          - [ 101, 1, 500 ]
+          - [ 103, 1, 700 ]
+          - [ 106, 1, 200 ]
+          - [ 107, 2, 800 ]
+      why: Order 106 is only 200, so it shouldn't be here. AND is worked out before OR, so this keeps every order from customer 1. Use IN, or put brackets around the OR.
+      fix: |-
+        SELECT id, customer_id, amount
+        FROM orders
+        WHERE customer_id IN (1, 2) AND amount > 400
+        ORDER BY id;
+      fixed:
+        columns: [ id, customer_id, amount ]
+        rows:
+          - [ 101, 1, 500 ]
+          - [ 103, 1, 700 ]
+          - [ 107, 2, 800 ]
+    read:
+      - title: Querying a Table
+        by: PostgreSQL tutorial, section 2.5
+        url: https://www.postgresql.org/docs/current/tutorial-select.html
+    watch:
+      title: Learn PostgreSQL, Select From to Like
+      by: freeCodeCamp
+      from: "1:12:28"
+      to: "1:43:10"
+      url: https://www.youtube.com/watch?v=qw--VYLpxG4&t=4348s
+    practise:
+      - level: warm-up
+        title: "Lesson 2: Queries with constraints"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/select_queries_with_constraints
+        ask: Find films by row number and by year.
+      - level: warm-up
+        title: "Lesson 4: Filtering and sorting"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/filtering_sorting_query_results
+        ask: List directors without repeats, and the latest films.
+      - level: core
+        title: Matching against multiple possible values
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/basic/where4.html
+        ask: Fetch facilities 1 and 5 without using OR.
+      - level: core
+        title: Removing duplicates, and ordering results
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/basic/unique.html
+        ask: The first 10 surnames in order, with no repeats.
+      - level: stretch
+        title: Classify results into buckets
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/basic/classify.html
+        ask: Label each facility cheap or expensive in the query itself.
+    check:
+      ask: List the orders placed in January 2026, newest first. Show the id and the date.
+      sql: |-
+        SELECT id, placed_on
+        FROM orders
+        WHERE placed_on >= '2026-01-01'
+          AND placed_on < '2026-02-01'
+        ORDER BY placed_on DESC;
+      result:
+        columns: [ id, placed_on ]
+        rows:
+          - [ 105, 2026-01-15 ]
+          - [ 104, 2026-01-12 ]
+          - [ 103, 2026-01-09 ]
+          - [ 102, 2026-01-06 ]
+          - [ 101, 2026-01-05 ]
+      why: Stopping just before 1 February also works when the column holds a time as well as a date. Ending at 31 January would miss most of that last day.
+
+  - topic: NULLs
+    idea:
+      - NULL means a value is missing or unknown. It isn't zero, and it isn't an empty piece of text.
+      - Comparing anything with NULL gives "unknown", not true or false. WHERE keeps only the rows that come out true, so rows with an unknown answer disappear without an error.
+      - Test for it with IS NULL or IS NOT NULL. COALESCE(a, b) returns the first of its values that isn't NULL, which makes it handy for a default.
+    example:
+      ask: Every customer with their city, or "unknown" where we don't have one.
+      sql: |-
+        SELECT name, COALESCE(city, 'unknown') AS city
+        FROM customers
+        ORDER BY id;
+      result:
+        columns: [ name, city ]
+        rows:
+          - [ Asha, Mumbai ]
+          - [ Ben, Pune ]
+          - [ Chitra, unknown ]
+          - [ Dev, Mumbai ]
+          - [ Esha, Pune ]
+      why: Only Chitra's row changes. The table still holds NULL; COALESCE only changes what this query shows.
+    mistake:
+      ask: Every order that didn't use the NEW coupon.
+      sql: |-
+        SELECT id, coupon
+        FROM orders
+        WHERE coupon <> 'NEW'
+        ORDER BY id;
+      result:
+        columns: [ id, coupon ]
+        rows:
+          - [ 106, SALE ]
+      why: Four orders with no coupon at all have gone missing. For them, NULL <> 'NEW' is unknown, so WHERE drops them. Say what should happen to the NULLs.
+      fix: |-
+        SELECT id, coupon
+        FROM orders
+        WHERE coupon <> 'NEW' OR coupon IS NULL
+        ORDER BY id;
+      fixed:
+        columns: [ id, coupon ]
+        rows:
+          - [ 102, null ]
+          - [ 103, null ]
+          - [ 105, null ]
+          - [ 106, SALE ]
+          - [ 107, null ]
+    read:
+      - title: The Three-Valued Logic of SQL
+        by: Markus Winand, Modern SQL
+        url: https://modern-sql.com/concept/three-valued-logic
+    watch:
+      title: Learn PostgreSQL, Coalesce and NULLIF
+      by: freeCodeCamp
+      from: "2:12:32"
+      to: "2:20:21"
+      url: https://www.youtube.com/watch?v=qw--VYLpxG4&t=7952s
+    practise:
+      - level: warm-up
+        title: "Lesson 8: A short note on NULLs"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/select_queries_with_nulls
+        ask: Find employees who have no building.
+      - level: core
+        title: Using Null
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/Using_Null
+        ask: Ten short tasks on teachers, some without a department.
+      - level: core
+        title: Unfinished Parts
+        by: DataLemur, asked at Tesla
+        url: https://datalemur.com/questions/tesla-unfinished-parts
+        ask: Find the parts that have started assembly but not finished.
+    check:
+      ask: What does this return, and why?
+      sql: |-
+        SELECT name
+        FROM customers
+        WHERE city NOT IN ('Pune', NULL);
+      result:
+        columns: [ name ]
+        rows: []
+      why: Nothing at all. For Mumbai, SQL has to check that it isn't Pune and isn't NULL. The second answer is unknown, so the whole test is never true. One NULL in a NOT IN list empties the result.
+
+  - topic: Joins
+    idea:
+      - A join puts rows from two tables side by side wherever a condition matches. Usually that's a foreign key in one table and the primary key it points to in the other.
+      - INNER JOIN keeps only the matches. LEFT JOIN keeps every row from the first table and fills the other side with NULL where nothing matched. FULL JOIN keeps the unmatched rows from both.
+      - One row can match many. Asha has three orders, so that name comes back three times. Before you add anything up, ask how many rows each side brings.
+    example:
+      ask: Every customer with each of their orders, including anyone who hasn't ordered.
+      sql: |-
+        SELECT c.name, o.id AS order_id, o.amount
+        FROM customers c
+        LEFT JOIN orders o ON o.customer_id = c.id
+        ORDER BY c.id, o.id;
+      result:
+        columns: [ name, order_id, amount ]
+        rows:
+          - [ Asha, 101, 500 ]
+          - [ Asha, 103, 700 ]
+          - [ Asha, 106, 200 ]
+          - [ Ben, 102, 300 ]
+          - [ Ben, 107, 800 ]
+          - [ Chitra, 104, 300 ]
+          - [ Dev, 105, 900 ]
+          - [ Esha, null, null ]
+      why: Five customers turn into eight rows. Asha shows up three times, and Esha is kept with NULLs because there are no orders to match.
+    mistake:
+      ask: Every customer, with any order they've placed over 600.
+      sql: |-
+        SELECT c.name, o.amount
+        FROM customers c
+        LEFT JOIN orders o ON o.customer_id = c.id
+        WHERE o.amount > 600
+        ORDER BY c.id;
+      result:
+        columns: [ name, amount ]
+        rows:
+          - [ Asha, 700 ]
+          - [ Ben, 800 ]
+          - [ Dev, 900 ]
+      why: Chitra and Esha have vanished. WHERE runs after the join, and their amount is NULL by then, so the LEFT JOIN has turned back into an inner one. Put conditions about the second table in ON.
+      fix: |-
+        SELECT c.name, o.amount
+        FROM customers c
+        LEFT JOIN orders o
+          ON o.customer_id = c.id AND o.amount > 600
+        ORDER BY c.id;
+      fixed:
+        columns: [ name, amount ]
+        rows:
+          - [ Asha, 700 ]
+          - [ Ben, 800 ]
+          - [ Chitra, null ]
+          - [ Dev, 900 ]
+          - [ Esha, null ]
+    read:
+      - title: Joins Between Tables
+        by: PostgreSQL tutorial, section 2.6
+        url: https://www.postgresql.org/docs/current/tutorial-join.html
+    watch:
+      title: Learn PostgreSQL, Inner Joins and Left Joins
+      by: freeCodeCamp
+      from: "3:29:30"
+      to: "3:40:53"
+      url: https://www.youtube.com/watch?v=qw--VYLpxG4&t=12570s
+    practise:
+      - level: warm-up
+        title: "Lesson 6: Multi-table queries with JOINs"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/select_queries_with_joins
+        ask: Put films next to their sales figures.
+      - level: warm-up
+        title: "Lesson 7: OUTER JOINs"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/select_queries_with_outer_joins
+        ask: List every building, even the empty ones.
+      - level: core
+        title: Work out the start times of bookings for tennis courts
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/joins/simplejoin2.html
+        ask: Join two tables, then filter by name and date.
+      - level: core
+        title: Produce a list of all members, along with their recommender
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/joins/self2.html
+        ask: Join a table to itself, keeping members nobody recommended.
+      - level: stretch
+        title: Produce a list of costly bookings
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/joins/threejoin2.html
+        ask: Three tables, with a price that depends on who booked.
+    check:
+      ask: Which customers have never ordered?
+      sql: |-
+        SELECT c.name
+        FROM customers c
+        LEFT JOIN orders o ON o.customer_id = c.id
+        WHERE o.id IS NULL;
+      result:
+        columns: [ name ]
+        rows:
+          - [ Esha ]
+      why: Keep everyone, then keep only the rows where nothing matched. Test a column that can never be NULL in a real order, such as its id.
+
+  - topic: Aggregation
+    idea:
+      - GROUP BY gathers rows into groups and returns one row for each. COUNT, SUM, AVG, MIN and MAX then work on each group.
+      - Every column in SELECT should be in the GROUP BY or inside one of those functions. PostgreSQL normally refuses anything else. SQLite allows it and picks a value for you, which is easier to miss.
+      - WHERE filters rows before they're grouped. HAVING filters the groups afterwards. COUNT(*) counts rows, while COUNT(coupon) counts only the rows where coupon isn't NULL.
+    example:
+      ask: Who has ordered more than once, and how much have they spent?
+      sql: |-
+        SELECT c.name,
+          COUNT(*) AS orders, SUM(o.amount) AS spent
+        FROM customers c
+        JOIN orders o ON o.customer_id = c.id
+        GROUP BY c.id, c.name
+        HAVING COUNT(*) > 1
+        ORDER BY spent DESC;
+      result:
+        columns: [ name, orders, spent ]
+        rows:
+          - [ Asha, 3, 1400 ]
+          - [ Ben, 2, 1100 ]
+      why: Grouping by id as well as name keeps two different customers called Asha apart.
+    mistake:
+      ask: What share of orders used a coupon?
+      sql: |-
+        SELECT COUNT(coupon) / COUNT(*) AS share
+        FROM orders;
+      result:
+        columns: [ share ]
+        rows:
+          - [ 0 ]
+      why: Three of the seven did, but in PostgreSQL and SQLite a whole number divided by a whole number drops the fraction, so 3/7 becomes 0. Bring in a decimal before you divide.
+      fix: |-
+        SELECT
+          ROUND(100.0 * COUNT(coupon) / COUNT(*), 1) AS percent
+        FROM orders;
+      fixed:
+        columns: [ percent ]
+        rows:
+          - [ 42.9 ]
+    read:
+      - title: Aggregate Functions
+        by: PostgreSQL tutorial, section 2.7
+        url: https://www.postgresql.org/docs/current/tutorial-agg.html
+    watch:
+      title: Learn PostgreSQL, Group By and Having
+      by: freeCodeCamp
+      from: "1:43:10"
+      to: "1:52:08"
+      url: https://www.youtube.com/watch?v=qw--VYLpxG4&t=6190s
+    practise:
+      - level: warm-up
+        title: "Lesson 10: Queries with aggregates"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/select_queries_with_aggregates
+        ask: Longest, average and total time by role and building.
+      - level: core
+        title: List the total slots booked per facility in a given month
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/aggregates/fachoursbymonth.html
+        ask: Filter first, then group and sort by the total.
+      - level: core
+        title: List facilities with more than 1000 slots booked
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/aggregates/fachours1a.html
+        ask: Filter the groups, not the rows.
+      - level: core
+        title: Teams Power Users
+        by: DataLemur, asked at Microsoft
+        url: https://datalemur.com/questions/teams-power-users
+        ask: The two people who sent the most messages in one month.
+      - level: stretch
+        title: Find the total revenue of each facility
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/aggregates/facrev.html
+        ask: Add up revenue when guests and members pay different prices.
+    check:
+      ask: Which cities have more than one customer, and how many?
+      sql: |-
+        SELECT city, COUNT(*) AS customers
+        FROM customers
+        GROUP BY city
+        HAVING COUNT(*) > 1
+        ORDER BY city;
+      result:
+        columns: [ city, customers ]
+        rows:
+          - [ Mumbai, 2 ]
+          - [ Pune, 2 ]
+      why: The test is about a group, so it belongs in HAVING. Chitra's NULL city forms a group of its own, but with only one customer in it.
+
+  - topic: Subqueries and CTEs
+    idea:
+      - A subquery is a query inside another. It can give you one value to compare with, a list to use with IN, or a whole table to select from.
+      - A CTE gives that inner query a name before the main one starts, using WITH. You can then read the query from top to bottom, one step at a time.
+      - EXISTS only asks whether any row matches. It never repeats a row the way a join can, and NOT EXISTS isn't thrown off by NULLs the way NOT IN is.
+    example:
+      ask: Of the customers who've ordered, who spent more than the average?
+      sql: |-
+        WITH spent AS (
+          SELECT customer_id, SUM(amount) AS total
+          FROM orders
+          GROUP BY customer_id
+        )
+        SELECT c.name, s.total
+        FROM spent s
+        JOIN customers c ON c.id = s.customer_id
+        WHERE s.total > (SELECT AVG(total) FROM spent)
+        ORDER BY s.total DESC;
+      result:
+        columns: [ name, total ]
+        rows:
+          - [ Asha, 1400 ]
+          - [ Ben, 1100 ]
+      why: First find each customer's total, then compare each one with the average of those totals. The step called spent is used twice but written once.
+    mistake:
+      ask: Every order from a customer in Mumbai.
+      sql: |-
+        SELECT id, customer_id
+        FROM orders
+        WHERE customer_id = (
+          SELECT id FROM customers WHERE city = 'Mumbai'
+        )
+        ORDER BY id;
+      result:
+        columns: [ id, customer_id ]
+        rows:
+          - [ 101, 1 ]
+          - [ 103, 1 ]
+          - [ 106, 1 ]
+      postgres: error
+      why: Two customers live in Mumbai, but = compares with one value. SQLite quietly uses the first, so Dev's order 105 is missing. PostgreSQL stops with an error. Use IN when the inner query can return more than one row.
+      fix: |-
+        SELECT id, customer_id
+        FROM orders
+        WHERE customer_id IN (
+          SELECT id FROM customers WHERE city = 'Mumbai'
+        )
+        ORDER BY id;
+      fixed:
+        columns: [ id, customer_id ]
+        rows:
+          - [ 101, 1 ]
+          - [ 103, 1 ]
+          - [ 105, 4 ]
+          - [ 106, 1 ]
+    read:
+      - title: WITH Queries
+        by: PostgreSQL manual, section 7.8.1
+        url: https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-SELECT
+    watch:
+      title: SQL WITH Clause, Clearly Explained
+      by: Maven Analytics
+      from: "0:19"
+      to: "8:22"
+      url: https://www.youtube.com/watch?v=LJC8277LONg&t=19s
+    practise:
+      - level: warm-up
+        title: SELECT within SELECT
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/SELECT_within_SELECT_Tutorial
+        ask: Compare countries with one another, step by step.
+      - level: core
+        title: More aggregation
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/basic/agg2.html
+        ask: The name of whoever signed up last, not just the date.
+      - level: core
+        title: Page With No Likes
+        by: DataLemur, asked at Facebook
+        url: https://datalemur.com/questions/sql-page-with-no-likes
+        ask: Find the pages that never appear in the other table.
+      - level: stretch
+        title: Produce a list of costly bookings, using a subquery
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/joins/tjsub.html
+        ask: Tidy up the hard join exercise by working out the cost once.
+    check:
+      ask: Which customers have placed an order over 600? Show each name once, without using a join.
+      sql: |-
+        SELECT name
+        FROM customers c
+        WHERE EXISTS (
+          SELECT 1 FROM orders o
+          WHERE o.customer_id = c.id AND o.amount > 600
+        )
+        ORDER BY id;
+      result:
+        columns: [ name ]
+        rows:
+          - [ Asha ]
+          - [ Ben ]
+          - [ Dev ]
+      why: EXISTS answers yes or no for each customer, so nobody can appear twice however many orders they have.
+
+  - topic: Window functions
+    idea:
+      - A window function looks across a set of related rows but keeps every one of them. GROUP BY would squash them into a single row.
+      - OVER says which rows to look at. PARTITION BY splits them into groups, and ORDER BY sets the order inside each group.
+      - ROW_NUMBER counts 1, 2, 3. RANK gives ties the same number and then skips ahead, and DENSE_RANK doesn't skip. LAG reads a value from the row before.
+    example:
+      ask: Show a running total for Asha and Ben, order by order.
+      sql: |-
+        SELECT customer_id, id, amount,
+          SUM(amount) OVER (
+            PARTITION BY customer_id
+            ORDER BY placed_on, id
+          ) AS running_total
+        FROM orders
+        WHERE customer_id IN (1, 2)
+        ORDER BY customer_id, placed_on, id;
+      result:
+        columns: [ customer_id, id, amount, running_total ]
+        rows:
+          - [ 1, 101, 500, 500 ]
+          - [ 1, 103, 700, 1200 ]
+          - [ 1, 106, 200, 1400 ]
+          - [ 2, 102, 300, 300 ]
+          - [ 2, 107, 800, 1100 ]
+      why: Every order keeps its own row, and the total starts again at Ben, whose orders are a new partition.
+    mistake:
+      ask: Each customer's single biggest order.
+      sql: |-
+        SELECT customer_id, id, amount,
+          ROW_NUMBER() OVER (
+            PARTITION BY customer_id ORDER BY amount DESC, id
+          ) AS place
+        FROM orders
+        WHERE place = 1;
+      error: true
+      why: WHERE runs before window functions are worked out, so there's no place column to test yet. Number the rows in one step, then filter in the next.
+      fix: |-
+        WITH ranked AS (
+          SELECT customer_id, id, amount,
+            ROW_NUMBER() OVER (
+              PARTITION BY customer_id ORDER BY amount DESC, id
+            ) AS place
+          FROM orders
+        )
+        SELECT customer_id, id, amount
+        FROM ranked
+        WHERE place = 1
+        ORDER BY customer_id;
+      fixed:
+        columns: [ customer_id, id, amount ]
+        rows:
+          - [ 1, 103, 700 ]
+          - [ 2, 107, 800 ]
+          - [ 3, 104, 300 ]
+          - [ 4, 105, 900 ]
+    read:
+      - title: Window Functions
+        by: PostgreSQL tutorial, section 3.5
+        url: https://www.postgresql.org/docs/current/tutorial-window.html
+    watch:
+      title: SQL Window Functions, Clearly Explained
+      by: Maven Analytics
+      from: "0:28"
+      to: "7:52"
+      url: https://www.youtube.com/watch?v=rIcB4zMYMas&t=28s
+    practise:
+      - level: warm-up
+        title: Window functions
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/Window_functions
+        ask: Rank candidates in real UK election results.
+      - level: core
+        title: Produce a numbered list of members
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/aggregates/nummembers.html
+        ask: Number members by the date they joined.
+      - level: core
+        title: User's Third Transaction
+        by: DataLemur, asked at Uber
+        url: https://datalemur.com/questions/sql-third-transaction
+        ask: Number each person's rows, then keep one.
+      - level: core
+        title: Window LAG
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/Window_LAG
+        ask: Turn running totals into new cases per day.
+      - level: stretch
+        title: Calculate a rolling average of total revenue
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/aggregates/rollingavg.html
+        ask: A 15-day average that copes with days that have no rows.
+    check:
+      ask: For each of Asha's orders, how much bigger or smaller was it than the one before?
+      sql: |-
+        SELECT id, amount,
+          amount - LAG(amount) OVER (
+            ORDER BY placed_on, id
+          ) AS change
+        FROM orders
+        WHERE customer_id = 1
+        ORDER BY placed_on, id;
+      result:
+        columns: [ id, amount, change ]
+        rows:
+          - [ 101, 500, null ]
+          - [ 103, 700, 200 ]
+          - [ 106, 200, -500 ]
+      why: The first order has nothing before it, so LAG gives NULL, and so does the subtraction.
+
+  - topic: Changing data
+    idea:
+      - INSERT adds rows, UPDATE changes them and DELETE removes them. UPDATE and DELETE touch every row in the table unless WHERE says otherwise.
+      - Run the same WHERE as a SELECT first. If it returns the rows you expect, change SELECT to UPDATE or DELETE.
+      - A transaction groups changes so that either all of them happen or none do. BEGIN starts one, COMMIT keeps it and ROLLBACK undoes it.
+    example:
+      ask: Try doubling Ben's orders, look at the result, then undo it.
+      sql: |-
+        BEGIN;
+        UPDATE orders SET amount = amount * 2
+        WHERE customer_id = 2;
+        SELECT id, amount FROM orders
+        WHERE customer_id = 2 ORDER BY id;
+        ROLLBACK;
+      result:
+        columns: [ id, amount ]
+        rows:
+          - [ 102, 600 ]
+          - [ 107, 1600 ]
+      why: This is what the SELECT shows inside the transaction. After ROLLBACK, both amounts are back to 300 and 800.
+    mistake:
+      ask: Chitra lives in Nagpur. Record it.
+      sql: |-
+        UPDATE customers SET city = 'Nagpur';
+        SELECT name, city FROM customers ORDER BY id;
+      result:
+        columns: [ name, city ]
+        rows:
+          - [ Asha, Nagpur ]
+          - [ Ben, Nagpur ]
+          - [ Chitra, Nagpur ]
+          - [ Dev, Nagpur ]
+          - [ Esha, Nagpur ]
+      why: With no WHERE, everyone moved to Nagpur. The database did what it was told, and gave no warning. Name the row by its key, and use a transaction when it matters.
+      fix: |-
+        UPDATE customers SET city = 'Nagpur' WHERE id = 3;
+        SELECT name, city FROM customers ORDER BY id;
+      fixed:
+        columns: [ name, city ]
+        rows:
+          - [ Asha, Mumbai ]
+          - [ Ben, Pune ]
+          - [ Chitra, Nagpur ]
+          - [ Dev, Mumbai ]
+          - [ Esha, Pune ]
+    read:
+      - title: Transactions
+        by: PostgreSQL tutorial, section 3.4
+        url: https://www.postgresql.org/docs/current/tutorial-transactions.html
+    watch:
+      title: Learn PostgreSQL, Deleting and Updating Records
+      by: freeCodeCamp
+      from: "2:54:45"
+      to: "3:05:55"
+      url: https://www.youtube.com/watch?v=qw--VYLpxG4&t=10485s
+    practise:
+      - level: warm-up
+        title: "Lesson 14: Updating rows"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/updating_rows
+        ask: Correct mistakes in a film database.
+      - level: warm-up
+        title: "Lesson 15: Deleting rows"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/deleting_rows
+        ask: Remove the films that match a condition.
+      - level: core
+        title: Update a row based on the contents of another row
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/updates/updatecalculated.html
+        ask: Price one court at 10% more than the other.
+      - level: core
+        title: Delete based on a subquery
+        by: PostgreSQL Exercises
+        url: https://pgexercises.com/questions/updates/deletewh2.html
+        ask: Delete every member who has never made a booking.
+      - level: stretch
+        title: Transactions
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/Transactions
+        ask: See how two transfers at once can create money, and stop it.
+    check:
+      ask: Moving money takes two updates, one to each account. Why put them in one transaction?
+      why: If the second update fails, or the server stops in between, the money has left one account and never reached the other. In a transaction, the first update is undone too.
+
+  - topic: Schema design
+    idea:
+      - Store each fact once. A customer's city lives in customers, not on every order, so a change of address means changing one row.
+      - A primary key identifies a row. A foreign key says a value must exist in the other table. NOT NULL, UNIQUE and CHECK turn away bad data whichever program sends it.
+      - Normal forms are the formal version of this. Put one value in each cell, and make every other column depend on the key, the whole key and nothing but the key.
+    example:
+      ask: An order can hold many products, and a product can be in many orders. How do you store that?
+      sql: |-
+        CREATE TABLE products (
+          id INTEGER PRIMARY KEY,
+          title TEXT NOT NULL UNIQUE
+        );
+        CREATE TABLE order_items (
+          order_id INTEGER NOT NULL REFERENCES orders (id),
+          product_id INTEGER NOT NULL REFERENCES products (id),
+          quantity INTEGER NOT NULL CHECK (quantity > 0),
+          PRIMARY KEY (order_id, product_id)
+        );
+        INSERT INTO products (id, title)
+          VALUES (1, 'Lamp'), (2, 'Kettle');
+        INSERT INTO order_items (order_id, product_id, quantity)
+          VALUES (101, 1, 2), (101, 2, 1), (103, 2, 1);
+        SELECT i.order_id, p.title, i.quantity
+        FROM order_items i
+        JOIN products p ON p.id = i.product_id
+        ORDER BY i.order_id, p.id;
+      result:
+        columns: [ order_id, title, quantity ]
+        rows:
+          - [ 101, Lamp, 2 ]
+          - [ 101, Kettle, 1 ]
+          - [ 103, Kettle, 1 ]
+      why: The table in the middle has one row for each product in each order. Its two-column key stops the same product being listed twice in one order. In SQLite, foreign keys are only checked after PRAGMA foreign_keys = ON.
+    mistake:
+      ask: Which orders include product 2, if each order keeps its products as a list in one column?
+      sql: |-
+        WITH baskets (order_id, product_ids) AS (
+          VALUES (101, '1,2'), (102, '12')
+        )
+        SELECT order_id
+        FROM baskets
+        WHERE product_ids LIKE '%2%'
+        ORDER BY order_id;
+      result:
+        columns: [ order_id ]
+        rows:
+          - [ 101 ]
+          - [ 102 ]
+      why: Order 102 holds product 12, not product 2. A list inside a cell can't be matched reliably, joined or protected by a foreign key. Give each product its own row.
+      fix: |-
+        WITH order_items (order_id, product_id) AS (
+          VALUES (101, 1), (101, 2), (102, 12)
+        )
+        SELECT order_id
+        FROM order_items
+        WHERE product_id = 2
+        ORDER BY order_id;
+      fixed:
+        columns: [ order_id ]
+        rows:
+          - [ 101 ]
+    read:
+      - title: Constraints
+        by: PostgreSQL manual, sections 5.5.1 to 5.5.5
+        url: https://www.postgresql.org/docs/current/ddl-constraints.html
+      - title: Database normalization basics
+        by: Microsoft
+        url: https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description
+    watch:
+      title: Learn Database Normalization, up to Third Normal Form
+      by: Decomplexify
+      from: "0:00"
+      to: "20:29"
+      url: https://www.youtube.com/watch?v=GFQaEYEc8_8
+    practise:
+      - level: warm-up
+        title: "Lesson 16: Creating tables"
+        by: SQLBolt
+        url: https://sqlbolt.com/lesson/creating_tables
+        ask: Create a table with the right types.
+      - level: core
+        title: Student Records
+        by: SQLZoo
+        url: https://sqlzoo.net/wiki/DDL_Student_Records
+        ask: Build students, modules and registrations. Start at "Student Records, Logical Design" and use any database; the server steps are for that university.
+      - level: stretch
+        title: Design a library
+        by: Terminus
+        ask: Members borrow books, and the library owns several copies of some titles. Write the CREATE TABLE statements.
+        answer: Use four tables, for members, books, copies and loans. A loan points to a copy, not a book, or you can't tell which copy is out. Give it a borrowed date and a returned date that is NULL until the copy comes back.
+    check:
+      ask: You want to record the price a customer paid. Does it go in products or order_items?
+      why: In order_items. The price in products is today's price. If you only keep that one, raising it would rewrite what every past customer paid.
+
+  - topic: Indexes
+    idea:
+      - Without an index, the database reads the whole table to find the rows you want. An index keeps one or more columns in sorted order, each entry pointing back to its row.
+      - Order matters. An index on (customer_id, placed_on) finds a customer, or a customer on a date. It does little for a date alone, much as a phone book sorted by surname won't help you find a first name.
+      - Every index takes up space and has to be updated on each write. Add one for a query you really run, then ask the database whether it used it.
+    example:
+      ask: Does this query use the index? Ask SQLite for its plan.
+      engine: sqlite
+      sql: |-
+        CREATE INDEX orders_by_customer
+          ON orders (customer_id, placed_on);
+        EXPLAIN QUERY PLAN
+        SELECT * FROM orders WHERE customer_id = 1;
+      result:
+        columns: [ detail ]
+        rows:
+          - [ SEARCH orders USING INDEX orders_by_customer (customer_id=?) ]
+      columns: [ detail ]
+      why: SEARCH means it jumped to the matching rows. Without the index, the same query says SCAN, which means it read them all. In PostgreSQL, write EXPLAIN. On a table this small it will scan anyway, because that's quicker.
+    mistake:
+      ask: Find Asha however her name was typed. There's an index on name.
+      engine: sqlite
+      sql: |-
+        CREATE INDEX customers_by_name ON customers (name);
+        EXPLAIN QUERY PLAN
+        SELECT * FROM customers WHERE LOWER(name) = 'asha';
+      result:
+        columns: [ detail ]
+        rows:
+          - [ SCAN customers ]
+      columns: [ detail ]
+      why: It still reads the whole table. The index is sorted by name, not by LOWER(name), so it can't help. Index the same expression that you search on.
+      fix: |-
+        CREATE INDEX customers_by_lower_name
+          ON customers (LOWER(name));
+        EXPLAIN QUERY PLAN
+        SELECT * FROM customers WHERE LOWER(name) = 'asha';
+      fixed:
+        columns: [ detail ]
+        rows:
+          - [ SEARCH customers USING INDEX customers_by_lower_name (<expr>=?) ]
+    read:
+      - title: Anatomy of an SQL Index
+        by: Use The Index, Luke, chapter 1
+        url: https://use-the-index-luke.com/sql/anatomy
+      - title: Concatenated Indexes
+        by: Use The Index, Luke, chapter 2
+        url: https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys
+    watch:
+      title: SQL indexing best practices
+      by: CockroachDB
+      from: "0:00"
+      to: "4:08"
+      url: https://www.youtube.com/watch?v=BIlFTFrEFOI
+    practise:
+      - level: warm-up
+        title: Read a plan before and after
+        by: Terminus
+        ask: Load the practice tables into SQLite Fiddle. Get the plan for a search on city, add an index on city, then get it again.
+        answer: The plan starts as SCAN customers. After CREATE INDEX customers_by_city ON customers (city), it says SEARCH customers USING INDEX customers_by_city.
+      - level: core
+        title: The 3-Minute SQL Indexing Quiz
+        by: Use The Index, Luke
+        url: https://use-the-index-luke.com/3-minute-test
+        ask: Five questions. For each query, decide whether its index is a good fit.
+    check:
+      ask: There's an index on (customer_id, placed_on). Does it help find every order from one day, whoever placed it?
+      why: Hardly. The entries are sorted by customer first, so that day's orders are spread all through it. For this query you'd want an index that starts with placed_on.
+
+checkpoint:
+  intro: Five questions on the same tables, with no hints about which idea you need. Write your answer before you open ours. Four right means you're ready to move on. For any you miss, go back to the lesson it names.
+  questions:
+    - lesson: Aggregation
+      ask: Every customer's name with the date of their latest order, including anyone who has never ordered.
+      sql: |-
+        SELECT c.name, MAX(o.placed_on) AS latest
+        FROM customers c
+        LEFT JOIN orders o ON o.customer_id = c.id
+        GROUP BY c.id, c.name
+        ORDER BY c.id;
+      result:
+        columns: [ name, latest ]
+        rows:
+          - [ Asha, 2026-02-02 ]
+          - [ Ben, 2026-02-10 ]
+          - [ Chitra, 2026-01-12 ]
+          - [ Dev, 2026-01-15 ]
+          - [ Esha, null ]
+      why: The LEFT JOIN keeps Esha. MAX then has no dates to look at in that group, so it returns NULL.
+    - lesson: NULLs
+      ask: Total spent per city, biggest first. Show customers with no city as "unknown".
+      sql: |-
+        SELECT COALESCE(c.city, 'unknown') AS city, SUM(o.amount) AS spent
+        FROM customers c
+        JOIN orders o ON o.customer_id = c.id
+        GROUP BY COALESCE(c.city, 'unknown')
+        ORDER BY spent DESC;
+      result:
+        columns: [ city, spent ]
+        rows:
+          - [ Mumbai, 2300 ]
+          - [ Pune, 1100 ]
+          - [ unknown, 300 ]
+      why: The total should come to 3,700, the same as adding up the orders table. Checking a total like that is a quick way to catch a join that lost or repeated rows.
+    - lesson: Window functions
+      ask: Whose second order was bigger than their first?
+      sql: |-
+        WITH numbered AS (
+          SELECT customer_id, amount,
+            ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY placed_on, id) AS n,
+            LAG(amount) OVER (PARTITION BY customer_id ORDER BY placed_on, id) AS previous
+          FROM orders
+        )
+        SELECT c.name, n.previous AS first_order, n.amount AS second_order
+        FROM numbered n
+        JOIN customers c ON c.id = n.customer_id
+        WHERE n.n = 2 AND n.amount > n.previous
+        ORDER BY c.id;
+      result:
+        columns: [ name, first_order, second_order ]
+        rows:
+          - [ Asha, 500, 700 ]
+          - [ Ben, 300, 800 ]
+      why: Number the orders and fetch the one before in the same step, then keep only the second ones.
+    - lesson: Subqueries and CTEs
+      ask: In which cities has every customer placed at least one order? Leave out customers with no city.
+      sql: |-
+        SELECT DISTINCT city
+        FROM customers c
+        WHERE city IS NOT NULL
+          AND NOT EXISTS (
+            SELECT 1
+            FROM customers x
+            WHERE x.city = c.city
+              AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = x.id)
+          );
+      result:
+        columns: [ city ]
+        rows:
+          - [ Mumbai ]
+      why: '"Every customer has ordered" is the same as "there''s no customer who hasn''t". Esha hasn''t, so Pune is out.'
+    - lesson: Indexes
+      ask: A page shows one customer's 20 newest orders. It's slow now that there are millions. Which index would you add?
+      why: One on orders (customer_id, placed_on). The database jumps to that customer and reads their orders from the newest end, with nothing left to sort.
+
+interview:
+  intro: Real interview questions, free on DataLemur. Solve them in PostgreSQL, in the browser, once you've passed the checkpoint.
+  questions:
+    - { level: warm-up, title: Data Science Skills, by: "DataLemur, asked at LinkedIn", url: "https://datalemur.com/questions/matching-skills", ask: Find candidates who have all three skills. }
+    - { level: warm-up, title: Histogram of Tweets, by: "DataLemur, asked at Twitter", url: "https://datalemur.com/questions/sql-histogram-tweets", ask: "Count people by how many tweets they sent." }
+    - { level: core, title: Highest-Grossing Items, by: "DataLemur, asked at Amazon", url: "https://datalemur.com/questions/sql-highest-grossing", ask: The top two products in each category. }
+    - { level: core, title: Tweets' Rolling Averages, by: "DataLemur, asked at Twitter", url: "https://datalemur.com/questions/rolling-average-tweets", ask: "A 3-day rolling average for each person." }
+    - { level: core, title: Top Three Salaries, by: "DataLemur, a common question", url: "https://datalemur.com/questions/sql-top-three-salaries", ask: The top earners in each department, ties included. }
+    - { level: stretch, title: Y-on-Y Growth Rate, by: "DataLemur, asked at Wayfair", url: "https://datalemur.com/questions/yoy-growth-rate", ask: Compare each product's spend with the year before. }
+    - { level: stretch, title: Active User Retention, by: "DataLemur, asked at Facebook", url: "https://datalemur.com/questions/user-retention", ask: "Count people active in both this month and last." }

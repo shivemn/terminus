@@ -1,0 +1,42 @@
+---
+// The questions that say whether you're done with a stop, then real interview ones.
+import Exercises from './Exercises.astro';
+import QueryResult from './QueryResult.astro';
+import { lessonAnchor } from '../lib/lessons';
+import type { LessonSet } from '../lib/schema';
+
+interface Props { set: LessonSet }
+const { set } = Astro.props;
+---
+
+<ol class="questions">
+  {set.checkpoint.questions.map((q) => (
+    <li>
+      <p class="ask">{q.ask}</p>
+      <details>
+        <summary>Show our answer</summary>
+        <div class="answer">
+          <QueryResult sql={q.sql} result={q.result} />
+          <p>{q.why}</p>
+          <p class="quiet">Missed it? Go back to <a href={'#' + lessonAnchor(q.lesson)}>{q.lesson}</a>.</p>
+        </div>
+      </details>
+    </li>
+  ))}
+</ol>
+<div class="k-box interview">
+  <h3 class="k-box-t">Then try interview questions</h3>
+  <p>{set.interview.intro}</p>
+  <Exercises items={set.interview.questions} />
+</div>
+
+<style>
+  .questions { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 14px; }
+  .questions > li { counter-increment: q; border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--card-shadow); padding: 16px 20px; min-width: 0; }
+  .ask { font-size: 1.1rem; font-weight: 650; max-width: 70ch; }
+  .ask::before { content: counter(q) '. '; }
+  summary { cursor: pointer; padding-block: 8px; font-weight: 650; }
+  .answer { display: grid; gap: 12px; margin-top: 6px; min-width: 0; }
+  .answer p { max-width: 70ch; }
+  .interview { margin-top: 28px; display: grid; gap: 14px; }
+</style>

@@ -1,6 +1,6 @@
 import { ME_KEY, readProgress } from './progress';
 
-interface Study { saved: boolean; topics: string[]; current?: string }
+interface Study { saved: boolean; topics: string[]; /** Exercises ticked off in the lessons. */ tasks: string[]; current?: string }
 const key = (id: string) => 'terminus:tool-study:' + id;
 const fallback = new Map<string, Study>();
 
@@ -11,14 +11,16 @@ function warn() {
 
 export function study(id: string): Study {
   if (fallback.has(id)) return fallback.get(id)!;
+  const list = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === 'string') : []);
   try {
     const raw = JSON.parse(localStorage.getItem(key(id)) || '{}');
     return {
       saved: raw?.saved === true,
-      topics: Array.isArray(raw?.topics) ? raw.topics.filter((x: unknown) => typeof x === 'string') : [],
+      topics: list(raw?.topics),
+      tasks: list(raw?.tasks),
       current: typeof raw?.current === 'string' ? raw.current : undefined,
     };
-  } catch { return { saved: false, topics: [] }; }
+  } catch { return { saved: false, topics: [], tasks: [] }; }
 }
 
 export function updateStudy(id: string, patch: Partial<Study>) {
@@ -44,6 +46,9 @@ export function bindGuide(root: HTMLElement) {
   const done = get('[data-complete]');
   const topics = [...root.querySelectorAll<HTMLElement>('[data-topic]')];
   const names = topics.map(el => el.dataset.topic!);
+  const checks = topics.map(el => el.querySelector<HTMLButtonElement>('[data-check]') ?? el.querySelector('button')!);
+  const lesson = (index: number) => topics[index]?.querySelector<HTMLDetailsElement>('details.lesson');
+  const tasks = [...root.querySelectorAll<HTMLInputElement>('[data-task]')];
   const previous = get('[data-previous]');
   const next = get('[data-next]');
   const resume = get('[data-resume]');
@@ -71,12 +76,19 @@ export function bindGuide(root: HTMLElement) {
     resume.hidden = selected < 0;
     resume.textContent = 'Resume topic ' + (selected + 1);
     position.textContent = selected >= 0 ? (selected + 1) + '. ' + names[selected] : '';
+    for (const t of tasks) t.checked = state.tasks.includes(t.dataset.task!);
     topics.forEach((el, i) => {
-      const b = el.querySelector('button')!;
+      const b = checks[i]!;
       const checked = state.topics.includes(names[i]!);
       b.setAttribute('aria-pressed', String(checked));
       b.textContent = checked ? '✓ Checked' : 'Check off';
       el.classList.toggle('current', selected === i);
+      el.classList.toggle('ticked', checked);
+      const tally = el.querySelector('[data-tally]');
+      if (tally) {
+        const own = tasks.filter(t => el.contains(t));
+        tally.textContent = own.filter(t => state.tasks.includes(t.dataset.task!)).length + ' of ' + own.length + ' exercises';
+      }
       if (selected === i) b.setAttribute('aria-current', 'step');
       else b.removeAttribute('aria-current');
     });
@@ -90,17 +102,45 @@ export function bindGuide(root: HTMLElement) {
     history.replaceState(history.state, '', address);
     updateStudy(id, { ...patch, current: names[index] });
     refresh();
-    if (scroll) {
+    const open = lesson(index);
+    if (scroll && open) {
+      open.open = true;
+      topics[index]!.scrollIntoView({ block: 'start' });
+    } else if (scroll) {
       const box = topics[index]!.getBoundingClientRect();
       if (box.top < 150 || box.bottom > innerHeight - 10) topics[index]!.scrollIntoView({ block: 'center' });
     }
   }
 
-  topics.forEach((el, index) => el.querySelector('button')!.addEventListener('click', () => {
+  checks.forEach((button, index) => button.addEventListener('click', () => {
     const name = names[index]!;
     const ticks = study(id).topics;
     select(index, false, { topics: ticks.includes(name) ? ticks.filter(t => t !== name) : [...ticks, name] });
   }));
+  for (const task of tasks) task.addEventListener('change', () => {
+    const ticked = study(id).tasks.filter(t => t !== task.dataset.task);
+    updateStudy(id, { tasks: task.checked ? [...ticked, task.dataset.task!] : ticked });
+    refresh();
+  });
+  // A link to a lesson opens it, from the checkpoint or from another page.
+  const showLesson = () => {
+    const index = topics.findIndex(el => el.id && el.id === location.hash.slice(1));
+    const open = lesson(index);
+    if (!open) return;
+    open.open = true;
+    topics[index]!.scrollIntoView({ block: 'start' });
+  };
+  window.addEventListener('hashchange', showLesson);
+  const copy = root.querySelector<HTMLButtonElement>('[data-copy]');
+  copy?.addEventListener('click', async () => {
+    const status = root.querySelector('[data-copied]')!;
+    try {
+      await navigator.clipboard.writeText(document.getElementById(copy.dataset.copy!)!.textContent!.trim());
+      status.textContent = 'Copied.';
+    } catch {
+      status.textContent = 'Your browser blocked copying. Open the SQL below and copy it from there.';
+    }
+  });
   previous.addEventListener('click', () => select(current() - 1, true));
   next.addEventListener('click', () => select(current() + 1, true));
   resume.addEventListener('click', () => select(current(), true));
@@ -123,5 +163,10 @@ export function bindGuide(root: HTMLElement) {
   window.addEventListener('terminus:planner-change', refresh);
   for (const el of root.querySelectorAll<HTMLElement>('[data-enhance]')) el.hidden = false;
   refresh();
-  if (location.hash === '#covers' && current() >= 0) topics[current()]!.scrollIntoView({block:'center'});
+  if (lesson(0) && current() > 0) {
+    lesson(0)!.open = false;
+    lesson(current())!.open = true;
+  }
+  if (location.hash === '#covers' && current() >= 0) topics[current()]!.scrollIntoView({ block: lesson(0) ? 'start' : 'center' });
+  showLesson();
 }

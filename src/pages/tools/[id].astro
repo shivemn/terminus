@@ -1,8 +1,10 @@
 ---
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
+import Checkpoint from '../../components/Checkpoint.astro';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
+import Lessons from '../../components/Lessons.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
 import RolePlanner from '../../components/RolePlanner';
 import { firstSentence, relatedTools, totalHours } from '../../lib/tools';
@@ -21,6 +23,9 @@ export function getStaticPaths() {
 const c = content();
 const tool = c.concepts.find((x) => x.id === Astro.params.id)!;
 const guide = c.toolGuides[tool.id]!;
+// A few tools have full lessons in place of the short topic list and single exercise.
+const lessons = c.lessons[tool.id];
+const checked = lessons?.checked.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const hours = totalHours(c, tool.id);
 const related = relatedTools(c, tool);
 const designs = c.designs.filter(d => d.stops.includes(tool.id)).sort((a,b) => {
@@ -92,8 +97,8 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
       </dl>
     </header>
     <nav class="k-chips guide-nav" aria-label="Guide sections">
-      <a class="k-chip" href="#covers">Topics</a>
-      <a class="k-chip" href="#exercise">Exercise</a>
+      <a class="k-chip" href="#covers">{lessons ? 'Lessons' : 'Topics'}</a>
+      <a class="k-chip" href="#exercise">{lessons ? 'Checkpoint' : 'Exercise'}</a>
       <a class="k-chip" href="#learn">Resources</a>
       <a class="k-chip" href="#route">Your route</a>
       {inRoles.length > 0 && <a class="k-chip" href="#roles">Roles</a>}
@@ -102,31 +107,41 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 
     {n > 0 && (
       <section aria-labelledby="covers">
-        <p class="sec-label"><span class="sec-n">{nCovers}</span>What it covers</p>
-        <h2 id="covers" class="h2">{n} topics to work through.</h2>
+        <p class="sec-label"><span class="sec-n">{nCovers}</span>{lessons ? 'Step by step' : 'What it covers'}</p>
+        <h2 id="covers" class="h2">{lessons ? `Learn ${tool.title} in ${n} lessons.` : `${n} topics to work through.`}</h2>
+        {lessons && <p class="quiet section-note">{lessons.intro} Every query was run and every link opened on {checked}.</p>}
         <div class="tracker" data-enhance hidden>
           <button type="button" class="chip" data-previous>Previous</button>
           <button type="button" class="chip" data-next>Start</button>
           <span data-count role="status"></span>
           <strong data-position aria-live="polite"></strong>
         </div>
-        <CoverBoxes covers={tool.covers} track />
+        {lessons ? <Lessons set={lessons} covers={tool.covers} /> : <CoverBoxes covers={tool.covers} track />}
       </section>
     )}
 
     <section aria-labelledby="exercise">
-      <p class="sec-label"><span class="sec-n">{nApply}</span>Try it yourself</p>
-      <h2 id="exercise" class="h2">Put {tool.title} to work.</h2>
-      <p class="tool-lede task">{guide.exercise}</p>
-      <details class="k-box quick">
-        <summary><b>Quick check</b> · {guide.question}</summary>
-        <p>{guide.answer}</p>
-      </details>
+      <p class="sec-label"><span class="sec-n">{nApply}</span>{lessons ? 'Checkpoint' : 'Try it yourself'}</p>
+      <h2 id="exercise" class="h2">{lessons ? `Are you done with ${tool.title}?` : `Put ${tool.title} to work.`}</h2>
+      {lessons ? (
+        <>
+          <p class="section-note task">{lessons.checkpoint.intro}</p>
+          <Checkpoint set={lessons} />
+        </>
+      ) : (
+        <>
+          <p class="tool-lede task">{guide.exercise}</p>
+          <details class="k-box quick">
+            <summary><b>Quick check</b> · {guide.question}</summary>
+            <p>{guide.answer}</p>
+          </details>
+        </>
+      )}
     </section>
 
     <section aria-labelledby="learn">
       <p class="sec-label"><span class="sec-n">{nLearn}</span>Where to learn it</p>
-      <h2 id="learn" class="h2">{MEDIA.filter(m => detail.picks[m]).length === 1 ? 'A free starting point.' : 'Choose a free starting point.'}</h2>
+      <h2 id="learn" class="h2">{lessons ? 'Whole courses, if you’d rather follow one.' : MEDIA.filter(m => detail.picks[m]).length === 1 ? 'A free starting point.' : 'Choose a free starting point.'}</h2>
       <LearnTiles title={tool.title} detail={detail} availableOnly />
     </section>
 
@@ -197,7 +212,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
   .guide-nav { flex-wrap: wrap; mask-image: none; }
   .guide-nav + section { margin-top: 32px; }
   .guide-nav .k-chip, .tool-actions .k-chip { min-height: 40px; font-size: 1rem; padding-inline: 10px; }
-  .tracker { margin-top: 16px; background: var(--paper); padding: 8px 0; position: sticky; top: 74px; z-index: 2; }
+  .tracker { margin-top: 16px; background: var(--paper); padding: 8px 0; position: sticky; top: var(--head-h, 64px); z-index: 2; }
   .tracker button { min-height: 40px; }
   .tracker button:disabled, .tool-actions button:disabled { opacity: .65; cursor: default; }
   .tracker strong { overflow-wrap: anywhere; }
@@ -213,7 +228,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
   .tool-head .chip, .tool-head h1 { overflow-wrap: anywhere; }
   .k-card-t::after { content: ''; position: absolute; inset: 0; }
   @media (max-width: 760px) {
-    .tracker { top: 56px; gap: 4px 8px; font-size: .9rem; }
+    .tracker { gap: 4px 8px; font-size: .9rem; }
     .tracker strong { flex-basis: 100%; }
     .glance .chip { max-width: 100%; }
     .tool-head .glance > div { grid-template-columns: 75px minmax(0,1fr); }
@@ -251,7 +266,7 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
     border: 2.5px solid var(--ink); border-radius: 50%; background: var(--tint); color: var(--ink); font-weight: 750; font-size: 1.2rem; letter-spacing: 0;
   }
   .h2 { margin-top: 10px; font-size: clamp(2.1rem, 4.2vw, 3rem); font-weight: 700; line-height: 0.95; text-wrap: balance; }
-  .section-note { margin-top: 8px; }
+  .section-note { margin-top: 8px; max-width: 76ch; }
 
   .route-lede { max-width: 60ch; margin: 10px 0 18px; }
 

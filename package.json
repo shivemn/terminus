@@ -9,6 +9,7 @@
     "build": "npm run validate && astro build",
     "preview": "astro preview",
     "validate": "tsx scripts/validate.ts",
+    "lessons": "tsx scripts/run-lessons.ts",
     "test": "vitest run",
     "check-site": "node scripts/check-site.mjs",
     "check": "astro sync && tsc --noEmit",
