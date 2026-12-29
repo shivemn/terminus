@@ -86,6 +86,70 @@ export const conceptSchema = z.object({
   brief: projectBriefSchema.optional(),
 });
 
+/**
+ * Step-by-step lessons for one stop. See content/lessons/<stop id>.yaml. Each
+ * lesson matches a topic in the stop's `covers`, in the same order.
+ */
+const lessonLink = z.object({ title: z.string().min(1), by: z.string().min(1), url: z.url() });
+const cell = z.union([z.string(), z.number(), z.null()]);
+export const tableSchema = z.object({ columns: z.array(z.string()).min(1), rows: z.array(z.array(cell)) });
+export type Table = z.infer<typeof tableSchema>;
+const clock = z.string().regex(/^(\d:)?\d?\d:\d\d$/, 'a time like 1:12:28');
+export const EXERCISE_LEVELS = ['warm-up', 'core', 'stretch'] as const;
+/** An exercise elsewhere needs a link. One of our own needs an answer instead. */
+export const exerciseSchema = z.object({
+  level: z.enum(EXERCISE_LEVELS),
+  title: z.string().min(1),
+  by: z.string().min(1),
+  url: z.url().optional(),
+  ask: z.string().min(1),
+  answer: z.string().min(1).optional(),
+}).refine((x) => !!x.url !== !!x.answer, 'needs either a url or an answer');
+export type Exercise = z.infer<typeof exerciseSchema>;
+/** A query and what it returns. tests/lessons.test.ts runs it and compares. */
+const query = {
+  ask: z.string().min(1),
+  sql: z.string().min(1),
+  result: tableSchema.optional(),
+  why: z.string().min(1),
+  /** Only show these columns of the result, for query plans. */
+  columns: z.array(z.string()).optional(),
+  /** Set when the query only means something in one database. */
+  engine: z.enum(['sqlite']).optional(),
+};
+export const lessonSchema = z.object({
+  topic: z.string().min(1),
+  idea: z.array(z.string().min(1)).min(2).max(4),
+  example: z.object(query),
+  mistake: z.object({
+    ...query,
+    /** The query fails instead of giving a wrong answer. */
+    error: z.boolean().default(false),
+    /** PostgreSQL refuses it, though SQLite runs it. */
+    postgres: z.literal('error').optional(),
+    fix: z.string().min(1),
+    fixed: tableSchema.optional(),
+  }),
+  read: z.array(lessonLink).min(1).max(2),
+  watch: lessonLink.extend({ from: clock, to: clock }),
+  practise: z.array(exerciseSchema).min(2).max(5),
+  check: z.object({ ...query, sql: query.sql.optional() }),
+});
+export type Lesson = z.infer<typeof lessonSchema>;
+export const lessonSetSchema = z.object({
+  /** The day every link was opened and every query run. */
+  checked: z.coerce.date(),
+  intro: z.string().min(1),
+  data: z.object({ note: z.string().min(1), setup: z.string().min(1), tables: z.array(z.string()).min(1), rows: z.record(z.string(), tableSchema).default({}) }),
+  lessons: z.array(lessonSchema).min(1),
+  checkpoint: z.object({
+    intro: z.string().min(1),
+    questions: z.array(z.object({ ...query, sql: query.sql.optional(), lesson: z.string().min(1) })).min(3),
+  }),
+  interview: z.object({ intro: z.string().min(1), questions: z.array(exerciseSchema).min(3) }),
+});
+export type LessonSet = z.infer<typeof lessonSetSchema>;
+
 export const backgroundSchema = z.object({
   /** Where it sits in the picker: a STEM degree, another degree, or no degree yet. */
   group: z.enum(['stem', 'other', 'none']),
@@ -499,4 +563,6 @@ export interface Content {
   startups: Startups;
   designs: Design[];
   repoShelves: RepoShelf[];
+  /** Step-by-step lessons, by stop id. Only a few stops have them. */
+  lessons: Record<string, LessonSet>;
 }

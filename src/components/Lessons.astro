@@ -1,0 +1,147 @@
+---
+// Step-by-step lessons for a stop that has them: the practice tables, then one
+// disclosure per topic. toolStudy.ts keeps the ticks and opens the current one.
+import Exercises from './Exercises.astro';
+import QueryResult from './QueryResult.astro';
+import { lessonAnchor } from '../lib/lessons';
+import type { Concept, LessonSet } from '../lib/schema';
+
+interface Props { set: LessonSet; covers: Concept['covers'] }
+const { set, covers } = Astro.props;
+---
+
+<details class="k-box tables" open>
+  <summary><b>The practice tables</b> <span>{set.data.tables.join(' and ')}</span></summary>
+  <p>{set.data.note}</p>
+  <div class="two">
+    {set.data.tables.map((t) => <QueryResult result={set.data.rows[t]} caption={t} />)}
+  </div>
+  <p>
+    To try the queries yourself, copy the tables and paste them into <a href="https://sqlite.org/fiddle/" rel="noopener">SQLite Fiddle</a>{' '}
+    or the <a href="https://pglite.dev/repl/" rel="noopener">PostgreSQL playground</a>. Both run in your browser, with no sign-up.
+  </p>
+  <p data-enhance hidden><button class="k-chip" type="button" data-copy="lesson-setup">Copy the tables</button> <span role="status" data-copied></span></p>
+  <details><summary>Show the SQL that makes them</summary><div id="lesson-setup"><QueryResult sql={set.data.setup} /></div></details>
+</details>
+
+<ol class="lessons">
+  {set.lessons.map((l, i) => (
+    <li data-topic={l.topic} id={lessonAnchor(l.topic)}>
+      <details class="lesson" open={i === 0}>
+        <summary>
+          <span class="n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="t"><b>{l.topic}</b><span>{covers[i]!.detail}</span></span>
+          <span class="tally" data-tally></span>
+        </summary>
+        <div class="body">
+          <section>
+            <h3>The idea</h3>
+            {l.idea.map((x) => <p>{x}</p>)}
+          </section>
+          <section>
+            <h3>A query that works</h3>
+            <p>{l.example.ask}</p>
+            <QueryResult sql={l.example.sql} result={l.example.result} />
+            <p>{l.example.why}</p>
+          </section>
+          <section class="wide mistake">
+            <h3>Looks right, but isn't</h3>
+            <p>{l.mistake.ask}</p>
+            <div class="two">
+              <div class="stack">
+                <QueryResult sql={l.mistake.sql} result={l.mistake.result} caption={l.mistake.postgres ? 'What SQLite returns' : 'What you get'} />
+                {l.mistake.error && <p><b>This one fails with an error.</b></p>}
+              </div>
+              <div class="stack">
+                <p>{l.mistake.why}</p>
+                <details>
+                  <summary>Show the fix</summary>
+                  <div class="stack"><QueryResult sql={l.mistake.fix} result={l.mistake.fixed} /></div>
+                </details>
+              </div>
+            </div>
+          </section>
+          <section>
+            <h3>Learn it properly</h3>
+            <ul class="sources">
+              {l.read.map((x) => <li><span>Read</span><a href={x.url} rel="noopener">{x.title} <span aria-hidden="true">&nearr;</span></a><small>{x.by}</small></li>)}
+              <li><span>Watch</span><a href={l.watch.url} rel="noopener">{l.watch.title} <span aria-hidden="true">&nearr;</span></a><small>{l.watch.by}, from {l.watch.from} to {l.watch.to}</small></li>
+            </ul>
+          </section>
+          <section class="practise">
+            <h3>Practise, easiest first</h3>
+            <Exercises items={l.practise} />
+          </section>
+          <section class="ready">
+            <h3>Ready to move on?</h3>
+            <p>{l.check.ask}</p>
+            {l.check.sql && !/\?$/.test(l.check.ask) && <p class="quiet">Write the query before you look.</p>}
+            {l.check.sql && /return/.test(l.check.ask) && <QueryResult sql={l.check.sql} />}
+            <details>
+              <summary>Check your answer</summary>
+              <div class="stack">
+                <QueryResult sql={/return/.test(l.check.ask) ? undefined : l.check.sql} result={l.check.result} />
+                <p>{l.check.why}</p>
+              </div>
+            </details>
+            <p data-enhance hidden><button class="k-chip" type="button" data-check aria-label={'Check off ' + l.topic}>Check off</button></p>
+          </section>
+        </div>
+      </details>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tables { margin-top: 22px; }
+  .tables > p, .tables > .two, .tables > details { margin-top: 14px; }
+  .tables > summary span { color: var(--ink-2); }
+  summary { cursor: pointer; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; align-items: start; }
+  .stack { display: grid; gap: 12px; min-width: 0; }
+  details .stack { margin-top: 8px; }
+
+  .lessons { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+  .lessons > li { scroll-margin-top: calc(var(--head-h, 64px) + 100px); min-width: 0; }
+  .lesson { border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--card-shadow); }
+  .lesson > summary { display: flex; align-items: center; gap: 16px; padding: 16px 20px; list-style: none; }
+  .lesson > summary::-webkit-details-marker { display: none; }
+  .lesson > summary::after { content: '+'; flex: none; font-family: var(--sign); font-weight: 700; font-size: 1.8rem; line-height: 1; }
+  .lesson[open] > summary::after { content: '\2212'; }
+  .lesson[open] > summary { border-bottom: 2px solid var(--ink); }
+  .lesson > summary:hover { background: var(--tint); }
+  .n { flex: none; font-family: var(--sign); font-weight: 720; font-size: 2.2rem; line-height: 0.9; color: var(--ink-3); }
+  .t { display: grid; gap: 2px; flex: 1; min-width: 0; }
+  .t b { font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.5rem; line-height: 1.05; }
+  .t span, .tally { font-size: 0.95rem; color: var(--ink-2); }
+  .tally { flex: none; }
+  li.current .lesson { outline: 2px solid var(--ink); outline-offset: 3px; }
+  li:global(.ticked) .n { color: var(--ink); background: var(--yellow); padding: 6px 6px 2px; }
+
+  .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; padding: 24px 24px 26px; }
+  .body section { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  /* The exercises are the longest part, so the closing question sits beside them. */
+  .practise { grid-column: 2; grid-row: span 2; }
+  h3 { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.4rem; line-height: 1.05; }
+  .body p { max-width: 68ch; }
+  .mistake { border-top: 3px solid var(--warn); border-bottom: 1.5px solid var(--rule); padding: 18px 0 22px; }
+  .ready { border-top: 1.5px solid var(--rule); padding-top: 20px; }
+  .body details > summary { font-weight: 650; padding-block: 6px; }
+  .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .sources li { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
+  .sources li > span { color: var(--ink-2); }
+  .sources a { font-weight: 700; }
+  .sources small { grid-column: 2; font-size: 0.9rem; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .body, .two { grid-template-columns: minmax(0, 1fr); }
+    .practise { grid-column: auto; grid-row: auto; }
+  }
+  @media (max-width: 760px) {
+    .lessons > li { scroll-margin-top: calc(var(--head-h, 56px) + 124px); }
+    .lesson > summary { gap: 12px; padding: 14px; flex-wrap: wrap; }
+    .tally:not(:empty) { order: 5; flex-basis: 100%; }
+    .body { padding: 18px 14px 20px; gap: 26px; }
+  }
+</style>

@@ -105,6 +105,8 @@ const NAV = [
         </button>
       </div>
     </header>
+    {/* Links into a page stop below this, so its height is needed before the browser jumps. */}
+    <script is:inline>document.documentElement.style.setProperty('--head-h', document.querySelector('.masthead').offsetHeight + 'px');</script>
     <main id="main" class:list={['page', { wide }]}>
       <slot />
     </main>

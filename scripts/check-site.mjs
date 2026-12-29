@@ -308,6 +308,34 @@ async function checkCatalogues() {
   await p.locator('.cert-note a[href$="#certificate-ckad"]').click();
   await p.waitForURL(/#certificate-ckad$/);
   console.log('Certification fees, filtering, preparation, saved items, comparison and role links passed');
+  await p.goto(url('/tools/sql/'));
+  await p.locator('.tracker [data-next]').click();
+  await p.locator('.tracker [data-next]').click();
+  await p.locator('#lesson-nulls details.lesson[open] [data-task]').first().check();
+  await p.locator('#lesson-nulls [data-check]').click();
+  await p.reload();
+  await p.locator('#lesson-nulls.ticked details.lesson[open]').waitFor();
+  assert.equal(await p.locator('#lesson-nulls [data-task]').first().isChecked(), true);
+  assert.match(await p.locator('#lesson-nulls [data-tally]').textContent(), /^1 of /);
+  await p.locator('.questions summary').first().click();
+  await p.locator('.questions a[href^="#lesson-"]').first().click();
+  await p.locator('#lesson-aggregation details.lesson[open]').waitFor();
+  const lessonSize = p.viewportSize();
+  for (const width of [390, 1024, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    // Everything open: neither the page nor a query may need sideways scrolling.
+    const wide = await p.evaluate(() => {
+      for (const d of document.querySelectorAll('[data-tool-guide] details')) d.open = true;
+      return {
+        page: document.documentElement.scrollWidth > innerWidth + 2,
+        queries: [...document.querySelectorAll('pre.sql')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent.slice(0, 60)),
+      };
+    });
+    assert.equal(wide.page, false, 'SQL lessons overflow at ' + width);
+    assert.deepEqual(wide.queries, [], 'A query needs sideways scrolling at ' + width);
+  }
+  if (lessonSize) await p.setViewportSize(lessonSize);
+  console.log('Lessons, exercise ticks and checkpoint links passed');
   // A link to one card or group must land below the header, also where the header wraps onto two rows.
   const size = p.viewportSize();
   for (const width of [375, 820, 1280]) {

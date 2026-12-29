@@ -54,7 +54,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
         <p class="k-crumbs"><a class="area-chip" href={withBase(`/concepts#${area.id}`)}>{area.title}</a>{kindLabel && <span class="kind">{kindLabel}</span>}</p>
         <h1><span class="board">{concept.title}</span></h1>
         <p class="k-lede">{concept.summary}</p>
-        {shelf && <p><a href={withBase(`/tools/${concept.id}`)}>Learning just this? See your route to it</a></p>}
+        {shelf && <p><a href={withBase(`/tools/${concept.id}`)}>{c.lessons[concept.id] ? 'Learn it step by step, with exercises and a checkpoint' : 'Learning just this? See your route to it'}</a></p>}
         {concept.kind === 'project' && (
           <p class="quiet">When it works, put it online: the <a href={withBase('/tools#shelf-hosting')}>hosting shelf</a> lists free places for sites, APIs and databases.</p>
         )}

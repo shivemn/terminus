@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- **SQL, step by step.** The SQL page now teaches the subject: nine lessons on one small shop, each with the idea, a query and its result, a mistake that looks right, exact places to read and watch, and exercises from warm-up to stretch. A five-question checkpoint says when to move on, then come seven interview questions. Ticks stay in the browser. Every result shown is checked by running its query. This is a trial on one page before any other topic gets it.
+- **Fixed:** on tool pages, the bar for moving between topics slid under the header when the menu took two rows. Links into a page could also still stop a few pixels too high now and then, because the header's height wasn't known yet.
 - **Practice for every topic and tool.** The last 97 without any now have some: 85 more places, each with an exercise and answer. They include Spring PetClinic, Stanford’s parallel computing assignment, Splunk’s Boss of the SOC data, a self-driving racing car course, the RPA Challenge and a live SAP trial. The page now lists 273 places, with new groups for mobile apps and business software. Pages say when something needs an account, runs out or costs money.
 - **Fixed:** the Exponent question bank has moved to Aced, so the link and name changed.
 - **Fixed:** on tablet-width screens the two-row header covered the top edge of whatever a link jumped to. Links now stop below the header at every width, and the site check tests it.

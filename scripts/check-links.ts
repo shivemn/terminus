@@ -14,11 +14,13 @@
  */
 import { writeFileSync } from 'node:fs';
 import { loadContent } from '../src/lib/content';
+import { lessonLinks } from '../src/lib/lessons';
 import { githubUrl, startUrl } from '../src/lib/repos';
 
 const c = loadContent();
 const targets = [
   ...c.resources.map((r) => ({ id: r.id, url: r.url })),
+  ...Object.entries(c.lessons).flatMap(([stop, set]) => lessonLinks(set).map((l) => ({ id: `${stop} lessons: ${l.id}`, url: l.url }))),
   ...c.certifications.map((x) => ({ id: `certificate ${x.id}`, url: x.url })),
   ...c.certifications.flatMap(x => x.feeUrl ? [{ id: `fees for ${x.id}`, url: x.feeUrl }] : []),
   ...c.designs.flatMap((d) => [

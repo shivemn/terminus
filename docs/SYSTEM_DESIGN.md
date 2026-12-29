@@ -38,7 +38,7 @@ Next:
 - Evidence for the first two roles (SDE, backend) from real job postings. The process is in [ROLES.md](ROLES.md).
 - Deploy to Cloudflare Pages, add privacy-friendly analytics, share with the first users.
 - Check yourself: a few questions per concept, used to test out of a stop, to finish one, and for spaced review.
-- Depth: a short page per concept with its own explanation, a worked example and common traps, built to one template.
+- Depth: a short page per concept with its own explanation, a worked example and common traps, built to one template. SQL is the trial, in `content/lessons/sql.yaml`. `npm run lessons` runs each query and writes its result, and a test fails if the two ever differ.
 - Later: more role families next to tech (business analyst, product manager, digital marketing, finance). Accounts and sync. A dead-link checker.
 
 Not planned:
