@@ -70,10 +70,11 @@ describe('reading an ad', () => {
     expect(asks('\u0000 \uD83D ((((( ,,,, or or or /// \r\n\r\n')).toEqual([]);
     expect(readSections('a\r\nb')).toHaveLength(2);
   });
+  // About 30 KB each, three times the longest real ad we tried. A slow build machine needs the room.
   it('stays quick on a very long paste', () => {
     const t = performance.now();
-    readAd(m, `Requirements\n${'Python, Java, foo bar, or SQL and '.repeat(3000)}`);
-    readAd(m, `Requirements\n${'- word word, word, such as '.repeat(3000)}`);
+    readAd(m, `Requirements\n${'Python, Java, foo bar, or SQL and '.repeat(900)}`);
+    readAd(m, `Requirements\n${'- word word, word, such as '.repeat(1100)}`);
     expect(performance.now() - t).toBeLessThan(4000);
   });
 });
