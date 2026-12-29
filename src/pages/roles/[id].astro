@@ -166,7 +166,7 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
   <section class="k-sec route-sec" aria-labelledby="route-title">
     <p class="k-label"><span class="k-n">{nRoute}</span>Your route</p>
     <h2 id="route-title" class="k-h2">From where you are to {midSentence(role.title)}.</h2>
-    {isJob && <p class="k-note jump"><a href="#the-job">{posting ? 'What the job looks like, from real listings' : 'See real openings for this job'}</a> <span aria-hidden="true">&darr;</span></p>}
+    {isJob && <p class="k-note jump"><a href="#the-job">{posting ? 'What the job looks like, from real listings' : 'See real openings for this job'}</a> <span aria-hidden="true">&darr;</span> &middot; <a href={withBase(`/match?role=${role.id}`)}>Check your r&eacute;sum&eacute; against it</a></p>}
     <RolePlanner
       client:load
       role={{ id: role.id, title: role.title, tiers: role.tiers, projects: role.projects }}

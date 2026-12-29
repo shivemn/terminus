@@ -193,6 +193,22 @@ The home page draws every job on one map (`src/lib/network.ts` for the layout, `
 
 Switching jobs uses the same planner. "Already working as" in the From list (`role:<id>`) treats that job's hiring and first-year lists, closed under their prerequisites (`withPrerequisites` in `graph.ts`), as known, and the route says how many of its stops the old job already covers.
 
+## 6d. Matching a job ad (prototype)
+
+`/match` compares what someone knows with a job, and turns the gaps into goals for the path engine. It all runs in the browser.
+
+The job is either a title or one pasted ad. For a title, the usual ask is that role's `hire` list, with `firstYear` as the optional part, so there's no second list to maintain. `usualJobs` in `src/lib/site.ts` adds the evidence line, including "draft" for the 15 routes that haven't been checked. What someone knows comes from a résumé, or from ticking the list if they'd rather not paste one.
+
+`src/lib/mask.ts` hides emails, phone numbers, links and labelled lines on paste. It can't spot a name, so the page asks people to remove it.
+
+1. `content/skill-names.yaml` lists the names each stop goes by. Validation fails if a stop has none, or if two stops claim the same name.
+2. `src/lib/match.ts` finds those names. It uses headings and words like "is a plus" to separate required from nice to have, skips company blurb and benefits, and treats "AWS, Azure or GCP" as one need that any of the three meets.
+3. `src/lib/matchPlan.ts` combines the two texts with the person's corrections, then asks the path engine for the missing stops. If any one will do, it picks the one with the least left to learn.
+
+In a usual list, a specific tool counts towards a wider skill (`broad` in the names file): Django counts as a backend framework. An ad that names a tool means that tool.
+
+Neither text is sent, saved or put in the address, and the site check tests that. "Remember my skills" saves stop ids only. Accuracy and its limits are in `research/matching-2026-12.md`.
+
 ## 7. The map
 
 `src/lib/layout.ts` draws the route as a layered graph. I wrote it rather than pulling in dagre or React Flow. The map only needs a fraction of what those do, the code is about 200 lines, and it's the most mathematical part of the project, so it's worth understanding properly.
@@ -377,6 +393,7 @@ scripts/validate.ts      npm run validate
 | Launch with one family of tech roles, not every job | Each role needs real curation; tech roles share most concepts | The first family is solid and has evidence |
 | Tiers backed by job postings | Without evidence a role list is one more opinion | — |
 | One pick per medium (read, watch, practise) | People learn differently; a single list mixed everything together | Users want a choice of several videos |
+| Match ads by a list of names, not an AI model | Free, private and every match can show its line | It misses too much on badly written ads |
 | Panel instead of navigating away | You keep your place on the route | — |
 | Mumbai local look, Teko and Mukta | Specific to the product and its first users, and unlike template sites | — |
 

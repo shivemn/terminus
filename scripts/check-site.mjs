@@ -362,7 +362,93 @@ async function checkCatalogues() {
   console.log('Practice, Repos and All roles filters, saved items, exercises and comparisons passed');
 }
 
+async function checkMatch() {
+  const p = await makePage(1280);
+  await p.goto(url('/match/'));
+  await p.locator('astro-island:not([ssr])').waitFor({ state: 'attached' });
+  await p.waitForLoadState('networkidle');
+  const sent = [];
+  p.on('request', r => sent.push(r.url()));
+  const button = name => p.getByRole('button', { name });
+  const go = () => button('Show what’s missing').click();
+  const heading = p.locator('#match-found');
+  const route = async () => (await p.locator('.route-list > li > a').allTextContents()).join('|');
+  const problem = async want => assert.match(await p.locator('.match-problem').textContent(), want);
+  // The usual job, with no résumé: tick what you know.
+  await go();
+  await problem(/Choose the job/);
+  await p.fill('#match-job', 'Data analyst');
+  assert.match(await p.locator('fieldset').first().textContent(), /checked against \d+/);
+  await go();
+  await problem(/Either answer works/);
+  await p.getByLabel(/No, I.ll tick/).check();
+  assert.equal(await p.locator('#match-resume').count(), 0);
+  await go();
+  assert.match(await heading.textContent(), /usually needs \d+ skills\. Tick/);
+  assert.match(await route(), /SQL/);
+  await p.getByLabel('I know SQL', { exact: true }).check();
+  assert.doesNotMatch(await route(), /SQL/);
+  assert.match(await heading.textContent(), /You have 1 of/);
+  // With one: personal details are hidden as it's pasted.
+  await p.getByLabel(/Yes, read my skills/).check();
+  await p.locator('#match-resume').evaluate(el => {
+    el.focus();
+    const data = new DataTransfer();
+    data.setData('text/plain', 'x');
+    el.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, clipboardData: data }));
+    document.execCommand('insertText', false, 'Email: zqxsecret@example.com, 9876543210. SQL, Excel, Tableau');
+  });
+  await p.locator('.match-hidden', { hasText: 'Hid 2 personal details' }).waitFor();
+  assert.doesNotMatch(await p.inputValue('#match-resume'), /zqxsecret|98765/);
+  await go();
+  assert.match(await heading.textContent(), /You have [3-9] of/);
+  assert.doesNotMatch(await route(), /Power BI|SQL/);
+  // One ad.
+  await p.getByLabel(/One ad/).check();
+  await go();
+  await problem(/Paste the job ad/);
+  await p.fill('#match-resume', 'Zqxsecret Person\nSkills: Python, Git');
+  await p.fill('#match-ad', 'About us\nWe run on Kafka.\nRequirements\nPython\nDocker\nAWS or Azure\nPerl\nGood to have\nRedis');
+  await go();
+  assert.match(await heading.textContent(), /You have 1 of the 3 required skills/);
+  assert.match(await route(), /Docker/);
+  assert.doesNotMatch(await route(), /Redis|Kafka|Programming basics/);
+  assert.match(await p.locator('.match-uncovered').textContent(), /Perl/);
+  await p.getByLabel('Put the missing ones on my route too').check();
+  assert.match(await route(), /Redis/);
+  await p.getByLabel('I know Programming basics').uncheck();
+  assert.match(await route(), /Programming basics/);
+  assert.match(await heading.textContent(), /You have 0 of the 3/);
+  await p.getByLabel('I know Programming basics').check();
+  await p.getByRole('button', { name: 'Microsoft Azure', exact: true }).click();
+  assert.match(await route(), /Microsoft Azure/);
+  await p.fill('#match-extra', 'Tableau');
+  await button('Add it').click();
+  assert.match(await route(), /Tableau/);
+  await button('Remove Tableau').click();
+  assert.doesNotMatch(await route(), /Tableau/);
+  // The promise on the page: the résumé is never sent, saved or put in the address.
+  const kept = () => p.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, document.cookie]));
+  assert.doesNotMatch(await kept(), /Zqxsecret|programming-basics/);
+  await button('Remember my skills').click();
+  assert.match(await p.locator('.match-saved').textContent(), /Saved 2 skills/);
+  assert.match(await kept(), /programming-basics/);
+  assert.doesNotMatch(await kept(), /Zqxsecret|Person/);
+  assert.deepEqual(sent, [], 'The match page made a request after the text was pasted');
+  await button('Try an example').click();
+  for (const width of [390, 1024, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false, 'Match page overflows at ' + width);
+  }
+  await p.goto(url('/match/?role=data-analyst'));
+  await p.locator('#match-job').waitFor();
+  await p.waitForFunction(() => document.querySelector('#match-job').value === 'Data analyst');
+  await p.close();
+  console.log('Usual jobs, masking, job ads, corrections and privacy passed');
+}
+
 async function smoke() {
+  await checkMatch();
   await checkCatalogues();
   await checkDesigns();
   await checkTools();

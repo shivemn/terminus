@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 // Small helpers shared by pages. Build time only.
 import { loadContent } from './content';
 import type { ConceptNode } from './graph';
+import { monthName } from './repos';
 import type { Content } from './schema';
 
 let cached: Content | undefined;
@@ -48,6 +49,23 @@ export function plannerData(c: Content) {
       title: r.title, hire: r.tiers.hire, base: !r.variantOf && r.kind !== 'exam',
     }])),
   };
+}
+
+/**
+ * The usual ask for every job title, and how well it's backed. Read by the
+ * match page, which gets the hiring list itself from plannerData.
+ */
+export function usualJobs(c: Content): Array<{ id: string; title: string; first: string[]; checked: boolean; basis: string; note?: string }> {
+  const byId = new Map(c.roles.map((r) => [r.id, r]));
+  return c.roles.filter((r) => r.kind !== 'exam').map((r) => {
+    const base = r.variantOf ? byId.get(r.variantOf) : undefined;
+    const e = r.evidence ?? base?.evidence;
+    const from = e && `${e.postings} ${e.region.startsWith('Global') ? "listings on companies' own job boards worldwide" : 'entry-level Naukri listings'} in ${monthName(e.collected)}`;
+    const basis = !e ? "This list is a draft. We haven't checked it against job listings yet."
+      : r.evidence || !base ? `This list was checked against ${from}.`
+      : `This list builds on ${base.title}, which was checked against ${from}.`;
+    return { id: r.id, title: r.title, first: r.tiers.firstYear, checked: !!e, basis, ...(r.evidence?.note ? { note: r.evidence.note } : {}) };
+  });
 }
 
 let version: string | undefined;

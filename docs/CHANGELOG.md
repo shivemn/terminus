@@ -2,6 +2,7 @@
 
 ## 28 December 2026
 
+- **Match a job (prototype).** Choose any of the 376 job titles, or paste one ad, to see which skills are missing and get a route through only those stops. For a job title it uses Terminus's own hiring list and says whether that list was checked against real listings. It asks before reading a résumé, and hides emails, phone numbers, links and lines like “Address:” when you paste one. You can tick your skills instead. For an ad, it separates required from nice to have, knows that “AWS, Azure or GCP” means any one, shows the line behind each match and lets you correct it. It matches words in the browser, so neither text is uploaded or saved. On 12 real ads it hadn't seen, it found 124 of 138 skills, and 10 of its 158 matches were wrong: see `research/matching-2026-12.md`.
 - **Practice for every topic and tool.** The last 97 without any now have some: 85 more places, each with an exercise and answer. They include Spring PetClinic, Stanford’s parallel computing assignment, Splunk’s Boss of the SOC data, a self-driving racing car course, the RPA Challenge and a live SAP trial. The page now lists 273 places, with new groups for mobile apps and business software. Pages say when something needs an account, runs out or costs money.
 - **Fixed:** the Exponent question bank has moved to Aced, so the link and name changed.
 - **Fixed:** on tablet-width screens the two-row header covered the top edge of whatever a link jumped to. Links now stop below the header at every width, and the site check tests it.

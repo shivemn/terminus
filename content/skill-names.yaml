@@ -1,0 +1,391 @@
+# The words people use for each stop, for matching a résumé with a job ad.
+# src/lib/match.ts reads this in the browser. A test checks that every stop is here.
+#
+# names   the skill itself, in any capitals. A plural "s" and hyphens are handled.
+# cased   everyday words as well ("Excel", "Spark"), so the capitals have to match.
+# listed  too short or common to trust alone ("Go", "R", "C"): only counted in a
+#         list of skills, or beside a word like "language" or "programming".
+# near    a different tool that this stop comes closest to. Having one never counts
+#         as having the stop, and the page says which stop is the nearest.
+
+ignore: # phrases that contain a name but mean something else
+  - react to
+  - go to market
+  - go-to-market
+  - go live
+  - on the go
+  - excel in
+  - excel at
+  - R&D
+  - R & D
+  - at the helm
+  - C-level
+  - C-suite
+  - Series C
+  - Class C
+  - rest of
+  - spark joy
+  - spark interest
+  - swift response
+  - objective C
+  - regression testing
+  - regression test
+  - regression suite
+  - financial derivatives
+  - spring season
+  - windows operating system
+  - as the operating system
+
+notCovered: # skills job ads ask for that Terminus has no stop for
+  [Perl, Objective-C, Visual Basic, VB.NET, Delphi, Fortran, Groovy, Clojure, Dart, Lua, WordPress, Drupal, Magento, Shopify, Joomla, SharePoint, Photoshop, Illustrator, InDesign, After Effects, Premiere Pro, Canva, CorelDRAW, Blender, AutoCAD, SolidWorks, CATIA, ANSYS, Revit, Creo, Abaqus, Staad Pro, Primavera, Tally, Tally ERP, NetSuite, QuickBooks, Zoho Books, Oracle ERP, Oracle Fusion, Oracle Apps, PeopleSoft, Workday, Microsoft Dynamics, Dynamics 365, Zuora, Zendesk, Freshdesk, Intercom, Jamf, Jamf Pro, Microsoft Intune, Intune, Google Workspace, G Suite, Microsoft 365, Office 365, VMware, vSphere, Hyper-V, Citrix, MuleSoft, Boomi, TIBCO, Informatica MDM, Collibra, Alteryx, KNIME, SPSS, Stata, EViews, Bloomberg Terminal, Capital IQ, Marketo, Pardot, Mailchimp, Ahrefs, SEMrush, Video editing, Graphic design, Copywriting, OutSystems, Mendix, Appian, Guidewire, Murex, Finacle, Temenos, Flexcube, LabVIEW, Allegro, ArcGIS Enterprise, Siemens NX, SAP Ariba, Jamf certification, Xamarin, Ionic, Ember.js, Backbone.js, Stripe API, Celonis]
+
+swaps: # one of these can stand in for another, when an ad lists several as examples
+  - [aws, azure, gcp]
+  - [react, angular, vue, svelte]
+  - [bi-tools, tableau]
+  - [jira, servicenow]
+
+broad: # knowing any of these counts when a usual job list asks for the wider skill
+  programming-basics: [python-depth, pandas, numpy, scikit-learn, django, fastapi, pytorch, tensorflow, jax, pytest]
+  backend-framework: [django, fastapi, spring-boot, ruby-rails, aspnet-core, nodejs]
+  bi-tools: [tableau]
+  cloud-basics: [aws, azure, gcp]
+  ci-cd: [github-actions, jenkins]
+  test-automation: [selenium, playwright]
+  testing-debugging: [junit, pytest]
+
+# Knowing one of these means you can program, so a route can skip the basics.
+# It doesn't mean you know Python, which is the language that stop teaches.
+languages: [javascript, typescript, java, c-and-memory, cpp, csharp, go, rust, kotlin, swift, php, scala, ruby-rails, julia, elixir, haskell, nodejs, react]
+
+skills:
+  # Foundations
+  proofs: { names: [mathematical proof, proof writing] }
+  discrete-math: { names: [discrete maths, discrete math, discrete mathematics, combinatorics, graph theory] }
+  linear-algebra: { names: [linear algebra] }
+  probability: { names: [probability, probability theory] }
+  calculus: { names: [calculus] }
+  multivariable-calculus: { names: [multivariable calculus, multivariate calculus, vector calculus] }
+  optimization: { names: [convex optimization, convex optimisation, mathematical optimization, mathematical optimisation, numerical optimization] }
+  stochastic-processes: { names: [stochastic processes, stochastic modeling, stochastic modelling, markov chain] }
+  stochastic-calculus: { names: [stochastic calculus] }
+  real-analysis: { names: [real analysis] }
+  complex-analysis: { names: [complex analysis] }
+  ordinary-differential-equations: { names: [ordinary differential equation, differential equation] }
+  partial-differential-equations: { names: [partial differential equation] }
+  abstract-algebra: { names: [abstract algebra, group theory] }
+  numerical-analysis: { names: [numerical analysis, numerical methods] }
+  topology: { names: [algebraic topology, point-set topology] }
+  functional-analysis: { names: [functional analysis] }
+  linear-programming: { names: [linear programming, mixed integer programming] }
+
+  # Mobile
+  kotlin: { names: [kotlin] }
+  android: { names: [android, android sdk, android development, jetpack compose, android studio] }
+  swift: { names: [swiftui, ios development, uikit, xcode, ios app], cased: [Swift, iOS] }
+  flutter: { names: [flutter] }
+  react-native: { names: [react native] }
+
+  # Security
+  security-fundamentals: { names: [cybersecurity, cyber security, information security, infosec, security fundamentals, "security+", network security, security best practices, cloud security] }
+  threat-detection: { names: [siem, security operations, security operations center, security operations centre, threat detection, threat analysis, security monitoring, incident triage, mitre att&ck, intrusion detection, microsoft sentinel, azure sentinel, qradar, edr], cased: [SOC, SecOps] }
+  detection-engineering: { names: [detection engineering, detection rule, correlation rule, threat hunting, sigma rule, yara, detection use case, ueba] }
+  digital-forensics: { names: [digital forensics, dfir, memory forensics, computer forensics, forensic analysis] }
+  malware-analysis: { names: [malware analysis, reverse engineering malware, reverse engineering] }
+  security-compliance: { names: [soc 2, soc2, iso 27001, iso27001, pci dss, pci-dss, fedramp, hipaa, security audit, security compliance, it audit, risk assessment, compliance framework, itgc], cased: [GRC, NIST, PCI] }
+  enterprise-identity: { names: [saml, oidc, openid connect, scim, single sign-on, single sign on, okta, entra id, azure ad, active directory, identity provider, access governance, identity provisioning, privileged access management, identity and access management, "identity & access management"], cased: [SSO, LDAP] }
+  privacy-engineering: { names: [privacy engineering, differential privacy, privacy by design, gdpr, dpdp act] }
+  ghidra: { names: [ghidra], near: [ida pro] }
+  metasploit: { names: [metasploit] }
+  wireshark: { names: [wireshark], near: [tcpdump] }
+  nmap: { names: [nmap] }
+  splunk: { names: [splunk, splunk spl], cased: [SPL], near: [arcsight, logrhythm] }
+  burp-suite: { names: [burp suite, burpsuite], near: [owasp zap] }
+
+  # Programming
+  csharp: { names: ["c#", .net, .net core, dotnet, .net framework, c sharp] }
+  selenium: { names: [selenium, selenium webdriver] }
+  postman: { names: [postman, api testing], near: [insomnia, soapui, rest assured] }
+  junit: { names: [junit, mockito], near: [testng] }
+  pytest: { names: [pytest] }
+  playwright: { names: [playwright, cypress], near: [puppeteer, webdriverio] }
+  load-testing: { names: [load testing, performance testing, jmeter, k6, stress testing], near: [loadrunner, gatling, locust] }
+  programming-basics: { names: [python, python3, coding skills, programming skills, programming fundamentals, python programming] }
+  recursion: { names: [recursion] }
+  higher-order-programming: { names: [functional programming, higher-order function] }
+  shell-tools: { names: [bash, shell script, shell scripting, unix shell, command line, bash scripting, zsh, scripting language] }
+  git: { names: [git, github, version control, version-controlled, source control, gitlab], near: [bitbucket, svn, subversion, mercurial, perforce] }
+  oop-design: { names: [object-oriented, object oriented, object-oriented programming, object oriented programming, object-oriented design, design pattern, solid principles, low level design, low-level design], cased: [OOP, OOPS, OOPs, LLD] }
+  testing-debugging: { names: [unit test, unit testing, debugging, integration testing, integration test, automated testing, test-driven development, automated test, functional testing, manual testing, test case, test plan, software testing], cased: [TDD, QA] }
+  c-and-memory: { names: [embedded c, c programming, c language, memory management], listed: [C] }
+  software-engineering: { names: [code review, clean code, software engineering best practices, engineering best practices, coding standards, software development life cycle, software development lifecycle, refactoring], cased: [SDLC] }
+  java: { names: [java, core java, j2ee, java ee, jvm] }
+  test-automation: { names: [test automation, automation testing, automated test suite, automation framework, qa automation], near: [appium, cucumber, robot framework, katalon] }
+  go: { names: [golang, go lang], listed: [Go] }
+  cpp: { names: [c++, cpp] }
+  rust: { cased: [Rust] }
+  python-depth: { names: [advanced python, python internals, asyncio, python packaging, pydantic] }
+  regex: { names: [regex, regular expression] }
+  vim: { names: [vim, neovim] }
+  build-tools: { names: [maven, gradle], near: [bazel, cmake] }
+  julia: { names: [julia language], listed: [Julia] }
+  elixir: { names: [elixir, erlang] }
+  haskell: { names: [haskell] }
+
+  # Web
+  php: { names: [php], near: [laravel, symfony, codeigniter] }
+  django: { names: [django, django rest framework] }
+  fastapi: { names: [fastapi, fast api] }
+  aspnet-core: { names: [asp.net, asp.net core, asp.net mvc, entity framework] }
+  angular: { names: [angular, angularjs, angular.js] }
+  vue: { names: [vue, vue.js, vuejs, nuxt, nuxt.js] }
+  nextjs: { names: [next.js, nextjs] }
+  ruby-rails: { names: [ruby, ruby on rails], cased: [Rails] }
+  firebase: { names: [firebase, firestore] }
+  html-css: { names: [html, html5, css, css3, sass, scss, responsive design, bootstrap] }
+  javascript: { names: [javascript, java script, es6, ecmascript, jquery], cased: [JS] }
+  typescript: { names: [typescript], cased: [TS] }
+  react: { names: [react.js, reactjs, redux, react hooks], cased: [React] }
+  web-accessibility: { names: [web accessibility, wcag, accessibility standards, a11y] }
+  web-performance: { names: [web performance, core web vitals, lighthouse, page speed] }
+  rest-apis: { names: [rest api, restful, restful api, rest, api design, api development, web services, api integration], cased: [API, APIs] }
+  backend-framework: { names: [backend framework, backend development, back-end development, backend services], near: [flask, nestjs, koa, gin] }
+  web-security: { names: [web security, owasp, owasp top 10, penetration testing, vapt, application security, vulnerability assessment, ethical hacking, appsec, sast, dast, pentesting, sql injection, xss, csrf, bug bounty] }
+  authentication: { names: [authentication, authorisation, authorization, oauth, oauth2, oauth 2.0, jwt] }
+  spring-boot: { names: [spring boot, springboot, spring framework, hibernate, spring mvc], cased: [Spring] }
+  nodejs: { names: [node.js, nodejs, node js, express.js, expressjs], listed: [Node, Express] }
+  api-styles: { names: [graphql, grpc, websocket, webhook] }
+  tailwind: { names: [tailwind, tailwind css, tailwindcss] }
+  svelte: { names: [svelte, sveltekit] }
+
+  # Data
+  r-lang: { names: [r programming, r language, rstudio, tidyverse, ggplot2, dplyr, r shiny], listed: [R] }
+  elasticsearch: { names: [elasticsearch, elastic search, elk stack, kibana], near: [opensearch, lucene, solr, apache solr] }
+  dbt: { names: [dbt, data build tool] }
+  snowflake: { names: [snowflake] }
+  sas: { cased: [SAS] }
+  neon: { listed: [Neon] }
+  supabase: { names: [supabase] }
+  databricks: { names: [databricks, delta lake] }
+  operations-research: { names: [operations research] }
+  sql: { names: [sql, mysql, t-sql, tsql, pl/sql, plsql, sql server, ms sql, mssql, rdbms, dbms, relational database, mariadb, oracle database, oracle db, sql query, sql queries, stored procedure] }
+  database-internals: { names: [database internals, database architecture, database design, database administration] }
+  statistics: { names: [statistics, statistical analysis, statistical methods, statistical modeling, statistical modelling, hypothesis testing, descriptive statistics, statistical model, statistical techniques] }
+  spreadsheets: { names: [ms excel, microsoft excel, advanced excel, google sheets, spreadsheet, vlookup, xlookup, pivot table, ms office, microsoft office, vba], cased: [Excel] }
+  pandas: { names: [pandas, data wrangling, data cleaning, polars] }
+  data-visualization: { names: [data visualization, data visualisation, dashboard, visualization, visualisation, matplotlib, seaborn, plotly, visualization tool], near: [d3.js] }
+  bi-tools: { names: [power bi, powerbi, dax, power query, business intelligence, bi tool, bi development], near: [looker, looker studio, google data studio, metabase, superset, apache superset, qlik, qlikview, qlik sense, ssrs, quicksight, microstrategy, cognos] }
+  data-warehousing: { names: [data warehouse, data warehousing, data modeling, data modelling, dimensional modeling, star schema, etl, elt, data mart, data lake, bigquery, redshift, azure synapse], near: [clickhouse, informatica, ssis, talend, teradata, apache iceberg] }
+  spark: { names: [apache spark, pyspark, spark sql, spark streaming], cased: [Spark], near: [hadoop, hive, mapreduce, apache flink, flink] }
+  orchestration: { names: [airflow, apache airflow, data pipeline, workflow orchestration], near: [dagster, prefect, luigi, azure data factory, data factory, aws glue] }
+  experiments: { names: [a/b test, a/b testing, ab testing, experimentation, causal inference, experiment design, experimental design, design experiments, designing experiments, design of experiments, causal methods] }
+  feature-engineering: { names: [feature engineering, feature store, feature selection] }
+  redis: { names: [redis] }
+  mongodb: { names: [mongodb, mongo db, mongo, nosql], near: [cassandra, dynamodb, cosmos db, couchbase, hbase, couchdb] }
+  tableau: { names: [tableau] }
+  time-series: { names: [time series, time-series forecasting, arima, demand forecasting, forecasting model] }
+  bayesian-statistics: { names: [bayesian, bayesian statistics, bayesian inference] }
+  statistical-inference: { names: [statistical inference, mathematical statistics] }
+  linear-models: { names: [linear regression, logistic regression, regression analysis, regression model, linear model, generalized linear model] }
+  multivariate-analysis: { names: [multivariate analysis, factor analysis, principal component analysis] }
+  scala: { names: [scala] }
+  storage-engines: { names: [storage engine, lsm tree, rocksdb] }
+  geospatial-data: { names: [geospatial, postgis, qgis, arcgis], cased: [GIS] }
+  bioinformatics-basics: { names: [bioinformatics, genomics] }
+  postgresql: { names: [postgresql, postgres, postgre sql] }
+  sqlite: { names: [sqlite] }
+  duckdb: { names: [duckdb] }
+  neo4j: { names: [neo4j, graph database, cypher query] }
+  numpy: { names: [numpy, scipy] }
+  query-performance: { names: [query optimization, query optimisation, query tuning, query performance, sql tuning, database performance, performance tuning, indexing strategy] }
+
+  # AI
+  scikit-learn: { names: [scikit-learn, sklearn, scikit learn, xgboost, lightgbm, catboost] }
+  tensorflow: { names: [tensorflow, keras] }
+  hugging-face: { names: [hugging face, huggingface] }
+  machine-learning: { names: [machine learning, supervised learning, unsupervised learning, predictive model, predictive modeling, predictive modelling, random forest, decision tree, clustering, classification model, ml model, ai/ml, ml/ai], cased: [ML] }
+  neural-networks: { names: [neural network, backpropagation] }
+  cnns: { names: [cnn, convolutional neural network] }
+  rnns: { names: [rnn, lstm, recurrent neural network] }
+  transformers: { names: [transformer model, transformer architecture, attention mechanism, bert] }
+  computer-vision: { names: [computer vision, opencv, image processing, object detection, yolo, image classification] }
+  nlp: { names: [natural language processing, spacy, nltk, sentiment analysis, text classification], cased: [NLP] }
+  generative-models: { names: [generative model, diffusion model, stable diffusion, generative adversarial network], cased: [GAN, GANs] }
+  reinforcement-learning: { names: [reinforcement learning] }
+  deep-learning: { names: [deep learning] }
+  mlops: { names: [mlops, ml ops, model deployment, sagemaker, kubeflow, vertex ai, model monitoring, production ml, ml system] }
+  llm-basics: { names: [llm, large language model, generative ai, gen ai, genai] }
+  llm-apis: { names: [prompt engineering, prompting, openai api, openai, llm api, anthropic api, claude api, gemini api, azure openai, llm orchestration] }
+  embeddings: { names: [embedding, embedding model, vector database, vector store, vector db, vector search, semantic search, pinecone, faiss, weaviate, qdrant, chromadb, pgvector, milvus] }
+  rag: { names: [retrieval augmented generation, retrieval-augmented generation, llamaindex, retrieval strategies], cased: [RAG] }
+  llm-evaluation: { names: [llm evaluation, model evaluation, llm evals, evals, evaluation framework] }
+  pytorch: { names: [pytorch] }
+  classical-ai: { names: [classical ai, knowledge representation, search algorithms] }
+  ai-agents: { names: [ai agent, genai agent, agentic, agentic ai, agentic workflow, agentic system, multi-agent, autonomous agent, crewai, autogen, tool calling, function calling, llm agent, agent framework] }
+  fine-tuning: { names: [fine-tuning, fine tuning, finetuning, fine-tune, lora, qlora, rlhf, peft] }
+  inference-serving: { names: [vllm, model serving, inference optimization, tensorrt, onnx, triton inference server, llm inference] }
+  ai-security: { names: [ai security, prompt injection, llm security] }
+  multimodal: { names: [multimodal, multi-modal, vision language model, vision-language] }
+  ai-system-design: { names: [ai system design, ml system design, machine learning system design] }
+  ml-compilers: { names: [ml compiler, mlir, xla, torch.compile] }
+  information-retrieval: { names: [information retrieval, search relevance, bm25, learning to rank, search ranking] }
+  recommender-systems: { names: [recommendation system, recommender system, recommendation engine, collaborative filtering] }
+  ai-safety: { names: [ai safety, ai alignment, ai red teaming] }
+  interpretability: { names: [interpretability, explainable ai, model explainability, shap] }
+  jax: { names: [jax] }
+  mlflow: { names: [mlflow], near: [weights & biases, weights and biases, wandb] }
+  langgraph: { names: [langgraph, langchain] }
+  mcp: { names: [model context protocol, mcp server], cased: [MCP] }
+  ollama: { names: [ollama] }
+
+  # Infrastructure
+  jenkins: { names: [jenkins] }
+  ansible: { names: [ansible], near: [puppet, saltstack] }
+  nginx: { names: [nginx], near: [haproxy, apache tomcat, tomcat, apache http server] }
+  azure: { names: [azure, microsoft azure] }
+  gcp: { names: [google cloud, google cloud platform, gcp, gke, cloud run] }
+  aws: { names: [aws, amazon web services, ec2, aws lambda, eks, cloudtrail, guardduty, cloudwatch, amazon s3] }
+  powershell: { names: [powershell] }
+  github-pages: { names: [github pages] }
+  cloudflare: { names: [cloudflare, cloudflare workers, cloudflare pages], near: [akamai, fastly] }
+  vercel: { names: [vercel] }
+  netlify: { names: [netlify] }
+  render: { names: [render.com], listed: [Render], near: [heroku] }
+  linux-admin: { names: [linux, unix, ubuntu, red hat, redhat, rhel, centos, system administration, systems administration, linux administration, systemd] }
+  docker: { names: [docker, containerization, containerisation, docker compose, dockerfile, containerized], near: [podman] }
+  kubernetes: { names: [kubernetes, k8s, aks, openshift, kubernetes cluster, karpenter] }
+  ci-cd: { names: [ci/cd, ci cd, cicd, continuous integration, continuous delivery, continuous deployment, build pipeline, deployment pipeline], near: [gitlab ci, gitlab ci/cd, circleci, travis ci, bitbucket pipelines, azure devops, teamcity, bamboo] }
+  cloud-basics: { names: [cloud computing, cloud platform, cloud service, cloud technologies, cloud technology, cloud infrastructure, cloud fundamentals, cloud environment, cloud-based services, cloud-based resources, cloud compute, public cloud, cloud provider, cloud proficiency] }
+  observability: { names: [observability, prometheus, grafana, datadog, new relic, dynatrace, monitoring tool, alerting, distributed tracing, application monitoring, system monitoring], near: [nagios, zabbix, victoriametrics, loki, jaeger] }
+  infrastructure-as-code: { names: [infrastructure as code, infrastructure-as-code, terraform, cloudformation, aws cloudformation, aws cdk, opentofu], cased: [IaC], near: [pulumi, bicep] }
+  cloud-networking: { names: [cloud networking, vpc, virtual private cloud, security group, subnet] }
+  cloud-iam: { names: [aws iam, cloud iam, least privilege], cased: [IAM] }
+  cloud-architecture: { names: [cloud architecture, solution architecture, solutions architecture, multi-cloud, cloud design] }
+  incident-management: { names: [incident management, incident response, production support, application support, on-call, on call, oncall, postmortem, post-mortem, itil, incident handling, technical support, l2 support, l3 support] }
+  log-analysis: { names: [log analysis, root cause analysis, root-cause analysis, analyzing logs, analysing logs, log correlation, log management], cased: [RCA] }
+  finops: { names: [finops, cloud cost, cost optimization, cost optimisation, cloud spend] }
+  n8n: { names: [n8n], near: [zapier, make.com, workato] }
+  github-actions: { names: [github actions] }
+  helm: { names: [helm chart], cased: [Helm] }
+  argo-cd: { names: [argo cd, argocd, gitops], near: [flux cd, fluxcd] }
+  opentelemetry: { names: [opentelemetry, otel] }
+
+  # Workplace tools
+  figma: { names: [figma], near: [adobe xd, invision, balsamiq, framer] }
+  jira: { names: [jira], near: [asana, trello, clickup, monday.com] }
+  salesforce: { names: [salesforce, salesforce administration, soql, lightning web component, salesforce development], listed: [Apex], near: [hubspot, zoho crm] }
+  servicenow: { names: [servicenow, service now] }
+  latex: { cased: [LaTeX, Latex] }
+
+  # Finance
+  microeconomics: { names: [microeconomics] }
+  macroeconomics: { names: [macroeconomics] }
+  econometrics: { names: [econometrics, econometric model] }
+  financial-markets: { names: [capital markets, financial markets, equity research, stock market, mutual fund] }
+  accounting: { names: [accounting, bookkeeping, reconciliation, balance sheet, general ledger, gaap, us gaap, ifrs, ind as, gst, tds, accounts payable, accounts receivable, financial statement, month-end close, month end close, journal entries, chartered accountant, financial reporting] }
+  corporate-finance: { names: [corporate finance, financial modeling, financial modelling, financial model, valuation, financial analysis, budgeting, variance analysis, variance analyses, investment banking, discounted cash flow, business finance], cased: [FP&A, DCF] }
+  derivatives: { names: [options pricing, derivatives pricing, derivatives trading, futures and options] }
+  portfolio-theory: { names: [portfolio management, portfolio theory, asset management] }
+  risk-management: { names: [risk management, credit risk, market risk, risk analytics, risk model, operational risk, credit scoring, enterprise risk management] }
+  aml-kyc: { names: [anti-money laundering, anti money laundering], cased: [AML, KYC] }
+  actuarial-maths: { names: [actuarial, actuarial science] }
+  loss-models: { names: [loss model, insurance pricing, claims reserving] }
+
+  # Product and working with people
+  agile-scrum: { names: [agile, scrum, kanban, sprint planning, agile methodology, user stories, user story] }
+  product-management: { names: [product management, product roadmap, product strategy, product requirement, prd, requirement gathering, requirements gathering], cased: [BRD, FRD] }
+  ux-design: { names: [ux design, ui/ux, ux/ui, user experience, wireframe, wireframing, user research, usability testing, interaction design, design thinking, ui design, product designer, product design experience, user interface design, design system], cased: [UX] }
+  technical-writing: { names: [technical writing, technical documentation, api documentation, runbook, knowledge base article] }
+  customer-discovery: { names: [customer discovery, discovery call, customer interview] }
+  demos-and-pilots: { names: [product demo, proof of concept, proof-of-concept, technical demo, pre-sales, presales, live demo], cased: [POC, POCs, RFP] }
+  developer-education: { names: [developer education, developer relations, developer advocacy, technical workshop] }
+  program-management: { names: [program management, programme management, project management, project plan, project planning, pmp] }
+
+  # Enterprise software
+  business-processes: { names: [order to cash, order-to-cash, procure to pay, procure-to-pay, business process, erp, record to report] }
+  sap-basics: { names: [sap s/4hana, sap hana, s/4hana, sap fico, sap mm, sap sd, sap erp], cased: [SAP] }
+  sap-abap: { names: [abap, sap abap] }
+  mainframe-zos: { names: [mainframe, z/os, jcl, cics, db2] }
+  cobol: { names: [cobol] }
+  rpa-uipath: { names: [uipath, robotic process automation, rpa], near: [automation anywhere, blue prism, power automate] }
+  pega: { cased: [Pega, PEGA] }
+
+  # Hardware and electrical
+  verilog: { names: [verilog, rtl design, vhdl, fpga], cased: [RTL] }
+  design-verification: { names: [systemverilog, system verilog, uvm, design verification, functional verification] }
+  asic-flow: { names: [asic, physical design, static timing analysis, place and route, logic synthesis] }
+  pcb-design: { names: [pcb design, pcb layout, altium, kicad, orcad, schematic design], cased: [PCB] }
+  circuit-analysis: { names: [circuit analysis, circuit design, electrical circuits] }
+  analog-electronics: { names: [analog electronics, analog circuit, analog design, op-amp] }
+  signals-and-systems: { names: [signal processing, digital signal processing, signals and systems], cased: [DSP] }
+  control-systems: { names: [control systems, control theory, pid control] }
+  communication-systems: { names: [wireless communication, communication systems, 5g, lte, rf engineering, modulation] }
+  electromagnetics: { names: [electromagnetics, antenna design, emi/emc] }
+  electrical-machines: { names: [electrical machines, induction motor, switchgear, transformer maintenance] }
+  power-systems: { names: [power systems, substation, load flow analysis, power distribution, protection relay] }
+  power-electronics: { names: [power electronics, inverter design, dc-dc converter, battery management system] }
+  plc-scada: { names: [plc, scada, hmi, ladder logic, plc programming] }
+  robotics: { names: [robotics, robot kinematics] }
+  ros: { names: [ros2, ros 2, robot operating system], cased: [ROS] }
+  matlab: { names: [matlab, simulink] }
+  state-estimation: { names: [state estimation, sensor fusion, kalman filter, slam] }
+  motion-planning: { names: [motion planning, path planning, trajectory planning] }
+  microcontrollers: { names: [microcontroller, arduino, stm32, esp32, firmware, arm cortex, raspberry pi] }
+  embedded-protocols: { names: [i2c, spi, uart, can bus, modbus] }
+  rtos: { names: [rtos, freertos, real-time operating system] }
+  embedded-linux: { names: [embedded linux, yocto, buildroot] }
+
+  # Games and blockchain
+  game-engines: { names: [unity3d, unity engine, godot], listed: [Unity], near: [unreal, unreal engine] }
+  game-programming: { names: [game development, game programming, gameplay programming] }
+  computer-graphics: { names: [computer graphics, opengl, vulkan, directx, webgl, shader] }
+  blockchain-basics: { names: [blockchain, web3, ethereum] }
+  solidity: { names: [solidity, smart contract] }
+  smart-contract-security: { names: [smart contract security, smart contract audit] }
+
+  # Business
+  problem-structuring: { names: [structured problem solving, case interview, market sizing, guesstimate] }
+  process-improvement: { names: [process improvement, six sigma, lean six sigma, kaizen, process optimization, process optimisation, process excellence] }
+  marketing-fundamentals: { names: [marketing strategy, market research, brand management, branding, consumer behaviour] }
+  web-analytics: { names: [google analytics, ga4, web analytics, google tag manager], near: [mixpanel, amplitude, adobe analytics, clevertap, moengage] }
+  digital-marketing: { names: [digital marketing, google ads, meta ads, facebook ads, social media marketing, email marketing, content marketing, performance marketing, search engine optimization, paid search], cased: [SEO, SEM, PPC] }
+  hr-fundamentals: { names: [human resources, talent acquisition, recruitment, payroll, employee relations, employee engagement, hrms, hr operations] }
+
+  # Algorithms and theory
+  complexity-analysis: { names: [big-o, time complexity, complexity analysis] }
+  linear-structures: { names: [linked list] }
+  hash-tables: { names: [hash table, hash map] }
+  sorting-searching: { names: [sorting algorithm, binary search] }
+  trees-heaps: { names: [binary tree, binary search tree, heap data structure] }
+  graph-algorithms: { names: [graph algorithm] }
+  greedy-algorithms: { names: [greedy algorithm] }
+  dynamic-programming: { names: [dynamic programming] }
+  algorithm-practice: { names: [data structures and algorithms, data structures & algorithms, data structure, algorithms and data structures, competitive programming, leetcode, codeforces], cased: [DSA] }
+  automata: { names: [automata theory, formal languages] }
+  computability: { names: [theory of computation, computability] }
+  interpreters: { names: [building interpreters, interpreter design] }
+  compilers: { names: [compiler, llvm, compiler design] }
+  cryptography: { names: [cryptography, encryption, pki] }
+  quantum-computing: { names: [quantum computing, qiskit] }
+  formal-methods: { names: [formal methods, formal verification, tla+] }
+
+  # Systems
+  digital-logic: { names: [digital logic, digital electronics, logic design, digital circuits] }
+  computer-architecture: { names: [computer architecture, computer organization, computer organisation, cpu architecture] }
+  os-processes-memory: { names: [operating system, os concepts, os fundamentals, virtual memory] }
+  concurrency: { names: [concurrency, multithreading, multi-threading, multithreaded, parallel programming, asynchronous programming] }
+  file-systems: { names: [file system, filesystem, storage systems] }
+  networking: { names: [computer networks, networking, tcp/ip, tcp, dns, network administration, network protocol, ccna, routing and switching, firewall, osi model] }
+  web-http: { names: [http, https, web development] }
+  distributed-systems: { names: [distributed system, distributed computing, distributed systems] }
+  systems-security: { names: [systems security, server hardening, os hardening, memory safety] }
+  system-design: { names: [system design, high level design, high-level design, scalable system, system architecture, software architecture, application architecture], cased: [HLD] }
+  messaging: { names: [kafka, apache kafka, message queue, message broker, event streaming, event-driven, event driven architecture], near: [rabbitmq, sqs, aws sqs, activemq, pub/sub, kinesis, nats, pulsar] }
+  parallel-computing: { names: [cuda, gpu programming, opencl, parallel computing, openmp, mpi] }
+  scaling-load-balancing: { names: [load balancing, load balancer, horizontal scaling, auto-scaling, autoscaling, scalability] }
+  caching: { names: [caching, cache], near: [memcached, varnish] }
+  partitioning-replication: { names: [sharding, database replication, partitioning] }
+  microservices: { names: [microservice, micro-service, micro service, service-oriented architecture] }
+  reliability-patterns: { names: [site reliability, site reliability engineering, disaster recovery, fault tolerance, fault-tolerant, high availability, resiliency pattern, failure modes, slo, slos, slis], cased: [SRE] }
+  performance-engineering: { names: [performance engineering, performance optimization, performance optimisation, low latency, profiling, benchmarking] }
+  linux-kernel: { names: [linux kernel, kernel module, device driver, ebpf] }

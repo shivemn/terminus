@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import JobMatch from '../components/JobMatch';
+import { content } from '../lib/site';
+import { BACKGROUND_GROUPS } from '../lib/schema';
+import '../styles/match.css';
+
+const tools = [...new Set(content().toolGroups.flatMap((g) => g.tools))];
+---
+
+<Base wide title="Match a job" description="Choose a job, paste a résumé without personal details, and see which skills are missing and what to study first. It all stays in your browser.">
+  <header>
+    <h1><span class="board">Match a job</span></h1>
+    <p class="k-lede" style="margin-top: 14px">Choose the job you want and show us what you know. You&rsquo;ll see which skills are missing and the order to learn them in.</p>
+  </header>
+  <JobMatch client:load backgroundGroups={BACKGROUND_GROUPS} tools={tools} />
+  <noscript><p>This page needs JavaScript, because the matching happens in your browser.</p></noscript>
+</Base>

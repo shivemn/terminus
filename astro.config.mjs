@@ -17,13 +17,15 @@ export default defineConfig({
     plugins: [{
       name: 'terminus-planner',
       resolveId(id) {
-        if (id === 'virtual:terminus-planner') return '\0' + id;
+        if (/^virtual:terminus-(planner|skill-names|usual-jobs)$/.test(id)) return '\0' + id;
       },
       async load(id) {
-        if (id !== '\0virtual:terminus-planner') return;
+        const name = /^\0virtual:terminus-(planner|skill-names|usual-jobs)$/.exec(id)?.[1];
+        if (!name) return;
         // YAML parsing and schema validation stay on the build machine.
-        const { content, plannerData } = await tsImport('./src/lib/site.ts', import.meta.url);
-        return 'export default ' + JSON.stringify(plannerData(content()));
+        const { content, plannerData, usualJobs } = await tsImport('./src/lib/site.ts', import.meta.url);
+        const c = content();
+        return 'export default ' + JSON.stringify(name === 'planner' ? plannerData(c) : name === 'usual-jobs' ? usualJobs(c) : c.skillNames);
       },
     }],
   },

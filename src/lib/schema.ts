@@ -483,6 +483,19 @@ export type RepoShelf = z.infer<typeof repoShelfSchema>;
 export type RepoTopic = RepoShelf['topics'][number];
 export type Repo = RepoTopic['repos'][number];
 
+/** The words people use for each stop, for matching a résumé with a job ad. */
+const nameList = z.array(z.string().trim().min(1)).min(1);
+export const skillNamesSchema = z.object({
+  ignore: nameList,
+  notCovered: nameList,
+  swaps: z.array(z.array(id).min(2)),
+  broad: z.record(id, z.array(id).min(1)),
+  languages: z.array(id).min(1),
+  skills: z.record(id, z.object({
+    names: nameList.optional(), cased: nameList.optional(), listed: nameList.optional(), near: nameList.optional(),
+  }).strict().refine((s) => s.names || s.cased || s.listed, 'needs at least one name of its own')),
+}).strict();
+
 export interface Content {
   areas: Area[];
   families: Family[];
@@ -499,4 +512,5 @@ export interface Content {
   startups: Startups;
   designs: Design[];
   repoShelves: RepoShelf[];
+  skillNames: z.infer<typeof skillNamesSchema>;
 }

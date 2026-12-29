@@ -27,6 +27,7 @@ import {
   type Role,
   type Variant,
   startupsSchema,
+  skillNamesSchema,
   type Content,
 } from './schema';
 import { START_WITH, designStops, diagramProblems } from './designs';
@@ -276,6 +277,27 @@ export function expandVariants(routes: Role[], variants: Variant[], problems: st
   });
 }
 
+/** Every stop needs a name to be matched by, and one name can't mean two stops. */
+function nameProblems(c: Content): string[] {
+  const out: string[] = [];
+  const stops = new Set(c.concepts.filter((x) => x.kind !== 'project').map((x) => x.id));
+  for (const id of stops) if (!c.skillNames.skills[id]) out.push(`skill-names.yaml: "${id}" has no names`);
+  for (const id of c.skillNames.swaps.flat()) if (!stops.has(id)) out.push(`skill-names.yaml: no stop called "${id}" in swaps`);
+  for (const id of [...Object.entries(c.skillNames.broad).flatMap(([k, v]) => [k, ...v]), ...c.skillNames.languages]) if (!stops.has(id)) out.push(`skill-names.yaml: no stop called "${id}" in broad or languages`);
+  const owner = new Map<string, string>();
+  for (const x of c.skillNames.notCovered) owner.set(x.toLowerCase(), 'notCovered');
+  for (const [id, s] of Object.entries(c.skillNames.skills)) {
+    if (!stops.has(id)) out.push(`skill-names.yaml: no stop called "${id}"`);
+    for (const x of [...(s.names ?? []), ...(s.cased ?? []), ...(s.listed ?? []), ...(s.near ?? [])]) {
+      const k = x.toLowerCase().replace(/-/g, ' ');
+      const other = owner.get(k);
+      if (other && other !== id) out.push(`skill-names.yaml: "${x}" is under both ${other} and ${id}`);
+      owner.set(k, id);
+    }
+  }
+  return out;
+}
+
 /** Reads and validates the whole content/ folder. Throws ContentError on any problem. */
 export function loadContent(root = join(process.cwd(), 'content')): Content {
   const problems: string[] = [];
@@ -306,10 +328,12 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
       .map(d => ({ ...d, stops: designStops(d) })),
     repoShelves: parseList(repoShelfSchema, readYaml(join(root, 'repos.yaml')), 'repos.yaml', problems),
     jobSites: parseOne(z.record(z.string(), jobSitesSchema), readYaml(join(root, 'job-sites.yaml')), 'job-sites.yaml', problems) ?? {},
+    skillNames: parseOne(skillNamesSchema, readYaml(join(root, 'skill-names.yaml')), 'skill-names.yaml', problems)!,
     startups: parseOne(startupsSchema, JSON.parse(readFileSync(join(root, 'startups', 'yc-india.json'), 'utf8')), 'startups/yc-india.json', problems)!,
   };
 
   content.roles = [...routes, ...expandVariants(routes, variants, problems)];
+  if (content.skillNames) problems.push(...nameProblems(content));
   problems.push(...checkContent(content));
   if (problems.length > 0) throw new ContentError(problems);
   return content;
