@@ -468,6 +468,9 @@ async function checkMatch() {
     await p.setViewportSize({ width, height: 850 });
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false, 'Match page overflows at ' + width);
   }
+  await p.goto(url('/'));
+  await p.getByRole('link', { name: 'Check my résumé' }).click();
+  await p.locator('#match-job').waitFor();
   await p.goto(url('/match/?role=data-analyst'));
   await p.locator('#match-job').waitFor();
   await p.waitForFunction(() => document.querySelector('#match-job').value === 'Data analyst');

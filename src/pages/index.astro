@@ -129,6 +129,7 @@ const stats = [
         </div>
         <div class="ticket-stub">
           <button type="submit" class="btn">Plan my route <span aria-hidden="true">&rarr;</span></button>
+          <a class="btn btn-line" href={withBase('/match')}>Check my r&eacute;sum&eacute;</a>
           <span class="ticket-small">Free. No account.</span>
         </div>
       </form>
@@ -141,7 +142,6 @@ const stats = [
       <p class="intro-more" data-reveal style="--delay: 0.24s">
         <a href="#lines">Or explore all {lineWord} lines</a> <span aria-hidden="true">&darr;</span>
         <span class="quiet"> &middot; Or learn just one tool: <a href={withBase('/tools')}>any of {toolCount}</a></span>
-        <span class="quiet"> &middot; Have a r&eacute;sum&eacute;? <a href={withBase('/match')}>See what it&rsquo;s missing</a></span>
       </p>
       <div class="welcome" data-welcome hidden>
         <a data-resume hidden></a>
@@ -524,6 +524,8 @@ const stats = [
   }
   .ticket-stub .btn { font-size: 1.2rem; background: var(--ink); color: var(--yellow); }
   .ticket-stub .btn:hover { background: var(--ink-2); }
+  .ticket-stub .btn-line { padding: 8px 17px 6px; font-size: 1.08rem; background: transparent; color: var(--on-yellow); box-shadow: inset 0 0 0 2px var(--on-yellow); }
+  .ticket-stub .btn-line:hover { background: var(--on-yellow); color: var(--yellow); }
   .ticket-small { font-size: 0.85rem; font-weight: 600; color: var(--on-yellow); }
 
 
@@ -722,7 +724,8 @@ const stats = [
   }
   @media (max-width: 560px) {
     .ticket { grid-template-columns: minmax(0, 1fr); }
-    .ticket-stub { border-left: 0; border-top: 3px dashed var(--ink); grid-auto-flow: column; justify-content: space-between; }
+    .ticket-stub { border-left: 0; border-top: 3px dashed var(--ink); justify-items: stretch; text-align: center; }
+    .ticket-stub .btn-line { padding: 12px 17px 10px; }
     .explain-tag { display: none; }
   }
 </style>
