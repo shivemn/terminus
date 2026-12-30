@@ -31,9 +31,9 @@ export function bindProgress(root: HTMLElement) {
   function refresh() {
     const state = progress(id);
     save.setAttribute('aria-pressed', String(!!state.saved));
-    save.textContent = state.saved ? 'Bookmarked' : 'Bookmark';
+    save.textContent = state.saved ? 'Saved' : 'Save';
     done.setAttribute('aria-pressed', String(!!state.done));
-    done.textContent = state.done ? 'Completed' : 'Mark complete';
+    done.textContent = state.done ? 'Done ✓' : 'Mark as done';
   }
   save.addEventListener('click', () => { record(id, { saved: !progress(id).saved }); refresh(); });
   done.addEventListener('click', () => { record(id, { done: !progress(id).done }); refresh(); });

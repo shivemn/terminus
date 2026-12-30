@@ -1,16 +1,15 @@
 ---
 import { withBase } from '../lib/base';
-// "Where could you go?" on the home page. One chip per line (a family of
-// jobs), a search box, and three views of the same jobs:
-//   - All lines on the map: the whole network, with its interchanges.
+// The map view of the Roles page. A chip per line (a family of jobs) switches
+// between two drawings of the same jobs:
+//   - All lines: the whole network, with its interchanges.
 //   - One line: its stops, where it meets other lines, its jobs, and a card
-//     for the job you pick. The card works out your own route from the ticket.
-//   - A list: every route by family, with whether it has been checked against
-//     real listings. Phones start here; searching always shows it.
-// Everything is drawn at build time. The script only switches views, fills the
-// card, and greys out what the ticket says is behind you.
+//     for the job you pick, with your own route from "Starting as".
+// Everything is drawn at build time. The script switches views, fills the card
+// and greys out what you already know. Searching is the list view's job.
 import NetworkMap from './NetworkMap.astro';
 import { buildNetwork } from '../lib/network';
+import { BACKGROUND_GROUPS } from '../lib/schema';
 import { content, listOf } from '../lib/site';
 
 const c = content();
@@ -40,7 +39,6 @@ const lines = net.lines.map((l) => {
     stops,
     meets: meets.size,
     jobs: l.roles.map((r) => ({ id: r.id, title: r.title })),
-    desc: `${l.roles.length} ${l.roles.length === 1 ? 'route' : 'routes'} on this line. Most of their hiring lists call at ${listOf(stops.map((s) => s.title))}.`,
   };
 });
 
@@ -57,23 +55,25 @@ const cardData = {
   ),
 };
 const total = lines.reduce((n, l) => n + l.jobs.length, 0);
-const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 ---
 
 <div class="lx" data-lx>
-  <div class="lx-tools" data-reveal>
-    <label class="lx-search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-      <span class="visually-hidden">Find a job</span>
-      <input type="search" placeholder="Find a job, like analyst or engineer" autocomplete="off" data-lx-q />
-    </label>
-    <div class="lx-switch" role="group" aria-label="View">
-      <button type="button" data-lx-view="map" aria-pressed="true">Map</button>
-      <button type="button" data-lx-view="list" aria-pressed="false">List</button>
-    </div>
-  </div>
+  <label class="lx-from">
+    <span>Starting as</span>
+    <select data-lx-from>
+      <option value="">The very beginning</option>
+      {BACKGROUND_GROUPS.map((g) => (
+        <optgroup label={g.title}>
+          {c.backgrounds.filter((b) => b.group === g.id).map((b) => <option value={b.id}>{b.title}</option>)}
+        </optgroup>
+      ))}
+      <optgroup label="Already working as">
+        {c.roles.filter((r) => r.kind !== 'exam').map((r) => <option value={`role:${r.id}`}>{r.title}</option>)}
+      </optgroup>
+    </select>
+  </label>
 
-  <div class="lx-chips" role="group" aria-label="Lines" data-reveal style="--delay: 0.06s">
+  <div class="lx-chips" role="group" aria-label="Lines">
     <button type="button" class="lx-chip" data-lx-chip="" aria-pressed="true">
       <span class="lx-swatch all" aria-hidden="true"></span>All lines <span class="lx-n num">{total}</span>
     </button>
@@ -84,26 +84,24 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     ))}
   </div>
 
-  <div class="lx-map" data-lx-pane="map" data-reveal style="--delay: 0.1s">
-    <NetworkMap chips={false} />
+  <div class="lx-map" data-lx-pane="map" hidden>
+    <NetworkMap />
   </div>
 
   <div class="lx-line" data-lx-pane="line" hidden>
     {lines.map((l) => (
       <div class="lp" data-lp={l.id} data-line={l.id} hidden>
         <div class="lp-left">
-          <p class="lp-kicker">Selected line</p>
           <h3 class="lp-title"><span class="lp-bar" aria-hidden="true"></span>{l.full}</h3>
-          <p class="lp-desc">{l.desc}</p>
           <ul class="lp-key">
             <li><span class="k-inter" aria-hidden="true"></span>Shared with another line</li>
             <li><span class="k-stop" aria-hidden="true"></span>On most of its hiring lists</li>
-            <li><span class="k-passed" aria-hidden="true"></span>Behind you, going by your ticket</li>
+            <li><span class="k-passed" aria-hidden="true"></span>You already know this</li>
           </ul>
         </div>
         <div class="lp-mid">
           <div class="lp-stops">
-            <p class="lp-kicker">Stops most jobs call at</p>
+            <p class="lp-kicker">Stops most of these jobs share</p>
             <ol class="lp-rail">
               {l.stops.map((s, i) => (
                 <li class:list={['lp-st', { inter: s.inter }]} data-stop={s.id} style={`--i:${i}`}>
@@ -114,7 +112,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
             </ol>
           </div>
           <div class="lp-jobs">
-            <p class="lp-kicker">{l.jobs.length} {l.jobs.length === 1 ? 'job' : 'jobs'} at the end of the line</p>
+            <p class="lp-kicker">{l.jobs.length === 1 ? 'Job' : 'Jobs'}</p>
             <ul>
               {l.jobs.map((j, i) => (
                 <li style={`--i:${i}`}>
@@ -131,7 +129,6 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     <button type="button" class="lx-back" data-lx-close tabindex="-1" aria-label="Close the job card"></button>
     <aside class="lx-card" data-lx-card tabindex="-1" aria-labelledby="lx-board">
       <div class="lx-card-top">
-        <p class="lp-kicker">Where the line ends</p>
         <button type="button" class="lx-x" data-lx-close aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
@@ -139,54 +136,20 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       <p><span class="board lx-board" id="lx-board" data-lx-title></span></p>
       <p class="lx-sum" data-lx-sum></p>
       <dl class="lx-facts" data-lx-facts></dl>
-      <p class="lp-kicker">Its hiring list</p>
+      <p class="lp-kicker">To get hired</p>
       <ul class="lx-hire" data-lx-hire></ul>
       <a class="lx-go" data-lx-go href={withBase('/roles')} data-board-from="#lx-board">Plan my route <span aria-hidden="true">&rarr;</span></a>
-      <p class="lx-note faint" data-lx-note>Pick where you're starting from in the ticket at the top to see your own route.</p>
+      <p class="lx-note faint" data-lx-note>Choose where you’re starting from above to see your own time.</p>
     </aside>
   </div>
 
-  <div class="lx-list" data-lx-pane="list" hidden>
-    <div class="lx-all" data-lx-all>
-      <div>
-        <p class="lx-all-h">Every job, on one page</p>
-        <p class="quiet">All {jobCount} job titles are on the All roles page, grouped by route. Here, pick a line above to see just its jobs, or search to find one.</p>
-      </div>
-      <a class="lx-tile lx-all-go" href={withBase('/roles')}>See all roles<span class="lx-ar" aria-hidden="true">&rarr;</span></a>
-    </div>
-    {lines.map((l) => (
-      <section class="lx-fam" data-lx-fam={l.id} data-line={l.id} hidden>
-        <h3 class="lx-fam-h">{l.full} <span class="lx-n num" data-lx-count>{l.jobs.length} {l.jobs.length === 1 ? 'job' : 'jobs'}</span></h3>
-        <ul class="lx-tiles">
-          {l.jobs.map((r) => (
-            <li data-lx-row data-title={r.title.toLowerCase()}>
-              <a class="lx-tile" href={withBase(`/roles/${r.id}`)} data-lx-open={r.id}>
-                {r.title}<span class="lx-ar" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-    <p class="lx-none" data-lx-none hidden>No job matches that yet. Try a shorter word, like "analyst".</p>
-  </div>
   <script type="application/json" id="lx-data" set:html={JSON.stringify(cardData)} />
 </div>
 
-<script is:inline>
-  // Phones open on the list. Set before the first paint so nothing jumps.
-  (() => {
-    const lx = document.currentScript.previousElementSibling;
-    if (!matchMedia('(max-width: 760px)').matches) return;
-    lx.querySelector('[data-lx-pane="map"]').hidden = true;
-    lx.querySelector('[data-lx-pane="list"]').hidden = false;
-    lx.querySelectorAll('[data-lx-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxView === 'list')));
-  })();
-</script>
-
 <script>
   import { withBase } from '../lib/base';
-  import { planPath, type ConceptNode } from '../lib/graph';
+  import { planPath, withPrerequisites } from '../lib/graph';
+  import { readProgress } from '../lib/progress';
   import { duration } from '../lib/coaches';
   import { midSentence } from '../lib/text';
 
@@ -200,80 +163,29 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     const data: LxData = JSON.parse(document.getElementById('lx-data')!.textContent!);
     const $ = <T extends Element = HTMLElement>(s: string) => lx.querySelector<T>(s)!;
     const $$ = <T extends Element = HTMLElement>(s: string) => [...lx.querySelectorAll<T>(s)];
-    let nodes: ConceptNode[] = [];
-    let hireOf: Record<string, { hire: string[] }> = {};
-    let titleOf = new Map<string, string>();
+    const loadPlanner = () => import('virtual:terminus-planner').then((m) => m.default);
+    let planner: Awaited<ReturnType<typeof loadPlanner>> | undefined;
     let loading = false;
-    let expanded = false;
-    // The ticket already contains every variant. Materialise extra rows only for a search.
-    function addVariants() {
-      expanded = true;
-      const parents = new Map($$<HTMLAnchorElement>('[data-lx-open]').map(a => [a.dataset.lxOpen, a]));
-      for (const option of document.querySelectorAll<HTMLOptionElement>('option[data-variant-of]')) {
-        const parent = parents.get(option.dataset.variantOf);
-        if (!parent) continue;
-        const row = parent.closest('li')!.cloneNode(true) as HTMLLIElement;
-        row.dataset.variant = '';
-        row.dataset.title = option.text.toLowerCase();
-        const link = row.querySelector('a')!;
-        delete link.dataset.lxOpen;
-        link.firstChild!.textContent = option.text;
-        link.title = `On the ${data.roles[option.dataset.variantOf!]!.t} route`;
-        link.href = withBase(`/roles/${option.value}${fromId ? '?from=' + encodeURIComponent(fromId) : ''}`);
-        parent.closest('ul')!.append(row);
-      }
-    }
 
-    const panes = { map: $('[data-lx-pane="map"]'), line: $('[data-lx-pane="line"]'), list: $('[data-lx-pane="list"]') };
+    const panes = { map: $('[data-lx-pane="map"]'), line: $('[data-lx-pane="line"]') };
     const chips = $$<HTMLButtonElement>('[data-lx-chip]');
-    const views = $$<HTMLButtonElement>('[data-lx-view]');
-    const q = $<HTMLInputElement>('[data-lx-q]');
     const card = $('[data-lx-card]');
     const phone = matchMedia('(max-width: 760px)');
     const motion = () => document.documentElement.classList.contains('motion');
 
-    let view: 'map' | 'list' = phone.matches ? 'list' : 'map';
     let line: string | null = null;
     let role: string | null = null;
     let known = new Set<string>();
     let pace = 10;
     let fromId = '';
     let fromLabel = '';
-    let wanted = '';
     let flip = false;
 
     function render() {
-      const query = q.value.trim().toLowerCase();
-      if (query && !expanded) addVariants();
-      const showList = view === 'list' || query !== '';
-      panes.map.hidden = showList || line !== null;
-      panes.line.hidden = showList || line === null;
-      panes.list.hidden = !showList;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.lxChip || null) === (query ? null : line))));
-      views.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxView === (showList ? 'list' : 'map'))));
-      if (!panes.line.hidden) $$('[data-lp]').forEach((p) => (p.hidden = p.dataset.lp !== line));
-      if (showList) {
-        // All lines is the All roles page's job; here it's a pointer there. A line shows its
-        // jobs as tiles, and a search shows the matching tiles from every line.
-        let shown = 0;
-        $('[data-lx-all]').hidden = query !== '' || line !== null;
-        for (const fam of $$('[data-lx-fam]')) {
-          let n = 0;
-          let i = 0;
-          for (const row of fam.querySelectorAll<HTMLElement>('[data-lx-row]')) {
-            const hit = query ? row.dataset.title!.includes(query) : !('variant' in row.dataset);
-            row.hidden = !hit;
-            if (hit) {
-              n++;
-              row.style.setProperty('--i', String(Math.min(i++, 15))); // the ripple stops growing after 15 tiles
-            }
-          }
-          fam.hidden = n === 0 || (!query && fam.dataset.lxFam !== line);
-          fam.querySelector('[data-lx-count]')!.textContent = `${n} ${n === 1 ? 'job' : 'jobs'}`;
-          if (!fam.hidden) shown += n;
-        }
-        $('[data-lx-none]').hidden = !query || shown > 0;
-      }
+      panes.map.hidden = line !== null;
+      panes.line.hidden = line === null;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.lxChip || null) === line)));
+      $$('[data-lp]').forEach((p) => (p.hidden = p.dataset.lp !== line));
       if (!panes.map.hidden) dispatchEvent(new Event('resize'));
     }
 
@@ -289,10 +201,9 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     function pickLine(id: string | null, r?: string) {
       line = id;
       if (id) {
-        const roles = data.roles;
-        role = r ?? (wanted && roles[wanted]?.l === id ? wanted : data.lines[id]!.first);
+        role = r ?? data.lines[id]!.first;
         render();
-        if (!panes.line.hidden) draw(id);
+        draw(id);
         fill(false);
       } else {
         role = null;
@@ -304,27 +215,23 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     const fmt = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
     function fill(animate = true) {
       if (!role) return;
-      if (!nodes.length && !loading) {
+      if (!planner && !loading) {
         loading = true;
-        void import('virtual:terminus-planner').then(m => {
-          nodes = m.default.concepts;
-          hireOf = m.default.roles;
-          titleOf = new Map(m.default.concepts.map((x) => [x.id, x.title]));
-          fill(false);
-        }).catch(() => { loading = false; });
+        void loadPlanner().then((p) => { planner = p; fill(false); }).catch(() => { loading = false; });
       }
       const r = data.roles[role]!;
       $$<HTMLButtonElement>('[data-lx-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lxRole === role)));
       $('[data-lx-title]').textContent = r.t;
       $('[data-lx-sum]').textContent = r.s;
       const facts: [string, string][] = [];
-      const hire = hireOf[role]?.hire ?? [];
-      if (nodes.length) {
+      const hire = planner?.roles[role]?.hire ?? [];
+      if (planner) {
+        const nodes = planner.concepts;
         const full = planPath(nodes, hire, new Set());
         if (known.size) {
           const mine = planPath(nodes, hire, known);
           const behind = full.steps.length - mine.steps.length;
-          facts.push([`From ${midSentence(fromLabel)}`, behind ? `${fmt(behind, 'stop', 'stops')} behind you` : 'Nothing behind you yet']);
+          facts.push([`From ${midSentence(fromLabel)}`, behind ? `${fmt(behind, 'stop', 'stops')} already covered` : 'Nothing covered yet']);
           facts.push([`The rest at ${pace} hours a week`, mine.steps.length ? `${fmt(mine.steps.length, 'stop', 'stops')}, ${duration(mine.totalHours, pace)}` : 'Nothing left']);
         } else {
           facts.push(['From the very beginning', fmt(full.steps.length, 'stop', 'stops')]);
@@ -348,17 +255,16 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       $('[data-lx-hire]').replaceChildren(
         ...hire.map((id) => {
           const li = document.createElement('li');
-          li.textContent = titleOf.get(id)!;
+          li.textContent = planner!.concepts.find((x) => x.id === id)!.title;
           if (known.has(id)) {
             li.className = 'passed';
-            li.title = 'Already behind you';
+            li.title = 'You already know this';
           }
           return li;
         }),
       );
       $<HTMLAnchorElement>('[data-lx-go]').href = withBase(`/roles/${role}${fromId ? `?from=${encodeURIComponent(fromId)}` : ''}`);
-      $('[data-lx-note]').hidden = known.size > 0;
-      for (const st of $$(`[data-lp] [data-stop]`)) st.classList.toggle('passed', known.has(st.dataset.stop!));
+      $('[data-lx-note]').hidden = fromId !== '' || known.size > 0;
       if (animate && motion()) {
         flip = !flip;
         card.classList.remove('swap-a', 'swap-b');
@@ -383,17 +289,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
       if (refocus) opener?.focus({ preventScroll: true });
     }
 
-    chips.forEach((c) => c.addEventListener('click', () => {
-      q.value = '';
-      pickLine(c.dataset.lxChip || null);
-    }));
-    views.forEach((b) => b.addEventListener('click', () => {
-      view = b.dataset.lxView as 'map' | 'list';
-      q.value = '';
-      render();
-      if (line && !panes.line.hidden) draw(line);
-    }));
-    q.addEventListener('input', render);
+    chips.forEach((c) => c.addEventListener('click', () => pickLine(c.dataset.lxChip || null)));
     $$<HTMLButtonElement>('[data-lx-role]').forEach((b) => b.addEventListener('click', () => {
       role = b.dataset.lxRole!;
       fill();
@@ -403,94 +299,81 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     card.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
     phone.addEventListener('change', () => { if (!phone.matches) closeSheet(false); });
 
-    // A route in the list opens its line, with its card. Variants and modified clicks go to the page.
-    $$<HTMLAnchorElement>('[data-lx-open]').forEach((a) => a.addEventListener('click', (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      const id = a.dataset.lxOpen!;
-      view = 'map';
-      q.value = '';
-      pickLine(data.roles[id]!.l, id);
-      lx.scrollIntoView({ behavior: motion() ? 'smooth' : 'auto', block: 'start' });
-      openSheet(a);
-    }));
-
     // "Show its line" on the map's job card.
     document.addEventListener('terminus:show-line', (e) => {
       const id = (e as CustomEvent<{ role: string }>).detail.role;
       if (data.roles[id]) pickLine(data.roles[id]!.l, id);
     });
 
-    // The ticket says where you're starting and where you want to go.
-    document.addEventListener('terminus:ticket', (e) => {
-      const d = (e as CustomEvent<{ known: string[]; pace?: number; fromId?: string; fromLabel?: string; to?: string }>).detail;
-      known = new Set(d.known);
-      pace = d.pace ?? 10;
-      fromId = d.fromId ?? '';
-      for (const a of $$<HTMLAnchorElement>('[data-lx-row] a')) {
-        a.search = fromId ? '?from=' + encodeURIComponent(fromId) : '';
-      }
-      fromLabel = d.fromLabel || 'your saved progress';
-      wanted = d.to ?? '';
+    // Where you're starting: the link that brought you here, or your saved progress.
+    const start = $<HTMLSelectElement>('[data-lx-from]');
+    async function startFrom() {
+      const me = readProgress();
+      fromId = start.value;
+      fromLabel = fromId ? start.selectedOptions[0]!.text : 'your saved progress';
+      pace = me.pace ?? 10;
+      // Links keep the starting point even if the route data fails to load.
+      if (fromId || me.known.length || me.done.length) planner ??= await loadPlanner().catch(() => undefined);
+      if (fromId !== start.value) return;
+      const job = planner?.jobs.find((j) => j.id === fromId);
+      const degree = planner?.backgrounds.find((b) => b.id === fromId);
+      known = new Set([
+        ...(job ? withPrerequisites(planner!.concepts, job.knows) : degree?.knows ?? []), ...me.known, ...me.done,
+      ]);
+      document.dispatchEvent(new CustomEvent('terminus:start', { detail: { known: [...known], fromId } }));
       fill(false);
-      for (const st of $$(`[data-lp] [data-stop]`)) st.classList.toggle('passed', known.has(st.dataset.stop!));
-    });
-
-    render();
+      for (const st of $$('[data-lp] [data-stop]')) st.classList.toggle('passed', known.has(st.dataset.stop!));
+    }
+    start.value = new URLSearchParams(location.search).get('from') ?? readProgress().background ?? '';
+    if (start.selectedIndex < 0) start.value = '';
+    start.addEventListener('change', () => { void startFrom(); });
+    // Draw and fetch nothing until the map view is open. The whole network is too
+    // small to read on a phone, so phones open on the first line.
+    new IntersectionObserver(([seen], watch) => {
+      if (!seen!.isIntersecting) return;
+      watch.disconnect();
+      pickLine(phone.matches ? chips[1]!.dataset.lxChip! : null);
+      void startFrom();
+    }).observe(lx);
   }
 </script>
 
 <style>
-  .lx { margin-top: 30px; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .lx-tools { display: flex; flex-wrap: wrap; gap: 10px; }
-  .lx-search {
-    flex: 1 1 280px; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px;
-    border: 2px solid var(--ink); background: var(--paper);
-  }
-  .lx-search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
-  .lx-search input { flex: 1; min-width: 0; height: 46px; border: 0; background: none; font: inherit; color: var(--ink); outline: none; }
-  .lx-search:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .lx-switch { display: flex; border: 2px solid var(--ink); }
-  .lx-switch button {
-    min-width: 76px; min-height: 50px; padding: 4px 16px 0; border: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.2rem; transition: background-color 0.2s ease, color 0.2s ease;
-  }
-  .lx-switch button + button { border-left: 2px solid var(--ink); }
-  .lx-switch button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+  .lx { margin-top: 20px; }
+  .lx-from { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 700; font-size: var(--t-md); }
+  .lx-from select { min-height: 44px; max-width: 100%; padding: 6px 12px; border: 1px solid var(--line-field); background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; }
 
   .lx-chips {
     display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 10px;
     scrollbar-width: thin;
   }
   .lx-chip {
-    flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 5px 16px 1px;
-    border: 2px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: var(--chip-shadow);
-    font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.18rem; line-height: 1;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 3px 14px;
+    border: 1px solid var(--line-field); background: var(--paper); color: var(--ink);
+    font-family: var(--sign); font-weight: 600; font-size: var(--s-md); line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
-  .lx-chip:hover { transform: translateY(-2px); }
+  .lx-chip:hover { border-color: var(--ink); }
   .lx-chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-  .lx-swatch { width: 6px; height: 22px; margin-top: -4px; background: var(--c); }
+  .lx-swatch { width: 6px; height: 20px; background: var(--c); }
   .lx-swatch.all { background: var(--yellow); }
-  .lx-n { font-family: var(--text); font-size: 0.82rem; font-weight: 700; margin-top: -2px; opacity: 0.8; }
+  .lx-n { font-family: var(--text); font-size: var(--t-sm); font-weight: 400; }
   .lx-map { margin-top: 6px; }
+  .lx-map[hidden] { display: none; }
   .lx-map :global(.netmap) { margin-top: 0; }
 
   /* One line: who it is, its stops and jobs, and the card for the job you pick. */
   .lx-line {
     position: relative; display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) minmax(0, 340px);
-    margin-top: 6px; min-height: 520px; border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow);
-    animation: rise 0.3s ease;
+    margin-top: 6px; border: 1px solid var(--line-field); background: var(--paper);
   }
   .lx-line[hidden] { display: none; }
   .lp:not([hidden]) { display: contents; }
-  .lp-kicker { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-  .lp-left { padding: 26px 24px; border-right: 1.5px solid var(--ink); }
-  .lp-title { display: flex; gap: 12px; align-items: flex-start; margin-top: 6px; font-size: clamp(1.9rem, 2.8vw, 2.5rem); font-weight: 700; line-height: 0.98; }
+  .lp-kicker { font-family: var(--sign); font-weight: 600; font-size: var(--s-sm); color: var(--ink-2); }
+  .lp-left { padding: 26px 24px; border-right: 1px solid var(--rule); }
+  .lp-title { display: flex; gap: 12px; align-items: flex-start; font-size: var(--s-xl); font-weight: 700; line-height: 0.98; }
   .lp-bar { flex: none; width: 8px; height: 0.9em; margin-top: 0.02em; background: var(--c); }
-  .lp-desc { margin-top: 12px; font-size: 0.95rem; color: var(--ink-2); }
-  .lp-key { list-style: none; padding: 14px 0 0; margin: 18px 0 0; border-top: 1.5px solid var(--rule); display: grid; gap: 8px; font-size: 0.88rem; color: var(--ink-2); }
+  .lp-key { list-style: none; padding: 14px 0 0; margin: 18px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; font-size: var(--t-sm); color: var(--ink-2); }
   .lp-key li { display: flex; align-items: center; gap: 10px; }
   .lp-key span { flex: none; width: 16px; height: 16px; margin: 0 5px; border: 3px solid var(--c); border-radius: 50%; }
   .lp-key .k-inter { width: 26px; margin: 0; border-color: var(--ink); border-radius: 8px; }
@@ -498,9 +381,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
 
   .lp-mid {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px 34px; align-items: stretch;
-    padding: 28px 26px; background-color: var(--paper);
-    background-image: linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
-    background-size: 24px 24px;
+    padding: 24px 26px;
   }
   .lp-stops { position: relative; }
   .lp-rail { position: relative; list-style: none; padding: 0; margin: 14px 0 0; }
@@ -524,8 +405,8 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   .drawn .lp-st { opacity: 1; transform: none; }
   .lp-node { position: relative; width: 20px; height: 20px; margin: 2px 0 0 6px; border: 4px solid var(--c); border-radius: 50%; background: var(--paper); }
   .inter .lp-node { width: 30px; margin-left: 1px; border-color: var(--ink); border-radius: 10px; }
-  .lp-name { display: block; font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.25rem; line-height: 1.05; padding-top: 3px; }
-  .lp-change { display: block; margin-top: 2px; font-size: 0.82rem; line-height: 1.35; color: var(--ink-2); }
+  .lp-name { display: block; font-family: var(--sign); font-weight: 600; font-size: var(--s-md); line-height: 1.05; padding-top: 3px; }
+  .lp-change { display: block; margin-top: 2px; font-size: var(--t-sm); line-height: 1.35; color: var(--ink-2); }
   .lp-st.passed .lp-node { border-color: var(--ink-3); background: var(--ink-3); }
   .lp-st.passed .lp-name { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 2px; }
 
@@ -537,88 +418,51 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   .lp-jobs li::before { content: ''; position: absolute; left: -22px; top: 50%; width: 22px; height: 4px; margin-top: -2px; background: var(--c); }
   .drawn .lp-jobs li { opacity: 1; }
   .lp-job {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 7px 14px 3px;
-    border: 2px solid var(--ink); background: var(--paper); color: var(--ink); text-align: left;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 50px; padding: 5px 14px;
+    border: 1px solid var(--line-field); background: var(--paper); color: var(--ink); text-align: left;
   }
-  .lp-job:hover { transform: translateX(4px); }
-  .lp-job[aria-pressed='true'] { border-width: 3px; box-shadow: var(--box-shadow); transform: translateX(4px); }
-  .lp-jt { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.2rem; line-height: 1.05; }
-  .lp-ja { font-size: 1.1rem; transition: transform 0.2s ease; }
-  .lp-job:hover .lp-ja { transform: translateX(4px); }
+  .lp-job:hover { border-color: var(--ink); }
+  .lp-job[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .lp-jt { font-family: var(--sign); font-weight: 600; font-size: var(--s-md); line-height: 1.05; }
+  .lp-ja { font-size: var(--t-base); }
 
   .lx-card {
     grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 24px;
-    border-left: 1.5px solid var(--ink); background: color-mix(in srgb, var(--yellow) 15%, var(--paper));
+    border-left: 1px solid var(--rule);
   }
   .lx-card:focus { outline: none; }
   .lx-card.swap-a { animation: swap-a 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .lx-card.swap-b { animation: swap-b 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   @keyframes swap-a { from { opacity: 0.2; transform: translateX(18px); } }
   @keyframes swap-b { from { opacity: 0.2; transform: translateX(18px); } }
-  .lx-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .lx-x { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); background: var(--paper); }
+  .lx-card-top { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+  .lx-x { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ink); background: var(--paper); }
   .lx-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-  .lx-board { font-size: 1.6rem; }
-  .lx-sum { font-size: 0.95rem; color: var(--ink-2); }
+  .lx-board { font-size: var(--s-lg); }
+  .lx-sum { font-size: var(--t-md); color: var(--ink-2); }
   .lx-facts { margin: 0; }
-  .lx-facts :global(div) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0 6px; border-bottom: 1px solid var(--rule); font-size: 0.93rem; }
+  .lx-facts :global(div) { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: var(--t-md); }
   .lx-facts :global(dt) { color: var(--ink-2); }
-  .lx-facts :global(dd) { margin: 0; text-align: right; font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.12rem; line-height: 1.1; }
+  .lx-facts :global(dd) { margin: 0; text-align: right; font-family: var(--sign); font-weight: 700; font-size: var(--s-sm); line-height: 1.1; }
   .lx-hire { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .lx-hire :global(li) { font-size: 0.82rem; font-weight: 600; line-height: 1.4; padding: 2px 8px 1px; border: 1.5px solid var(--ink); background: var(--paper); }
+  .lx-hire :global(li) { font-size: var(--t-sm); font-weight: 600; line-height: 1.4; padding: 2px 8px; border: 1px solid var(--line-field); background: var(--paper); }
   .lx-hire :global(li.passed) { border-color: var(--ink-3); color: var(--ink-3); background: transparent; text-decoration: line-through; }
   .lx-go {
-    display: flex; justify-content: center; gap: 10px; margin-top: 6px; padding: 14px 18px 9px;
-    background: var(--yellow); color: var(--on-yellow); border: 3px solid var(--on-yellow); text-decoration: none;
-    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.35rem; line-height: 1;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex; justify-content: center; gap: 10px; margin-top: 6px; padding: 12px 18px;
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    font-family: var(--sign); font-weight: 700; font-size: var(--s-lg); line-height: 1;
   }
-  .lx-go:hover { transform: translate(-2px, -2px); box-shadow: var(--box-shadow); }
-  .lx-note { font-size: 0.82rem; text-align: center; }
+  .lx-go:hover { background: var(--ink-2); }
+  .lx-note { font-size: var(--t-sm); text-align: center; }
   .lx-back { display: none; }
-
-  /* The list: a pointer to All roles, or one line's jobs as tiles. */
-  .lx-list { display: grid; gap: 40px; margin-top: 10px; }
-  .lx-list[hidden], .lx-list [hidden] { display: none; }
-  .lx-all {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 26px 28px;
-    border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow); animation: rise 0.35s ease both;
-  }
-  .lx-all > div { flex: 1 1 420px; min-width: 0; }
-  .lx-all-h { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.9rem; line-height: 1; }
-  .lx-all .quiet { margin-top: 8px; }
-  .lx-fam { animation: rise 0.35s ease both; }
-  .lx-fam-h {
-    display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding-bottom: 10px; border-bottom: 6px solid var(--c);
-    font-size: clamp(1.5rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1;
-  }
-  .lx-tiles { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .lx-tiles li { animation: rise 0.35s ease both; animation-delay: calc(var(--i, 0) * 25ms); }
-  .lx-tile {
-    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 100%; min-height: 64px;
-    padding: 8px 14px 4px 22px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.22rem; line-height: 1.05;
-    transition: background-color 0.15s ease, padding-left 0.15s ease;
-  }
-  .lx-tile::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--c); }
-  .lx-tile:hover { background: var(--platform); padding-left: 30px; }
-  .lx-ar { flex: none; font-family: var(--text); font-size: 1.05rem; opacity: 0; transform: translateX(-6px); transition: opacity 0.15s ease, transform 0.2s ease; }
-  .lx-tile:hover .lx-ar, .lx-tile:focus-visible .lx-ar { opacity: 1; transform: none; }
-  .lx-all-go { --c: var(--yellow); flex: none; height: auto; min-height: 56px; font-size: 1.3rem; }
-  .lx-all-go .lx-ar { opacity: 1; transform: none; }
 
   @media (max-width: 1100px) {
     .lx-line { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); }
-    .lp-left { grid-column: 1 / -1; border-right: 0; border-bottom: 1.5px solid var(--ink); }
+    .lp-left { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--rule); }
     .lx-card { grid-column: 2; grid-row: 2; }
   }
   @media (max-width: 760px) {
     .lx-chips { mask-image: linear-gradient(90deg, #000 88%, transparent); }
-    .lx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .lx-tile { min-height: 58px; padding: 7px 10px 3px 18px; font-size: 1.1rem; }
-    .lx-tile:hover { padding-left: 24px; }
-    .lx-all { padding: 20px 18px; }
     .lx-line { grid-template-columns: minmax(0, 1fr); }
     .lp-left { padding: 18px 16px; }
     .lp-mid { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; gap: 0; }
@@ -631,7 +475,7 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
     .lp-jobs .lp-kicker { margin-top: 14px; }
     .lx-card {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 82vh; overflow-y: auto;
-      border: 0; border-top: 3px solid var(--ink); box-shadow: 0 -8px 0 -2px var(--yellow);
+      border: 0; border-top: 1px solid var(--ink);
       transform: translateY(110%); visibility: hidden; animation: none !important;
       transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.35s;
     }
@@ -646,7 +490,6 @@ const jobCount = c.roles.filter((r) => r.kind !== 'exam').length;
   }
   @media (prefers-reduced-motion: reduce) {
     .lp-st, .lp-jobs li { opacity: 1; transform: none; }
-    .lx-all, .lx-fam, .lx-tiles li { animation: none; }
     .lp-rail::before, .lp-rail::after, .lp-jobs ul::before { transform: none; }
   }
 </style>

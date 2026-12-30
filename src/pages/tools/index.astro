@@ -1,7 +1,7 @@
 ---
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
-import MediaIcon from '../../components/MediaIcon.astro';
+import ShowAll from '../../components/ShowAll.astro';
 import { content, listOf } from '../../lib/site';
 import { MEDIA } from '../../lib/schema';
 import { firstSentence, toolTerms } from '../../lib/tools';
@@ -10,8 +10,9 @@ import { stopDetails } from '../../lib/stops';
 const c = content();
 const byId = new Map(c.concepts.map((x) => [x.id, x]));
 const details = new Map(stopDetails(c).map((d) => [d.id, d]));
-const HAVE = { read: 'something to read', watch: 'a video course', practice: 'somewhere to practise' } as const;
 const LABEL = { read: 'Read', watch: 'Watch', practice: 'Practise' } as const;
+
+const START = ['programming-basics', 'html-css', 'sql', 'git'];
 
 // Shelves can contain tools from several areas. Use the shelf's subject for the marker.
 const shelfAreas: Record<string, string> = {
@@ -35,7 +36,6 @@ const shelves = c.toolGroups.map((g) => ({
     };
   }),
 }));
-const count = shelves.reduce((n, s) => n + s.items.length, 0);
 ---
 
 <Base
@@ -46,24 +46,17 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Tools</span></h1>
-      <p class="k-lede">
-        Choose a skill, check what to learn first and try a short exercise. Study times cover the tool itself. Each guide also shows the full route from scratch.
+      <p class="k-lede">Learn one language, framework, database or platform, with an exercise for each.</p>
+      <p>
+        Start with {START.map((id, i) => <>{i > 0 && (i === START.length - 1 ? ' or ' : ', ')}<a href={withBase('/tools/' + id)}>{byId.get(id)!.title}</a></>)}.
       </p>
     </div>
-    <dl class="k-glance">
-      <div><dt>Tools</dt><dd class="k-big num">{count}</dd></div>
-      <div><dt>Shelves</dt><dd class="k-big num">{shelves.length}</dd></div>
-      <div><dt>Start with</dt><dd class="k-tiles">
-        {['programming-basics', 'html-css', 'sql', 'git'].map(id => <a class="k-tile" data-area={byId.get(id)!.area} style="--c:var(--line)" href={withBase('/tools/' + id)}>{byId.get(id)!.title}</a>)}
-      </dd></div>
-      <div><dt>Formats</dt><dd class="have-key">{MEDIA.map((m) => <span><MediaIcon medium={m} /> {LABEL[m]}</span>)}</dd></div>
-    </dl>
   </header>
 
-  <form hidden role="search" aria-label="Filter tools" class="tool-filters">
-    <input type="search" name="q" aria-label="Search tools" placeholder="Search tools, topics or skills" />
-    <select name="shelf" aria-label="Shelf">
-      <option value="">All shelves</option>
+  <form hidden role="search" aria-label="Filter tools" class="filters">
+    <input type="search" name="q" aria-label="Search tools" placeholder="Search tools or skills" />
+    <select name="shelf" aria-label="Category">
+      <option value="">All categories</option>
       {shelves.map(s => <option value={s.id}>{s.title}</option>)}
     </select>
     <select name="time" aria-label="Study time">
@@ -76,50 +69,45 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
       <option value="">All formats</option>
       {MEDIA.map(m => <option value={m}>{LABEL[m]}</option>)}
     </select>
-    <select name="status" aria-label="Study status">
-      <option value="">All tools</option><option value="saved">Bookmarked</option>
-      <option value="started">In progress</option><option value="done">Completed</option>
+    <select name="status" aria-label="My activity">
+      <option value="">All activity</option><option value="saved">Saved</option>
+      <option value="started">In progress</option><option value="done">Done</option>
       <option value="known">Already known</option><option value="new">Not started</option>
     </select>
     <label><input type="checkbox" name="starter" /> No prerequisites</label>
     <button type="reset" class="text-button">Clear filters</button>
     <p role="status"></p>
   </form>
-  <p role="alert" data-tool-warning hidden>Browser storage is unavailable. Bookmarks will last only on this page.</p>
-  <nav class="k-chips" aria-label="Shelves">
-    {shelves.map((s) => <a class="k-chip" data-area={shelfAreas[s.id] ?? s.items[0].area} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.items.length}</b></a>)}
+  <p role="alert" data-tool-warning hidden>Browser storage is blocked. Changes will last only on this page.</p>
+  <nav class="k-chips" aria-label="Categories">
+    {shelves.map((s) => <a class="k-chip" href={`#shelf-${s.id}`}>{s.title} <b>{s.items.length}</b></a>)}
   </nav>
 
   {
-    shelves.map((s, si) => (
-      <section data-shelf={s.id} class="k-sec" aria-labelledby={`shelf-${s.id}-title`} id={`shelf-${s.id}`}>
-        <p class="k-label" id={`shelf-${s.id}-title`}><span class="k-n">{String(si + 1).padStart(2, '0')}</span>{s.title}</p>
-        <ul class="k-grid shelf">
+    shelves.map((s) => (
+      <section data-shelf={s.id} class="k-sec" data-area={shelfAreas[s.id] ?? s.items[0].area} aria-labelledby={`shelf-${s.id}-title`} id={`shelf-${s.id}`}>
+        <h2 class="k-h2" id={`shelf-${s.id}-title`}>{s.title}</h2>
+        <ul class="k-grid fold">
           {s.items.map((t) => (
-            <li data-area={t.area} data-tool={t.id} data-terms={t.keywords}
+            <li data-tool={t.id} data-terms={t.keywords}
               data-hours={t.hours} data-formats={t.have.join(' ')} data-first={t.first.length}>
-              <div class="k-card" style="--c: var(--line)">
+              <div class="k-card">
                 <div class="k-card-top">
-                  <a class="k-card-t" href={withBase(`/tools/${t.id}`)}>{t.title}</a>
-                  <span class="k-tag num">{t.hours} h</span>
+                  <a class="k-card-t cover" href={withBase(`/tools/${t.id}`)}>{t.title}</a>
+                  <span class="k-meta">{t.hours} h</span>
                 </div>
                 <p class="k-card-s tool-summary">{t.outcome}</p>
                 <div class="k-card-f">
-                  <span class="kit" role="img" aria-label={`Has ${listOf(t.have.map((m) => HAVE[m]))}`}>
-                    {MEDIA.map((m) => (
-                      <span title={LABEL[m] + (t.have.includes(m) ? '' : ' unavailable')} class:list={['kit-icon', { off: !t.have.includes(m) }]}>
-                        <MediaIcon medium={m} />
-                      </span>
-                    ))}
-                  </span>
                   <span>{t.first.length > 0 ? `After ${listOf(t.first)}` : 'No prerequisites'}</span>
+                  {t.have.length < MEDIA.length && <span>{listOf(t.have.map((m) => LABEL[m]))} only</span>}
                   <span data-stage></span>
-                  <button hidden type="button" data-bookmark class="text-button" aria-label={'Bookmark ' + t.title}>Bookmark</button>
+                  <button hidden type="button" data-bookmark class="text-button" aria-label={'Save ' + t.title}>Save</button>
                 </div>
               </div>
             </li>
           ))}
         </ul>
+        <ShowAll count={s.items.length} />
       </section>
     ))
   }
@@ -130,7 +118,7 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
   import { readProgress } from '../../lib/progress';
   import { study, updateStudy, showBookmark } from '../../lib/toolStudy';
 
-  const form = document.querySelector<HTMLFormElement>('.tool-filters')!;
+  const form = document.querySelector<HTMLFormElement>('.filters')!;
   const controls = [...form.querySelectorAll('select,input')];
   const shelves = [...document.querySelectorAll<HTMLElement>('section[data-shelf]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-tool]')].map(el => {
@@ -161,11 +149,11 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
     const params = url.searchParams;
     const words = normalise(params.get('q') ?? '').split(' ');
     const progress = readProgress();
-    let shown = 0, finished = 0;
+    document.documentElement.classList.toggle('filtering', params.size > 0);
+    let shown = 0;
     for (const { id, text, duration, shelf, el, save, state } of cards) {
       const status = progress.known.includes(id) ? 'known' : progress.done.includes(id) ? 'done'
         : state.current || state.topics.length ? 'started' : 'new';
-      if (status === 'done') finished++;
       const filter = params.get('status');
       el.hidden = !!((params.has('shelf') && params.get('shelf') !== shelf) ||
         (params.has('starter') && el.dataset.first !== '0') ||
@@ -175,7 +163,7 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
         !words.every(w => text.includes(w)));
       if (!el.hidden) shown++;
       showBookmark(save, state.saved);
-      el.querySelector('[data-stage]')!.textContent = {known:'Already known',done:'Completed',started:'In progress',new:''}[status];
+      el.querySelector('[data-stage]')!.textContent = {known:'Already known',done:'Done',started:'In progress',new:''}[status];
     }
     for (const section of shelves) {
       const chip = document.querySelector<HTMLElement>('.k-chip[href="#' + section.id + '"]')!;
@@ -183,8 +171,8 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
       chip.querySelector('b')!.textContent = String(count);
       section.hidden = chip.hidden = count === 0;
     }
-    form.querySelector('[role=status]')!.textContent = (shown ? shown + ' of ' + cards.length + ' tools'
-      : 'No matches. Try another term or clear filters.') + ' · ' + finished + ' completed in your planner';
+    form.querySelector('[role=status]')!.textContent = !shown ? 'No matches. Try a shorter search or clear the filters.'
+      : (shown < cards.length ? shown + ' of ' : '') + cards.length + ' tools';
   }
   function refresh() {
     for (const card of cards) card.state = study(card.id);
@@ -209,35 +197,7 @@ const count = shelves.reduce((n, s) => n + s.items.length, 0);
 
 <style>
   [hidden] { display: none !important; }
-  .tool-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 28px; }
-  .tool-filters select, .tool-filters [type=search] { font: inherit; min-height: 44px; min-width: 0; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 6px 10px; }
-  .tool-filters [type=search] { flex: 2 1 280px; }
-  .tool-filters select { flex: 1 1 144px; }
-  .tool-filters select[name=shelf] { flex-basis: 220px; }
-  .tool-filters label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-  .tool-filters input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
-  .tool-filters p { font-size: .9rem; color: var(--ink-2); margin-left: auto; }
-  .k-chips { margin-top: 14px; }
-  .k-card-t::after { content: ''; position: absolute; inset: 0; }
   .k-card-t { overflow-wrap: anywhere; }
-  [data-bookmark] { position: relative; min-height: 34px; margin-left: auto; }
-  [data-bookmark][aria-pressed=true] { background: var(--yellow); }
+  [data-bookmark] { position: relative; min-height: 36px; margin-left: auto; }
   [data-stage]:empty { display: none; }
-  @media (max-width: 760px) {
-    .tool-filters [type=search], .tool-filters select[name=shelf] { flex-basis: 100%; }
-    .tool-filters select { flex-basis: 124px; font-size: .9rem; }
-    .tool-filters p { margin-left: 0; }
-  }
-  .k-sec:first-of-type { margin-top: 48px; }
-  .shelf { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
-  .have-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; }
-  .have-key span { display: inline-flex; align-items: center; gap: 6px; }
-  .have-key :global(svg) { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2; }
-  .have-key :global(svg .fill) { fill: var(--ink); stroke: none; }
-  .kit { display: inline-flex; gap: 4px; }
-  /* The icons come from a child component, so these reach in with :global. */
-  .kit-icon :global(svg) { width: 18px; height: 18px; fill: none; stroke: var(--line); stroke-width: 2; display: block; }
-  .kit-icon :global(svg .fill) { fill: var(--line); stroke: none; }
-  .kit-icon.off :global(svg) { stroke: var(--rule); }
-  .kit-icon.off :global(svg .fill) { fill: var(--rule); }
 </style>

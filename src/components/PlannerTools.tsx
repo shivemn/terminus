@@ -19,27 +19,22 @@ export function ClosestJobs({ index, have, exclude, pace }: { index: Index; have
     [index, have, exclude.join()],
   );
 
+  if (!list.length) return null;
   return (
     <section>
       <h2 className="side-heading">Closest jobs from where you are</h2>
-      {have.size === 0 ? (
-        <p className="quiet small">Tick off stops or pick your background, and the jobs you're nearest to show up here.</p>
-      ) : list.length === 0 ? (
-        <p className="quiet small">Nothing yet. Tick off a few stops and check again.</p>
-      ) : (
         <ol className="closest">
           {list.map((j) => (
             <li key={j.id}>
               <a href={withBase(`/roles/${j.id}`)}>{j.title}</a>
               <span className="quiet small">
                 {j.stops === 0
-                  ? ' Its hiring list is all behind you.'
+                  ? ' Nothing left to learn.'
                   : ` ${j.stops} ${j.stops === 1 ? 'stop' : 'stops'} left, ${duration(j.hours, pace)}.`}
               </span>
             </li>
           ))}
         </ol>
-      )}
     </section>
   );
 }
@@ -89,7 +84,7 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
 
   return (
     <details className="side-tool" onToggle={e => setExpanded(e.currentTarget.open)}>
-      <summary className="side-heading">Put it in your calendar</summary>
+      <summary className="side-heading">Add to your calendar</summary>
       <div className="side-tool-body">
       {stops.length === 0 ? (
         <p className="quiet small">Nothing left to schedule on this route.</p>
@@ -116,8 +111,7 @@ export function CalendarExport({ stops, pace, goal, roleId, routePath }: { stops
           {valid && last && (
             <p className="quiet small">
               {sessions.length} study sessions at {pace} hours a week, ending
-              around {last.start.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. Each one names
-              its stop and links to it.
+              around {last.start.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}.
             </p>
           )}
           <button className="btn btn-small" onClick={download} disabled={!valid || sessions.length === 0}>

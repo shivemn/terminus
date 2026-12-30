@@ -160,6 +160,8 @@ async function crawl() {
     const key = u.origin + u.pathname.replace(/\/$/, '');
     if (!anchors.has(key) && !assets.has(key)) issues.add(from + ' missing ' + href);
     else if (u.hash && !anchors.get(key)?.has(decodeURIComponent(u.hash.slice(1)))) {
+      // The planner on a role page opens a stop named in the address, if there is such a stop.
+      if (u.pathname.startsWith(base + '/roles/') && files.includes('stops/' + u.hash.slice(1) + '.json')) continue;
       issues.add(from + ' missing fragment ' + href);
     }
   }
@@ -169,7 +171,7 @@ async function crawl() {
 async function checkTools() {
   const p = await makePage(390);
   await p.goto(url('/tools/'));
-  const filters = p.locator('.tool-filters');
+  const filters = p.locator('.filters');
   await filters.waitFor();
   await filters.locator('[name=q]').fill('golang');
   assert.equal(await p.locator('[data-tool]:visible').count(), 1);
@@ -258,13 +260,14 @@ async function checkCatalogues() {
   const entries = p.locator('[data-entry]:visible');
   const press = async (id, list) => p.locator('[data-id="' + id + '"][data-list="' + list + '"]').click();
   await open('/practice/');
-  await p.emulateMedia({ reducedMotion: 'no-preference' });
-  await p.reload();
-  await p.locator('[data-catalogue] form:visible').waitFor();
-  await p.mouse.move(115, 320);
-  await p.waitForFunction(() => document.querySelector('.canvas-light.active')?.style.transform.includes('115px'));
-  await p.emulateMedia({ reducedMotion: 'reduce' });
-  await p.locator('.canvas-light').waitFor({ state: 'hidden' });
+  // Long groups open with two rows. "Show all" adds the rest and moves focus to the first of them.
+  const group = p.locator('.k-sec').first();
+  const before = await group.locator('[data-entry]:visible').count();
+  const total = Number((await group.locator('[data-show-all]').innerText()).match(/\d+/)[0]);
+  assert.equal(before, 4);
+  await group.locator('[data-show-all]').click();
+  assert.equal(await group.locator('[data-entry]:visible').count(), total);
+  assert(await group.locator('[data-entry]').nth(before).evaluate(el => el.contains(document.activeElement)));
   await search.fill('SQLBolt');
   assert.equal(await entries.count(), 1);
   await entries.locator('.study-task > summary').click();
@@ -519,43 +522,78 @@ async function smoke() {
     await find('.picker-search:visible').fill(text);
     await p.keyboard.press('Enter');
   }
-  await visible('[data-own]');
-  await click('[data-pick]');
-  assert.equal(await find('[data-ride-label]').textContent(), 'Example route');
-  await click('[data-pause]');
-  await click('[data-pause]');
+  // The route appears under the ticket, and every link on it keeps the starting point.
+  await p.getByRole('heading', { name: 'Your route to backend engineer' }).waitFor();
+  assert.match(await find('[data-left-out-text]').textContent(), /and \d+ more\. Your degree covers them/);
+  assert.match(await find('[data-basis]').textContent(), /30 entry-level Naukri listings/);
+  const planned = await p.locator('[data-route-stops] a, [data-route-open]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+  assert(planned.length > 5 && planned.every(href => href.includes('/roles/backend-engineer?from=cs-grad')));
+  const pickTo = async text => {
+    await p.locator('.picker-button').nth(1).click();
+    await find('.picker-search:visible').fill(text);
+    await p.keyboard.press('Enter');
+  };
+  await pickTo('GATE CS');
+  await p.locator('[data-basis-title]', { hasText: 'Syllabus' }).waitFor();
+  await pickTo('Backend engineer');
+  await p.locator('[data-basis-title]', { hasText: 'Checked' }).waitFor();
+  // A stop opens itself on the role page.
+  const firstStop = p.locator('[data-route-stops] a').first();
+  const stopName = await firstStop.textContent();
+  await firstStop.click();
+  await visible('#panel-title');
+  assert.equal(await find('#panel-title').innerText(), stopName);
+
+  // The map is a view of the Roles page, and remembers the starting point.
+  await p.goto(url('/roles/?view=map&from=cs-grad'));
+  assert.equal(await p.locator('#role-filter').isVisible(), false);
+  assert.equal(await find('[data-lx-from]').inputValue(), 'cs-grad');
+  await p.waitForSelector('.st.passed');
   await click('[data-hint-close]');
   for (const action of ['in', 'out', 'fit']) await click(`[data-zoom="${action}"]`);
   assert.equal(await find('[data-zoom-level]').innerText(), '100%');
   await find('a.terminus').press('Enter');
   await visible('[data-card].open');
-  await click('[data-card-close]');
-  await click('[data-lx-chip]:not([data-lx-chip=""])');
-  await click('[data-lx-role]:visible');
-  assert.match(await find('[data-lx-go]').getAttribute('href'), /from=cs-grad/);
-  await click('[data-lx-view=list]');
-  await find('[data-lx-q]').fill('python');
-  await visible('[data-variant] a:visible');
-  const missingTitles = await p.evaluate(() => {
-    const links = new Set(Array.from(document.querySelectorAll('[data-variant] a'), a => new URL(a.href).pathname.split('/').at(-1)));
-    return [...document.querySelectorAll('option[data-variant-of]')].filter(o => !links.has(o.value)).map(o => o.value);
-  });
-  assert.deepEqual(missingTitles, []);
-  assert.match(await find('[data-variant] a:visible').getAttribute('href'), /from=cs-grad/);
-  await click('[data-lx-view=map]');
+  await click('[data-card-show-line]');
+  await visible('[data-lx-go]');
+  await click('[data-lx-chip=""]');
   await p.evaluate(() => {
     for (const chip of document.querySelectorAll('[data-lx-chip]')) {
       chip.click();
       for (const role of document.querySelectorAll('[data-lp]:not([hidden]) [data-lx-role]')) {
         role.click();
-        if (!document.querySelector('[data-lx-go]').href.includes('/roles/' + role.dataset.lxRole + '?from=')) throw new Error(role.dataset.lxRole);
+        if (!document.querySelector('[data-lx-go]').href.includes('/roles/' + role.dataset.lxRole + '?from=cs-grad')) throw new Error(role.dataset.lxRole);
       }
     }
-    for (const step of document.querySelectorAll('button[data-go]')) {
-      step.click();
-      if (document.querySelector('[data-explain]').dataset.step !== step.dataset.go) throw new Error('Explanation step failed');
-    }
   });
+  await find('[data-lx-from]').selectOption('role:python-developer');
+  await p.waitForFunction(() => document.querySelector('[data-lx-go]').href.includes('from=role%3Apython-developer'));
+  await click('[data-view-as=list]');
+  await visible('#role-filter');
+  assert.doesNotMatch(p.url(), /view=/);
+  await click('[data-view-as=map]');
+  assert.match(p.url(), /view=map/);
+  for (const width of [390, 768, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) issues.add('Map view overflow at ' + width);
+  }
+
+  // The whole network is too small to read on a phone, so it opens on one line there.
+  const phonePage = await makePage(390);
+  await phonePage.goto(url('/roles/?view=map'));
+  await phonePage.locator('[data-lx-role]:visible').first().click();
+  await phonePage.locator('.sheet-open [data-lx-go]').waitFor();
+  await phonePage.keyboard.press('Escape');
+  await phonePage.locator('.sheet-open').waitFor({ state: 'detached' });
+  await phonePage.context().close();
+
+  // The ticket itself opens the full plan.
+  await p.goto(url('/'));
+  for (const [i, text] of ['CS or IT graduate', 'Backend engineer'].entries()) {
+    await p.locator('.picker-button').nth(i).click();
+    await find('.picker-search:visible').fill(text);
+    await p.keyboard.press('Enter');
+  }
   await click('.ticket button[type=submit]');
   await p.waitForURL(/roles\/backend-engineer\/?\?from=cs-grad/);
   await hydrate(p);

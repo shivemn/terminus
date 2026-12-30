@@ -5,12 +5,13 @@ import Checkpoint from '../../components/Checkpoint.astro';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import Lessons from '../../components/Lessons.astro';
+import Tiles from '../../components/Tiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
 import RolePlanner from '../../components/RolePlanner';
-import { firstSentence, relatedTools, totalHours } from '../../lib/tools';
+import { relatedTools, totalHours } from '../../lib/tools';
 import { shortTitle } from '../../lib/designs';
 import { content } from '../../lib/site';
-import { BACKGROUND_GROUPS, MEDIA, TIERS } from '../../lib/schema';
+import { BACKGROUND_GROUPS, TIERS } from '../../lib/schema';
 import { stopDetails } from '../../lib/stops';
 import '../../styles/route.css';
 import '../../styles/planner.css';
@@ -35,7 +36,6 @@ const designs = c.designs.filter(d => d.stops.includes(tool.id)).sort((a,b) => {
 const shelf = c.toolGroups.find((g) => g.tools.includes(tool.id))!;
 const byId = new Map(c.concepts.map((x) => [x.id, x]));
 const detail = stopDetails(c).find((d) => d.id === tool.id)!;
-const first = tool.requires.map((id) => byId.get(id)!);
 const inRoles = c.roles.flatMap((r) =>
   TIERS.filter((t) => r.tiers[t.id].includes(tool.id)).map((t) => ({ role: r, tier: t })),
 );
@@ -47,16 +47,6 @@ const builds = tool.requires.map(link);
 const leads = detail.unlocks.map(link);
 
 const n = tool.covers.length;
-// Sections are numbered like the home page; a tool with no topic list skips that one.
-let k = 0;
-const num = () => String(++k).padStart(2, '0');
-const nCovers = n > 0 ? num() : '';
-const nApply = num();
-const nLearn = num();
-const nRoute = num();
-const nRoles = inRoles.length > 0 ? num() : '';
-
-const nRelated = num();
 const TIER_TITLE = { hire: 'To get hired', firstYear: 'In the first year', extra: 'Good to have' } as const;
 const tierGroups = TIERS.map((t) => ({ id: t.id, title: TIER_TITLE[t.id], roles: inRoles.filter((x) => x.tier.id === t.id).map((x) => x.role) })).filter((g) => g.roles.length);
 const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
@@ -64,35 +54,29 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 
 <Base title={tool.title} description={guide.intro} wide>
   <article data-tool-guide={tool.id} data-area={tool.area}>
-    <header class="tool-head">
-      <div class="tool-id">
-        <p class="crumbs quiet"><a href={withBase('/tools')}>Tools</a> / <a href={withBase('/tools#shelf-' + shelf.id)}>{shelf.title}</a></p>
+    <header class="k-head">
+      <div class="k-head-id">
+        <p class="k-crumbs"><a href={withBase('/tools')}>Tools</a> / <a href={withBase('/tools#shelf-' + shelf.id)}>{shelf.title}</a></p>
         <h1><span class="board">{tool.title}</span></h1>
-        <p class="tool-lede">{guide.intro}</p>
+        <p class="k-lede">{guide.intro}</p>
         <div class="tool-actions" data-enhance hidden>
-          <button class="k-chip" type="button" data-bookmark>Bookmark</button>
-          <button class="k-chip" type="button" data-complete>Mark complete</button>
+          <button class="k-chip" type="button" data-bookmark>Save</button>
+          <button class="k-chip" type="button" data-complete>Mark as done</button>
           <button class="text-button" type="button" data-resume hidden>Resume</button>
         </div>
-        <p class="quiet" data-enhance hidden>Completion updates your planner. Bookmarks and topic checks stay in this browser.</p>
-        <p role="alert" data-tool-warning hidden>Storage is unavailable. Changes may be lost when you leave.</p>
+        <p role="alert" data-tool-warning hidden>Browser storage is blocked. Changes may be lost when you leave.</p>
       </div>
-      <dl class="glance" data-reveal>
-        <div><dt>Study time</dt><dd class="glance-big">About <span class="num">{tool.hours}</span> hours
-          {hours > tool.hours && <small class="total">About {hours} hours including prerequisites if starting from scratch.</small>}</dd></div>
+      <dl class="k-glance">
+        <div><dt>Study time</dt><dd>About {tool.hours} hours{hours > tool.hours && `, or ${hours} from scratch`}</dd></div>
         <div>
           <dt>Builds on</dt>
-          <dd>{builds.length ? <span class="chips">{builds.map((x) => <a class="chip" href={x.href}>{x.title}</a>)}</span> : <span class="quiet">Nothing. You can start straight away.</span>}</dd>
+          <dd>{builds.length ? <Tiles items={builds} /> : 'Nothing. You can start here.'}</dd>
         </div>
         {leads.length > 0 && (
-          <div><dt>Leads to</dt><dd><span class="chips">{leads.slice(0, 4).map((x) => <a class="chip" href={x.href}>{x.title}</a>)}</span>
-            {leads.length > 4 && <details class="more"><summary>Show {leads.length - 4} more</summary>
-              <span class="chips">{leads.slice(4).map(x => <a class="chip" href={x.href}>{x.title}</a>)}</span>
-            </details>}
-          </dd></div>
+          <div><dt>Leads to</dt><dd><Tiles items={leads} /></dd></div>
         )}
         {inRoles.length > 0 && (
-          <div><dt>On routes for</dt><dd><a class="glance-big" href="#roles">{titles(inRoles.length)} <span aria-hidden="true">&darr;</span></a></dd></div>
+          <div><dt>Needed for</dt><dd><a href="#roles">{titles(inRoles.length)} <span aria-hidden="true">&darr;</span></a></dd></div>
         )}
       </dl>
     </header>
@@ -102,17 +86,16 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
       <a class="k-chip" href="#learn">Resources</a>
       <a class="k-chip" href="#route">Your route</a>
       {inRoles.length > 0 && <a class="k-chip" href="#roles">Roles</a>}
-      <a class="k-chip" href="#related">Explore next</a>
+      <a class="k-chip" href="#related">Related</a>
     </nav>
 
     {n > 0 && (
       <section aria-labelledby="covers">
-        <p class="sec-label"><span class="sec-n">{nCovers}</span>{lessons ? 'Step by step' : 'What it covers'}</p>
-        <h2 id="covers" class="h2">{lessons ? `Learn ${tool.title} in ${n} lessons.` : `${n} topics to work through.`}</h2>
-        {lessons && <p class="quiet section-note">{lessons.intro} Every query was run and every link opened on {checked}.</p>}
+        <h2 id="covers" class="k-h2">{lessons ? 'Lessons' : 'What it covers'}</h2>
+        {lessons && <p class="k-note">{lessons.intro} Queries and links checked on {checked}.</p>}
         <div class="tracker" data-enhance hidden>
-          <button type="button" class="chip" data-previous>Previous</button>
-          <button type="button" class="chip" data-next>Start</button>
+          <button type="button" class="k-chip" data-previous>Previous</button>
+          <button type="button" class="k-chip" data-next>Start</button>
           <span data-count role="status"></span>
           <strong data-position aria-live="polite"></strong>
         </div>
@@ -121,18 +104,17 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
     )}
 
     <section aria-labelledby="exercise">
-      <p class="sec-label"><span class="sec-n">{nApply}</span>{lessons ? 'Checkpoint' : 'Try it yourself'}</p>
-      <h2 id="exercise" class="h2">{lessons ? `Are you done with ${tool.title}?` : `Put ${tool.title} to work.`}</h2>
+      <h2 id="exercise" class="k-h2">{lessons ? 'Checkpoint' : 'Exercise'}</h2>
       {lessons ? (
         <>
-          <p class="section-note task">{lessons.checkpoint.intro}</p>
+          <p class="k-note">{lessons.checkpoint.intro}</p>
           <Checkpoint set={lessons} />
         </>
       ) : (
         <>
-          <p class="tool-lede task">{guide.exercise}</p>
+          <p class="task">{guide.exercise}</p>
           <details class="k-box quick">
-            <summary><b>Quick check</b> · {guide.question}</summary>
+            <summary><b>Quick check:</b> {guide.question}</summary>
             <p>{guide.answer}</p>
           </details>
         </>
@@ -140,19 +122,12 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
     </section>
 
     <section aria-labelledby="learn">
-      <p class="sec-label"><span class="sec-n">{nLearn}</span>Where to learn it</p>
-      <h2 id="learn" class="h2">{lessons ? 'Whole courses, if you’d rather follow one.' : MEDIA.filter(m => detail.picks[m]).length === 1 ? 'A free starting point.' : 'Choose a free starting point.'}</h2>
+      <h2 id="learn" class="k-h2">{lessons ? 'Whole courses' : 'Where to learn it'}</h2>
       <LearnTiles title={tool.title} detail={detail} availableOnly />
     </section>
 
     <section aria-labelledby="route">
-      <p class="sec-label"><span class="sec-n">{nRoute}</span>Your route to {tool.title}</p>
-      <h2 id="route" class="h2">From where you are to {tool.title}.</h2>
-      <p class="quiet route-lede">
-        {first.length > 0
-          ? 'Pick where you’re starting from. Anything your background already covers is left out, and the rest is put in order.'
-          : 'Nothing has to come first, so the route is just this one stop. Tick it off when you’re done.'}
-      </p>
+      <h2 id="route" class="k-h2">Your route to {tool.title}</h2>
       <RolePlanner
         client:visible
         goal="tool"
@@ -165,32 +140,24 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 
     {inRoles.length > 0 && (
       <section id="roles" aria-labelledby="roles-heading">
-        <p class="sec-label"><span class="sec-n">{nRoles}</span>Where it fits</p>
-        <h2 id="roles-heading" class="h2">{titles(inRoles.length).replace(/^./, (x) => x.toUpperCase())} {inRoles.length === 1 ? 'includes' : 'include'} {tool.title} in the study plan.</h2>
-        <p class="quiet section-note">These routes group skills by when they may be useful. Requirements vary by employer.</p>
+        <h2 id="roles-heading" class="k-h2">Roles that need it</h2>
         <RoleTiles groups={tierGroups} />
       </section>
     )}
 
     <section aria-labelledby="related">
-      <p class="sec-label"><span class="sec-n">{nRelated}</span>Explore next</p>
-      <h2 id="related" class="h2">Related tools and skills.</h2>
+      <h2 id="related" class="k-h2">Related tools</h2>
       <ul class="k-grid">
-        {related.map(t => <li data-area={t.area}><div class="k-card" style="--c:var(--line)">
-          <a class="k-card-t" href={withBase('/tools/' + t.id)}>{t.title}</a>
+        {related.map(t => <li><div class="k-card">
+          <a class="k-card-t cover" href={withBase('/tools/' + t.id)}>{t.title}</a>
           <p class="k-card-m">{t.reason}</p>
-          <p class="k-card-s">{firstSentence(c.toolGuides[t.id]!.intro)}</p>
         </div></li>)}
       </ul>
       {designs.length > 0 && <div class="examples">
         <h3>See {tool.title} in a system design</h3>
-        <div class="chips">{designs.map(d => <a class="chip" href={withBase('/designs/' + d.id)}>{shortTitle(d)}</a>)}</div>
+        <Tiles items={designs.map(d => ({ title: shortTitle(d), href: withBase('/designs/' + d.id) }))} />
       </div>}
     </section>
-    <p class="map-link">
-      <a class="map-btn" href={withBase(`/concepts/${tool.id}`)}>{tool.title} on the map <span aria-hidden="true">&rarr;</span></a>
-      <span class="quiet">What it needs, and what it leads to.</span>
-    </p>
   </article>
   <script>
     import { bindGuide } from '../../lib/toolStudy';
@@ -207,84 +174,23 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
 </Base>
 
 <style>
-  .tool-actions, .tracker { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   [hidden] { display: none !important; }
-  .guide-nav { flex-wrap: wrap; mask-image: none; }
-  .guide-nav + section { margin-top: 32px; }
-  .guide-nav .k-chip, .tool-actions .k-chip { min-height: 40px; font-size: 1rem; padding-inline: 10px; }
-  .tracker { margin-top: 16px; background: var(--paper); padding: 8px 0; position: sticky; top: var(--head-h, 64px); z-index: 2; }
-  .tracker button { min-height: 40px; }
-  .tracker button:disabled, .tool-actions button:disabled { opacity: .65; cursor: default; }
+  .tool-actions, .tracker { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .guide-nav { flex-wrap: wrap; }
+  .tracker { margin-top: 12px; background: var(--paper); padding: 8px 0; position: sticky; top: var(--head-h, 64px); z-index: 2; }
+  :is(.tracker, .tool-actions) button:disabled { opacity: .65; cursor: default; }
   .tracker strong { overflow-wrap: anywhere; }
-  .total { display: block; font: 400 .92rem/1.4 var(--text); margin-top: 6px; }
-  .more { margin-top: 10px; }
   summary { cursor: pointer; }
-  .more .chips, .quick p, .task, .examples .chips { margin-top: 12px; }
-  .task { max-width: 66ch; }
-  .quick { margin-top: 18px; max-width: 76ch; }
-  .examples { margin-top: 28px; }
-  .h2 { scroll-margin-top: 110px; overflow-wrap: anywhere; }
-  .tool-head .glance dd, .tool-head .glance { min-width: 0; }
-  .tool-head .chip, .tool-head h1 { overflow-wrap: anywhere; }
-  .k-card-t::after { content: ''; position: absolute; inset: 0; }
+  .task { margin-top: 10px; max-width: 72ch; }
+  .quick { margin-top: 16px; max-width: 80ch; }
+  .quick p { margin-top: 10px; }
+  .examples { margin-top: 20px; display: grid; gap: 10px; }
+  .k-h2 { scroll-margin-top: calc(var(--head-h, 64px) + 20px); overflow-wrap: anywhere; }
+  section { margin-top: clamp(40px, 4.5vw, 60px); scroll-margin-top: calc(var(--head-h, 64px) + 20px); }
+  .guide-nav + section { margin-top: 28px; }
+  section :global(.planner) { margin-top: 16px; }
   @media (max-width: 760px) {
-    .tracker { gap: 4px 8px; font-size: .9rem; }
+    .tracker { gap: 4px 8px; font-size: var(--t-md); }
     .tracker strong { flex-basis: 100%; }
-    .glance .chip { max-width: 100%; }
-    .tool-head .glance > div { grid-template-columns: 75px minmax(0,1fr); }
-  }
-  .tool-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 26px 40px; align-items: start; }
-  .tool-id { display: grid; gap: 14px; min-width: 0; }
-  .tool-head h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); }
-  .crumbs { font-size: 0.95rem; }
-  .crumbs a { color: inherit; }
-  .tool-lede { font-size: 1.25rem; line-height: 1.5; max-width: 46ch; }
-
-  /* At a glance */
-  .glance { margin: 0; border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow); }
-  .glance > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 18px; border-top: 1.5px solid var(--rule); }
-  .glance > div:first-child { border-top: 0; }
-  .glance dt { font-size: 0.88rem; color: var(--ink-2); }
-  .glance dd { margin: 0; }
-  .glance-big { font-family: var(--sign); font-stretch: 88%; font-weight: 720; font-size: 1.5rem; line-height: 1; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px 1px; border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--chip-shadow);
-    font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1; text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
-  }
-  .chip:hover { background: var(--yellow); color: var(--on-yellow); transform: translateY(-2px); }
-
-  /* Sections, numbered like the home page */
-  section { margin-top: clamp(64px, 8vw, 96px); scroll-margin-top: calc(var(--head-h, 64px) + 20px); }
-  .sec-label {
-    display: flex; align-items: center; gap: 12px;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase;
-  }
-  .sec-n {
-    flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding-top: 3px;
-    border: 2.5px solid var(--ink); border-radius: 50%; background: var(--tint); color: var(--ink); font-weight: 750; font-size: 1.2rem; letter-spacing: 0;
-  }
-  .h2 { margin-top: 10px; font-size: clamp(2.1rem, 4.2vw, 3rem); font-weight: 700; line-height: 0.95; text-wrap: balance; }
-  .section-note { margin-top: 8px; max-width: 76ch; }
-
-  .route-lede { max-width: 60ch; margin: 10px 0 18px; }
-
-  .map-link { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 56px; }
-  .map-btn {
-    display: inline-flex; gap: 10px; align-items: center; padding: 14px 22px 9px; border: 3px solid var(--ink); background: var(--paper);
-    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.35rem; line-height: 1; text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .map-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--box-shadow); }
-
-  @media (max-width: 960px) {
-    .tool-head { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 760px) {
-    .glance > div { grid-template-columns: 96px minmax(0, 1fr); padding: 11px 14px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .chip, .map-btn { transition: none; }
   }
 </style>

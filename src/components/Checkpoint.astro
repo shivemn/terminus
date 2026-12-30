@@ -32,10 +32,10 @@ const { set } = Astro.props;
 
 <style>
   .questions { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 14px; }
-  .questions > li { counter-increment: q; border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--card-shadow); padding: 16px 20px; min-width: 0; }
-  .ask { font-size: 1.1rem; font-weight: 650; max-width: 70ch; }
+  .questions > li { counter-increment: q; border: 1px solid var(--rule); background: var(--paper); padding: 16px 20px; min-width: 0; }
+  .ask { font-size: var(--t-base); font-weight: 600; max-width: 70ch; }
   .ask::before { content: counter(q) '. '; }
-  summary { cursor: pointer; padding-block: 8px; font-weight: 650; }
+  summary { cursor: pointer; padding-block: 8px; font-weight: 600; }
   .answer { display: grid; gap: 12px; margin-top: 6px; min-width: 0; }
   .answer p { max-width: 70ch; }
   .interview { margin-top: 28px; display: grid; gap: 14px; }

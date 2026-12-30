@@ -153,7 +153,6 @@ export default function StopPanel(props: Props) {
           <div className="panel-content" key={id}>
             <p className="panel-chips">
               <span className="area-chip">{props.areaTitle(stop.area)}</span>
-              {stop.kind !== 'concept' && <span className="kind">{stop.kind === 'tool' ? 'Tool' : 'Project'}</span>}
               {props.position && <span className="panel-pos faint num">Stop {props.position}</span>}
             </p>
             <h2 id="panel-title">{stop.title}</h2>

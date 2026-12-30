@@ -36,7 +36,7 @@ export function updateStudy(id: string, patch: Partial<Study>) {
 
 export function showBookmark(button: HTMLButtonElement, saved: boolean) {
   button.setAttribute('aria-pressed', String(saved));
-  button.textContent = saved ? 'Bookmarked' : 'Bookmark';
+  button.textContent = saved ? 'Saved' : 'Save';
 }
 
 export function bindGuide(root: HTMLElement) {
@@ -68,8 +68,8 @@ export function bindGuide(root: HTMLElement) {
     showBookmark(save, state.saved);
     done.setAttribute('aria-pressed', String(complete));
     done.disabled = known;
-    done.textContent = known ? 'Already known in planner' : complete ? 'Completed' : 'Mark complete';
-    count.textContent = names.filter(name => state.topics.includes(name)).length + ' of ' + names.length + ' topics checked';
+    done.textContent = known ? 'Already known' : complete ? 'Done ✓' : 'Mark as done';
+    count.textContent = names.filter(name => state.topics.includes(name)).length + ' of ' + names.length + ' done';
     previous.disabled = selected <= 0;
     next.disabled = selected === names.length - 1;
     next.textContent = selected < 0 ? 'Start' : 'Next';
@@ -81,7 +81,7 @@ export function bindGuide(root: HTMLElement) {
       const b = checks[i]!;
       const checked = state.topics.includes(names[i]!);
       b.setAttribute('aria-pressed', String(checked));
-      b.textContent = checked ? '✓ Checked' : 'Check off';
+      b.textContent = checked ? 'Done ✓' : 'Mark as done';
       el.classList.toggle('current', selected === i);
       el.classList.toggle('ticked', checked);
       const tally = el.querySelector('[data-tally]');

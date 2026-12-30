@@ -2,6 +2,8 @@
 import { withBase } from '../lib/base';
 import Catalogue from '../components/Catalogue.astro';
 import StudyActions from '../components/StudyActions.astro';
+import ShowAll from '../components/ShowAll.astro';
+import Tiles from '../components/Tiles.astro';
 import Base from '../layouts/Base.astro';
 import { content } from '../lib/site';
 import { interviewLinks, sitesFor } from '../lib/jobs';
@@ -27,11 +29,13 @@ for (const x of c.concepts) {
   }
 }
 
+// A site named after its author says so once.
+const same = (title: string, author: string) => title.toLowerCase().startsWith(author.toLowerCase());
+
 const groups = c.practiceGroups.map((g) => ({
   ...g,
   items: g.resources.map((id) => ({ ...resources.get(id)!, drill: g.drills[id], stops: uses.get(id) ?? [] })),
 }));
-const count = groups.reduce((n, g) => n + g.items.length, 0);
 
 // Interviews: each kind of job's loop, round by round.
 const roleById = new Map(c.roles.map((r) => [r.id, r]));
@@ -55,65 +59,52 @@ const loops = c.interviews.map((l) => ({
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Practice</span></h1>
-      <p class="k-lede">
-        Try a short exercise, check your reasoning and follow the link for more practice. These {count} resources offer free material. Some require an account or charge for extra features.
-      </p>
+      <p class="k-lede">Places to practise with free material, each with a warm-up to try first.</p>
+      <p>Preparing for interviews? See the <a href="#interviews">rounds for each kind of job</a>.</p>
     </div>
-    <dl class="k-glance">
-      <div><dt>Places to practise</dt><dd class="k-big num">{count}</dd></div>
-      <div><dt>Groups</dt><dd class="k-big num">{groups.length}</dd></div>
-      <div><dt>Then</dt><dd><a class="k-big" href="#interviews">{loops.length} interview guides <span aria-hidden="true">&darr;</span></a></dd></div>
-    </dl>
   </header>
 
   <Catalogue kind="practice" unit="resources" placeholder="Search exercises, sites or topics" types={Object.fromEntries(groups.map(g => [g.id, g.title]))} />
   <nav class="k-chips" aria-label="Groups">
-    {groups.map((g) => <a class="k-chip" data-jump={`practice-${g.id}`} data-total={g.items.length} data-area={sectionAreas[g.id]} href={`#practice-${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
-    <a class="k-chip on" href="#interviews"><i></i>Interviews <b>{loops.length}</b></a>
+    {groups.map((g) => <a class="k-chip" data-jump={`practice-${g.id}`} data-total={g.items.length} data-area={sectionAreas[g.id]} href={`#practice-${g.id}`}>{g.title} <b>{g.items.length}</b></a>)}
+    <a class="k-chip" href="#interviews">Interviews <b>{loops.length}</b></a>
   </nav>
 
   {
-    groups.map((g, gi) => (
+    groups.map((g) => (
       <section class="k-sec" data-section data-area={sectionAreas[g.id]} id={`practice-${g.id}`} aria-labelledby={`practice-${g.id}-title`}>
-        <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`practice-${g.id}-title`}>{g.title}</span></p>
-        <ul class="k-grid">
+        <h2 id={`practice-${g.id}-title`} class="k-h2">{g.title}</h2>
+        <ul class="k-grid fold">
           {g.items.map((r) => (
             <li id={`resource-${r.id}`} data-entry={r.id} data-type={g.id}
               data-text={[g.title, r.title, r.short, r.author, r.note, r.drill.question, ...r.stops.map(x => x.title)].join(' ')}>
               <div class="k-card">
                 <a class="k-card-t" href={r.url} rel="noopener">{r.title} <span class="ext" aria-hidden="true">&nearr;</span></a>
-                <p class="k-card-m">{r.author}</p>
+                {!same(r.title, r.author) && <p class="k-card-m">{r.author}</p>}
                 {r.note && <p class="k-card-s">{r.note}</p>}
                 <details class="study-task">
                   <summary>Try a warm-up</summary>
                   <p>{r.drill.question}</p>
                   <details><summary>Check your answer</summary><p>{r.drill.answer}</p></details>
                 </details>
-                <StudyActions id={r.id} name={r.title} activity="practice" />
-                {r.stops.length > 0 && (
-                  <ul class="k-tiles k-card-f">
-                    <li class="k-tiles-label">Related topics</li>
-                    {r.stops.map((s) => (
-                      <li><a class="k-tile" data-area={s.area} style="--c: var(--line)" href={hrefOf(s.id)}>{s.title}</a></li>
-                    ))}
-                  </ul>
-                )}
+                <StudyActions id={r.id} name={r.title} activity />
+                {r.stops.length > 0 && <Tiles label="Topics" shown={3} items={r.stops.map((s) => ({ title: s.title, href: hrefOf(s.id) }))} />}
               </div>
             </li>
           ))}
         </ul>
+        <ShowAll count={g.items.length} />
       </section>
     ))
   }
 
   <section class="k-sec interviews" id="interviews" aria-labelledby="interviews-title">
-    <p class="k-label"><span class="k-n">{String(groups.length + 1).padStart(2, '0')}</span>Interviews</p>
-    <h2 id="interviews-title" class="k-h2">Interview preparation by role</h2>
+    <h2 id="interviews-title" class="k-h2">Interviews</h2>
     <p class="k-note interviews-lede">
-      Choose a field to see a possible interview sequence. Employers vary. For each round, practise explaining one decision, the alternatives you considered and how you checked your result.
+      A typical sequence for each kind of job. Employers vary.
     </p>
     <nav class="k-chips" aria-label="Kinds of interview">
-      {loops.map((l) => <a class="k-chip" data-family={roleById.get(l.routes[0])?.family} style="--c: var(--family)" href={`#interview-${l.id}`}><i></i>{l.title}</a>)}
+      {loops.map((l) => <a class="k-chip" href={`#interview-${l.id}`}>{l.title}</a>)}
     </nav>
     {loops.map((l) => (
       <article class="k-box loop" id={`interview-${l.id}`} aria-labelledby={`interview-${l.id}-title`}>
@@ -142,7 +133,7 @@ const loops = c.interviews.map((l) => ({
         {l.revise.length > 0 && (
           <p class="tests">
             <span class="tests-label">Revise on Terminus</span>
-            {l.revise.map((x) => <a class="k-tile" data-area={x.area} style="--c: var(--line)" href={hrefOf(x.id)}>{x.title}</a>)}
+            {l.revise.map((x) => <a class="k-tile" href={hrefOf(x.id)}>{x.title}</a>)}
           </p>
         )}
         <details class="asked">
@@ -162,23 +153,21 @@ const loops = c.interviews.map((l) => ({
 </Base>
 
 <style>
-  .k-sec:first-of-type { margin-top: 48px; }
-  .ext { font-family: var(--text); font-size: 0.9rem; }
-  .k-card-f.k-tiles { display: flex; }
+  .ext { font-family: var(--text); font-size: var(--t-sm); }
   .tests { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
-  .tests-label { font-family: var(--sign); font-stretch: 85%; font-weight: 700; color: var(--ink-2); margin-right: 2px; }
+  .tests-label { font-family: var(--sign); font-weight: 700; color: var(--ink-2); margin-right: 2px; }
   .interviews-lede { max-width: 72ch; }
   .interviews .k-chips { margin-top: 18px; }
   .loop { margin-top: 24px; scroll-margin-top: calc(var(--head-h, 64px) + 20px); }
-  .loop h3 { font-size: 1.7rem; }
+  .loop h3 { font-size: var(--s-xl); }
   .loop > .quiet { max-width: 72ch; margin-top: 4px; }
   /* Rounds as stops on a line: across on a wide screen, down on a narrow one. */
   .rounds { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 22px; position: relative; }
   .rounds::before { content: ''; position: absolute; left: 0; right: 0; top: 9px; height: 5px; background: var(--ink-3); }
   .rounds li { position: relative; padding-top: 30px; }
   .round-dot { position: absolute; top: 0; left: 0; width: 23px; height: 23px; border-radius: 50%; border: 4px solid var(--ink); background: var(--paper); }
-  .rounds h4 { font-family: var(--sign); font-stretch: 88%; font-size: 1.2rem; font-weight: 700; margin: 0 0 4px; }
-  .rounds p { font-size: 0.97rem; margin: 0; }
+  .rounds h4 { font-family: var(--sign); font-size: var(--s-md); font-weight: 700; margin: 0 0 4px; }
+  .rounds p { font-size: var(--t-md); margin: 0; }
   .round-practice { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px !important; }
   .round-practice a { font-weight: 600; }
   .loop .tests { margin-top: 16px; }

@@ -1,6 +1,6 @@
 ---
-// "Where to learn it" on tool and stop pages: one framed card of Read, Watch and
-// Practise tiles, plus any other options, like the stop on the home page.
+// "Where to learn it" on tool and topic pages: something to read, watch and
+// practise, plus any other options.
 import MediaIcon from './MediaIcon.astro';
 import { MEDIA } from '../lib/schema';
 import type { StopDetail } from '../lib/stops';
@@ -14,21 +14,20 @@ interface Props {
 const { title, detail, availableOnly } = Astro.props;
 const formats = MEDIA.filter(m => !availableOnly || detail.picks[m]);
 const LABEL = { read: 'Read', watch: 'Watch', practice: 'Practise' } as const;
-const CTA = { read: 'Open it', watch: 'Start watching', practice: 'Start practising' } as const;
-const MISSING = { read: 'No book or written guide picked yet.', watch: 'No video course picked yet.', practice: 'No practice set picked yet.' } as const;
+const MISSING = { read: 'No book or written guide yet.', watch: 'No video course yet.', practice: 'No practice set yet.' } as const;
 const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?title=${encodeURIComponent(t)}`;
 ---
 
-<div class="learn" data-reveal>
-  {formats.map((m, i) => {
+<div class="learn">
+  {formats.map((m) => {
     const src = detail.picks[m];
     return (
       <div class:list={['ltile', { missing: !src }]}>
-        <span class="ltile-k"><MediaIcon medium={m} /> {String(i + 1).padStart(2, '0')} &middot; {LABEL[m]}</span>
+        <span class="ltile-k"><MediaIcon medium={m} /> {LABEL[m]}</span>
         {src ? (
           <>
-            <p class="ltile-t">{src.title}</p>
-            <p class="ltile-m">{src.author} &middot; {src.locator}</p>
+            <a class="ltile-t" href={src.url} rel="noopener">{src.title} <span aria-hidden="true">&nearr;</span></a>
+            <p class="ltile-m">{src.locator}, by {src.author}</p>
             {src.why && <p class="ltile-m">{src.why}</p>}
             {src.note && <p class="ltile-m faint">{src.note}</p>}
             {(!src.free || !src.verified) && (
@@ -37,12 +36,10 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
                 {!src.verified && <span class="flag" title="Nobody has opened it yet to confirm the chapter or lecture numbers.">Section not checked yet</span>}
               </p>
             )}
-            <a class="ltile-l" href={src.url} rel="noopener" aria-label={`${CTA[m]} — ${src.title}`}>{CTA[m]} <span aria-hidden="true">&nearr;</span></a>
           </>
         ) : (
           <>
-            <p class="ltile-m">{MISSING[m]}</p>
-            <a class="ltile-l" href={issue(`${LABEL[m]} pick for ${title}`)} rel="noopener">Suggest one <span aria-hidden="true">&nearr;</span></a>
+            <p class="ltile-m">{MISSING[m]} <a href={issue(`${LABEL[m]} pick for ${title}`)} rel="noopener">Suggest one</a></p>
           </>
         )}
       </div>
@@ -50,13 +47,13 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
   })}
   {detail.others.length > 0 && (
     <div class="ltile">
-      <span class="ltile-k">{String(formats.length + 1).padStart(2, '0')} &middot; More resources</span>
+      <span class="ltile-k">More</span>
       <ul class="others">
         {detail.others.map((o) => (
           <li>
-            <a class="ltile-t" href={o.url} rel="noopener">{o.title}</a>
+            <a href={o.url} rel="noopener">{o.title}</a>
             <p class="ltile-m">
-              {LABEL[o.medium]}{o.role === 'deep-dive' ? ', to go deeper' : ''} &middot; {o.locator}
+              {LABEL[o.medium]}{o.role === 'deep-dive' ? ' to go deeper' : ''}: {o.locator}
               {!o.free && <span class="flag paid">Paid</span>}
             </p>
           </li>
@@ -65,31 +62,19 @@ const issue = (t: string) => `https://github.com/shivemn/terminus/issues/new?tit
     </div>
   )}
 </div>
-<p class="report faint">Wrong chapter, dead link, or know something better? <a href={issue(`Problem with a pick for ${title}`)} rel="noopener">Tell us on GitHub</a>.</p>
+<p class="report"><a href={issue(`Problem with a pick for ${title}`)} rel="noopener">Report a wrong chapter or a dead link</a></p>
 
 <style>
-  /* Where to learn it: one framed card of tiles, like the stop on the home page. */
-  .learn {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5px; margin-top: 22px;
-    border: 3px solid var(--ink); background: var(--ink); box-shadow: var(--box-shadow);
-  }
-  .ltile { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px 22px; background: var(--paper); min-width: 0; }
-  .ltile:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ltile-k { display: flex; align-items: center; gap: 8px; font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.02rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-  .ltile-k :global(svg) { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--line, var(--ink)); stroke-width: 2; }
-  .ltile-k :global(svg .fill) { fill: var(--line, var(--ink)); stroke: none; }
-  .ltile-t { font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.02; }
-  a.ltile-t { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
-  .ltile-m { font-size: 0.95rem; color: var(--ink-2); }
-  .ltile-l { margin-top: auto; padding-top: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
-  .ltile-l span { transition: transform 0.2s ease; }
-  .ltile-l:hover span { transform: translate(3px, -3px); }
-  .missing .ltile-m { color: var(--ink-3); }
-  .others { list-style: none; padding: 0; margin: 2px 0 0; display: grid; gap: 12px; }
+  .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 12px; }
+  .ltile { display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .ltile-k { display: flex; align-items: center; gap: 8px; font-size: var(--t-md); color: var(--ink-2); }
+  .ltile-k :global(svg) { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .ltile-k :global(svg .fill) { fill: currentColor; stroke: none; }
+  .ltile-t { font-family: var(--sign); font-weight: 700; font-size: var(--s-lg); line-height: 1.2; }
+  .ltile-m { font-size: var(--t-md); color: var(--ink-2); }
+  .others { list-style: none; padding: 0; margin: 2px 0 0; display: grid; gap: 10px; }
+  .others a { font-weight: 600; }
   .others .flag { margin-left: 8px; }
-  .report { font-size: 0.9rem; margin-top: 18px; }
-  @media (max-width: 760px) {
-    .learn { grid-template-columns: minmax(0, 1fr); }
-    .ltile { padding: 18px 16px; }
-  }
+  .report { font-size: var(--t-md); margin-top: 4px; }
+  @media (max-width: 760px) { .learn { grid-template-columns: minmax(0, 1fr); } }
 </style>

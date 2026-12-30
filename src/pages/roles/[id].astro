@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import Catalogue from '../../components/Catalogue.astro';
+import Tiles from '../../components/Tiles.astro';
 import StudyActions from '../../components/StudyActions.astro';
 import { examDrills } from '../../lib/exams';
 import RolePlanner from '../../components/RolePlanner';
@@ -9,7 +10,6 @@ import { content, listOf } from '../../lib/site';
 import { interviewLinks, jobLinks, loopFor, searchTerm, sitesFor, startupMatch } from '../../lib/jobs';
 import { BACKGROUND_GROUPS, TIERS } from '../../lib/schema';
 import { certificationsFor } from '../../lib/certifications';
-import { midSentence } from '../../lib/text';
 import '../../styles/route.css';
 import '../../styles/planner.css';
 import '../../styles/map.css';
@@ -39,20 +39,12 @@ const removed = base ? base.tiers.hire.filter((id) => !role.tiers.hire.includes(
 const siblings = base ? c.roles.filter((r) => r.variantOf === base.id && r.id !== role.id) : c.roles.filter((r) => r.variantOf === role.id);
 // Snapshots are dated by month: the numbers are a picture of that month, not of today.
 const monthOf = (d: string) => new Date(d).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-const allStartups = c.startups;
-const startupFreshers = allStartups.experience.filter(([k]) => /new grads|Internship/.test(k)).reduce((n, [, v]) => n + v, 0);
 const posting = role.posting;
 const evidence = role.evidence ?? base?.evidence;
 const isJob = role.kind !== 'exam';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
-// Sections are numbered like the home page.
-const nRoute = '01';
-const nJob = isJob ? '02' : '';
-const nOpen = isJob ? '03' : '';
-const nAsk = isJob ? '04' : '';
 const listingsHref = `https://github.com/shivemn/terminus/blob/main/research/postings/${base && !role.evidence ? base.id : role.id}.csv`;
-const SIB = 6;
 const project = c.concepts.find(x => x.id === role.projects?.beginner);
 const exam = examDrills[role.id];
 const practiceIds = new Set(c.practiceGroups.flatMap(group => group.resources));
@@ -67,106 +59,40 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
 <Base title={role.title} description={role.summary} wide>
   <header class="k-head role-head">
     <div class="k-head-id">
-      <p class="k-crumbs"><a href={withBase('/roles')}>Roles</a> / {family.title}</p>
+      <p class="k-crumbs"><a href={withBase('/roles')}>Roles</a> / <a href={withBase(`/roles#${family.id}`)}>{family.title}</a></p>
       <h1><span class="board">{role.title}</span></h1>
       <p class="k-lede">{role.summary}</p>
       {base && (
         <p class="route-of">
-          The route is <a href={withBase(`/roles/${base.id}`)}>{base.title}</a>
-          {added.length > 0 ? `, with ${listOf(added)} on the hiring list` : ''}{removed.length > 0 ? ` instead of ${listOf(removed)}` : ''}.
+          Based on the <a href={withBase(`/roles/${base.id}`)}>{base.title}</a> route
+          {added.length > 0 ? `, with ${listOf(added)}` : ''}{removed.length > 0 ? ` instead of ${listOf(removed)}` : ''}.
         </p>
       )}
+      <p class="evidence">
+        {evidence ? (
+          <>
+            Checked against <a href={listingsHref}>{evidence.postings} {evidence.region.startsWith('Global') ? 'listings on company job boards worldwide' : 'entry-level Naukri listings'}</a> in {monthName(evidence.collected)}.
+            {role.evidence?.note && ` ${role.evidence.note}`}
+          </>
+        ) : role.kind === 'exam' ? (
+          'Check the exam organiser’s notice for syllabus changes.'
+        ) : (
+          <><span class="k-tag">Draft</span> We haven’t compared this route with job listings yet. <a href={withBase('/method')}>How routes are checked</a></>
+        )}
+      </p>
+      {siblings.length > 0 && <Tiles label="Similar job titles" items={siblings.map((r) => ({ title: r.title, href: withBase(`/roles/${r.id}`) }))} shown={6} />}
+      <div class="role-actions">
+        <StudyActions id={role.id} name={role.title} />
+        {isJob && <a href={withBase(`/match?role=${role.id}`)}>Check your r&eacute;sum&eacute; against it</a>}
+        <a href={withBase('/roles?status=saved')} data-saved-link hidden>Saved roles</a>
+      </div>
     </div>
-    <dl class="k-glance" data-family={role.family}>
-      <div><dt>Line</dt><dd><a class="k-tile" href={withBase(`/roles#${family.id}`)} style="--c: var(--family)">{family.title}</a></dd></div>
-      <div>
-        <dt>{isJob ? 'Hiring list' : 'Syllabus'}</dt>
-        <dd class="k-big"><span class="num">{role.tiers.hire.length}</span> {isJob ? 'stops' : 'topics'}</dd>
-      </div>
-      <div>
-        <dt>{evidence ? (base && !role.evidence ? 'Base route checked against' : 'Checked against') : 'Status'}</dt>
-        <dd>
-          {evidence ? (
-            <a class="k-big" href={listingsHref}><span class="num">{evidence.postings}</span> listings <small>{monthName(evidence.collected)}</small></a>
-          ) : role.kind === 'exam' ? (
-            <span class="k-tag quiet">Syllabus guide</span>
-          ) : (
-            <span class="k-tag quiet">Draft</span>
-          )}
-        </dd>
-      </div>
-      {siblings.length > 0 && (
-        <div>
-          <dt>{base ? 'Other titles on this route' : 'Also posted as'}</dt>
-          <dd>
-            <ul class="k-tiles">
-              {siblings.slice(0, SIB).map((r) => <li><a class="k-tile" href={withBase(`/roles/${r.id}`)} style="--c: var(--family)">{r.title}</a></li>)}
-              {siblings.length > SIB && <li class="more-sib"><a href={withBase(`/roles#${family.id}`)}>and {siblings.length - SIB} more</a></li>}
-            </ul>
-          </dd>
-        </div>
-      )}
-    </dl>
   </header>
-  {
-    evidence ? (
-        <p class="evidence">
-          {base && !role.evidence ? (
-            <>
-              Its route, <a href={withBase(`/roles/${base.id}`)}>{base.title}</a>, was checked against {evidence.postings}{' '}
-              {evidence.region.startsWith('Global') ? "listings on companies' own job boards worldwide" : 'entry-level Naukri listings'} in {monthName(evidence.collected)}.
-            </>
-          ) : (
-            <>
-              {evidence.region.startsWith('Global')
-                ? `Checked against ${evidence.postings} listings on companies' own job boards worldwide in ${monthName(evidence.collected)}.`
-                : `Checked against ${evidence.postings} entry-level Naukri listings in ${monthName(evidence.collected)}.`}
-              {evidence.note && ` ${evidence.note}`}
-            </>
-          )}{' '}
-          <a href={`https://github.com/shivemn/terminus/blob/main/research/postings/${base && !role.evidence ? base.id : role.id}.csv`}>The listings</a>
-        </p>
-      ) : (
-        <p class="evidence draft">
-          {role.kind === 'exam'
-            ? 'Use this study guide alongside the current exam syllabus. Check the exam organiser’s notice for changes.'
-            : posting
-              ? 'Draft route. The job description below draws on a separate sample of listings.'
-              : 'Draft route. We haven’t compared this topic list with job postings yet.'}{' '}
-          <a href="https://github.com/shivemn/terminus/blob/main/docs/ROLES.md">How roles get checked</a>
-        </p>
-      )
-    }
 
   <Catalogue kind="roles" />
-  <div class="role-actions">
-    <StudyActions id={role.id} name={role.title} />
-    <a href={withBase('/roles?status=saved')} data-saved-link hidden>Saved titles</a>
-  </div>
-  <details class="study-task starter">
-    <summary>{isJob ? 'Try a beginner project' : 'Try a sample question'}</summary>
-    {project?.brief && <>
-      <p><a href={withBase('/concepts/' + project.id)}>{project.title}</a></p>
-      <p>{project.brief.build}</p>
-      <details><summary>What should the result demonstrate?</summary>
-        <ul>{project.brief.shows.map(item => <li>{item}</li>)}</ul>
-      </details>
-    </>}
-    {exam && <>
-      <p>{exam.question}</p>
-      <details><summary>Show the reasoning</summary><p>{exam.answer}</p></details>
-    </>}
-    {practice.length > 0 && <>
-      <strong>Practise a core topic</strong>
-      <ul>{practice.map(({ topic, resource }) => <li>{topic.title} · <a href={withBase('/practice#resource-' + resource.id)}>{resource.title}</a></li>)}</ul>
-    </>}
-    <p class="quiet">This example is optional. Your plan below takes your background and progress into account.</p>
-  </details>
 
   <section class="k-sec route-sec" aria-labelledby="route-title">
-    <p class="k-label"><span class="k-n">{nRoute}</span>Your route</p>
-    <h2 id="route-title" class="k-h2">From where you are to {midSentence(role.title)}.</h2>
-    {isJob && <p class="k-note jump"><a href="#the-job">{posting ? 'What the job looks like, from real listings' : 'See real openings for this job'}</a> <span aria-hidden="true">&darr;</span> &middot; <a href={withBase(`/match?role=${role.id}`)}>Check your r&eacute;sum&eacute; against it</a></p>}
+    <h2 id="route-title" class="k-h2">Your route</h2>
     <RolePlanner
       client:load
       role={{ id: role.id, title: role.title, tiers: role.tiers, projects: role.projects }}
@@ -174,32 +100,47 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
       tiers={TIERS}
       backgroundGroups={BACKGROUND_GROUPS}
     />
+    <details class="study-task starter">
+      <summary>{isJob ? 'Try a beginner project' : 'Try a sample question'}</summary>
+      {project?.brief && <>
+        <p><a href={withBase('/concepts/' + project.id)}>{project.title}</a></p>
+        <p>{project.brief.build}</p>
+        <details><summary>What should the result demonstrate?</summary>
+          <ul>{project.brief.shows.map(item => <li>{item}</li>)}</ul>
+        </details>
+      </>}
+      {exam && <>
+        <p>{exam.question}</p>
+        <details><summary>Show the reasoning</summary><p>{exam.answer}</p></details>
+      </>}
+      {practice.length > 0 && <>
+        <strong>Practise a core topic</strong>
+        <ul>{practice.map(({ topic, resource }) => <li>{topic.title}: <a href={withBase('/practice#resource-' + resource.id)}>{resource.title}</a></li>)}</ul>
+      </>}
+    </details>
   </section>
 
   {
     isJob && (
       <section class="k-sec job" id="the-job" aria-labelledby="the-job-title">
-        <p class="k-label"><span class="k-n">{nJob}</span>What the job looks like</p>
-        <h2 id="the-job-title" class="k-h2">{posting ? `From ${posting.listings} real listings.` : 'What the listings say.'}</h2>
+        <h2 id="the-job-title" class="k-h2">What the job looks like</h2>
         {posting ? (
           <>
             <p class="k-note job-source">
-              Summarised in our own words from {posting.listings} {evidence?.region.startsWith('Global') ? '' : 'entry-level '}listings on {posting.source}, {monthName(posting.collected)}.
-              {' '}{posting.method}
-              {evidence && evidence.postings !== posting.listings && ` This is a separate sample from the ${evidence.postings} listings the route was checked against.`}
+              From {posting.listings} {evidence?.region.startsWith('Global') ? '' : 'entry-level '}listings on {posting.source}, {monthName(posting.collected)}. {posting.method}
             </p>
             <div class="k-two">
               <div class="k-box">
                 <h3 class="k-box-t">What you'd do</h3>
-                <ol class="job-doing">{posting.doing.map((d, i) => <li><b class="num">{String(i + 1).padStart(2, '0')}</b><span>{d}</span></li>)}</ol>
+                <ul class="job-doing">{posting.doing.map((d) => <li>{d}</li>)}</ul>
                 <h3>Titles you'll see</h3>
                 <p>{posting.titles.join(', ')}.</p>
                 <h3>Experience asked for</h3>
                 <p>{posting.experience}</p>
               </div>
-              <div class="k-box y">
+              <div class="k-box">
                 <h3 class="k-box-t">What the listings ask for</h3>
-                <p class="quiet small">Out of the {posting.tagged} listings that named skills. A missing tag does not tell us whether the employer requires that skill.</p>
+                <p class="quiet small">Out of the {posting.tagged} listings that named skills.</p>
                 <ul class="asks">
                   {posting.asks.map((a) => (
                     <li>
@@ -213,7 +154,7 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
             </div>
           </>
         ) : (
-          <p class="k-note">We haven't summarised real listings for this role yet. The searches below show what's open today.</p>
+          <p class="k-note">We haven’t summarised listings for this role yet.</p>
         )}
       </section>
     )
@@ -222,8 +163,7 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
   {
     isJob && (
       <section class="k-sec" id="openings" aria-labelledby="openings-title">
-        <p class="k-label"><span class="k-n">{nOpen}</span>See real openings</p>
-        <h2 id="openings-title" class="k-h2">What's open today.</h2>
+        <h2 id="openings-title" class="k-h2">Openings</h2>
         <div class="openings">
           <div class="site-groups">
             {links.map((g) => (
@@ -231,14 +171,14 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
                 <h4>{g.title}</h4>
                 <p class="boards">
                   {g.links.map((b) => (
-                    <a class="k-tile board-link" href={b.url} rel="noopener" target="_blank">{b.name}{b.note && <span class="quiet"> ({b.note})</span>}</a>
+                    <a class="k-tile" href={b.url} rel="noopener" target="_blank">{b.name}{b.note && <span class="quiet">&nbsp;{b.note}</span>}</a>
                   ))}
                 </p>
               </div>
             ))}
           </div>
           {yc && (
-            <div class="k-box yc-note">
+            <div class="yc-note">
               <h4>At startups</h4>
               <p>
                 In {monthOf(yc.collected)}, startups funded by Y Combinator and based in India had {yc.n}{' '}
@@ -246,13 +186,9 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
                 {yc.companies === 1 ? 'company' : 'companies'}, and {yc.newGrad === 0 ? 'none' : yc.newGrad} took new graduates or interns.
                 {yc.top.length > 0 && ` The skills they named most: ${yc.top.join(', ')}.`}
               </p>
-              <p class="quiet small">
-                Across every kind of job, {startupFreshers} of {allStartups.counted} startup openings took new graduates, so a startup
-                is more often a second job than a first. The startup links above show what's open today.
-              </p>
             </div>
           )}
-          <p class="quiet small">Searches for “{term.replace(/\s+fresher$/i, '')}”. Read a few listings end to end: the skills repeat quickly.</p>
+          <p class="quiet small">Searches for “{term.replace(/\s+fresher$/i, '')}”.</p>
           {role.reference && (
             <p class="small">Official description: <a href={role.reference.url} rel="noopener">{role.reference.title}</a></p>
           )}
@@ -264,15 +200,14 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
   {
     isJob && (
       <section class="k-sec" id="interviews" aria-labelledby="interviews-title">
-        <p class="k-label"><span class="k-n">{nAsk}</span>Interviews and certificates</p>
-        <h2 id="interviews-title" class="k-h2">Interview practice and relevant certificates.</h2>
+        <h2 id="interviews-title" class="k-h2">Interviews and certifications</h2>
         <div class="k-two">
           <div class="k-box interview-note">
             <h4>Interviews</h4>
             <p>
               {loop ? (
                 <>
-                  One possible sequence is {loop.rounds.map((r) => r.name).join(' → ')}.{' '}
+                  A typical sequence: {loop.rounds.map((r) => r.name).join(' → ')}.{' '}
                   <a href={withBase(`/practice#interview-${loop.id}`)}>What each round tests and where to practise it</a>{' '}
                   <span class="quiet">({loop.title})</span>.
                   {otherLoops.map(l => <>{' '}<a href={withBase('/practice#interview-' + l.id)}>{l.title}</a>.</>)}
@@ -288,16 +223,16 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
           </div>
           {certs.length > 0 && (
             <div class="k-box interview-note cert-note">
-              <h4>Related certificates</h4>
+              <h4>Certifications</h4>
               <ul>
                 {certs.map((x) => (
                   <li>
                     <a href={withBase('/certifications#certificate-' + x.id)}>{x.title}</a>{' '}
-                    <span class="quiet small">{x.price} · <a href={x.url} rel="noopener">Issuer ↗</a></span>
+                    <span class="quiet small">{x.price}</span>
                   </li>
                 ))}
               </ul>
-              <p class="small"><a href={withBase('/certifications?role=' + (role.variantOf ?? role.id))}>Compare options for this route</a> or <a href={withBase('/certifications')}>browse all certifications</a>.</p>
+              <p class="small"><a href={withBase('/certifications?role=' + (role.variantOf ?? role.id))}>Compare certifications for this role</a></p>
             </div>
           )}
         </div>
@@ -319,37 +254,29 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
 
 <style>
   .role-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .starter { margin-top: 14px; border-left: 4px solid var(--yellow); padding-left: 14px; max-width: 84ch; }
+  .starter { margin-top: 24px; max-width: 84ch; }
   /* The job's name carries over from the link you came from into this board. */
   .role-head h1 .board { view-transition-name: role-board; }
-  .route-of { font-weight: 600; }
-  .more-sib { align-self: center; font-size: 0.85rem; }
-  .evidence { margin-top: 26px; max-width: 90ch; font-size: 0.95rem; color: var(--ink-2); padding: 10px 14px; border: 2px solid var(--ink); border-left: 8px solid var(--programming); background: var(--paper); }
-  .evidence.draft { border-left-color: var(--warn); }
+  .evidence { max-width: 90ch; font-size: var(--t-md); color: var(--ink-2); }
   .static-list { margin-top: 24px; }
-  .jump { font-weight: 600; margin-bottom: 18px; }
-  .route-sec :global(.planner) { margin-top: 0; }
-  .small { font-size: 0.92rem; }
+  .route-sec { margin-top: 32px; }
+  .route-sec :global(.planner) { margin-top: 14px; }
+  .small { font-size: var(--t-md); }
 
   .job-source { max-width: 76ch; }
   .k-box h3 { margin: 0 0 10px; }
-  .k-box h3 ~ h3 { margin-top: 22px; font-size: 1.25rem; }
-  .job-doing { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
-  .job-doing li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: start; }
-  .job-doing b { font-family: var(--sign); font-weight: 720; font-size: 1.7rem; line-height: 0.85; color: var(--ink-3); }
+  .k-box h3 ~ h3 { margin-top: 22px; font-size: var(--s-md); }
+  .job-doing { padding-left: 1.2em; margin: 0; display: grid; gap: 8px; }
   .asks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
   .asks li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; }
-  .ask-bar { grid-column: 1 / -1; grid-row: 2; height: 12px; background: var(--paper); border: 1.5px solid var(--ink); }
-  .ask-bar span { display: block; height: 100%; background: var(--yellow); border-right: 1.5px solid var(--ink); transform-origin: left; }
-  .motion .asks .ask-bar span { animation: grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @keyframes grow { from { transform: scaleX(0); } }
-  .ask-n { font-family: var(--sign); font-weight: 720; font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ask-bar { grid-column: 1 / -1; grid-row: 2; height: 8px; background: var(--tint); }
+  .ask-bar span { display: block; height: 100%; background: var(--ink); }
+  .ask-n { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .openings { margin-top: 20px; }
   .site-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin: 0 0 16px; }
-  .site-group h4, .interview-note h4, .yc-note h4 { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.35rem; line-height: 1.05; margin: 0 0 10px; }
+  .site-group h4, .interview-note h4, .yc-note h4 { font-family: var(--sign); font-weight: 700; font-size: var(--s-lg); line-height: 1.05; margin: 0 0 10px; }
   .boards { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-  .board-link { --c: var(--yellow); }
   .yc-note { margin: 0 0 16px; max-width: 90ch; }
   .interview-note p { margin: 0; }
   .interview-note p + p, .yc-note p + p { margin-top: 8px; }

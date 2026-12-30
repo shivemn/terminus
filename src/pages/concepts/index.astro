@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import Catalogue from '../../components/Catalogue.astro';
+import ShowAll from '../../components/ShowAll.astro';
 import { content, listOf } from '../../lib/site';
 import { TOPIC_TYPES, topicAreas } from '../../lib/topics';
 
@@ -11,7 +12,6 @@ const title = new Map(c.concepts.map((x) => [x.id, x.title]));
 const topics = areas.reduce((n, a) => n + a.topics.length, 0);
 const projects = areas.reduce((n, a) => n + a.projects.length, 0);
 const START = ['programming-basics', 'html-css', 'security-fundamentals', 'llm-basics'];
-const areaOf = new Map(c.concepts.map((x) => [x.id, x.area]));
 ---
 
 <Base
@@ -22,39 +22,33 @@ const areaOf = new Map(c.concepts.map((x) => [x.id, x.area]));
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Topics</span></h1>
-      <p class="k-lede">
-        Browse everything you can study here, one subject at a time. Each topic lists what to learn, where to learn it and what to know first. Each project comes with a brief.
+      <p class="k-lede">What to learn, where to learn it and what to know first.</p>
+      <p>
+        Start with {START.map((id, i) => <>{i > 0 && (i === START.length - 1 ? ' or ' : ', ')}<a href={withBase('/concepts/' + id)}>{title.get(id)}</a></>)}.
+        Languages and frameworks are under <a href={withBase('/tools')}>Tools</a>.
       </p>
     </div>
-    <dl class="k-glance">
-      <div><dt>Topics</dt><dd class="k-big num">{topics}</dd></div>
-      <div><dt>Projects</dt><dd class="k-big num">{projects}</dd></div>
-      <div><dt>Start with</dt><dd class="k-tiles">
-        {START.map((id) => <a class="k-tile" data-area={areaOf.get(id)} style="--c:var(--line)" href={withBase('/concepts/' + id)}>{title.get(id)}</a>)}
-      </dd></div>
-      <div><dt>Languages, tools</dt><dd><a href={withBase('/tools')}>On the Tools page</a></dd></div>
-    </dl>
   </header>
 
   <Catalogue kind="topics" unit="topics and projects" placeholder="Search a topic, project or skill" types={TOPIC_TYPES} />
   <nav class="k-chips" aria-label="Subjects">
     {areas.map((a) => {
       const total = a.topics.length + a.projects.length;
-      return <a class="k-chip" data-jump={a.id} data-total={total} data-area={a.id} href={`#${a.id}`}><i></i>{a.title} <b>{total}</b></a>;
+      return <a class="k-chip" data-jump={a.id} data-total={total} data-area={a.id} href={`#${a.id}`}>{a.title} <b>{total}</b></a>;
     })}
   </nav>
 
   {
-    areas.map((a, i) => (
+    areas.map((a) => (
       <section class="k-sec" data-section data-area={a.id} id={a.id} aria-labelledby={`${a.id}-title`}>
-        <h2 class="k-label"><span class="k-n">{String(i + 1).padStart(2, '0')}</span><span id={`${a.id}-title`}>{a.title}</span></h2>
-        <ul class="k-grid">
+        <h2 id={`${a.id}-title`} class="k-h2">{a.title}</h2>
+        <ul class="k-grid fold">
           {a.topics.map((t) => (
             <li data-entry={t.id} data-type={t.types} data-text={t.terms}>
               <div class="k-card">
                 <div class="k-card-top">
-                  <a class="k-card-t" href={withBase(`/concepts/${t.id}`)}>{t.title}</a>
-                  <span class="k-tag num">{t.hours} h</span>
+                  <a class="k-card-t cover" href={withBase(`/concepts/${t.id}`)}>{t.title}</a>
+                  <span class="k-meta">{t.hours} h</span>
                 </div>
                 <p class="k-card-s">{t.summary}</p>
                 <p class="k-card-f">{t.first.length ? `After ${listOf(t.first.map((id) => title.get(id)!))}` : 'No prerequisites'}</p>
@@ -62,6 +56,7 @@ const areaOf = new Map(c.concepts.map((x) => [x.id, x.area]));
             </li>
           ))}
         </ul>
+        <ShowAll count={a.topics.length} />
         {a.projects.length > 0 && (
           <div class="builds" data-cluster>
             <h3>Projects to build</h3>
@@ -80,12 +75,10 @@ const areaOf = new Map(c.concepts.map((x) => [x.id, x.area]));
 </Base>
 
 <style>
-  .k-sec:first-of-type { margin-top: 48px; }
-  .k-sec > h2 { margin: 0; }
-  .builds { margin-top: 22px; }
-  .builds h3 { font-size: 0.92rem; font-weight: 700; color: var(--ink-2); }
+  .builds { margin-top: 16px; }
+  .builds h3 { font-size: var(--s-sm); font-weight: 700; color: var(--ink-2); }
   .builds ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .builds li { min-width: 0; }
-  .builds .k-tile { --c: var(--line); min-height: 38px; gap: 10px; }
-  .builds .num { font-family: var(--text); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
+  .builds .k-tile { gap: 10px; }
+  .builds .num { font-family: var(--text); font-size: var(--t-sm); color: var(--ink-2); white-space: nowrap; }
 </style>

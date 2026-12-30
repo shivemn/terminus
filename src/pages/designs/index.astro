@@ -1,13 +1,11 @@
 ---
 import { withBase } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
+import ShowAll from '../../components/ShowAll.astro';
 import { content } from '../../lib/site';
 import { LEVELS, START_WITH, shortTitle, designTerms } from '../../lib/designs';
 
 const c = content();
-const sectionAreas: Record<string, string> = {
-  'level-starter': 'programming', 'level-core': 'systems', 'level-advanced': 'algorithms', blocks: 'infra',
-};
 const apps = c.designs.filter((d) => d.group === 'app');
 const blocks = c.designs.filter((d) => d.group === 'block');
 const groups = LEVELS.map((l) => ({ ...l, items: apps.filter((d) => d.level === l.id) })).filter((g) => g.items.length);
@@ -16,7 +14,7 @@ const blockItems = [...blocks].sort((a, b) => order[a.level] - order[b.level]);
 const levelTitle = Object.fromEntries(LEVELS.map((l) => [l.id, l.title]));
 const sections = [
   ...groups.map((g) => ({ id: `level-${g.id}`, title: g.title, note: g.note, items: g.items, block: false })),
-  ...(blockItems.length ? [{ id: 'blocks', title: 'Building blocks', note: 'The infrastructure the apps above are built on, each marked with its level.', items: blockItems, block: true }] : []),
+  ...(blockItems.length ? [{ id: 'blocks', title: 'Building blocks', note: 'The infrastructure those apps are built on.', items: blockItems, block: true }] : []),
 ];
 const start = START_WITH.map((id) => c.designs.find((d) => d.id === id)!);
 const first = (t: string) => t.split(/(?<=\.)\s/)[0];
@@ -30,22 +28,13 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Designs</span></h1>
-      <p class="k-lede">
-        Pick a system you use. Follow one action, see what each part does and find out what happens when a part fails.
-      </p>
+      <p class="k-lede">Follow one action through a system you use, and see what happens when a part fails.</p>
+      <p>Start with {start.map((d, i) => <>{i > 0 && (i === start.length - 1 ? ' or ' : ', ')}<a href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a></>)}.</p>
     </div>
-    <dl class="k-glance">
-      <div><dt>Designs</dt><dd class="k-big num">{c.designs.length}</dd></div>
-      <div><dt>Levels</dt><dd class="k-tiles">{LEVELS.map((l) => <span class="k-tag">{l.title}</span>)}</dd></div>
-      <div>
-        <dt>Start with</dt>
-        <dd><ol class="k-start">{start.map((d) => <li><a href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a></li>)}</ol></dd>
-      </div>
-    </dl>
   </header>
 
   <form class="filters" role="search" aria-label="Filter designs" hidden>
-    <input type="search" name="q" aria-label="Search designs" placeholder="Search designs, tools or concepts" />
+    <input type="search" name="q" aria-label="Search designs" placeholder="Search designs or topics" />
     <select name="level" aria-label="Difficulty">
       <option value="">All levels</option>
       {LEVELS.map(l => <option value={l.id}>{l.title}</option>)}
@@ -53,40 +42,40 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
     <select name="type" aria-label="Design type">
       <option value="">All types</option><option value="app">Applications</option><option value="block">Building blocks</option>
     </select>
-    <select name="status" aria-label="Study progress">
-      <option value="">All designs</option><option value="saved">Bookmarked</option><option value="started">In progress</option>
-      <option value="done">Completed</option><option value="new">Not started</option>
+    <select name="status" aria-label="My activity">
+      <option value="">All activity</option><option value="saved">Saved</option><option value="started">In progress</option>
+      <option value="done">Done</option><option value="new">Not started</option>
     </select>
     <button type="reset" class="text-button">Clear filters</button>
     <p role="status"></p>
   </form>
-  <p data-storage-warning hidden>Browser storage is unavailable. Changes will last only on this page.</p>
+  <p data-storage-warning hidden>Browser storage is blocked. Changes will last only on this page.</p>
   <nav class="k-chips" aria-label="Jump to a section">
-    {sections.map((g) => <a class="k-chip" data-area={sectionAreas[g.id]} href={`#${g.id}`}><i></i>{g.title} <b>{g.items.length}</b></a>)}
+    {sections.map((g) => <a class="k-chip" href={`#${g.id}`}>{g.title} <b>{g.items.length}</b></a>)}
   </nav>
 
   {
-    sections.map((g, gi) => (
-      <section data-group class="k-sec" data-area={sectionAreas[g.id]} id={g.id} aria-labelledby={`${g.id}-title`}>
-        <p class="k-label"><span class="k-n">{String(gi + 1).padStart(2, '0')}</span><span id={`${g.id}-title`}>{g.title}</span></p>
+    sections.map((g) => (
+      <section data-group class="k-sec" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 id={`${g.id}-title`} class="k-h2">{g.title}</h2>
         <p class="k-note">{g.note}</p>
-        <ul class="k-grid">
+        <ul class="k-grid fold">
           {g.items.map((d) => (
             <li data-id={d.id} data-level={d.level} data-type={d.group} data-terms={designTerms(d) + ' ' + d.summary}>
               <div class="k-card">
-                <a class="k-card-t" href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a>
+                <a class="k-card-t cover" href={withBase(`/designs/${d.id}`)}>{shortTitle(d)}</a>
                 <p class="k-card-m">Like {d.like.join(', ')}</p>
                 <p class="k-card-s">{first(d.summary)}</p>
                 <p class="k-card-f">
-                  {g.block && <span class="k-tag">{levelTitle[d.level]}</span>}
-                  <span>{d.flows.length} {d.flows.length === 1 ? 'walkthrough' : 'walkthroughs'} · {d.companies.length} published {d.companies.length === 1 ? 'example' : 'examples'}</span>
+                  {g.block && <span>{levelTitle[d.level]}</span>}
                   <span data-progress></span>
-                  <button type="button" class="text-button" hidden data-save data-title={shortTitle(d)}>Bookmark</button>
+                  <button type="button" class="text-button" hidden data-save data-title={shortTitle(d)}>Save</button>
                 </p>
               </div>
             </li>
           ))}
         </ul>
+        <ShowAll count={g.items.length} />
       </section>
     ))
   }
@@ -119,18 +108,18 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
     const level = url.searchParams.get('level');
     const type = url.searchParams.get('type');
     const status = url.searchParams.get('status');
-    let shown = 0, completed = 0;
+    document.documentElement.classList.toggle('filtering', url.searchParams.size > 0);
+    let shown = 0;
     for (const { el, button, id, text } of cards) {
       const p = progress(id);
-      if (p.done) completed++;
       const state = p.done ? 'done' : p.flow ? 'started' : 'new';
       el.hidden = !!((level && el.dataset.level !== level) || (type && el.dataset.type !== type)
         || (status && (status === 'saved' ? !p.saved : state !== status)) || !words.every(w => text.includes(w)));
       if (!el.hidden) shown++;
-      button.textContent = p.saved ? 'Bookmarked' : 'Bookmark';
-      button.setAttribute('aria-label', 'Bookmark ' + button.dataset.title);
+      button.textContent = p.saved ? 'Saved' : 'Save';
+      button.setAttribute('aria-label', 'Save ' + button.dataset.title);
       button.setAttribute('aria-pressed', String(!!p.saved));
-      el.querySelector('[data-progress]')!.textContent = p.done ? 'Completed' : p.flow ? 'In progress' : '';
+      el.querySelector('[data-progress]')!.textContent = p.done ? 'Done' : p.flow ? 'In progress' : '';
     }
     for (const section of document.querySelectorAll<HTMLElement>('[data-group]')) {
       const chip = document.querySelector<HTMLAnchorElement>('.k-chip[href="#' + section.id + '"]')!;
@@ -138,8 +127,8 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
       section.hidden = chip.hidden = !count;
       chip.querySelector('b')!.textContent = String(count);
     }
-    form.querySelector('[role=status]')!.textContent = (shown ? shown + ' of ' + cards.length + ' designs' : 'No matches. Clear a filter or try another term.') +
-      ' · ' + completed + ' completed on this device';
+    form.querySelector('[role=status]')!.textContent = !shown ? 'No matches. Try a shorter search or clear the filters.'
+      : (shown < cards.length ? shown + ' of ' : '') + cards.length + ' designs';
   }
   function restore() {
     const params = new URLSearchParams(location.search);
@@ -157,16 +146,6 @@ const first = (t: string) => t.split(/(?<=\.)\s/)[0];
 
 <style>
   [hidden] { display: none !important; }
-  .filters { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .filters input, .filters select { font: inherit; min-height: 44px; min-width: 0; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); padding: 6px 10px; }
-  .filters input { flex: 1 1 290px; }
-  .filters select { flex: 1 0 140px; }
-  .filters p { flex-basis: 100%; font-size: .9rem; color: var(--ink-2); }
-  .filters ~ .k-chips { margin-top: 12px; }
-  .k-card-t::after { content: ''; position: absolute; inset: 0; }
-  [data-save] { position: relative; margin-left: auto; min-height: 30px; }
-  [data-save][aria-pressed=true] { background: var(--yellow); }
-  [data-progress]:empty { display:none; }
-  .k-sec:first-of-type { margin-top: 48px; }
-  .k-glance .k-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+  [data-save] { position: relative; margin-left: auto; min-height: 36px; }
+  [data-progress]:empty { display: none; }
 </style>

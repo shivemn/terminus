@@ -1,330 +1,117 @@
 ---
 import { withBase } from '../lib/base';
 import Base from '../layouts/Base.astro';
-import LinesExplorer from '../components/LinesExplorer.astro';
-import HeroRide from '../components/HeroRide.astro';
-import { planPath } from '../lib/graph';
-import { duration } from '../lib/coaches';
+import { previewRoute, previewTime, leftOutText } from '../lib/preview';
 import { BACKGROUND_GROUPS } from '../lib/schema';
-import { content, listOf } from '../lib/site';
-import { stopDetails } from '../lib/stops';
+import { content, usualJobs } from '../lib/site';
 import { midSentence } from '../lib/text';
 import '../styles/picker.css';
-import '../styles/route.css';
 
 const c = content();
 const jobs = c.roles.filter((r) => r.kind !== 'exam');
 const exams = c.roles.filter((r) => r.kind === 'exam');
-const toolCount = c.toolGroups.reduce((n, g) => n + g.tools.length, 0);
-// Every job title in the ticket, A to Z within each family; routes only in the phone list.
+// Every title in the ticket, A to Z within each family.
 const groups = c.families
   .map((f) => ({ family: f, roles: c.roles.filter((r) => r.family === f.id).sort((a, b) => a.title.localeCompare(b.title)) }))
   .filter((g) => g.roles.length > 0);
-const routes = c.roles.filter((r) => !r.variantOf);
-const jobRoutes = routes.filter((r) => r.kind !== 'exam');
-const lineCount = new Set(jobRoutes.map((r) => r.family)).size;
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const lineWord = WORDS[lineCount] ?? String(lineCount);
-const counts = {
-  concepts: c.concepts.filter((x) => x.kind === 'concept').length,
-  tools: c.concepts.filter((x) => x.kind === 'tool').length,
-  projects: c.concepts.filter((x) => x.kind === 'project').length,
-  resources: c.resources.filter((r) => r.free).length,
-};
 
-// "How the route is worked out", told with one real example from the planner.
+// Until the ticket is filled in, the page shows one real route from the planner.
 const EX = { from: 'maths-grad', to: 'data-scientist' };
 const exRole = c.roles.find((r) => r.id === EX.to)!;
-const exBg = c.backgrounds.find((b) => b.id === EX.from)!;
-const exFull = planPath(c.concepts, exRole.tiers.hire, new Set());
-const exMine = planPath(c.concepts, exRole.tiers.hire, new Set(exBg.knows));
-const exOrder = new Map(exMine.steps.map((s, i) => [s.id, i]));
-const exAlpha = [...exFull.steps].sort((a, b) => a.title.localeCompare(b.title));
-const explain = {
-  title: `${exBg.title} to ${exRole.title}`,
-  role: exRole.title,
-  rows: exAlpha.map((s, i) => ({ title: s.title, hours: s.hours, a: i, o: exOrder.get(s.id) ?? -1 })),
-  total: exFull.steps.length,
-  left: exMine.steps.length,
-  skipped: exFull.steps.length - exMine.steps.length,
-  time: duration(exMine.totalHours, 10),
-};
-
-// "Every stop tells you exactly what to do": one real stop on the same route.
-const details = stopDetails(c);
-const STOP = 'pandas';
-const sd = details.find((d) => d.id === STOP)!;
-const project = details.find((d) => d.id === exRole.tiers.hire.find((id) => details.find((x) => x.id === id)?.kind === 'project'))!;
-const sameFamily = routes.filter((r) => r.family === exRole.family && r.kind !== 'exam');
-const famTitle = c.families.find((f) => f.id === exRole.family)!;
-const after = sd.unlocks.filter((id) => !id.startsWith('project-')).map((id) => details.find((d) => d.id === id)!.title);
-const pick = (m: 'read' | 'watch' | 'practice', kind: string, cta: string) => {
-  const p = sd.picks[m]!;
-  return { kind, title: p.title, meta: `${p.author} \u00b7 ${p.locator}${p.note && m === 'practice' ? `. ${p.note}` : ''}`, href: p.url, cta, build: false };
-};
-const stop = {
-  id: sd.id,
-  title: sd.title,
-  summary: sd.summary,
-  hours: sd.hours,
-  n: exMine.steps.findIndex((s) => s.id === STOP) + 1,
-  of: exMine.steps.length,
-  route: `${exBg.title} to ${exRole.title}`,
-  after: listOf(sd.requires.map((id) => details.find((d) => d.id === id)!.title)),
-  why: `It's on the hiring list for ${midSentence(exRole.title)}, and for ${sameFamily.filter((r) => r.tiers.hire.includes(STOP)).length} of the ${sameFamily.length} ${famTitle.short ?? famTitle.title} routes. It comes before ${listOf(after.slice(0, 3).map(midSentence))}.`,
-  tiles: [
-    pick('read', 'Read', 'Open the book'),
-    pick('watch', 'Watch', 'Start watching'),
-    pick('practice', 'Practise', 'Start practising'),
-    { kind: 'Build', title: project.title.replace(/^Project: (.)/, (_, x: string) => x.toUpperCase()), meta: `About ${project.hours} hours \u00b7 ${project.summary}`, href: withBase(`/concepts/${project.id}`), cta: 'See the project brief', build: true },
-  ],
-};
-
-// "Recommendations with reasons": counted from the content at build time.
-const checked = jobRoutes.filter((r) => r.evidence);
-const sections = c.concepts.flatMap((x) => x.resources);
-const stats = [
-  { n: checked.reduce((n, r) => n + r.evidence!.postings, 0), label: 'Job listings the routes were checked against' },
-  { n: checked.length, of: jobRoutes.length, label: 'Job routes checked against those listings. The rest say "draft".' },
-  { n: counts.resources, label: 'Free books, courses and practice sites picked' },
-  { n: sections.filter((x) => x.verified).length, label: 'Chapter and lecture references opened and checked' },
-];
+const exFrom = c.backgrounds.find((b) => b.id === EX.from)!;
+const ex = previewRoute(c.concepts, exRole.tiers.hire, new Set(exFrom.knows));
+const exHref = withBase(`/roles/${EX.to}?from=${EX.from}`);
+const exBasis = usualJobs(c).find((j) => j.id === EX.to)!;
 ---
 
 <Base title="Terminus" wide>
-  <section class="intro" id="start" aria-labelledby="intro-heading">
-    <div class="intro-text">
-      <p class="sec-label" data-reveal><span class="sec-n">01</span>Your study plan</p>
-      <h1 id="intro-heading" data-reveal style="--delay: 0.04s">What should you <span class="mark">learn next?</span></h1>
-      <p class="lede" data-reveal style="--delay: 0.08s">
-        Choose your degree or current job, then the role or exam you’re aiming for. Terminus uses what you already know to build a study plan with free resources and a time estimate.
-      </p>
-      <form class="ticket" action={withBase('/roles')} method="get" data-picker data-reveal style="--delay: 0.14s">
-        <div class="ticket-main">
-          <div class="ticket-row">
-            <label class="ticket-label" id="ticket-from" for="ticket-from-select">From</label>
-            <select name="from" id="ticket-from-select" required>
-              <option value="" disabled selected>Degree or current job</option>
-              {BACKGROUND_GROUPS.map((g) => (
-                <optgroup label={g.title}>
-                  {c.backgrounds.filter((b) => b.group === g.id).map((b) => <option value={b.id}>{b.title}</option>)}
-                </optgroup>
-              ))}
-              <optgroup label="Already working as">
-                {jobs.map((r) => <option value={`role:${r.id}`}>{r.title}</option>)}
+  <section id="start" aria-labelledby="start-heading">
+    <h1 id="start-heading">What should you learn next?</h1>
+    <p class="lede">Tell us where you’re starting and the job or exam you want. Free, no account.</p>
+    <form class="ticket" action={withBase('/roles')} method="get" data-picker>
+      <div class="ticket-main">
+        <div class="ticket-row">
+          <label class="ticket-label" id="ticket-from" for="ticket-from-select">From</label>
+          <select name="from" id="ticket-from-select" required>
+            <option value="" disabled selected>Degree or current job</option>
+            {BACKGROUND_GROUPS.map((g) => (
+              <optgroup label={g.title}>
+                {c.backgrounds.filter((b) => b.group === g.id).map((b) => <option value={b.id}>{b.title}</option>)}
               </optgroup>
-            </select>
-          </div>
-          <div class="ticket-row">
-            <label class="ticket-label" id="ticket-to" for="ticket-to-select">To</label>
-            <select name="role" id="ticket-to-select" required>
-              <option value="" disabled selected>One of {jobs.length} jobs or {exams.length} exams</option>
-              {groups.map(({ family, roles }) => (
-                <optgroup label={family.title}>
-                  {roles.map((r) => <option value={r.id} data-variant-of={r.variantOf}>{r.title}</option>)}
-                </optgroup>
-              ))}
-            </select>
-          </div>
+            ))}
+            <optgroup label="Already working as">
+              {jobs.map((r) => <option value={`role:${r.id}`}>{r.title}</option>)}
+            </optgroup>
+          </select>
         </div>
-        <div class="ticket-stub">
-          <button type="submit" class="btn">Plan my route <span aria-hidden="true">&rarr;</span></button>
-          <a class="btn btn-line" href={withBase('/match')}>Check my r&eacute;sum&eacute;</a>
-          <span class="ticket-small">Free. No account.</span>
+        <div class="ticket-row">
+          <label class="ticket-label" id="ticket-to" for="ticket-to-select">To</label>
+          <select name="role" id="ticket-to-select" required>
+            <option value="" disabled selected>One of {jobs.length} jobs or {exams.length} exams</option>
+            {groups.map(({ family, roles }) => (
+              <optgroup label={family.title}>
+                {roles.map((r) => <option value={r.id}>{r.title}</option>)}
+              </optgroup>
+            ))}
+          </select>
         </div>
-      </form>
-      <ul class="strip" data-reveal style="--delay: 0.2s">
-        <li>{jobs.length} jobs</li>
-        <li>{exams.length} exams</li>
-        <li>A free pick at every stop</li>
-        <li>No account</li>
-      </ul>
-      <p class="intro-more" data-reveal style="--delay: 0.24s">
-        <a href="#lines">Or explore all {lineWord} lines</a> <span aria-hidden="true">&darr;</span>
-        <span class="quiet"> &middot; Or learn just one tool: <a href={withBase('/tools')}>any of {toolCount}</a></span>
-      </p>
-      <div class="welcome" data-welcome hidden>
-        <a data-resume hidden></a>
-        <h2 hidden>Jobs closest to your progress</h2>
-        <ol data-welcome-list></ol>
       </div>
-    </div>
-    <div class="intro-ride" data-reveal style="--delay: 0.2s">
-      <p class="ride-label" data-ride-label>Example route</p>
-      <HeroRide />
-    </div>
+      <div class="ticket-stub">
+        <button type="submit" class="btn">Plan my route <span aria-hidden="true">&rarr;</span></button>
+        <a class="btn btn-line" href={withBase('/match')}>Check my r&eacute;sum&eacute;</a>
+      </div>
+    </form>
+    <p class="resume" data-resume-row hidden><a data-resume></a></p>
   </section>
 
-  <section class="sec" id="lines" aria-labelledby="lines-heading">
-    <div class="sechead">
-      <p class="sec-label" data-reveal><span class="sec-n">02</span>Choose a direction</p>
-      <div>
-        <h2 id="lines-heading" class="h2" data-reveal>Where your skills transfer</h2>
-        <p class="lede2" data-reveal style="--delay: 0.06s">
-          Each line connects jobs that share a set of skills. Select a line to explore its roles, or look for a shared stop to see where your experience could help you switch careers.
-        </p>
+  <div class="answer">
+    <section aria-labelledby="route-heading">
+      <div aria-live="polite">
+        <h2 id="route-heading" class="k-h2" data-route-title>Example route to {midSentence(exRole.title)}</h2>
+        <p class="time" data-route-time>{previewTime(ex.hours, 10)}, for {exFrom.phrase}</p>
       </div>
-    </div>
-    <LinesExplorer />
-    <p class="lines-foot">
-      To narrow your options, <button type="button" class="link-button" data-plan-start>start with what you know</button>.
-    </p>
-    <p class="exams-line quiet">
-      <a href={withBase('/roles')}>All {jobs.length} job titles</a>, grouped by route. Studying for an exam instead?{' '}
-      {exams.map((r, i) => (
-        <>{i > 0 && ', '}<a href={withBase(`/roles/${r.id}`)}>{r.title}</a></>
-      ))}
-      .
-    </p>
-  </section>
-
-  <section class="sec" id="stop" aria-labelledby="stop-heading">
-    <div class="sechead">
-      <p class="sec-label" data-reveal><span class="sec-n">03</span>More than a checklist</p>
-      <div>
-        <h2 id="stop-heading" class="h2" data-reveal>What to study at each stop</h2>
-        <p class="lede2" data-reveal style="--delay: 0.06s">
-          Start with the suggested chapter, lesson or exercise. Each stop has at least one free resource. Paid alternatives are marked.
-        </p>
-      </div>
-    </div>
-    <div class="stop" data-reveal>
-      <div class="stop-main">
-        <p class="kicker">Stop {stop.n} of {stop.of} &middot; {stop.route}</p>
-        <h3 class="stop-title">{stop.title}</h3>
-        <p class="quiet">{stop.summary}</p>
-        <div class="why">
-          <p class="why-head">Why this stop?</p>
-          <p>{stop.why}</p>
-        </div>
-        <ul class="stop-chips">
-          <li>About {stop.hours} hours</li>
-          {stop.after && <li>After {stop.after}</li>}
-          <li>Links checked monthly</li>
-        </ul>
-        <a class="stop-open" href={withBase(`/concepts/${stop.id}`)}>Open this stop <span aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="tiles">
-        {stop.tiles.map((t, i) => (
-          <div class:list={['tile', { build: t.build }]} data-reveal style={`--delay: ${0.12 + i * 0.1}s`}>
-            <span class="tile-k">{String(i + 1).padStart(2, '0')} &middot; {t.kind}</span>
-            <p class="tile-t">{t.title}</p>
-            <p class="tile-m">{t.meta}</p>
-            <a class="tile-l" href={t.href} target={t.build ? undefined : '_blank'} rel={t.build ? undefined : 'noopener'}>
-              {t.cta} <span aria-hidden="true">{t.build ? '\u2192' : '\u2197'}</span>
-            </a>
-          </div>
+      <ol class="stops" data-route-stops>
+        {ex.next.map((s) => (
+          <li><a href={`${exHref}#${s.id}`}>{s.title}</a><span>{s.hours} h</span></li>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="band how" id="how" aria-labelledby="how-heading" data-explain data-step="1">
-    <div class="sechead on-dark">
-      <p class="sec-label" data-reveal><span class="sec-n">04</span>How it works</p>
-      <div>
-        <h2 id="how-heading" class="h2" data-reveal>From maths to data science</h2>
-        <p class="lede2" data-reveal style="--delay: 0.06s">See how a maths or statistics degree changes the study plan for a data scientist.</p>
-      </div>
-    </div>
-    <div class="how-grid">
-      <ol class="how-steps on-dark">
-        <li data-step-text="1">
-          <button type="button" class="step-head" data-go="1"><span class="step-n">1</span><span class="step-title">Start from the job</span></button>
-          <div class="step-body">
-            <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><circle cx="8" cy="20" r="5" class="i-ink" /><path d="M13 20h22" class="i-yel" /><rect x="38" y="8" width="8" height="24" class="i-fill" /></svg>
-            <p>
-              We start with the skills a data scientist needs and trace each one back to its prerequisites. The full route has {explain.total} stops.
-            </p>
-          </div>
-        </li>
-        <li data-step-text="2">
-          <button type="button" class="step-head" data-go="2"><span class="step-n">2</span><span class="step-title">Skip familiar topics</span></button>
-          <div class="step-body">
-            <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><circle cx="8" cy="12" r="5" class="i-dim" /><path d="M17 12h30" class="i-dim" /><path d="M3 12h48" class="i-yel" /><circle cx="8" cy="30" r="5" class="i-ink" /><path d="M17 30h30" class="i-ink" /></svg>
-            <p>
-              A maths or statistics degree typically covers {explain.skipped} of those stops. Terminus leaves them out so you can spend that time on new material.
-            </p>
-          </div>
-        </li>
-        <li data-step-text="3">
-          <button type="button" class="step-head" data-go="3"><span class="step-n">3</span><span class="step-title">Follow one clear route</span></button>
-          <div class="step-body">
-            <svg class="step-ico" viewBox="0 0 54 40" aria-hidden="true"><path d="M8 4v32" class="i-yel" /><circle cx="8" cy="8" r="4" class="i-ink i-solid" /><circle cx="8" cy="20" r="4" class="i-ink i-solid" /><circle cx="8" cy="32" r="4" class="i-ink i-solid" /><path d="M20 8h26M20 20h20M20 32h24" class="i-dim" /></svg>
-            <p>
-              Terminus puts the prerequisites first. At 10 hours a week, the remaining {explain.left} stops take {explain.time}.
-            </p>
-          </div>
-        </li>
+        {ex.more > 0 && <li class="more">{ex.more} more stops</li>}
       </ol>
-      <div class="explain-card" aria-hidden="true">
-        <p class="explain-head">{explain.title}</p>
-        <div class="explain-line" style={`--rows:${explain.total}; --left:${explain.left}`}>
-          <span class="explain-rail"></span>
-          {explain.rows.map((r) => (
-            <div class="explain-row" data-skip={r.o < 0 ? 'true' : undefined} style={`--a:${r.a}; --o:${r.o}`}>
-              <span class="explain-dot"></span>
-              <span class="explain-title">{r.title}</span>
-              <span class="explain-tag"><span class="tag-h">{r.hours} h</span>{r.o < 0 && <span class="tag-cover">Your degree covers it</span>}</span>
-            </div>
-          ))}
-          <div class="explain-end"><span class="run-bar"></span><span class="explain-board">{explain.role}</span></div>
-        </div>
-        <p class="explain-note">
-          <span data-note="1">{explain.total} stops on the hiring list, in no particular order.</span>
-          <span data-note="2">{explain.skipped} are already behind you. {explain.left} are left.</span>
-          <span data-note="3">{explain.left} stops, {explain.time} at 10 hours a week.</span>
-        </p>
-      </div>
-    </div>
-  </section>
+      <a class="btn btn-line" href={exHref} data-route-open>Open the full plan</a>
+    </section>
 
-  <section class="sec" id="trust" aria-labelledby="trust-heading">
-    <div class="sechead">
-      <p class="sec-label" data-reveal><span class="sec-n">05</span>Built to be trusted</p>
-      <div>
-        <h2 id="trust-heading" class="h2" data-reveal>How we check routes</h2>
-        <p class="lede2" data-reveal style="--delay: 0.06s">
-          We compare the skills on each route with published job listings. Routes awaiting review are marked as drafts.
-        </p>
-        <dl class="stats" data-stats data-reveal>
-          {stats.map((x) => (
-            <div class="stat">
-              <dt>{x.label}</dt>
-              <dd><span class="num" data-count={x.n}>{x.n.toLocaleString('en-IN')}</span>{x.of && <small> of {x.of}</small>}</dd>
-            </div>
-          ))}
-        </dl>
-        <p class="stats-foot">
-          <span class="faint">Counted from Terminus's own content files every time the site is built. Concepts: {counts.concepts}, tools: {counts.tools}, projects: {counts.projects}.</span>
-          <a href={withBase('/method')}>How routes are checked <span aria-hidden="true">&rarr;</span></a>
-        </p>
-      </div>
+    <div class="notes">
+      <section data-left-out>
+        <h3>Left out</h3>
+        <p data-left-out-text>{leftOutText(ex.leftOut, 'Your degree covers')}</p>
+      </section>
+      <section>
+        <h3 data-basis-title>{exBasis.checked ? 'Checked' : 'Draft'}</h3>
+        <p><span data-basis>{exBasis.basis}</span> <a href={withBase('/method')}>How routes are checked</a></p>
+      </section>
+      <section data-closest hidden>
+        <h3>Jobs closest to your progress</h3>
+        <ul data-closest-list></ul>
+      </section>
+      <section>
+        <h3>Not sure yet?</h3>
+        <p><a href={withBase('/roles?view=map')} data-explore>Explore jobs by skill</a> or <a href={withBase('/tools')}>learn one tool</a>.</p>
+      </section>
     </div>
-  </section>
-
-  <section class="band cta" aria-labelledby="cta-heading">
-    <div class="cta-inner">
-      <div>
-        <p class="sec-label" data-reveal><span class="sec-n">06</span>Your next step</p>
-        <h2 id="cta-heading" class="h2" data-reveal>Where do you want to start?</h2>
-        <p class="cta-lede" data-reveal>Set a weekly study pace and add your sessions to your calendar. Your progress stays in this browser.</p>
-      </div>
-      <button type="button" class="cta-btn" data-plan-start data-reveal>Plan my route <span aria-hidden="true">&rarr;</span></button>
-    </div>
-  </section>
+  </div>
 </Base>
 
 <script>
   import { withBase } from '../lib/base';
-  import { planPath, withPrerequisites } from '../lib/graph';
+  import { indexConcepts, withPrerequisites } from '../lib/graph';
   import { duration } from '../lib/coaches';
   import { closestJobs } from '../lib/closest';
-  import { indexConcepts } from '../lib/graph';
+  import { leftOutText, previewRoute, previewTime } from '../lib/preview';
+  import { midSentence } from '../lib/text';
   import { enhanceSelect } from '../scripts/picker';
-
   import { readProgress, RESUME_KEY } from '../lib/progress';
+
   const loadPlanner = () => import('virtual:terminus-planner').then(m => m.default);
+  const loadBasis = () => import('virtual:terminus-usual-jobs').then(m => m.default);
   type Data = Awaited<ReturnType<typeof loadPlanner>>;
 
   function startingPoint(data: Data, id?: string) {
@@ -333,7 +120,8 @@ const stats = [
     return job ? withPrerequisites(data.concepts, job.knows) : new Set(degree?.knows ?? []);
   }
 
-  const form = document.querySelector<HTMLFormElement>('[data-picker]')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const form = $<HTMLFormElement>('[data-picker]');
   const fromSelect = form.querySelector<HTMLSelectElement>('select[name="from"]')!;
   const roleSelect = form.querySelector<HTMLSelectElement>('select[name="role"]')!;
   const fromPicker = enhanceSelect(fromSelect, { search: 'Type your degree or job', labelId: 'ticket-from' });
@@ -345,83 +133,69 @@ const stats = [
     e.preventDefault();
     if (!fromSelect.value) return fromPicker.open();
     if (!roleSelect.value) return rolePicker.open();
-    const from = fromSelect.value;
-    location.href = withBase(`/roles/${roleSelect.value}${from ? `?from=${from}` : ''}`);
+    location.href = withBase(`/roles/${roleSelect.value}?from=${fromSelect.value}`);
   });
   // Picking a job with no starting point yet: ask where they're starting from next.
   roleSelect.addEventListener('change', () => { if (!fromSelect.value) setTimeout(() => fromPicker.button.classList.add('nudge'), 300); });
   fromSelect.addEventListener('change', () => fromPicker.button.classList.remove('nudge'));
 
-  const rideLabel = document.querySelector<HTMLElement>('[data-ride-label]')!;
-  const motion = () => document.documentElement.classList.contains('motion');
-
-  // "Start with what you know" and the closing button: back up to the ticket, From open.
-  document.querySelectorAll<HTMLButtonElement>('[data-plan-start]').forEach((b) => b.addEventListener('click', () => {
-    document.getElementById('start')!.scrollIntoView({ behavior: motion() ? 'smooth' : 'auto', block: 'start' });
-    setTimeout(() => fromPicker.open(), motion() ? 550 : 0);
-  }));
-
-  // The trust numbers count up the first time they come into view.
-  const stats = document.querySelector<HTMLElement>('[data-stats]');
-  if (stats && motion() && 'IntersectionObserver' in window) {
-    const nums = [...stats.querySelectorAll<HTMLElement>('[data-count]')];
-    const io = new IntersectionObserver(([e]) => {
-      if (!e!.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const tick = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1300);
-        const ease = 1 - Math.pow(1 - k, 3);
-        for (const n of nums) n.textContent = Math.round(Number(n.dataset.count) * ease).toLocaleString('en-IN');
-        if (k < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    io.observe(stats);
-  }
+  /** Replace the example with the route the ticket asks for. */
   async function update() {
-    const me = readProgress();
-    if (!fromSelect.value && !roleSelect.value && !me.known.length && !me.done.length && !me.background) return;
-    const data = await loadPlanner();
-    const from = fromSelect.value || me.background;
-    const label = [...fromSelect.options].find(o => o.value === from)?.textContent ?? '';
-    const known = new Set([...startingPoint(data, from), ...me.known]);
-    const covered = new Set([...known, ...me.done]);
     const roleId = roleSelect.value;
-    document.dispatchEvent(new CustomEvent('terminus:ticket', { detail: {
-      known: [...covered], pace: me.pace, from: from?.startsWith('role:') ? from.slice(5) : undefined,
-      fromId: from, fromLabel: label, to: roleId || undefined,
-    } }));
+    const me = readProgress();
+    const from = fromSelect.value || me.background || '';
+    const query = from ? `?from=${encodeURIComponent(from)}` : '';
+    $<HTMLAnchorElement>('[data-explore]').href = withBase(`/roles?view=map${from ? '&' + query.slice(1) : ''}`);
+    if (!roleId) return;
+    const [data, basis] = await Promise.all([loadPlanner(), loadBasis()]);
+    // The ticket may have changed while the data was loading.
+    if (roleId !== roleSelect.value || from !== (fromSelect.value || me.background || '')) return;
     const role = data.roles[roleId];
     if (!role) return;
-    const full = planPath(data.concepts, role.hire, new Set());
-    const mine = planPath(data.concepts, role.hire, known).steps.filter(s => !covered.has(s.id));
-    const left = new Set(mine.map(s => s.id));
-    const skipped = full.steps.filter(s => !left.has(s.id)).slice(0, 3);
-    const ahead = mine.slice(0, from ? 4 : 6);
-    rideLabel.textContent = 'Your route';
-    document.dispatchEvent(new CustomEvent('terminus:ride', { detail: {
-      from: label || 'The very beginning',
-      covers: 'Already covered',
-      to: role.title,
-      stops: [...skipped, ...ahead].map(s => ({ title: s.title, hours: s.hours, skip: !left.has(s.id) })),
-      more: mine.length - ahead.length,
-      behind: full.steps.length - mine.length,
-      pace: me.pace ?? 10,
-      time: duration(mine.reduce((sum, s) => sum + s.hours, 0), me.pace ?? 10),
-    } }));
+    const start = startingPoint(data, from);
+    const route = previewRoute(data.concepts, role.hire, new Set([...start, ...me.known]), new Set(me.done));
+    const href = withBase(`/roles/${roleId}${query}`);
+
+    $('[data-route-title]').textContent = `Your route to ${midSentence(role.title)}`;
+    $('[data-route-time]').textContent = previewTime(route.hours, me.pace ?? 10) + (from || !route.hours ? '' : ', from the very beginning');
+    $<HTMLAnchorElement>('[data-route-open]').href = href;
+    const stops = route.next.map((s) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `${href}#${s.id}`;
+      a.textContent = s.title;
+      const time = document.createElement('span');
+      time.textContent = `${s.hours} h`;
+      li.append(a, time);
+      return li;
+    });
+    if (route.more) {
+      const li = document.createElement('li');
+      li.className = 'more';
+      li.textContent = `${route.more} more stops`;
+      stops.push(li);
+    }
+    $('[data-route-stops]').replaceChildren(...stops);
+
+    const own = me.known.length > 0 || me.done.length > 0;
+    const covers = own ? 'You already know' : from.startsWith('role:') ? 'Your current job covers' : 'Your degree covers';
+    $('[data-left-out]').hidden = !route.leftOut.length && !!from;
+    $('[data-left-out-text]').textContent = route.leftOut.length ? leftOutText(route.leftOut, covers)
+      : 'Nothing yet. Choose where you’re starting from and we’ll leave out what you know.';
+    const job = basis.find(j => j.id === roleId);
+    $('[data-basis-title]').textContent = !job ? 'Syllabus' : job.checked ? 'Checked' : 'Draft';
+    $('[data-basis]').textContent = job?.basis ?? 'This list follows the exam’s official syllabus.';
   }
 
+  /** For someone coming back: where they left off, and the jobs they're closest to. */
   async function welcome() {
-    const box = document.querySelector<HTMLElement>('[data-welcome]')!;
-    const resume = box.querySelector<HTMLAnchorElement>('[data-resume]')!;
-    const ol = box.querySelector('[data-welcome-list]')!;
-    const heading = box.querySelector('h2')!;
-    box.hidden = resume.hidden = heading.hidden = true;
-    ol.replaceChildren();
+    const row = $('[data-resume-row]');
+    const resume = $<HTMLAnchorElement>('[data-resume]');
+    const closest = $('[data-closest]');
     const me = readProgress();
     let last;
-    try { last = JSON.parse(localStorage.getItem(RESUME_KEY) ?? 'null'); } catch { return; }
+    try { last = JSON.parse(localStorage.getItem(RESUME_KEY) ?? 'null'); } catch {}
+    row.hidden = closest.hidden = true;
     if (!last && !me.background && !me.known.length && !me.done.length) return;
     const data = await loadPlanner();
     const index = indexConcepts(data.concepts);
@@ -433,299 +207,99 @@ const stats = [
         const path = tool ? `/tools/${tool.id}` : `/roles/${last.role}`;
         resume.href = withBase(`${path}${last.from ? '?from=' + encodeURIComponent(last.from) : ''}#${stop.id}`);
         resume.textContent = `Continue ${goal.title} at ${stop.title}`;
-        resume.hidden = box.hidden = false;
+        row.hidden = false;
       }
     }
     const have = new Set([...me.known, ...me.done, ...startingPoint(data, me.background)]);
     if (!have.size) return;
-    const routes = Object.entries(data.roles).filter(([,r]) => r.base).map(([id,r]) => ({ id, ...r }));
+    const routes = Object.entries(data.roles).filter(([, r]) => r.base).map(([id, r]) => ({ id, ...r }));
     const near = closestJobs(index, routes, have, 3);
-    for (const j of near) {
+    $('[data-closest-list]').replaceChildren(...near.map((j) => {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = withBase(`/roles/${j.id}`);
       a.textContent = j.title;
-      const span = document.createElement('span');
-      span.className = 'quiet';
-      span.textContent = j.stops === 0 ? ' · Hiring list complete' : ` · ${j.stops} ${j.stops === 1 ? 'stop' : 'stops'} left, ${duration(j.hours, me.pace ?? 10)}`;
-      li.append(a, span);
-      ol.append(li);
-    }
-    if (near.length) box.hidden = heading.hidden = false;
+      li.append(a, j.stops === 0 ? ': nothing left to learn' : `: ${j.stops} ${j.stops === 1 ? 'stop' : 'stops'} left, ${duration(j.hours, me.pace ?? 10)}`);
+      return li;
+    }));
+    closest.hidden = !near.length;
   }
 
-  // Route links and native form navigation still work if the preview chunk fails.
+  // The example, its links and the form still work if the planner data fails to load.
   const refresh = () => { void Promise.allSettled([update(), welcome()]); };
   form.addEventListener('change', () => { void update().catch(() => {}); });
   window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
   window.addEventListener('storage', refresh);
   refresh();
-
-  // "How the route is worked out": the card follows whichever step is in the middle of the screen.
-  const explain = document.querySelector<HTMLElement>('[data-explain]');
-  if (explain) {
-    const setStep = (n: string) => { explain.dataset.step = n; };
-    explain.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => setStep(b.dataset.go!)));
-    const steps = [...explain.querySelectorAll<HTMLElement>('[data-step-text]')];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const en of entries) if (en.isIntersecting) setStep((en.target as HTMLElement).dataset.stepText!);
-      },
-      // On a phone the card sits over the top of the screen, so read the step lower down.
-      { rootMargin: matchMedia('(max-width: 960px)').matches ? '-68% 0px -14% 0px' : '-45% 0px -45% 0px' },
-    );
-    steps.forEach((el) => io.observe(el));
-  }
 </script>
 
 <style>
-  .intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 18px; }
-  .intro-text { display: grid; gap: 22px; align-content: start; }
-  .intro h1 { max-width: 15ch; font-size: clamp(2.9rem, 6.4vw, 5.2rem); font-weight: 700; line-height: 0.94; }
-  /* Sweep the highlight across the second line of the heading. */
-  .mark {
-    background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat: no-repeat;
-    background-position: 0 62%; background-size: 100% 100%; padding: 0 0.06em;
-    -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  }
-  .mark { color: var(--on-yellow); }
-  :global(.motion) h1:not(.in) .mark { background-size: 0% 100%; color: var(--ink); }
-  :global(.motion) .mark { transition: background-size 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s, color 0.3s ease 0.7s; }
-
-  .lede { font-size: 1.2rem; max-width: 52ch; color: var(--ink-2); }
-  .welcome { border: 3px solid var(--ink); padding: 12px 16px; background: var(--paper); max-width: 52ch; animation: rise 0.4s ease; box-shadow: var(--box-shadow); }
-  .welcome[hidden] { display: none; }
-  .welcome h2 { font-size: 1.15rem; }
-  .welcome ol { margin: 8px 0 0; padding-left: 1.3em; display: grid; gap: 4px; }
-  .welcome a { font-weight: 700; }
-  .intro-ride { position: sticky; top: calc(var(--head-h, 64px) + 20px); }
+  h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 700; line-height: 1.05; }
+  .lede { margin-top: 10px; font-size: var(--t-lg); color: var(--ink-2); }
 
   .ticket {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    border: 3px solid var(--ink); background: var(--paper); max-width: 620px;
-    box-shadow: var(--box-shadow);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; margin-top: 24px;
+    border: 2px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow);
   }
-  .ticket-main { padding: 14px 18px; display: grid; gap: 8px; min-width: 0; }
+  .ticket-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 8px 28px; min-width: 0; padding: 16px 20px; }
   .ticket-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; position: relative; }
-  .ticket-label { font-family: var(--sign); font-stretch: 80%; font-weight: 750; font-size: 1.2rem; }
+  .ticket-label { font-family: var(--sign); font-weight: 700; font-size: var(--s-md); }
   .ticket select {
     width: 100%; min-width: 0;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.18rem; color: var(--ink); text-overflow: ellipsis;
+    font-family: var(--sign); font-weight: 700; font-size: var(--s-md); color: var(--ink); text-overflow: ellipsis;
     padding: 4px 34px 2px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0;
     background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2374797f' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 6px center;
     appearance: none;
   }
-  .ticket select option, .ticket select optgroup { font-family: var(--text); font-size: 1rem; color: var(--ink); background: var(--paper); }
+  .ticket select option, .ticket select optgroup { font-family: var(--text); font-size: var(--t-md); color: var(--ink); background: var(--paper); }
   .ticket select optgroup { color: var(--ink-2); font-weight: 700; }
   .ticket select:invalid { color: var(--ink-3); }
   .ticket-stub {
-    display: grid; align-content: center; justify-items: center; gap: 8px;
-    padding: 14px 18px; border-left: 3px dashed var(--ink); background: var(--yellow);
+    display: grid; align-content: center; gap: 8px; padding: 14px 20px;
+    border-left: 2px dashed var(--ink); background: var(--yellow);
   }
-  .ticket-stub .btn { font-size: 1.2rem; background: var(--ink); color: var(--yellow); }
-  .ticket-stub .btn:hover { background: var(--ink-2); }
-  .ticket-stub .btn-line { padding: 8px 17px 6px; font-size: 1.08rem; background: transparent; color: var(--on-yellow); box-shadow: inset 0 0 0 2px var(--on-yellow); }
+  .ticket-stub .btn { text-align: center; }
+  .ticket-stub .btn-line { color: var(--on-yellow); box-shadow: inset 0 0 0 2px var(--on-yellow); }
   .ticket-stub .btn-line:hover { background: var(--on-yellow); color: var(--yellow); }
-  .ticket-small { font-size: 0.85rem; font-weight: 600; color: var(--on-yellow); }
+  .resume { margin-top: 18px; font-weight: 700; }
 
+  .answer { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; margin-top: 44px; }
+  .time { margin-top: 6px; font-size: var(--t-lg); color: var(--ink-2); }
 
-  /* Sections: a numbered label, then a big heading, like the template. */
-  .sec { margin-top: clamp(84px, 10vw, 140px); scroll-margin-top: calc(var(--head-h, 64px) + 20px); }
-  .sec-label {
-    display: flex; align-items: center; gap: 12px; margin: 0;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.15rem; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase;
+  /* The route: one line, a station for every stop. */
+  .stops { list-style: none; margin: 16px 0 22px; padding: 0; }
+  .stops :global(li) {
+    position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    min-height: 44px; padding-left: 36px; color: var(--ink-2);
   }
-  .sec-n {
-    flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding-top: 3px;
-    border: 2.5px solid var(--ink); border-radius: 50%; background: var(--yellow); color: var(--on-yellow);
-    font-weight: 750; font-size: 1.2rem; letter-spacing: 0;
+  .stops :global(li)::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 4px; background: var(--ink); }
+  .stops :global(li:first-child)::before { top: 50%; }
+  .stops :global(li:last-child)::before { bottom: 50%; }
+  .stops :global(li)::after {
+    content: ''; position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px;
+    border: 4px solid var(--ink); border-radius: 50%; background: var(--paper);
   }
-  .sechead { display: grid; grid-template-columns: minmax(0, 0.34fr) minmax(0, 1fr); gap: 18px 32px; align-items: start; }
-  .h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 700; line-height: 0.92; text-wrap: balance; }
-  .lede2 { margin-top: 14px; font-size: 1.15rem; color: var(--ink-2); max-width: 58ch; }
-  .kicker { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+  .stops :global(li:first-child)::after { background: var(--yellow); }
+  .stops :global(a) { font-family: var(--sign); font-weight: 600; font-size: var(--s-md); color: var(--ink); }
+  .stops :global(span) { white-space: nowrap; font-size: var(--t-md); }
+  /* The whole row opens the stop. */
+  .stops :global(a)::before { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .stops :global(li:has(a):hover) { background: var(--platform); }
 
-  .strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; font-weight: 600; color: var(--ink-2); }
-  .strip li { display: flex; align-items: center; gap: 8px; }
-  .strip li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); border: 1.5px solid var(--ink); }
-  .intro-more { font-size: 0.97rem; }
-  .intro-more > a { font-weight: 700; }
-  .ride-label { margin: 0 0 10px; text-align: right; font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); }
+  .notes { display: grid; gap: 16px; }
+  .notes section { padding-top: 14px; border-top: 1px solid var(--rule); }
+  .notes section[hidden] { display: none; }
+  .notes h3 { font-size: var(--t-base); font-weight: 700; }
+  .notes p, .notes ul { margin-top: 4px; font-size: var(--t-md); color: var(--ink-2); }
+  .notes ul { padding-left: 1.2em; }
 
-  .lines-foot { margin-top: 22px; text-align: center; color: var(--ink-2); }
-  .link-button { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
-  .exams-line { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 0.95rem; }
-
-  /* One stop, opened up. */
-  .stop {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); margin-top: 40px;
-    border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow);
-  }
-  .stop-main { display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 26px; border-right: 1.5px solid var(--ink); }
-  .stop-title { font-size: clamp(2.2rem, 3.4vw, 3rem); font-weight: 700; line-height: 0.95; }
-  .why { padding: 14px 16px; background: var(--platform); border: 1.5px solid var(--rule); }
-  .why-head { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; line-height: 1.1; }
-  .why p:last-child { margin-top: 4px; font-size: 0.95rem; color: var(--ink-2); }
-  .stop-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
-  .stop-chips li { font-size: 0.82rem; font-weight: 700; padding: 3px 9px 1px; border: 1.5px solid var(--ink); }
-  .stop-open { margin-top: auto; font-weight: 700; font-size: 0.95rem; }
-  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tile { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px 22px; border-bottom: 1.5px solid var(--ink); }
-  .tile:nth-child(odd) { border-right: 1.5px solid var(--ink); }
-  .tile:nth-child(n + 3) { border-bottom: 0; }
-  .tile.build { background: var(--yellow); color: var(--on-yellow); }
-  .tile-k { font-family: var(--sign); font-stretch: 85%; font-weight: 650; font-size: 1.02rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
-  .tile-t { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.02; }
-  .tile-m { font-size: 0.95rem; color: var(--ink-2); }
-  .tile.build :is(.tile-k, .tile-m) { color: var(--on-yellow); }
-  .tile-l { margin-top: auto; padding-top: 10px; font-weight: 700; font-size: 0.95rem; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
-  .tile-l span { transition: transform 0.2s ease; }
-  .tile-l:hover span { transform: translate(3px, -3px); }
-  .tile.build .tile-l:hover span { transform: translateX(4px); }
-
-  /* Full-width bands. The colour is painted past the column without widening the page. */
-  .band { margin-top: clamp(84px, 10vw, 140px); padding: clamp(64px, 8vw, 112px) 0; }
-  .how { color: var(--paper); border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / / 0 100vw; }
-  .on-dark { --ink: var(--paper); --ink-2: var(--rule); --focus: var(--yellow); }
-  .on-dark .sec-label { color: var(--yellow); }
-  .how .how-grid { margin-top: 48px; }
-  .how .step-n { background: transparent; }
-  .how .explain-card { color: var(--ink); border-color: var(--paper); box-shadow: var(--box-shadow); }
-
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 26px 0 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-  .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 20px 20px 18px 0; }
-  .stat + .stat { padding-left: 20px; border-left: 1.5px solid var(--rule); }
-  .stat dd { margin: 0; font-family: var(--sign); font-weight: 700; font-size: clamp(2.6rem, 4.4vw, 3.8rem); line-height: 0.9; }
-  .stat small { font-size: 0.45em; font-weight: 600; color: var(--ink-2); }
-  .stat dt { font-size: 0.88rem; line-height: 1.4; color: var(--ink-2); }
-  .stats-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 14px; font-size: 0.88rem; }
-  .stats-foot a { font-weight: 700; }
-
-  .cta { color: var(--on-yellow); padding: clamp(54px, 7vw, 96px) 0; border-image: linear-gradient(var(--ink) 0 3px, var(--yellow) 3px) fill 0 / / 0 100vw; }
-  /* The closing band sits right on the footer. */
-  :global(.page:has(> .cta:last-child)) { padding-bottom: 0; }
-  :global(.page:has(> .cta:last-child) + .colophon) { margin-top: 0; }
-  .cta .sec-n { background: transparent; }
-  .cta-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
-  .cta-inner > div { flex: 1 1 520px; min-width: 0; }
-  .cta .h2 { margin-top: 18px; }
-  .cta-lede { margin-top: 14px; font-size: 1.15rem; color: var(--ink); max-width: 52ch; }
-  .cta-btn {
-    display: inline-flex; gap: 10px; align-items: center; border: 3px solid var(--ink); background: var(--ink); color: var(--yellow);
-    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.6rem; line-height: 1; padding: 16px 24px 10px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .cta-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--box-shadow); }
-
-  /* How the route is worked out */
-  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; margin-top: 26px; align-items: start; }
-  .how-steps { list-style: none; padding: 0; margin: 0; }
-  .how-steps li { min-height: 46vh; padding-bottom: 24px; opacity: 0.75; transition: opacity 0.35s ease; }
-  .how-steps li:last-child { min-height: 30vh; }
-  [data-step='1'] [data-step-text='1'], [data-step='2'] [data-step-text='2'], [data-step='3'] [data-step-text='3'] { opacity: 1; }
-  .step-head { display: flex; align-items: center; gap: 14px; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); }
-  .step-n {
-    flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding-top: 4px;
-    border: 3px solid var(--ink); border-radius: 50%; background: var(--paper);
-    font-family: var(--sign); font-weight: 750; font-size: 1.6rem; line-height: 1;
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-  [data-step='1'] [data-step-text='1'] .step-n, [data-step='2'] [data-step-text='2'] .step-n, [data-step='3'] [data-step-text='3'] .step-n { background: var(--yellow); color: var(--on-yellow); border-color: var(--on-yellow); }
-  .step-title { font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; padding-top: 5px; }
-  .step-head:hover .step-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
-  .step-body { display: flex; gap: 16px; align-items: flex-start; margin: 14px 0 0 60px; }
-  .how-steps p { max-width: 44ch; font-size: 1.1rem; color: var(--ink-2); }
-  .step-ico { flex: none; width: 54px; height: 40px; fill: none; stroke-width: 3; }
-  .i-ink { stroke: var(--paper); }
-  .i-solid { fill: var(--on-yellow); }
-  .i-yel { stroke: var(--yellow); }
-  .i-dim { stroke: var(--rule); }
-  .i-fill { fill: var(--yellow); stroke: var(--paper); }
-
-  .explain-card { position: sticky; top: calc(var(--head-h, 64px) + 24px); border: 3px solid var(--ink); background: var(--paper); }
-  .explain-head { background: var(--ink); color: var(--yellow); padding: 10px 18px 7px; font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; line-height: 1.15; }
-  .explain-line { --row: 38px; position: relative; height: calc((var(--rows) + 2) * var(--row)); margin: 16px 20px 0; }
-  .explain-rail {
-    position: absolute; left: 17px; top: 19px; width: 4px; height: 0; background: var(--ink);
-    transition: height 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
-  }
-  [data-step='3'] .explain-rail { height: calc(var(--left) * var(--row) + 4px); }
-  .explain-line { transition: height 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  [data-step='3'] .explain-line { height: calc((var(--left) + 1.6) * var(--row)); }
-  .explain-row {
-    position: absolute; left: 0; right: 0; top: calc(var(--a) * var(--row)); height: var(--row);
-    display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 10px;
-    transition: top 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
-  }
-  [data-step='3'] .explain-row:not([data-skip]) { top: calc(var(--o) * var(--row)); }
-  [data-step='3'] .explain-row[data-skip] { opacity: 0; }
-  .explain-dot {
-    justify-self: center; width: 18px; height: 18px; border: 4px solid var(--ink-3); border-radius: 4px; background: var(--paper);
-    transition: border-radius 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
-  }
-  [data-step='3'] .explain-dot { border-radius: 50%; border-color: var(--ink); }
-  .explain-title {
-    justify-self: start; max-width: 100%;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    background-image: linear-gradient(var(--ink-3), var(--ink-3)); background-repeat: no-repeat; background-position: 0 52%; background-size: 0% 2px;
-    transition: background-size 0.45s ease, color 0.4s ease;
-  }
-  .explain-tag { font-size: 0.85rem; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
-  .tag-cover { display: none; }
-  :is([data-step='2'], [data-step='3']) .explain-row[data-skip] .tag-h { display: none; }
-  :is([data-step='2'], [data-step='3']) .explain-row[data-skip] .tag-cover { display: inline; animation: rise 0.3s ease; }
-  :is([data-step='2'], [data-step='3']) .explain-row[data-skip] .explain-title { background-size: 100% 2px; color: var(--ink-3); }
-  :is([data-step='2'], [data-step='3']) .explain-row[data-skip] .explain-dot { background: var(--ink-3); }
-  .explain-end {
-    position: absolute; left: 0; top: calc(var(--left) * var(--row) + 6px); display: grid; grid-template-columns: 38px auto; gap: 10px; align-items: center;
-    opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease 0.55s, transform 0.4s ease 0.55s;
-  }
-  [data-step='3'] .explain-end { opacity: 1; transform: none; }
-  .explain-end .run-bar { justify-self: center; width: 12px; height: 32px; background: var(--yellow); border: 3px solid var(--on-yellow); }
-  .explain-board { background: var(--yellow); color: var(--on-yellow); border: 3px solid var(--on-yellow); outline: 1.5px solid var(--on-yellow); outline-offset: -7px; padding: 8px 14px 4px; font-family: var(--sign); font-weight: 650; font-size: 1.35rem; line-height: 1; text-transform: uppercase; }
-  .explain-note { padding: 4px 20px 16px; font-size: 0.95rem; font-weight: 600; }
-  .explain-note span { display: none; }
-  [data-step='1'] [data-note='1'], [data-step='2'] [data-note='2'], [data-step='3'] [data-note='3'] { display: inline; animation: rise 0.3s ease; }
-
-  @media (max-width: 960px) {
-    .intro { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-    .intro { padding-top: 8px; }
-    .intro-ride { position: static; }
-    .how-grid { grid-template-columns: minmax(0, 1fr); }
-    .stop { grid-template-columns: minmax(0, 1fr); }
-    .stop-main { border-right: 0; border-bottom: 1.5px solid var(--ink); }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
-    .stat:nth-child(n + 3) { border-top: 1.5px solid var(--rule); }
-    .ride-label { text-align: left; }
-    /* On a phone the card rides at the top while the steps scroll under it. */
-    .explain-card { order: -1; top: calc(var(--head-h, 56px) + 8px); z-index: 2; }
-    .explain-line { --row: 25px; margin-top: 10px; }
-    .explain-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; }
-    .explain-dot { width: 14px; height: 14px; border-width: 3px; }
-    .explain-rail { left: 13px; top: 12px; }
-    .explain-end { grid-template-columns: 30px auto; }
-    .explain-end .run-bar { height: 24px; width: 10px; }
-    .explain-board { font-size: 1.1rem; padding: 6px 10px 3px; }
-    .explain-title { font-size: 1rem; }
-    .explain-head { font-size: 1rem; padding: 8px 14px 5px; }
-    .explain-note { padding: 2px 14px 10px; font-size: 0.88rem; }
-    .how-steps li { min-height: 62vh; padding-top: 10vh; }
-    .how-steps li:last-child { min-height: 70vh; }
-    .step-body { margin-left: 0; }
-  }
+  @media (max-width: 1100px) { .ticket-main { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) {
-    .sechead { grid-template-columns: minmax(0, 1fr); }
-    .stop-main { padding: 20px 16px; }
-    .tile { padding: 16px 14px 14px; }
-    .band { padding: 56px 0; }
-    .stat { padding: 16px 12px 14px 0; }
-    .stat + .stat { padding-left: 12px; }
+    .answer { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
   }
   @media (max-width: 560px) {
     .ticket { grid-template-columns: minmax(0, 1fr); }
-    .ticket-stub { border-left: 0; border-top: 3px dashed var(--ink); justify-items: stretch; text-align: center; }
-    .ticket-stub .btn-line { padding: 12px 17px 10px; }
-    .explain-tag { display: none; }
+    .ticket-main { padding: 14px 16px; }
+    .ticket-stub { padding: 14px 16px; border-left: 0; border-top: 2px dashed var(--ink); }
   }
 </style>

@@ -16,7 +16,7 @@ const fullTitle = title === 'Terminus' ? 'Terminus: a study plan that starts fro
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(withBase('/og.png'), Astro.site).href : withBase('/og.png');
 const NAV = [
-  { href: withBase('/roles'), title: 'All roles' },
+  { href: withBase('/roles'), title: 'Roles' },
   { href: withBase('/concepts'), title: 'Topics' },
   { href: withBase('/tools'), title: 'Tools' },
   { href: withBase('/repos'), title: 'Repos' },
@@ -35,6 +35,7 @@ const NAV = [
     <meta name="color-scheme" content="only light" />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
+      document.documentElement.classList.add('js');
       // Animations only for people who haven't asked their system for less motion.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
     </script>
@@ -50,38 +51,6 @@ const NAV = [
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div class="canvas-light" aria-hidden="true"></div>
-    <script>
-      const light = document.querySelector<HTMLElement>('.canvas-light')!;
-      const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
-      let frame = 0, x = 0, y = 0;
-      const paint = () => {
-        light.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
-        light.classList.add('active');
-        frame = 0;
-      };
-      const hide = () => {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        light.classList.remove('active');
-      };
-      function move(e: PointerEvent) {
-        if (e.pointerType !== 'mouse') return hide();
-        x = e.clientX;
-        y = e.clientY;
-        if (!frame) frame = requestAnimationFrame(paint);
-      }
-      function syncMotion() {
-        hide();
-        if (motion.matches) window.addEventListener('pointermove', move, { passive: true });
-        else window.removeEventListener('pointermove', move);
-      }
-      motion.addEventListener('change', syncMotion);
-      document.addEventListener('pointerleave', hide);
-      window.addEventListener('blur', hide);
-      window.addEventListener('pagehide', hide);
-      syncMotion();
-    </script>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="masthead-inner">
@@ -112,19 +81,7 @@ const NAV = [
     </main>
     <footer class="colophon">
       <div class="colophon-inner">
-        <div class="colophon-id">
-          <a href={withBase('/')} class="wordmark" aria-label="Terminus home">
-            <svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true">
-              <path d="M5 12H40" stroke="currentColor" stroke-width="4" />
-              <circle cx="7" cy="12" r="4.5" fill="var(--platform)" stroke="currentColor" stroke-width="2.5" />
-              <circle cx="22" cy="12" r="4.5" fill="var(--platform)" stroke="currentColor" stroke-width="2.5" />
-              <rect x="38" y="2" width="7" height="20" fill="var(--yellow)" stroke="currentColor" stroke-width="2.5" />
-            </svg>
-            Terminus
-          </a>
-          <p class="colophon-line">Free study plans for careers and exams.</p>
-          <p><a href="https://github.com/shivemn/terminus/issues">Report a broken link or suggest a resource</a> on GitHub.</p>
-        </div>
+        <a href="https://github.com/shivemn/terminus/issues">Report a broken link or suggest a resource</a>
         <nav aria-label="Footer">
           <a href={withBase('/method')}>How routes are checked</a>
           <a class="gh" href="https://github.com/shivemn/terminus">
@@ -137,13 +94,9 @@ const NAV = [
     <script is:inline define:vars={{ BASE: withBase('') }}>
       (() => {
         const root = document.documentElement;
-        const motion = () => root.classList.contains('motion');
 
-        // The masthead tightens once the page has moved, and tells sticky bars how tall it is.
+        // Tells sticky bars how tall the masthead is.
         const head = document.querySelector('.masthead');
-        const onScroll = () => root.classList.toggle('scrolled', scrollY > 24);
-        addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
         const setHead = () => root.style.setProperty('--head-h', `${head.offsetHeight}px`);
         new ResizeObserver(setHead).observe(head);
 
@@ -158,33 +111,6 @@ const NAV = [
         menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); } });
         document.addEventListener('click', (e) => { if (!head.contains(e.target)) setMenu(false); });
-
-        // A small press on every button.
-        document.addEventListener('click', (e) => {
-          if (!motion()) return;
-          const b = e.target.closest && e.target.closest('button, .btn, [role="button"]');
-          if (!b) return;
-          const cls = b.offsetWidth > 260 ? 'pressed-soft' : 'pressed';
-          b.classList.remove('pressed', 'pressed-soft');
-          void b.offsetWidth;
-          b.classList.add(cls);
-          setTimeout(() => b.classList.remove(cls), 460);
-        }, true);
-
-        // Sections rise into place as they come into view.
-        const reveal = () => {
-          const els = [...document.querySelectorAll('[data-reveal]:not(.in)')];
-          if (!motion() || !('IntersectionObserver' in window)) return els.forEach((el) => el.classList.add('in'));
-          const io = new IntersectionObserver((entries) => {
-            for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-          }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-          els.forEach((el) => io.observe(el));
-        };
-        reveal();
-        addEventListener('load', () => setTimeout(() => document.querySelectorAll('[data-reveal]').forEach((el) => {
-          // Anything already scrolled past (or a page opened at an anchor) shows at once.
-          if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
-        }), 1200));
 
         // Going to a role: its name carries over into the yellow board on the role page.
         const roleLink = /^\/roles\/[^/?#]+/;

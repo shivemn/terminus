@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/base';
 import Catalogue from '../../components/Catalogue.astro';
 import { KIND_LABEL, SWAP_LABEL, repoAnchor, repoTerms, repoTypes } from '../../lib/repos';
+import ShowAll from '../../components/ShowAll.astro';
 import Base from '../../layouts/Base.astro';
 import { content, listOf } from '../../lib/site';
 
@@ -13,7 +14,6 @@ const sectionAreas: Record<string, string> = {
 const shelves = c.repoShelves;
 const title = (id: string) => c.concepts.find((x) => x.id === id)!.title;
 const repoCount = shelves.reduce((n, s) => n + s.topics.reduce((m, t) => m + t.repos.length, 0), 0);
-const topicCount = shelves.reduce((n, s) => n + s.topics.length, 0);
 const languages = [...new Set(shelves.flatMap(s => s.topics.flatMap(t => t.repos.map(r => r.language))))].sort();
 const name = (repo: string) => repo.split('/')[1];
 ---
@@ -22,35 +22,28 @@ const name = (repo: string) => repo.split('/')[1];
   <header class="k-head">
     <div class="k-head-id">
       <h1><span class="board">Repos</span></h1>
-      <p class="k-lede">
-        Pick a topic or jump straight to a repository. Start with the suggested files, try the reading exercise and mark what you’ve read.
-      </p>
+      <p class="k-lede">Code worth reading, with the files to open first and an exercise for each collection.</p>
+      <p>Start with <a href={withBase('/repos/start-small')}>small projects</a> or <a href={withBase('/repos/cs-degree')}>study plans</a>. Stuck on some code? <a href="https://shivemn.github.io/Plumb/">Plumb</a> explains Python, Java, JavaScript and TypeScript.</p>
     </div>
-    <dl class="k-glance">
-      <div><dt>Repos</dt><dd class="k-big num">{repoCount}</dd></div>
-      <div><dt>Topics</dt><dd class="k-big num">{topicCount}</dd></div>
-      <div><dt>Where to start</dt><dd><a href={withBase("/repos/start-small")}>Small projects</a> · <a href={withBase("/repos/cs-degree")}>Study plans</a></dd></div>
-      <div><dt>Explore code</dt><dd><a class="k-big" href="https://shivemn.github.io/Plumb/">with Plumb <span aria-hidden="true">&nearr;</span></a></dd></div>
-    </dl>
   </header>
 
   <Catalogue kind="repos" unit="repos" placeholder="Search a repo, topic or file" types={{ ...KIND_LABEL, swap: SWAP_LABEL }} languages={languages} />
-  <nav class="k-chips" aria-label="Shelves">
-    {shelves.map((s) => <a class="k-chip" data-jump={'shelf-' + s.id} data-total={s.topics.reduce((n, t) => n + t.repos.length, 0)} data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}><i></i>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
+  <nav class="k-chips" aria-label="Subjects">
+    {shelves.map((s) => <a class="k-chip" data-jump={'shelf-' + s.id} data-total={s.topics.reduce((n, t) => n + t.repos.length, 0)} data-area={sectionAreas[s.id]} href={`#shelf-${s.id}`}>{s.title} <b>{s.topics.reduce((n, t) => n + t.repos.length, 0)}</b></a>)}
   </nav>
 
   {
-    shelves.map((s, si) => (
+    shelves.map((s) => (
       <section class="k-sec" data-section data-area={sectionAreas[s.id]} id={`shelf-${s.id}`} aria-labelledby={`shelf-${s.id}-title`}>
-        <p class="k-label"><span class="k-n">{String(si + 1).padStart(2, '0')}</span><span id={`shelf-${s.id}-title`}>{s.title}</span></p>
+        <h2 id={`shelf-${s.id}-title`} class="k-h2">{s.title}</h2>
         <p class="k-note">{s.note}</p>
-        <ul class="k-grid">
+        <ul class="k-grid fold">
           {s.topics.map((t) => (
             <li data-cluster>
               <div class="k-card">
                 <div class="k-card-top">
                   <a class="k-card-t" href={withBase(`/repos/${t.id}`)}>{t.title}</a>
-                  <span class="k-tag num" data-total>{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
+                  <span class="k-meta" data-total>{t.repos.length} {t.repos.length === 1 ? 'repo' : 'repos'}</span>
                 </div>
                 <p class="k-card-s">{t.summary}</p>
                 <ul class="names">
@@ -65,13 +58,13 @@ const name = (repo: string) => repo.split('/')[1];
             </li>
           ))}
         </ul>
+        <ShowAll count={s.topics.length} />
       </section>
     ))
   }
 </Base>
 
 <style>
-  .k-sec:first-of-type { margin-top: 48px; }
-  .names { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .names { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: var(--sign); font-weight: 600; font-size: var(--s-sm); line-height: 1.25; overflow-wrap: anywhere; }
   .names a { display: inline-block; padding-block: 4px; }
 </style>

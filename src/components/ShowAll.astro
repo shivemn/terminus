@@ -1,0 +1,16 @@
+---
+// Goes straight after a <ul class="k-grid fold">. The list opens with two rows (global.css
+// does the hiding); a filter or a link to one of its cards shows everything.
+interface Props { count: number }
+const { count } = Astro.props;
+---
+{count > 4 && <button type="button" class:list={['text-button fold-more', { phone: count <= 8 }]} data-show-all>Show all {count}</button>}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-show-all]').forEach(button => button.addEventListener('click', () => {
+    const list = button.previousElementSibling as HTMLElement;
+    const first = [...list.children].find(li => !li.getClientRects().length);
+    list.classList.remove('fold');
+    button.hidden = true;
+    first?.querySelector<HTMLElement>('a')?.focus();
+  }));
+</script>

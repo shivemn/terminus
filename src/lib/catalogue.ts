@@ -48,7 +48,7 @@ export function catalogue() {
       const active = lists[button.dataset.list as keyof Lists].has(button.dataset.id!);
       button.setAttribute('aria-pressed', String(active));
       button.textContent = active ? button.dataset.on! : button.dataset.off!;
-      button.setAttribute('aria-label', button.textContent + ' · ' + button.dataset.name);
+      button.setAttribute('aria-label', button.textContent + ': ' + button.dataset.name);
       button.hidden = false;
     }
   }
@@ -76,6 +76,7 @@ export function catalogue() {
     const { q, type, language, role, status } = facets();
     const words = normalise(q).split(' ').filter(Boolean);
     const filtering = !!(words.length || type || language || role || status);
+    document.documentElement.classList.toggle('filtering', filtering);
     let shown = 0;
     for (const { el, id, text, types, language: lang, roles, skills } of entries) {
       const show = matches(text, words) && (!type || types?.includes(type) === true) && (!language || lang === language)
@@ -88,7 +89,7 @@ export function catalogue() {
       const reason = el.querySelector<HTMLElement>('[data-match]');
       if (reason) {
         const matching = show && words.length ? skills.filter(s => words.some(w => normalise(s).includes(w))) : [];
-        reason.textContent = matching.join(' · ');
+        reason.textContent = matching.join(', ');
         reason.hidden = !matching.length;
       }
     }
@@ -113,7 +114,7 @@ export function catalogue() {
       const count = section.querySelectorAll('[data-entry]:not([hidden])').length;
       section.hidden = !count;
       const heading = headings[index];
-      if (heading) heading.textContent = filtering ? count + (count === 1 ? ' matching title' : ' matching titles') : labels[index]!;
+      if (heading) heading.textContent = filtering ? count + ' matching' : labels[index]!;
       const chip = document.querySelector<HTMLElement>('[data-jump="' + section.id + '"]');
       if (chip) {
         chip.hidden = !count;
@@ -121,7 +122,8 @@ export function catalogue() {
       }
     }
     const result = form.querySelector('output')!;
-    result.textContent = shown ? shown + ' of ' + entries.length + ' ' + root.dataset.unit : 'No matches. Try a shorter search or reset the filters.';
+    result.textContent = !shown ? 'No matches. Try a shorter search or clear the filters.'
+      : (filtering ? shown + ' of ' : '') + entries.length + ' ' + root.dataset.unit;
   }
   function update() {
     const url = new URL(location.href);

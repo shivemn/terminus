@@ -1,0 +1,20 @@
+---
+// A short row of links. Past `shown`, the rest wait behind "more".
+interface Props { items: Array<{ title: string; href: string }>; shown?: number; label?: string }
+const { items, shown = 4, label } = Astro.props;
+// One link behind a disclosure costs more than it saves.
+const cut = items.length > shown + 1 ? shown : items.length;
+const rest = items.slice(cut);
+---
+<div>
+  <ul class="k-tiles">
+    {label && <li class="k-tiles-label">{label}</li>}
+    {items.slice(0, cut).map(x => <li><a class="k-tile" href={x.href}>{x.title}</a></li>)}
+  </ul>
+  {rest.length > 0 && (
+    <details class="k-rest">
+      <summary>{rest.length} more</summary>
+      <ul class="k-tiles">{rest.map(x => <li><a class="k-tile" href={x.href}>{x.title}</a></li>)}</ul>
+    </details>
+  )}
+</div>

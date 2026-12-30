@@ -8,7 +8,7 @@ I have a maths degree and had to work out computer science on my own. The materi
 
 Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Each role lists what it needs in three tiers: to get hired, in the first year, and good to have. Terminus keeps everything as a graph of concepts, tools and projects with their prerequisites. It drops what your background covers and puts the rest in order. Every stop comes with three picks: a good book or written guide, a good video course (YouTube, NPTEL, OCW) and, where there's a good one, somewhere to practise.
 
-![The home page: a ticket picker, From your background To the role, next to a preview of the route](docs/img/home.png)
+![The home page: a ticket picker, From your background To the role, with the route underneath](docs/img/home.png)
 
 ![A role page: the route drawn as a train line with three stations done, and progress by area](docs/img/route-list.png)
 
@@ -26,7 +26,7 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
   - Electronics and electrical: VLSI, analog design, electrical, power electronics, automation, robotics, perception and telecom engineers.
   - Business: management consultant, marketing analyst, digital marketing, HR analyst, operations analyst, sales operations analyst.
   - Exams: GATE CS, DA, ST, MA, EC and EE, IIT JAM MS and UGC NET CS, each mapped from its official syllabus.
-- **A network map** on the home page: every job is a terminus, each family of jobs is a line, and the stops that lines share are interchanges where one career can change to another.
+- **A network map** on the Roles page: every job is a terminus, each family of jobs is a line, and the stops that lines share are interchanges where one career can change to another.
 - **Switching jobs.** Start from "Already working as" a job you have, and the route leaves out everything that job already covers.
 - **What the job looks like** on every job role: live searches on Naukri, LinkedIn and Indeed, and for five roles a summary of real entry-level listings.
 - **A practice page** with 273 free places to practise in nineteen groups, each listing the stops it tests.

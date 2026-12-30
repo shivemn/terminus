@@ -11,7 +11,7 @@ import { coaches, duration, hourRange } from '../lib/coaches';
 import data from 'virtual:terminus-planner';
 import { cleanProgress, decodeProgress, mergeProgress, readProgress, stopFromHash, ME_KEY, RESUME_KEY, type Progress } from '../lib/progress';
 import { CalendarExport, ClosestJobs, ProgressLink } from './PlannerTools';
-import { midSentence } from '../lib/text';
+import { midSentence, sentence } from '../lib/text';
 import { withBase } from '../lib/base';
 
 // The map pulls in the layout code, so it only loads when someone opens it.
@@ -397,14 +397,12 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
         )}
         {!background && loaded && (
           <p className="choose-bg">
-            This is the full route, from the very beginning. Pick your background above and anything your degree
-            already covers is left out.
+            This is the full route. Choose where you’re starting from to leave out what you already know.
           </p>
         )}
         {switchingFrom && loaded && (
           <p className="choose-bg switching">
-            Switching from {switchingFrom.title}: {fullLength - plan.steps.length} of {fullLength} stops are already
-            behind you, so this route is only what's new.
+            Your job already covers {fullLength - plan.steps.length} of {fullLength} stops.
           </p>
         )}
         <div className="ride-bar">
@@ -418,18 +416,11 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
           ) : (
             <>
               <p className="summary-main">
-                <strong key={`d-${hoursLeft}-${pace}`} className="flash">{duration(hoursLeft, pace)}</strong> at {pace} hours a week
+                <strong key={`d-${hoursLeft}-${pace}`} className="flash">{sentence(duration(hoursLeft, pace))}</strong> at {pace} hours a week
                 {loaded && <>, arriving around <strong key={`m-${hoursLeft}-${pace}`} className="flash">{monthYear(hoursLeft / pace)}</strong></>}.
               </p>
-              {nextStop && (
-                <p className="summary-next">
-                  Next stop: <button className="link-button" onClick={() => openPanel(nextStop.id)}>{nextStop.title}</button>,{' '}
-                  {duration(nextStop.hours, pace)}.
-                </p>
-              )}
               <p className="summary-small quiet">
-                {left} {left === 1 ? 'stop' : 'stops'}, {hourRange(hoursLeft).join('–')} hours of study in all.
-                {finished.length > 0 && <> You've finished {finished.length}.</>}
+                {hourRange(hoursLeft).join('–')} hours of study, including practice.
               </p>
             </>
           )}
@@ -448,6 +439,12 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
         </div>
         </div>
 
+        {nextStop && (
+          <p className="summary-next">
+            <button className="btn" onClick={() => openPanel(nextStop.id)}>{finished.length ? 'Continue with' : 'Start with'} {nextStop.title}</button>
+          </p>
+        )}
+
         {view === 'map' ? (
           <Suspense fallback={<p className="faint map-loading">Drawing the map…</p>}>
             <RouteMap
@@ -461,12 +458,11 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
           </Suspense>
         ) : (
         <>
-        <p className="hint faint">
-          Open a stop to see its resources. Tick the circle when you finish. Study times include practice.
-        </p>
+        <p className="hint faint">Open a stop for its resources. Tick the circle when you finish it.</p>
 
-        <nav className="train" aria-label="Your train">
-          <span className="engine" aria-hidden="true" />
+        {/* Short routes fit on a screen or two, so only long ones get the jump links. */}
+        {train.length > 5 && <nav className="train" aria-label="Jump to weeks">
+          <span className="quiet" aria-hidden="true">Weeks</span>
           {train.map((c) => {
             const d = c.stops.filter((s) => done.has(s.id)).length;
             return (
@@ -481,12 +477,11 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
                 }}
               >
                 <span className="coach-fill" style={{ width: `${(d / c.stops.length) * 100}%` }} />
-                <span className="coach-num">{c.number}</span>
+                <span className="coach-num">{weeksLabel(c.weeks).replace(/^\D+/, '')}</span>
               </a>
             );
           })}
-          <span className="train-terminus">{role.title}</span>
-        </nav>
+        </nav>}
 
         {train.map((c) => {
           const d = c.stops.filter((s) => done.has(s.id)).length;
@@ -494,7 +489,7 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
             <section key={c.number} className="coach" id={`coach-${c.number}`} data-done={d === c.stops.length}>
               <header className="coach-head">
                 <h3>{weeksLabel(c.weeks)}</h3>
-                <span className="coach-count num">{d === c.stops.length ? 'Done' : `${d} of ${c.stops.length} done`}</span>
+                {d > 0 && <span className="coach-count num">{d === c.stops.length ? 'Done' : `${d} of ${c.stops.length} done`}</span>}
               </header>
               <ol className="route">
               {c.stops.map((s) => {
@@ -503,7 +498,7 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
                   state === 'done'
                     ? 'Done.'
                     : state === 'ready'
-                      ? 'Ready to start.'
+                      ? ''
                       : `After ${listOf(s.waitingOn.filter((p) => !done.has(p)).map(titleOf))}.`;
                 return (
                   <li
@@ -527,12 +522,11 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
                     <div className="stop-body">
                       <div className="stop-head">
                         <button className="stop-title" aria-haspopup="dialog" onClick={() => openPanel(s.id)}>{s.title}</button>
-                        {kindOf(s.id) !== 'concept' && <span className="kind">{kindOf(s.id) === 'tool' ? 'Tool' : 'Project'}</span>}
                         <span className="stop-hours">{s.hours} h</span>
                       </div>
                       <p className="stop-sub">
-                        <span className="area-name">{areaTitle.get(s.area)}</span>. {status}
-                        {nextStop?.id === s.id && <span className="next-flag">Next stop</span>}
+                        <span className="area-name">{areaTitle.get(s.area)}</span>{status && <>. {status}</>}
+                        {nextStop?.id === s.id && <span className="next-flag">Next</span>}
                         {state !== 'done' && index.get(s.id)?.skipLabel && (
                           <>
                             {' '}
@@ -553,17 +547,15 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
         {plan.steps.length > 0 && (
           <div className="terminus-end">
             <p className="terminus-board">
-              <span className="terminus-label">Terminus</span>
               {role.title}
             </p>
             <p className="route-end">
               {goal === 'tool' ? (
-                <>That's the whole route to {role.title}.</>
+                <>That’s the whole route.</>
               ) : (
                 <>
-                  That's the end of the {tier === 'hire' ? 'hiring' : tier === 'firstYear' ? 'first-year' : 'good-to-have'} list
-                  for {role.title}. The project is what you show at interviews, so finish it before you apply, then practise the interview rounds.
-                  {tier !== usedTiers[usedTiers.length - 1]!.id && ' Switch "How far" to see what comes after.'}
+                  Finish the project before you apply, then practise the interview rounds.
+                  {tier !== usedTiers[usedTiers.length - 1]!.id && ' Change “How far” to keep going.'}
                 </>
               )}
             </p>
@@ -574,7 +566,7 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
       </div>
 
       <aside className="planner-side" aria-label="Progress">
-        <section>
+        {finished.length > 0 && <section>
           <h2 className="side-heading">Progress by area</h2>
           <ul className="areas">
             {byArea.map((a) => (
@@ -587,14 +579,11 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
-        <section>
+        {(background || me.known.length > 0) && <section>
           <h2 className="side-heading">Left out</h2>
-          {!background ? (
-            <p className="quiet small">Nothing yet. Pick your background and what it covers is left out.</p>
-          ) : (
-          <>
+          {background && <>
           <p className="quiet small">{background.description}</p>
           {background.knows.length === 0 ? (
             <p className="quiet small">So nothing is left out. Skip anything you already know as you go.</p>
@@ -606,8 +595,7 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
               <p>{listOf(background.knows.map(titleOf))}.</p>
             </details>
           )}
-          </>
-          )}
+          </>}
           {me.known.length > 0 && (
             <ul className="skipped">
               {me.known.map((id) => (
@@ -617,7 +605,7 @@ export default function RolePlanner({ role, areas, tiers, backgroundGroups, goal
               ))}
             </ul>
           )}
-        </section>
+        </section>}
 
         {goal === 'role' && (
           <ClosestJobs index={index} have={have} exclude={[role.id]} pace={pace} />

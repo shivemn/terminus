@@ -7,21 +7,20 @@ import Base from '../layouts/Base.astro';
   <div class="lost">
     <header class="k-head">
       <div class="k-head-id">
-        <h1><span class="board">No such station</span></h1>
-        <p class="k-lede">This page doesn't exist. It may have moved, or the link has a typo in it.</p>
+        <h1><span class="board">Page not found</span></h1>
+        <p class="k-lede">The page may have moved, or the link has a typo.</p>
       </div>
     </header>
-    <p class="k-label"><span class="k-n">01</span>Where to next</p>
     <ul class="k-grid">
-      <li><a class="k-card go" href={withBase('/')}><span class="k-card-t">The start</span><span class="k-card-s">Plan a route from what you know to the job you want.</span></a></li>
-      <li><a class="k-card go" href={withBase('/roles')}><span class="k-card-t">All roles</span><span class="k-card-s">Every job title, grouped by route.</span></a></li>
+      <li><a class="k-card go" href={withBase('/')}><span class="k-card-t">Plan a route</span><span class="k-card-s">From what you know to the job you want.</span></a></li>
+      <li><a class="k-card go" href={withBase('/roles')}><span class="k-card-t">Roles</span><span class="k-card-s">Every job title.</span></a></li>
       <li><a class="k-card go" href={withBase('/tools')}><span class="k-card-t">Tools</span><span class="k-card-s">Learn one language, database or framework.</span></a></li>
     </ul>
   </div>
 </Base>
 
 <style>
-  .lost { padding: 24px 0 64px; }
-  .k-label { margin-top: 56px; }
-  .go { text-decoration: none; color: var(--ink); }
+  .lost { padding-bottom: 64px; }
+  .go .k-card-t { text-decoration: underline; text-decoration-color: var(--line-field); }
+  .go { color: var(--ink); text-decoration: none; }
 </style>

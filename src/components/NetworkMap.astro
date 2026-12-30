@@ -1,19 +1,13 @@
 ---
 import { withBase } from '../lib/base';
-// The home page network map. Lines are families, stations are the stops
+// The network map on the Roles page. Lines are families, stations are the stops
 // most of a family's roles need, interchanges are stops lines share, and
 // every job is a terminus at the end of its line. Drawn at build time; a
-// small script lights up a role on hover, greys out what the ticket's
-// background covers, filters to one line, zooms and pans, and opens a card
-// for a job when you pick it.
+// small script lights up a role on hover, greys out what you
+// already know, zooms and pans, and opens a card for a job when you pick it.
 import { buildNetwork } from '../lib/network';
 import { content } from '../lib/site';
 
-interface Props {
-  /** Its own row of line chips. Off when the page puts the chips above the map. */
-  chips?: boolean;
-}
-const { chips = true } = Astro.props;
 const c = content();
 const jobs = c.roles
   .filter((r) => r.kind !== 'exam' && !r.variantOf)
@@ -82,20 +76,9 @@ const cardData = {
   stations: net.stations.map((s) => ({ id: s.id, title: s.title, lines: s.lines, roles: s.roles })),
   roles: Object.fromEntries(net.lines.flatMap((l) => l.roles.map((r) => [r.id, { title: r.title, line: l.id }]))),
 };
-const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
 ---
 
 <figure class="netmap" data-netmap>
-  {chips && <div class="netmap-chips" role="group" aria-label="Show one line">
-    <button type="button" class="line-chip" data-chip="" aria-pressed="true">
-      <span class="chip-swatch all" aria-hidden="true"></span>All lines <span class="chip-n num">{totalJobs}</span>
-    </button>
-    {net.lines.map((l) => (
-      <button type="button" class="line-chip" data-chip={l.id} data-line={l.id} aria-pressed="false">
-        <span class="chip-swatch" aria-hidden="true"></span>{l.title} <span class="chip-n num">{l.roles.length}</span>
-      </button>
-    ))}
-  </div>}
   <div class="netmap-view" data-view>
   <div class="netmap-world" data-world>
   <svg viewBox={`0 0 ${width} ${height}`} role="group" aria-labelledby="netmap-title netmap-desc">
@@ -190,7 +173,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       <ul class="card-changes" data-card-changes></ul>
       <div class="card-actions">
         <a class="btn card-go" data-card-go href={withBase('/roles')} data-board-from="#netmap-card-board">See the route</a>
-        {!chips && <button type="button" class="text-button" data-card-show-line>Show its line</button>}
+        <button type="button" class="text-button" data-card-show-line>Show its line</button>
       </div>
     </aside>
   </div>
@@ -199,7 +182,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   <figcaption class="netmap-key">
     <span><svg viewBox="0 0 44 20" aria-hidden="true"><rect class="key-link" x="2" y="3" width="40" height="14" rx="7" /></svg>An interchange: a stop two or more lines share, where you can change careers.</span>
     <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="key-st" cx="10" cy="10" r="6" /></svg>A stop most of that line's jobs need.</span>
-    <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="key-passed" cx="10" cy="10" r="6" /></svg>Already behind you. Pick where you're starting from in the ticket at the top.</span>
+    <span><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="key-passed" cx="10" cy="10" r="6" /></svg>You already know this.</span>
     <span><svg viewBox="0 0 20 22" aria-hidden="true"><rect class="key-bar" x="7" y="1" width="7" height="20" /></svg>A job. Pick one to plan your route there.</span>
   </figcaption>
 </figure>
@@ -218,7 +201,6 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
     const stations = [...map.querySelectorAll<SVGGElement>('.st')];
     const termini = [...map.querySelectorAll<SVGAElement>('.terminus')];
     const lined = [...map.querySelectorAll<SVGElement>('svg [data-line]')];
-    const chips = [...map.querySelectorAll<HTMLButtonElement>('[data-chip]')];
     const view = map.querySelector<HTMLElement>('[data-view]')!;
     const world = map.querySelector<HTMLElement>('[data-world]')!;
     const level = map.querySelector<HTMLElement>('[data-zoom-level]')!;
@@ -229,11 +211,10 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
     let known = new Set<string>();
     let from: string | undefined;
     let fromParam = '';
-    let filter: string | null = null;
     let picked: string | null = null;
     let pickedFrom: SVGAElement | null = null;
 
-    // Light up a job, a line, or nothing. Hover wins, then the open card, then the chosen line.
+    // Light up a job, or nothing. Hover wins, then the open card.
     const light = (role: string | null, line: string | null) => {
       map.classList.toggle('focusing', role !== null || line !== null);
       for (const s of stations) {
@@ -245,7 +226,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
     };
     const rest = () => {
       if (picked) light(picked, data.roles[picked]!.line);
-      else light(null, filter);
+      else light(null, null);
     };
     for (const t of termini) {
       const on = () => light(t.dataset.role!, t.dataset.line!);
@@ -253,22 +234,6 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       t.addEventListener('pointerleave', rest);
       t.addEventListener('focus', on);
       t.addEventListener('blur', rest);
-    }
-
-    // Show one line.
-    for (const c of chips) {
-      c.addEventListener('click', () => {
-        filter = c.dataset.chip || null;
-        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-        closeCard(false);
-        rest();
-        if (filter && z > 1) {
-          const head = map.querySelector<SVGGElement>(`.line-head[data-line="${filter}"]`)!;
-          const box = head.getBoundingClientRect();
-          const v = view.getBoundingClientRect();
-          setView(z, px + (v.left + v.width / 2) - (box.left + box.width / 2), py);
-        }
-      });
     }
 
     // Zoom and drag. At 100% the whole map fits; zoom in to read it closer.
@@ -348,7 +313,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       ul.replaceChildren(
         ...mine.map((s) => {
           const li = el('li', known.has(s.id) ? 'is-passed' : undefined, s.title);
-          if (known.has(s.id)) li.title = 'Already behind you';
+          if (known.has(s.id)) li.title = 'You already know this';
           return li;
         }),
       );
@@ -395,8 +360,8 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       });
     }
     card.querySelector('[data-card-close]')!.addEventListener('click', () => closeCard());
-    // On the home page the chips live outside the map: hand over to the line view.
-    card.querySelector('[data-card-show-line]')?.addEventListener('click', () => {
+    // The chips live outside the map: hand over to the line view.
+    card.querySelector('[data-card-show-line]')!.addEventListener('click', () => {
       if (picked) document.dispatchEvent(new CustomEvent('terminus:show-line', { detail: { role: picked } }));
     });
     card.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
@@ -421,11 +386,11 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
       io.observe(view);
     }
 
-    // The home page ticket says what's already behind you.
-    document.addEventListener('terminus:ticket', (e) => {
-      const d = (e as CustomEvent<{ known: string[]; from?: string; fromId?: string }>).detail;
+    // "Starting as" says what you already know.
+    document.addEventListener('terminus:start', (e) => {
+      const d = (e as CustomEvent<{ known: string[]; fromId: string }>).detail;
       known = new Set(d.known);
-      from = d.from;
+      from = d.fromId.startsWith('role:') ? d.fromId.slice(5) : undefined;
       fromParam = d.fromId ? `?from=${encodeURIComponent(d.fromId)}` : '';
       for (const s of stations) s.classList.toggle('passed', known.has(s.dataset.id!));
       for (const t of termini) {
@@ -439,21 +404,8 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
 
 <style>
   .netmap { margin: 18px 0 0; }
-  .netmap-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .line-chip {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 1px;
-    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
-    font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.08rem; line-height: 1;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-  }
-  .line-chip:hover { transform: translateY(-2px); }
-  .line-chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
-  .chip-swatch { width: 16px; height: 6px; margin-top: -3px; background: var(--c); }
-  .chip-swatch.all { background: var(--yellow); }
-  .chip-n { font-family: var(--text); font-size: 0.82rem; font-weight: 700; margin-top: -2px; opacity: 0.8; }
-
   .netmap-view {
-    position: relative; overflow: hidden; border: 3px solid var(--ink); background: var(--paper); box-shadow: var(--box-shadow);
+    position: relative; overflow: hidden; border: 1px solid var(--line-field); background: var(--paper);
     padding: 0; touch-action: pan-y;
   }
   .netmap-view.zoomed { cursor: grab; touch-action: none; }
@@ -467,28 +419,28 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   }
   .netmap-zoom button {
     min-width: 40px; height: 40px; border: 0; background: var(--paper); color: var(--ink);
-    font-size: 1.3rem; line-height: 1; transition: background-color 0.15s;
+    font-size: var(--t-lg); line-height: 1; transition: background-color 0.15s;
   }
   .netmap-zoom button:hover { background: var(--yellow); color: var(--on-yellow); }
-  .netmap-zoom span { min-width: 52px; text-align: center; font-size: 0.85rem; font-weight: 700; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); line-height: 40px; }
-  .netmap-zoom .zoom-fit { font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 1.05rem; padding: 3px 12px 0; border-left: 2px solid var(--ink); }
+  .netmap-zoom span { min-width: 52px; text-align: center; font-size: var(--t-sm); font-weight: 700; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); line-height: 40px; }
+  .netmap-zoom .zoom-fit { font-family: var(--sign); font-weight: 700; font-size: var(--s-sm); padding: 3px 12px 0; border-left: 2px solid var(--ink); }
 
   .netmap-hint {
     position: absolute; left: 12px; bottom: 12px; z-index: 3; max-width: min(430px, calc(100% - 300px));
     display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 14px;
-    background: var(--ink); color: var(--paper); font-size: 0.92rem; line-height: 1.4; cursor: default;
+    background: var(--ink); color: var(--paper); font-size: var(--t-md); line-height: 1.4; cursor: default;
     animation: rise 0.4s ease 0.6s both;
   }
   .netmap-hint[hidden] { display: none; }
   .netmap-hint button {
-    flex: none; border: 0; background: var(--yellow); color: var(--on-yellow); padding: 7px 12px 4px;
-    font-family: var(--sign); font-stretch: 88%; font-weight: 750; font-size: 1.05rem;
+    flex: none; border: 0; background: var(--yellow); color: var(--on-yellow); padding: 6px 12px;
+    font-family: var(--sign); font-weight: 700; font-size: var(--s-sm);
   }
 
   .netmap-card {
     position: absolute; top: 12px; right: 12px; z-index: 4; width: min(340px, calc(100% - 24px));
     max-height: calc(100% - 24px); overflow-y: auto; cursor: default;
-    background: var(--paper); border: 3px solid var(--ink); box-shadow: var(--box-shadow);
+    background: var(--paper); border: 1px solid var(--ink);
     padding: 10px 16px 16px; display: grid; gap: 8px; align-content: start;
     transform: translateX(calc(100% + 30px)); visibility: hidden;
     transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.35s;
@@ -497,21 +449,21 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   .netmap-card:focus { outline: none; }
   .netmap-card:focus-visible { outline: 3px solid var(--focus); }
   .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .card-line { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sign); font-stretch: 88%; font-weight: 680; font-size: 1.05rem; color: var(--ink-2); }
+  .card-line { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sign); font-weight: 600; font-size: var(--s-sm); color: var(--ink-2); }
   .card-line::before { content: ''; width: 22px; height: 6px; background: var(--c); }
   .card-close { width: 38px; height: 38px; border: 2px solid var(--ink); background: var(--paper); display: grid; place-items: center; padding: 0; }
   .card-close:hover { background: var(--yellow); color: var(--on-yellow); }
   .card-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-  .card-board { font-size: 1.45rem; }
-  .netmap-card h3 { font-size: 1.05rem; margin-top: 6px; }
+  .card-board { font-size: var(--s-lg); }
+  .netmap-card h3 { font-size: var(--s-sm); margin-top: 6px; }
   .card-stops { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .card-stops :global(li) { font-size: 0.9rem; padding: 1px 8px; background: var(--platform); border: 1.5px solid var(--rule); }
+  .card-stops :global(li) { font-size: var(--t-sm); padding: 1px 8px; background: var(--platform); border: 1.5px solid var(--rule); }
   .card-stops :global(li.is-passed) { color: var(--ink-3); text-decoration: line-through; }
   .card-changes { list-style: none; padding: 0; margin: 0; display: grid; }
-  .card-changes :global(li) { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 0.93rem; line-height: 1.35; color: var(--ink-2); }
+  .card-changes :global(li) { padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: var(--t-md); line-height: 1.35; color: var(--ink-2); }
   .card-changes :global(li strong) { color: var(--ink); }
   .card-changes :global(li[data-line])::before { content: ''; display: inline-block; width: 14px; height: 6px; margin-right: 8px; vertical-align: 2px; background: var(--c); }
-  .netmap-card :global(.is-none) { color: var(--ink-3) !important; font-size: 0.9rem; background: none !important; border: 0 !important; padding: 0 !important; }
+  .netmap-card :global(.is-none) { color: var(--ink-3) !important; font-size: var(--t-sm); background: none !important; border: 0 !important; padding: 0 !important; }
   .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 8px; }
 
   /* The lines draw themselves in, then the stations and jobs fade up. */
@@ -531,11 +483,11 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   :global([data-line='hardware']) { --c: var(--l-hardware); }
   :global([data-line='business']) { --c: var(--l-business); }
   .netmap svg { display: block; width: 100%; height: auto; overflow: visible; }
-  :where(.netmap-card, .netmap-chips) { --c: var(--ink); }
+  :where(.netmap-card) { --c: var(--ink); }
 
 
   .line-head rect { fill: var(--c); }
-  .line-head text { fill: var(--l-text); font-family: var(--sign); font-stretch: 88%; font-weight: 700; font-size: 20px; }
+  .line-head text { fill: var(--l-text); font-family: var(--sign); font-weight: 700; font-size: 20px; }
   .line { fill: none; stroke: var(--c); }
   .bridge-gap { stroke: var(--paper); stroke-width: 14px; }
 
@@ -548,7 +500,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
 
   .terminus { cursor: pointer; }
   .terminus .bar { fill: var(--yellow); stroke: #000; stroke-width: 2px; }
-  .terminus text { fill: var(--ink); font-family: var(--sign); font-stretch: 88%; font-weight: 650; font-size: 18.5px; }
+  .terminus text { fill: var(--ink); font-family: var(--sign); font-weight: 600; font-size: 18.5px; }
   .terminus:hover text, .terminus:focus-visible text { text-decoration: underline; text-decoration-thickness: 2px; }
   .terminus:focus-visible { outline: none; }
   .terminus:focus-visible .bar { stroke-width: 4px; }
@@ -567,7 +519,7 @@ const totalJobs = net.lines.reduce((n, l) => n + l.roles.length, 0);
   .netmap.focusing :is(.st:not(.on), .terminus:not(.on), .line-head:not(.on), svg > .line:not(.on), .bridge:not(.on)) { opacity: 0.22; }
   @media (prefers-reduced-motion: reduce) { .netmap :is(.st, .terminus, .line-head, .line, .bridge) { transition: none; } }
 
-  .netmap-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 28px; margin-top: 22px; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); }
+  .netmap-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 28px; margin-top: 22px; font-size: var(--t-md); line-height: 1.4; color: var(--ink-2); }
   @media (max-width: 760px) { .netmap-key { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .netmap-key { grid-template-columns: 1fr; } }
   .netmap-key span { display: grid; grid-template-columns: 46px 1fr; align-items: start; gap: 8px; }

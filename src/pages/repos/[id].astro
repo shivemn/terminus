@@ -4,6 +4,7 @@ import { withBase } from '../../lib/base';
 // what reading it gives you, the files to open first, and a way to have Plumb
 // explain it.
 import Catalogue from '../../components/Catalogue.astro';
+import Tiles from '../../components/Tiles.astro';
 import StudyActions from '../../components/StudyActions.astro';
 import { reading } from '../../lib/reading';
 import Base from '../../layouts/Base.astro';
@@ -20,7 +21,7 @@ const topic = shelf.topics.find((t) => t.id === Astro.params.id)!;
 const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
 const stop = (id: string) => {
   const x = c.concepts.find((k) => k.id === id)!;
-  return { id, title: x.title, area: x.area, href: tools.has(id) ? withBase(`/tools/${id}`) : withBase(`/concepts/${id}`) };
+  return { title: x.title, href: tools.has(id) ? withBase(`/tools/${id}`) : withBase(`/concepts/${id}`) };
 };
 const first = topic.first.map(stop);
 const siblings = shelf.topics.filter((t) => t.id !== topic.id);
@@ -41,34 +42,33 @@ const kinds = {
       <p class="k-lede">{topic.summary}</p>
     </div>
     <dl class="k-glance">
-      <div><dt>Repos</dt><dd class="k-big num">{n}</dd></div>
       <div>
         <dt>Know first</dt>
-        <dd>{first.length ? <ul class="k-tiles">{first.map((s) => <li><a class="k-tile" data-area={s.area} style="--c: var(--line)" href={s.href}>{s.title}</a></li>)}</ul> : <span class="quiet">Nothing. You can start here.</span>}</dd>
+        <dd>{first.length ? <Tiles items={first} /> : 'Nothing. You can start here.'}</dd>
       </div>
       {siblings.length > 0 && (
-        <div><dt>On this shelf</dt><dd><ul class="k-tiles">{siblings.map((t) => <li><a class="k-tile" href={withBase(`/repos/${t.id}`)}>{t.title}</a></li>)}</ul></dd></div>
+        <div><dt>Similar</dt><dd><Tiles items={siblings.map((t) => ({ title: t.title, href: withBase(`/repos/${t.id}`) }))} /></dd></div>
       )}
     </dl>
   </header>
 
   <section class="k-sec" aria-labelledby="repos">
-    <p class="k-label"><span class="k-n">01</span>The repos</p>
-    <h2 id="repos" class="k-h2">{n === 1 ? 'Where to start reading.' : `${n} repos, and where to start in each.`}</h2>
+    <h2 id="repos" class="k-h2">{n === 1 ? 'The repo' : `${n} repos`}</h2>
     <div class="study-task reading">
-      <strong>Reading exercise</strong>
+      <h3>Reading exercise</h3>
       <p>{drill.question}</p>
-      <details><summary>Check your reasoning</summary><p>{drill.answer}</p></details>
+      <details><summary>Check your answer</summary><p>{drill.answer}</p></details>
     </div>
-    <Catalogue kind="repos" unit="repos" placeholder="Find a repository or file" types={kinds} languages={languages} />
+    {/* A handful of repos is quicker to scan than to filter. */}
+    <Catalogue kind="repos" unit={n > 12 ? 'repos' : undefined} placeholder="Search a repo or file" types={kinds} languages={languages} />
     {topic.repos.map((r) => {
       const [owner, name] = r.repo.split('/');
       const plumb = plumbFor(r);
       return (
         <article class="repo" data-entry={r.repo} data-type={repoTypes(r)} data-text={repoTerms(topic, r)} data-language={r.language} id={repoAnchor(r.repo)}>
           <div class="repo-main">
-            <p class="owner">{owner} /</p>
-            <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name}</a></h3>
+            <h3 class="repo-name"><a href={githubUrl(r)} rel="noopener">{name} <span aria-hidden="true">&nearr;</span></a></h3>
+            <p class="owner">{owner}</p>
             <p class="learn">{r.learn}</p>
             <div>
               <p class="start-label">Start reading at</p>
@@ -85,78 +85,41 @@ const kinds = {
           </div>
           <div class="repo-side">
             <dl class="facts">
-              {r.swap && <div><dt>Instead of</dt><dd><strong>{r.swap}</strong></dd></div>}
+              {r.swap && <div><dt>Instead of</dt><dd>{r.swap}</dd></div>}
               <div><dt>Kind</dt><dd>{KIND_LABEL[r.kind]}</dd></div>
-              <div><dt>Language</dt><dd><span class="k-tag">{r.language}</span></dd></div>
+              <div><dt>Language</dt><dd>{r.language}</dd></div>
               <div><dt>Licence</dt><dd>{r.licence}</dd></div>
               <div><dt>Checked</dt><dd>{monthName(r.checked)}</dd></div>
             </dl>
-            <StudyActions id={r.repo} name={r.repo} activity="read" />
-            <div class="buttons">
-              <a class="go" href={githubUrl(r)} rel="noopener">Open on GitHub <span aria-hidden="true">&nearr;</span></a>
-              {plumb && 'href' in plumb && (
-                <a class="go plumb" href={plumb.href} rel="noopener">Explain it with Plumb <span aria-hidden="true">&nearr;</span></a>
-              )}
-              {plumb && 'unsupported' in plumb && (
-                <p class="go off">Plumb can't read {plumb.unsupported} yet <small>It reads Python, Java, JavaScript and TypeScript</small></p>
-              )}
-            </div>
+            {plumb && 'href' in plumb && <a href={plumb.href} rel="noopener">Explain it with Plumb <span aria-hidden="true">&nearr;</span></a>}
+            <StudyActions id={r.repo} name={r.repo} activity />
           </div>
         </article>
       );
     })}
-    <p class="k-note plumb-note">
-      <a href="https://shivemn.github.io/Plumb/">Plumb</a> can explain Python, Java, JavaScript and TypeScript projects. Check the linked files against the current branch, as paths can change after review.
-    </p>
+    <p class="k-note">Files can move after we check them. If a link is dead, look in the current branch.</p>
   </section>
 </Base>
 
 <style>
-  .reading { margin-top: 18px; padding-left: 16px; border-left: 4px solid var(--yellow); max-width: 78ch; }
+  .reading { margin-top: 12px; max-width: 78ch; }
   .repo[hidden] { display: none; }
   .file, .file-note, .repo-side { overflow-wrap: anywhere; }
-  .repo {
-    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 22px;
-    border: 3px solid var(--ink); background: var(--paper); transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: var(--card-shadow);
-  }
-  .repo:hover, .repo:focus-within { transform: translate(-3px, -3px); box-shadow: var(--box-shadow); }
-  .repo-main { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 20px; border-right: 1.5px solid var(--ink); min-width: 0; }
-  .repo-side { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; background: color-mix(in srgb, var(--yellow) 12%, var(--paper)); min-width: 0; }
-  .owner { font-size: 0.9rem; color: var(--ink-2); }
-  .repo-name { font-size: clamp(1.8rem, 3vw, 2.2rem); font-weight: 700; line-height: 0.95; overflow-wrap: anywhere; }
-  .repo-name a { text-decoration: none; }
-  .repo-name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.1em; }
-  .learn { font-size: 1.08rem; line-height: 1.5; max-width: 62ch; }
-  .start-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+  .repo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px 40px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .repo-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .repo-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: var(--t-md); }
+  .owner { margin-top: -4px; font-size: var(--t-md); color: var(--ink-2); }
+  .repo-name { font-size: var(--s-lg); font-weight: 700; overflow-wrap: anywhere; }
+  .learn { max-width: 72ch; }
+  .start-label { font-size: var(--t-md); font-weight: 600; margin-bottom: 6px; }
   .start { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .start li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-  .file {
-    display: inline-block; max-width: 100%; padding: 3px 9px 2px; border: 1.5px solid var(--ink); background: var(--ground);
-    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere;
-    text-decoration: none; transition: background-color 0.15s ease;
-  }
-  .file:hover { background: var(--yellow); color: var(--on-yellow); }
-  .file-note { font-size: 0.85rem; color: var(--ink-2); }
-  .note { padding: 8px 12px; border-left: 5px solid var(--yellow); background: var(--platform); font-size: 0.9rem; color: var(--ink-2); max-width: 70ch; }
-  .facts { margin: 0; display: grid; gap: 6px; }
-  .facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.9rem; }
+  .start li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .file { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: var(--t-sm); }
+  .file-note { font-size: var(--t-sm); color: var(--ink-2); }
+  .note { font-size: var(--t-md); color: var(--ink-2); max-width: 72ch; }
+  .facts { margin: 0; display: grid; gap: 4px; }
+  .facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
   .facts dt { color: var(--ink-2); }
   .facts dd { margin: 0; }
-  .buttons { display: grid; gap: 8px; margin-top: auto; }
-  .go {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px 8px; border: 2.5px solid var(--ink);
-    background: var(--paper); color: var(--ink); text-decoration: none;
-    font-family: var(--sign); font-stretch: 85%; font-weight: 720; font-size: 1.25rem; line-height: 1;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  a.go:hover { transform: translate(-2px, -2px); box-shadow: var(--box-shadow); }
-  .go.plumb { background: var(--ink); color: var(--yellow); border-color: var(--ink); }
-  .go.off { flex-wrap: wrap; border-style: dashed; color: var(--ink-3); background: transparent; }
-  .go.off small { font-family: var(--text); font-weight: 600; font-size: 0.75rem; }
-  .plumb-note { margin-top: 28px; font-size: 0.92rem; }
-  @media (max-width: 760px) {
-    .repo { grid-template-columns: minmax(0, 1fr); }
-    .repo-main { border-right: 0; border-bottom: 1.5px solid var(--ink); padding: 18px 16px; }
-    .repo-side { padding: 16px; }
-  }
+  @media (max-width: 760px) { .repo { grid-template-columns: minmax(0, 1fr); } }
 </style>

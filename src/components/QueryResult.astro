@@ -30,23 +30,23 @@ const isKeyword = (s: string) => /^[A-Z][A-Z_]+$/.test(s);
 
 <style>
   .sql {
-    margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint); border-left: 4px solid var(--line, var(--ink));
+    margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tint);
     font: 400 0.88rem/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; tab-size: 2;
   }
   .sql code { font: inherit; }
-  .sql b { font-weight: 750; }
+  .sql b { font-weight: 700; }
   .rows { overflow-x: auto; }
-  table { border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-  caption { text-align: left; font-size: 0.88rem; color: var(--ink-2); padding-bottom: 4px; }
+  table { border-collapse: collapse; font-size: var(--t-md); font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-size: var(--t-sm); color: var(--ink-2); padding-bottom: 4px; }
   th, td { padding: 5px 14px 5px 0; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-  th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+  th { font-weight: 700; border-bottom: 1px solid var(--ink); }
   td + td, th + th { padding-left: 14px; }
   .n { text-align: right; }
   i { color: var(--ink-2); }
   @media (max-width: 760px) {
-    table { font-size: 0.86rem; }
+    table { font-size: var(--t-sm); }
     th, td { padding-right: 7px; }
     td + td, th + th { padding-left: 7px; }
-    .sql { padding: 12px; font-size: 0.82rem; }
+    .sql { padding: 12px; font-size: var(--t-sm); }
   }
 </style>

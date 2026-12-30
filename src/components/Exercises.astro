@@ -15,7 +15,7 @@ const LEVEL = { 'warm-up': 'Warm-up', core: 'Core', stretch: 'Stretch' } as cons
       <div>
         <p class="ex-t">
           {x.url ? <a href={x.url} rel="noopener">{x.title} <span aria-hidden="true">&nearr;</span></a> : x.title}
-          <span class="ex-l" data-level={x.level}>{LEVEL[x.level]}</span>
+          <span class="ex-l">{LEVEL[x.level]}</span>
         </p>
         <p>{x.ask}</p>
         <p class="ex-by">{x.by}</p>
@@ -33,9 +33,7 @@ const LEVEL = { 'warm-up': 'Warm-up', core: 'Core', stretch: 'Stretch' } as cons
   input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
   input[hidden] { display: none; }
   .ex-t { font-weight: 700; overflow-wrap: anywhere; }
-  .ex-l { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1.5px solid var(--ink); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
-  .ex-l[data-level='core'] { background: var(--tint); }
-  .ex-l[data-level='stretch'] { background: var(--yellow); color: var(--on-yellow); }
-  .ex-by { font-size: 0.9rem; color: var(--ink-2); }
-  summary { cursor: pointer; padding-block: 6px; font-weight: 650; }
+  .ex-l { margin-left: 6px; font-size: var(--t-sm); font-weight: 400; color: var(--ink-2); white-space: nowrap; }
+  .ex-by { font-size: var(--t-sm); color: var(--ink-2); }
+  summary { cursor: pointer; padding-block: 6px; font-weight: 600; }
 </style>
