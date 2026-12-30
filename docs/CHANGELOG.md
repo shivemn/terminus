@@ -1,5 +1,9 @@
 # Changelog
 
+## 30 December 2026
+
+- **Subject colours no longer look like warnings.** Algorithms, Theory, Web development, Security, Games and Electronics have new colours, and so do the Data and Infrastructure lines on the Roles map and “Outside services” in system diagrams. Red, orange and brown now only mean that something needs attention.
+
 ## 29 December 2026
 
 - **The home page answers on the page.** Choose From and To and your route appears under the ticket: the first stops, the time, what was left out and how the route was checked. Each stop opens directly. Until then it shows one real example. The map of jobs is now a view on the Roles page, with its own “Starting as” choice. The example animation, the sample stop and the scrolling maths-to-data-science explainer are gone, and the page downloads a third of what it did.

@@ -38,29 +38,30 @@
   --t-sm: 0.875rem; --t-md: 0.95rem; --t-base: 1.0625rem; --t-lg: 1.2rem;
   --s-sm: 1.05rem; --s-md: 1.2rem; --s-lg: 1.5rem; --s-xl: 1.9rem;
 
+  /* Subject colours. Red, orange and brown are left out: they read as warnings next to --warn. */
   --foundations: #6a4fd1;
   --programming: #0b8457;
-  --algorithms: #d1342b;
-  --theory: #b07400;
+  --algorithms: #4f5f0c;
+  --theory: #7427a0;
   --systems: #1f5fd0;
   --data: #0687a0;
   --ai: #c0307f;
-  --web: #d4600a;
+  --web: #7d1775;
   --infra: #56606b;
   --mobile: #5b8a0a;
-  --security: #8b5a2b;
+  --security: #1d6a10;
   --workplace: #9a4dbf;
   --finance: #00796b;
   --product: #b5179e;
   --enterprise: #4b4fb5;
   --hardware: #6b7300;
-  --games: #c2410c;
+  --games: #a35899;
   --blockchain: #4d7c8a;
-  --electrical: #a16207;
+  --electrical: #6b4474;
   --business: #0e7490;
 
-  /* Lines on the home page network map, one per family of jobs. */
-  --l-software: #1c64c8; --l-data: #e8590c; --l-infra: #8a5a2b; --l-finance: #00796b; --l-product: #b5179e;
+  /* Lines on the Roles map, one per family of jobs. */
+  --l-software: #1c64c8; --l-data: #7d1775; --l-infra: #56606b; --l-finance: #00796b; --l-product: #b5179e;
   --l-enterprise: #4b4fb5; --l-hardware: #5f6b00; --l-business: #0e6e86;
   --l-text: #fff;
 

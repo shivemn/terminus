@@ -12,7 +12,7 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 
 ![A role page: the route drawn as a train line with three stations done, and progress by area](docs/img/route-list.png)
 
-![The stop panel for System design: a book to read, videos to watch, and what it needs](docs/img/stop-panel.png)
+![The stop panel for System design: what the topic covers, with a button to mark it as done](docs/img/stop-panel.png)
 
 ## What's here
 

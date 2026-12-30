@@ -198,8 +198,9 @@ A script then looked for styles with no element using them, unused imports and u
 - “Check my résumé” stays under “Plan my route”, where you asked for it, and not beside it.
 - “Open the full plan” is outlined, so “Plan my route” is the page’s one filled button.
 
+**Decided: colours for subjects.** Red, orange and brown subject names looked like warnings. Six subjects and two job lines have new colours, used on the map, routes and diagrams, and a test keeps warning colours out. The pictures above were taken before this change.
+
 **Still open:**
 
 1. **Three rows of shortcuts on Topics and Practice.** They repeat the headings below, but are the only overview of 20 groups. A list down the side would be calmer, and would narrow the cards.
-2. **Colours for subjects.** Red and orange subject names on a route can look like warnings. Changing them affects the map, routes and diagrams together.
-3. **Text inside system diagrams** is small on a phone, and the diagram scrolls sideways. Fixing that means redrawing them for narrow screens.
+2. **Text inside system diagrams** is small on a phone, and the diagram scrolls sideways. Fixing that means redrawing them for narrow screens.
