@@ -1,0 +1,303 @@
+# A guide to starting research in one field. The page is /research/machine-learning.
+# Every paper, figure and rule here was read at its source on the date below.
+# The numbers under `reproduction` come from running machine-learning.py ourselves.
+title: Machine learning research
+summary: Learn to read a paper, test its claim and share what you find. We work through one paper with you, then suggest seven more in order.
+checked: 2026-12-30
+before: [neural-networks, statistics, pytorch]
+finish: One published result you've tested yourself, with code and a one-page report.
+jobs: [ml-research-engineer, applied-scientist, deep-learning-engineer]
+
+steps:
+  - title: Read in three passes
+    text: Spend five to ten minutes on the title, abstract, introduction, headings and conclusion, then decide whether to go on. The second pass takes up to an hour and covers the figures and the main argument, without the proofs. Save the third for papers you'll build on. Try to rebuild the work in your head and question each assumption, which can take a beginner four or five hours.
+    avoid: Reading every paper from the first line to the last.
+    sources:
+      - { kind: Read, title: How to Read a Paper, by: "S. Keshav, University of Waterloo", url: "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf" }
+      - { kind: Watch, title: Career Advice / Reading Research Papers, by: "Andrew Ng, Stanford CS230 lecture 8, 1 h 5 min", url: "https://www.youtube.com/watch?v=733m6qBH-jI" }
+  - title: Start with a result you can check
+    text: Rebuild something already published. You know roughly what the answer should be, so you find out quickly when something is wrong. Once your version matches, change one thing the authors didn't test. That's often a better first question than one you invent from nothing.
+    avoid: Dropping a project for a new idea each time it gets hard.
+    sources:
+      - { kind: Read, title: An Opinionated Guide to ML Research, by: John Schulman, url: "http://joschu.net/blog/opinionated-guide-ml-research.html" }
+  - title: Say what you expect before you run it
+    text: Write down the result you expect and the result that would prove you wrong. Then test your code on easy cases. Check the loss before any training, a model that gets no real input, and a few examples it should be able to memorise.
+    avoid: Trusting a run because it didn't crash. Training code often goes wrong without an error.
+    sources:
+      - { kind: Read, title: A Recipe for Training Neural Networks, by: Andrej Karpathy, url: "https://karpathy.github.io/2019/04/25/recipe/" }
+  - title: Compare with a strong, simple method
+    text: Tune the simple method as carefully as the new one. One review describes a series of published improvements that turned out to come from better tuning. With equal tuning, a plain LSTM did best. If you change several things, remove them one at a time to see which one helped.
+    avoid: Making three changes at once and giving all three the credit.
+    sources:
+      - { kind: Read, title: "Troubling Trends in Machine Learning Scholarship, section 3.2", by: Zachary Lipton and Jacob Steinhardt, url: "https://arxiv.org/abs/1807.03341" }
+  - title: Repeat it with different random seeds
+    text: Run each setting several times and report the average and the spread. One study ran the same reinforcement learning setup ten times and changed only the random seed. Averaged in two groups of five, the runs looked like two different methods.
+    avoid: Reporting only your best run.
+    sources:
+      - { kind: Read, title: Deep Reinforcement Learning that Matters, by: Henderson et al., url: "https://arxiv.org/abs/1709.06560" }
+  - title: Keep a notebook
+    text: Write down each day's ideas, experiments and results, with the charts. Read it back every week or two and sum up what you found and what to do next. It also shows you when you're jumping between half-finished projects.
+    avoid: Trying to remember which settings made last week's chart.
+    sources:
+      - { kind: Read, title: "An Opinionated Guide to ML Research, Making Continual Progress", by: John Schulman, url: "http://joschu.net/blog/opinionated-guide-ml-research.html" }
+
+worked:
+  paper: rethinking-generalisation
+  intro: These are the notes we'd want after a second pass. Read the paper first and write your own answers, then compare.
+  notes:
+    - ask: What question does it ask?
+      answer: Large networks have enough parameters to memorise their training data. So why do they still do well on data they haven't seen?
+      where: Abstract and section 1
+    - ask: What kind of paper is it?
+      answer: Experiments on existing models, plus a short proof. It doesn't propose a new method.
+      where: Section 1.1
+    - ask: What does it claim?
+      answer: Standard networks can fit completely random labels. So the ability to memorise can't be what separates networks that do well on new data from those that don't.
+      where: Section 1.1
+    - ask: What's the evidence?
+      answer: A small Inception network, with no data augmentation or weight decay, reaches 100% training accuracy on CIFAR-10 with true labels and with random ones. Test accuracy is 85.75% with true labels and 9.78% with random ones, about the same as guessing.
+      where: Table 1
+    - ask: Why is the comparison fair?
+      answer: Only the labels change. The network, its size and its training settings stay the same.
+      where: Sections 1.1 and 2.1
+    - ask: What would you question?
+      answer: Table 1 gives one number per setting, with no spread between runs. The text also says the AlexNet and MLP models all reach zero training loss, while the table shows the smallest MLP at 99.34% on random labels.
+      where: Section 2.1 and Table 1
+    - ask: What does it leave open?
+      answer: What does make these networks do well on new data. The authors rule out some explanations, and say we still lack a precise measure that explains it.
+      where: Section 6
+
+reproduction:
+  file: machine-learning.py
+  question: Does the claim hold for a much smaller network on a much smaller dataset?
+  setup: The paper used CIFAR-10 and ImageNet. We used scikit-learn's digits, 1,797 images of 8 by 8 pixels, and one hidden layer of 512 units. We swapped a share of the training labels for random ones and trained until the network fitted all of them. A linear model got the same labels, as a control. Every setting ran five times with different seeds.
+  ran: Python 3.12, NumPy 2.5.3 and scikit-learn 1.9.1, on a laptop without a GPU. All 25 runs took about three minutes
+  results:
+    columns: [Random labels, "Network, training", "Network, test", "Linear, training", "Linear, test"]
+    rows:
+      - ["0%", "100.0 ± 0.0", "98.0 ± 0.3", "99.8 ± 0.0", "97.1 ± 0.6"]
+      - ["25%", "100.0 ± 0.0", "86.1 ± 1.7", "75.1 ± 0.9", "91.0 ± 1.0"]
+      - ["50%", "100.0 ± 0.0", "67.6 ± 2.7", "53.2 ± 0.8", "84.7 ± 1.6"]
+      - ["75%", "100.0 ± 0.0", "41.6 ± 3.0", "33.1 ± 1.8", "66.4 ± 3.0"]
+      - ["100%", "100.0 ± 0.0", "10.0 ± 1.3", "23.3 ± 0.8", "10.9 ± 4.0"]
+  found:
+    - The claim held. With every label random, the network still reached 100% training accuracy in all five runs. Its test accuracy fell to 10.0%, the same as guessing one of ten digits.
+    - As more labels became random, test accuracy fell steadily while training accuracy stayed at 100%. The paper reports the same pattern.
+    - Random labels took longer to fit, about 93 passes through the data against 17 for true ones. The paper also found them slower, by a small factor.
+    - The linear model could fit only 23.3% of the random labels, so they aren't easy for just any model to memorise.
+  limits:
+    - The digits are small, easy images. This says nothing new about CIFAR-10 or ImageNet.
+    - The linear model kept scikit-learn's default regularisation and the network had none, so the two aren't matched in every way.
+    - With some labels random, the linear model did better on the test images. We didn't test why.
+  next:
+    - Make half the labels random and stop training early. Does test accuracy peak before the network has memorised everything?
+    - Shrink the hidden layer to 64, 16 and then 4 units. At what size does it stop fitting random labels?
+    - Add weight decay by raising alpha. Can the network still memorise?
+
+papers:
+  - id: rethinking-generalisation
+    title: Understanding deep learning requires rethinking generalization
+    by: "Zhang, Bengio, Hardt, Recht and Vinyals, 2016"
+    url: https://arxiv.org/abs/1611.03530
+    needs: [neural-networks]
+    compute: laptop
+    question: Why do large networks do well on new data when they could simply memorise the training set?
+    found: The networks tested fit random labels almost as easily as true ones. So their size and their ability to memorise can't explain why they work on new data.
+    read: "Sections 1 and 2, with Figure 1 and Table 1."
+    skip: The proofs in the appendix.
+    check: Why use random labels, and not simply harder images?
+    answer: Random labels leave nothing to learn. Any success on the training set has to come from memorising, so the experiment separates memorising from learning.
+    try: Run our small version, then make one change of your own.
+    reply:
+      title: A Closer Look at Memorization in Deep Networks
+      by: "Arpit et al., 2017"
+      url: https://arxiv.org/abs/1706.05394
+      says: Networks tend to learn simple patterns before they memorise noise. Well-tuned dropout can hold back the memorising without hurting results on real data.
+
+  - id: resnet
+    title: Deep Residual Learning for Image Recognition
+    by: "He, Zhang, Ren and Sun, 2015"
+    url: https://arxiv.org/abs/1512.03385
+    code: https://github.com/KaimingHe/deep-residual-networks
+    needs: [cnns]
+    compute: gpu
+    question: Why can adding layers make a network worse, even on the data it was trained on?
+    found: On CIFAR-10, a plain 56-layer network has a higher training error than a 20-layer one, so overfitting isn't the cause. Letting the input skip past a few layers fixes it, and networks of up to 110 layers keep improving.
+    read: "Section 1 with Figure 1, section 3.1, and section 4.2 with Figure 6 and Table 6."
+    skip: Object detection, in section 4.3 and the appendices.
+    check: Table 6 gives two error rates for the 110-layer network, 6.43% and 6.61%. Which would you quote?
+    answer: 6.61%, with its spread of 0.16. It's the average of five runs, and 6.43% is only the best of them.
+    try: Train 20-layer and 56-layer networks on CIFAR-10, with and without the shortcuts. Compare their training error first.
+    reply:
+      title: Identity Mappings in Deep Residual Networks
+      by: "He, Zhang, Ren and Sun, 2016"
+      url: https://arxiv.org/abs/1603.05027
+      says: The same authors study why the shortcuts work and change the design. A 1,001-layer version reaches 4.62% error on CIFAR-10.
+
+  - id: batch-normalisation
+    title: How Does Batch Normalization Help Optimization?
+    by: "Santurkar, Tsipras, Ilyas and Madry, 2018"
+    url: https://arxiv.org/abs/1805.11604
+    needs: [cnns]
+    compute: gpu
+    question: Batch normalisation works. Is it for the reason its inventors gave?
+    found: Probably not. It was meant to stop each layer's inputs from shifting during training. The authors add noise that makes the inputs shift again, and training is almost as good. They argue that it helps by making the loss surface smoother.
+    read: "Sections 1 to 3, with Figures 1 and 2."
+    skip: The theory in section 4 and the proofs in appendix C, the first time.
+    check: Why is adding noise a stronger test than measuring how much the inputs shift?
+    answer: Measuring only shows whether two things happen together. The noise changes the supposed cause on purpose. If results barely move, that cause wasn't doing the work.
+    try: Train one network three ways, without batch normalisation, with it, and with noise added after it.
+    reply:
+      label: The paper it questions
+      title: "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+      by: "Ioffe and Szegedy, 2015"
+      url: https://arxiv.org/abs/1502.03167
+      says: The original paper. Read its abstract and introduction first, so you know which explanation is being tested.
+
+  - id: lottery-ticket
+    title: "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks"
+    by: "Frankle and Carbin, 2018"
+    url: https://arxiv.org/abs/1803.03635
+    code: https://github.com/google-research/lottery-ticket-hypothesis
+    needs: [pytorch]
+    compute: laptop
+    question: Could a much smaller network have learned just as well from the start?
+    found: Yes, on small image tasks. Networks cut to 10–20% of their weights or less match the full one, but only if the remaining weights go back to their original starting values.
+    read: "Sections 1, 2 and 6."
+    skip: The appendices, which mostly test other settings.
+    check: How do they show that the starting values matter, and not only which weights are kept?
+    answer: They keep the same smaller network but give it new random starting values. It then does far worse.
+    try: Repeat section 2 on MNIST with a single round of cutting. Compare the original starting values with new random ones.
+    reply:
+      title: Linear Mode Connectivity and the Lottery Ticket Hypothesis
+      by: "Frankle, Dziugaite, Roy and Carbin, 2019"
+      url: https://arxiv.org/abs/1912.05671
+      says: On larger networks, such as ResNet-50 on ImageNet, going back to the very start doesn't work. You have to go back to a point early in training.
+
+  - id: attention
+    title: Attention Is All You Need
+    by: "Vaswani et al., 2017"
+    url: https://arxiv.org/abs/1706.03762
+    code: https://github.com/tensorflow/tensor2tensor
+    needs: [transformers]
+    compute: laptop
+    question: Can a translation model do without recurrence altogether?
+    found: Yes. The Transformer scores 28.4 BLEU on English to German, over 2 points above the best earlier result, after 3.5 days of training on eight GPUs.
+    read: "Section 3 with Figures 1 and 2, then Tables 2 and 3."
+    skip: Section 6.3, on parsing.
+    check: The abstract and Table 2 give 41.8 BLEU for English to French. What does section 6.1 say?
+    answer: It says 41.0. The two numbers still disagree in the latest version on arXiv. Check the text against the tables before you quote a figure.
+    try: Write attention from the equation in section 3.2.1 and compare its output with PyTorch's own function.
+    reply:
+      title: Do Transformer Modifications Transfer Across Implementations and Applications?
+      by: "Narang et al., 2021"
+      url: https://arxiv.org/abs/2102.11972
+      says: Tests many proposed improvements to the Transformer under the same conditions. Most don't help in any meaningful way.
+
+  - id: chinchilla
+    title: Training Compute-Optimal Large Language Models
+    by: "Hoffmann et al., 2022"
+    url: https://arxiv.org/abs/2203.15556
+    needs: [llm-basics]
+    compute: read
+    question: With a fixed computing budget, should you train a bigger model or use more data?
+    found: Grow both at the same rate. Chinchilla has 70 billion parameters and saw four times as much data as Gopher, which has 280 billion. It used the same computing budget and did better.
+    read: "Section 3 with Figure 1 and Table 3."
+    skip: The long results tables in appendix H.
+    check: The paper reaches its answer by three methods. Why not just one?
+    answer: Each method makes different assumptions, so agreement between them is stronger evidence. It also helps others find mistakes. The replication below found that the third method's published numbers didn't match the first two.
+    try: Follow the replication below, which works from data read off the paper's own charts.
+    reply:
+      title: "Chinchilla Scaling: A replication attempt"
+      by: "Besiroglu, Erdil, Barnett and You, 2024"
+      url: https://arxiv.org/abs/2404.10102
+      code: https://github.com/epoch-research/analyzing-chinchilla
+      says: Finds errors in the third method's estimates. Done again, it agrees with the other two. You can reproduce part of a paper without training any models.
+
+  - id: lora
+    title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    by: "Hu et al., 2021"
+    url: https://arxiv.org/abs/2106.09685
+    code: https://github.com/microsoft/LoRA
+    needs: [fine-tuning]
+    compute: gpu
+    question: Do you have to update every weight to adapt a large model to a new task?
+    found: Not on the tasks tested. LoRA freezes the model and trains two small matrices beside its weights. It matches or beats full fine-tuning, with up to 10,000 times fewer trained parameters for GPT-3.
+    read: "Sections 1, 4 and 7.2, with Figure 1 and Table 6."
+    skip: The appendices, apart from the settings if you rerun it.
+    check: Adding matrices of rank one was enough on two datasets. Do the authors expect that everywhere?
+    answer: No. A footnote in section 7.2 says that if the task were in a different language from the original training, retraining the whole model could do better.
+    try: Fine-tune a small model at ranks 1, 4 and 16, with several seeds each, and compare them with full fine-tuning.
+    reply:
+      title: LoRA Learns Less and Forgets Less
+      by: "Biderman et al., 2024"
+      url: https://arxiv.org/abs/2405.09673
+      says: On programming and maths, LoRA at its usual settings does substantially worse than full fine-tuning. It also forgets less of what the model already knew.
+
+  - id: rl-that-matters
+    title: Deep Reinforcement Learning that Matters
+    by: "Henderson et al., 2017"
+    url: https://arxiv.org/abs/1709.06560
+    needs: [reinforcement-learning]
+    compute: laptop
+    question: How far can you trust an improvement reported in deep reinforcement learning?
+    found: Less than you'd hope. Random seeds, network size and the code used can each change the result a lot, even when the method stays the same.
+    read: The parts on random seeds and on reporting results, with Figure 5.
+    skip: The tables for each environment.
+    check: Would averaging over five seeds have been safe?
+    answer: Not here. Two averages of five runs, with identical settings, came out significantly different (p = 0.0016).
+    try: Run any reinforcement learning example you have with ten seeds. Split them into two groups of five and plot both averages.
+    reply:
+      title: Deep Reinforcement Learning at the Edge of the Statistical Precipice
+      by: "Agarwal et al., 2021"
+      url: https://arxiv.org/abs/2108.13264
+      code: https://github.com/google-research/rliable
+      says: Shows how to report results honestly from only a few runs, using ranges instead of single scores. It comes with a library.
+
+report:
+  - { part: The claim, text: "One sentence, with the table or figure it comes from." }
+  - { part: What you did, text: "The data, model, settings and number of runs, and everything you did differently from the paper." }
+  - { part: What you found, text: "Your numbers beside theirs, with the spread and what it measures." }
+  - { part: What didn't match, text: "The differences, and what you tried to explain them. Mark guesses as guesses." }
+  - { part: What it doesn't show, text: "The datasets, sizes or settings you didn't test." }
+  - { part: How to run it, text: "The exact command, the versions and roughly how long it takes." }
+reportSources:
+  - { kind: Watch, title: How to Write a Great Research Paper, by: "Simon Peyton Jones, Microsoft Research, 58 min", url: "https://www.youtube.com/watch?v=VK51E3gHENc" }
+  - { kind: Read, title: NeurIPS Paper Checklist, by: "NeurIPS, the questions authors must answer", url: "https://neurips.cc/public/guides/PaperChecklist" }
+
+share:
+  - title: Your own repository
+    text: Publish the code and the one-page report first. Nobody has to approve it, and it's something you can show a professor or an employer.
+  - title: Transactions on Machine Learning Research (TMLR)
+    text: A journal that takes papers all year, apart from a break in December. It asks whether the evidence supports the claims and whether some readers would learn from them, not whether the method is new. A report that only runs a paper's experiments again may be turned down.
+    link: { kind: Read, title: Acceptance criteria, by: Transactions on Machine Learning Research, url: "https://jmlr.org/tmlr/acceptance-criteria.html" }
+  - title: The ML Reproducibility Challenge
+    text: A yearly event for this kind of work, and part of NeurIPS in 2026. That year a study had to be accepted by TMLR first and had to test a paper from 2025 or later, so the older papers on this page are for practice. Read the next call before you choose a paper.
+    link: { kind: Read, title: Call for papers, by: ML Reproducibility Challenge, url: "https://reproml.org/call_for_papers/" }
+  - title: arXiv
+    text: A public archive, not a review of your work. Before your first paper you need an endorsement. You may get one automatically with an institutional email address and an earlier paper you co-wrote. Otherwise ask an established arXiv author who knows you, such as your supervisor.
+    link: { kind: Read, title: How endorsement works, by: arXiv, url: "https://info.arxiv.org/help/endorsement.html" }
+
+india:
+  - title: Pre-doctoral researcher, Google DeepMind India
+    what: Two years in Bengaluru, before you decide on a PhD.
+    needs: A bachelor's degree in a STEM field or equivalent experience, programming, and some research experience in machine learning. Open-source projects and campus labs count.
+    dates: The listing asks for applications by 31 January 2027.
+    link: { kind: Read, title: Job listing, by: Google Careers, url: "https://www.google.com/about/careers/applications/jobs/results/131764895048704710-predoctoral-researcher-university-graduate-2027-starts-fixedterm-contract" }
+  - title: Research Fellow, Microsoft Research India
+    what: One to two years in Bengaluru.
+    needs: A finished bachelor's or master's degree in computer science or a related field. People from other backgrounds can apply. PhD students and graduates can't.
+    dates: The last round took applications from 7 January to 15 February 2026. The page had no 2027 dates when we checked.
+    link: { kind: Read, title: Programme and questions, by: Microsoft Research India, url: "https://www.microsoft.com/en-us/research/academic-program/research-fellows-program-at-microsoft-research-india/" }
+  - title: PhD or M.Tech (Research) at IISc, after a B.Tech
+    what: You can apply for the PhD without a master's degree.
+    needs: A valid GATE score or a JRF, then an interview. Graduates of a four-year course at a centrally funded technical institute with a CGPA of 8 or more can apply without either, though having one is preferred.
+    dates: Departments and dates change with each notice.
+    link: { kind: Read, title: "Admission notice 2026–27, section 1.2", by: Indian Institute of Science, url: "https://www.iisc.ac.in/wp-content/uploads/2026/02/Admission-Notice_2026-27.pdf" }
+    exams: [gate-cs, gate-da]
+  - title: PhD admission through UGC NET
+    what: "Results come in three categories: PhD admission with a JRF, PhD admission and assistant professor posts without a JRF, or PhD admission only."
+    needs: Check which category your institute accepts. IISc takes only candidates who qualified for a JRF.
+    dates: Scores in the second and third categories normally count for one year.
+    link: { kind: Read, title: "Public notice, with the 2024 rules attached", by: University Grants Commission, url: "https://www.ugc.gov.in/pdfnews/8283982_Public-Notice-NET-Entrance-Test-Admission-to-PhD.pdf" }
+    exams: [ugc-net-cs]

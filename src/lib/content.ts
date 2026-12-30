@@ -29,6 +29,7 @@ import {
   startupsSchema,
   skillNamesSchema,
   lessonSetSchema,
+  researchSchema,
   EXERCISE_LEVELS,
   type Content,
 } from './schema';
@@ -243,6 +244,24 @@ export function checkContent(c: Content): string[] {
     for (const k of s.kinds) if (!kinds.has(k)) problems.push(`job-sites.yaml: "${id}" names unknown startup posting kind "${k}"`);
   }
   problems.push(...lessonProblems(c));
+  problems.push(...researchProblems(c));
+  return problems;
+}
+
+/** Research guides point at stops, jobs and exams, which all have to exist. */
+function researchProblems(c: Content): string[] {
+  const problems: string[] = [];
+  const stops = new Set(c.concepts.map((x) => x.id));
+  const roles = new Map(c.roles.map((r) => [r.id, r]));
+  for (const [id, guide] of Object.entries(c.research ?? {})) {
+    const label = `research/${id}.yaml`;
+    for (const x of [...guide.before, ...guide.papers.flatMap((p) => p.needs)]) if (!stops.has(x)) problems.push(`${label} names unknown stop "${x}"`);
+    for (const x of guide.jobs) if (!roles.has(x)) problems.push(`${label} names unknown job "${x}"`);
+    for (const x of guide.india.flatMap((w) => w.exams)) if (roles.get(x)?.kind !== 'exam') problems.push(`${label} names unknown exam "${x}"`);
+    const papers = guide.papers.map((p) => p.id);
+    if (new Set(papers).size !== papers.length) problems.push(`${label} lists a paper twice`);
+    if (!papers.includes(guide.worked.paper)) problems.push(`${label}: the worked paper "${guide.worked.paper}" isn't on the list`);
+  }
   return problems;
 }
 
@@ -361,6 +380,12 @@ export function loadContent(root = join(process.cwd(), 'content')): Content {
       .flatMap((f) => {
         const set = parseOne(lessonSetSchema, readYaml(join(root, 'lessons', f)), `lessons/${f}`, problems);
         return set ? [[f.replace(/\.yaml$/, ''), set] as const] : [];
+      })),
+    research: Object.fromEntries(readdirSync(join(root, 'research'))
+      .filter((f) => f.endsWith('.yaml'))
+      .flatMap((f) => {
+        const guide = parseOne(researchSchema, readYaml(join(root, 'research', f)), `research/${f}`, problems);
+        return guide ? [[f.replace(/\.yaml$/, ''), guide] as const] : [];
       })),
     repoShelves: parseList(repoShelfSchema, readYaml(join(root, 'repos.yaml')), 'repos.yaml', problems),
     jobSites: parseOne(z.record(z.string(), jobSitesSchema), readYaml(join(root, 'job-sites.yaml')), 'job-sites.yaml', problems) ?? {},

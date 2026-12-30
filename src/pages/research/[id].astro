@@ -1,0 +1,249 @@
+---
+// A guide to starting research in one field. The words are in content/research/<field>.yaml.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import QueryResult from '../../components/QueryResult.astro';
+import Tiles from '../../components/Tiles.astro';
+import { withBase } from '../../lib/base';
+import { paperAnchor } from '../../lib/research';
+import { COMPUTE, type Source } from '../../lib/schema';
+import { content } from '../../lib/site';
+
+export function getStaticPaths() {
+  return Object.keys(content().research).map((id) => ({ params: { id } }));
+}
+
+const c = content();
+const guide = c.research[Astro.params.id!]!;
+const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
+const stopTiles = (ids: string[]) => ids.map((id) => ({
+  title: c.concepts.find((x) => x.id === id)!.title,
+  href: withBase(`/${tools.has(id) ? 'tools' : 'concepts'}/${id}`),
+}));
+const roleTiles = (ids: string[]) => ids.map((id) => ({ title: c.roles.find((r) => r.id === id)!.title, href: withBase(`/roles/${id}`) }));
+const worked = guide.papers.find((p) => p.id === guide.worked.paper)!;
+const code = readFileSync(join(process.cwd(), 'content/research', guide.reproduction.file), 'utf8').trim();
+const checked = guide.checked.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jumps = [['steps', 'How research works'], ['worked', 'Read a paper with us'], ['reproduce', 'Test its claim'], ['papers', 'Papers in order'], ['report', 'Write it up'], ['share', 'Where to share it'], ['india', 'Ways in from India']];
+---
+
+<Base wide title={guide.title} description={guide.summary}>
+  <article class="research">
+    <header class="k-head">
+      <div class="k-head-id">
+        <h1><span class="board">{guide.title}</span></h1>
+        <p class="k-lede">{guide.summary}</p>
+      </div>
+      <dl class="k-glance">
+        <div><dt>Know first</dt><dd><Tiles items={stopTiles(guide.before)} /></dd></div>
+        <div><dt>You finish with</dt><dd>{guide.finish}</dd></div>
+        <div><dt>Useful for</dt><dd><Tiles items={roleTiles(guide.jobs)} /></dd></div>
+        <div><dt>Sources read</dt><dd>{checked}</dd></div>
+      </dl>
+    </header>
+    <nav class="k-chips" aria-label="On this page">
+      {jumps.map(([id, name]) => <a class="k-chip" href={'#' + id}>{name}</a>)}
+    </nav>
+
+    <section class="k-sec" aria-labelledby="steps">
+      <h2 id="steps" class="k-h2">How research works</h2>
+      <ol class="steps">
+        {guide.steps.map((s) => (
+          <li>
+            <h3 class="k-box-t">{s.title}</h3>
+            <p>{s.text}</p>
+            <p><b>Avoid:</b> {s.avoid}</p>
+            <ul class="sources">{s.sources.map((x: Source) => <li><span>{x.kind}</span> <a href={x.url} rel="noopener">{x.title}</a><small>{x.by}</small></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="k-sec" aria-labelledby="worked">
+      <h2 id="worked" class="k-h2">Read a paper with us</h2>
+      <p class="paper-line"><a href={worked.url} rel="noopener">{worked.title}</a> <small>{worked.by}</small></p>
+      <p class="k-note">{guide.worked.intro}</p>
+      <dl class="notes">
+        {guide.worked.notes.map((n) => (
+          <div><dt>{n.ask}</dt><dd>{n.answer}</dd><dd class="where">{n.where}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="k-sec" aria-labelledby="reproduce">
+      <h2 id="reproduce" class="k-h2">Test its claim</h2>
+      <p class="question">{guide.reproduction.question}</p>
+      <p class="prose">{guide.reproduction.setup}</p>
+      <div class="results">
+        <QueryResult result={guide.reproduction.results} caption="Average accuracy (%) ± standard deviation" />
+        <p class="quiet">{guide.reproduction.ran}.</p>
+      </div>
+      <div class="k-two">
+        <div class="k-box"><h3 class="k-box-t">What we found</h3><ul class="ticks">{guide.reproduction.found.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="k-box"><h3 class="k-box-t">What this doesn't show</h3><ul class="ticks">{guide.reproduction.limits.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <h3 class="k-box-t sub">Now change one thing</h3>
+      <ul class="ticks prose">{guide.reproduction.next.map((x) => <li>{x}</li>)}</ul>
+      <details class="k-box code">
+        <summary>Show the code ({code.split('\n').length} lines of Python)</summary>
+        <p class="copy" data-copy-code hidden><button class="k-chip" type="button">Copy the code</button> <span role="status"></span></p>
+        <pre tabindex="0" role="region" aria-label="Python code"><code>{code}</code></pre>
+      </details>
+    </section>
+
+    <section class="k-sec" aria-labelledby="papers">
+      <h2 id="papers" class="k-h2">Papers in order</h2>
+      <p class="k-note">Each comes with another paper that tested it, extended it or came before it. Read both, because one paper rarely settles a question.</p>
+      <ol class="papers">
+        {guide.papers.map((p, i) => (
+          <li id={paperAnchor(p.id)}>
+            <div class="paper-id">
+              <h3 class="k-box-t"><span class="n">{i + 1}</span> <a href={p.url} rel="noopener">{p.title}</a></h3>
+              <p class="quiet">{p.by}</p>
+              <dl>
+                <div><dt>Know first</dt><dd><Tiles items={stopTiles(p.needs)} /></dd></div>
+                <div><dt>To try it</dt><dd>{COMPUTE[p.compute]}</dd></div>
+                {p.code && <div><dt>Code</dt><dd><a href={p.code} rel="noopener">{p.code.replace('https://github.com/', '')}</a></dd></div>}
+              </dl>
+            </div>
+            <div class="paper-body">
+              <p class="question">{p.question}</p>
+              <p>{p.found}</p>
+              <p><b>Read first:</b> {p.read}</p>
+              <p><b>Skip for now:</b> {p.skip}</p>
+              <p><b>Try it:</b> {p.id === worked.id ? <a href="#reproduce">{p.try}</a> : p.try}</p>
+              <details>
+                <summary>{p.check}</summary>
+                <p>{p.answer}</p>
+              </details>
+              <div class="reply">
+                <h4>{p.reply.label}</h4>
+                <p><a href={p.reply.url} rel="noopener">{p.reply.title}</a> <small>{p.reply.by}</small></p>
+                <p>{p.reply.says}{p.reply.code && <> <a href={p.reply.code} rel="noopener">See its code</a>.</>}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="k-sec" aria-labelledby="report">
+      <h2 id="report" class="k-h2">Write it up</h2>
+      <p class="k-note">One page is enough. Someone who hasn't seen your code should be able to follow it.</p>
+      <dl class="notes two-col">
+        {guide.report.map((r) => <div><dt>{r.part}</dt><dd>{r.text}</dd></div>)}
+      </dl>
+      <ul class="sources after">{guide.reportSources.map((x: Source) => <li><span>{x.kind}</span> <a href={x.url} rel="noopener">{x.title}</a><small>{x.by}</small></li>)}</ul>
+    </section>
+
+    <section class="k-sec" aria-labelledby="share">
+      <h2 id="share" class="k-h2">Where to share it</h2>
+      <div class="k-two">
+        {guide.share.map((s) => (
+          <div class="k-box">
+            <h3 class="k-box-t">{s.title}</h3>
+            <p>{s.text}</p>
+            {s.link && <p><a href={s.link.url} rel="noopener">{s.link.title}</a> <small>{s.link.by}</small></p>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="k-sec" aria-labelledby="india">
+      <h2 id="india" class="k-h2">Ways in from India</h2>
+      <p class="k-note">Checked on {checked}. Rules and dates change, so read the notice itself before you apply.</p>
+      <div class="k-two">
+        {guide.india.map((w) => (
+          <div class="k-box">
+            <h3 class="k-box-t">{w.title}</h3>
+            <p>{w.what}</p>
+            <p><b>What you need:</b> {w.needs}</p>
+            <p><b>Dates:</b> {w.dates}</p>
+            <p><a href={w.link.url} rel="noopener">{w.link.title}</a> <small>{w.link.by}</small></p>
+            {w.exams.length > 0 && <Tiles label="Study route for the exam" items={roleTiles(w.exams)} />}
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</Base>
+
+<script>
+  // Copying needs JavaScript, so the button only appears when it can work.
+  document.querySelectorAll<HTMLElement>('[data-copy-code]').forEach((row) => {
+    const status = row.querySelector('[role=status]')!;
+    row.hidden = false;
+    row.querySelector('button')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(row.parentElement!.querySelector('pre')!.textContent!);
+        status.textContent = 'Copied.';
+      } catch {
+        status.textContent = 'Your browser blocked copying. Select the code below instead.';
+      }
+    });
+  });
+</script>
+
+<style>
+  .research { padding-bottom: 40px; }
+  .research [id] { scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
+  .research .k-chips { flex-wrap: wrap; }
+  .research .k-chips + .k-sec { margin-top: 32px; }
+  .prose, .question { max-width: 76ch; }
+  .question { font-weight: 600; }
+  .ticks { padding-left: 1.2em; margin: 8px 0 0; display: grid; gap: 6px; }
+  .sub { margin-top: 24px; }
+  small { font-size: var(--t-sm); color: var(--ink-2); }
+  summary { cursor: pointer; font-weight: 600; }
+
+  .steps { counter-reset: step; list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; }
+  .steps > li { counter-increment: step; display: grid; gap: 8px; align-content: start; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .steps h3::before { content: counter(step) '. '; }
+
+  .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--t-md); }
+  .sources li { display: grid; grid-template-columns: 58px minmax(0, 1fr); }
+  .sources span { color: var(--ink-2); }
+  .sources small { grid-column: 2; }
+  .after { margin-top: 20px; }
+
+  .paper-line { margin-top: 8px; font-weight: 600; }
+  .paper-line small { font-weight: 400; }
+  .notes { margin: 16px 0 0; }
+  .notes > div { display: grid; grid-template-columns: 220px minmax(0, 1fr) 190px; gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--rule); }
+  .notes dt { font-weight: 600; }
+  .notes dd { margin: 0; max-width: 76ch; }
+  .notes .where { font-size: var(--t-md); color: var(--ink-2); }
+  .notes.two-col > div { grid-template-columns: 220px minmax(0, 1fr); }
+
+  .prose + .results { margin-top: 18px; }
+  .results .quiet { margin-top: 8px; font-size: var(--t-md); }
+  .question + .prose { margin-top: 6px; }
+  .k-h2 + .question { margin-top: 8px; }
+  .code { margin-top: 20px; }
+  .copy { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .copy[hidden] { display: none; }
+  pre { margin: 12px 0 0; padding: 14px 16px; overflow-x: auto; background: var(--tint); font: 400 0.88rem/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace; }
+  pre code { font: inherit; }
+
+  .papers { list-style: none; margin: 18px 0 0; padding: 0; }
+  .papers > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 48px; padding: 24px 0; border-top: 1px solid var(--rule); }
+  .paper-id, .paper-body { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .paper-body p { max-width: 76ch; }
+  .paper-id dl { margin: 4px 0 0; display: grid; gap: 8px; font-size: var(--t-md); }
+  .paper-id dl > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+  .paper-id dt { color: var(--ink-2); }
+  .paper-id dd { margin: 0; overflow-wrap: anywhere; }
+  .n { color: var(--ink-2); }
+  .paper-body details p { margin-top: 6px; }
+  .reply { display: grid; gap: 4px; padding-left: 16px; border-left: 1px solid var(--ink); }
+  .reply h4 { margin: 0; font-size: var(--t-md); font-weight: 600; color: var(--ink-2); }
+
+  .research .k-box { display: grid; gap: 10px; align-content: start; }
+  .research .k-box.code { display: block; }
+
+  @media (max-width: 900px) {
+    .steps, .papers > li { grid-template-columns: minmax(0, 1fr); }
+    .notes > div, .notes.two-col > div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

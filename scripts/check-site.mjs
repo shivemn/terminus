@@ -339,6 +339,22 @@ async function checkCatalogues() {
   }
   if (lessonSize) await p.setViewportSize(lessonSize);
   console.log('Lessons, exercise ticks and checkpoint links passed');
+  // A topic links to its papers, and the research guide fits every width with everything open.
+  await p.goto(url('/concepts/cnns/'));
+  await p.locator('a[href*="/research/machine-learning#paper-resnet"]').click();
+  await p.waitForURL(/#paper-resnet$/);
+  await p.locator('.code summary').click();
+  await p.locator('[data-copy-code] button').waitFor();
+  for (const width of [390, 1024, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    const wide = await p.evaluate(() => {
+      for (const d of document.querySelectorAll('.research details')) d.open = true;
+      return document.documentElement.scrollWidth > innerWidth + 2;
+    });
+    assert.equal(wide, false, 'The research guide overflows at ' + width);
+  }
+  if (lessonSize) await p.setViewportSize(lessonSize);
+  console.log('Research guide, topic link and code passed');
   // A link to one card or group must land below the header, also where the header wraps onto two rows.
   const size = p.viewportSize();
   for (const width of [375, 820, 1280]) {

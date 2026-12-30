@@ -2,6 +2,8 @@
 
 ## 30 December 2026
 
+- **Machine learning research.** A guide to starting research: how to read a paper, one paper worked through, our own small test of its claim with the code and results, eight papers in order, how to write up what you find, where to share it, and ways in from India. Topics and three machine learning jobs link to it, and so does search.
+- **SQL interview question fixed.** The Top Three Salaries question on the SQL page had lost its last words, and a test now catches text cut short like this anywhere in the content.
 - **Subject colours no longer look like warnings.** Algorithms, Theory, Web development, Security, Games and Electronics have new colours, and so do the Data and Infrastructure lines on the Roles map and “Outside services” in system diagrams. Red, orange and brown now only mean that something needs attention.
 
 ## 29 December 2026

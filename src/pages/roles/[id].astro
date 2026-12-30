@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../../lib/base';
+import { guidesFor } from '../../lib/research';
 import Base from '../../layouts/Base.astro';
 import Catalogue from '../../components/Catalogue.astro';
 import Tiles from '../../components/Tiles.astro';
@@ -84,6 +85,7 @@ const otherLoops = c.interviews.filter(x => x !== loop && x.routes.includes(base
       <div class="role-actions">
         <StudyActions id={role.id} name={role.title} />
         {isJob && <a href={withBase(`/match?role=${role.id}`)}>Check your r&eacute;sum&eacute; against it</a>}
+        {guidesFor(c.research, role.id).map(({ field }) => <a href={withBase(`/research/${field}`)}>How to start doing research</a>)}
         <a href={withBase('/roles?status=saved')} data-saved-link hidden>Saved roles</a>
       </div>
     </div>

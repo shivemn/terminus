@@ -150,6 +150,62 @@ export const lessonSetSchema = z.object({
 });
 export type LessonSet = z.infer<typeof lessonSetSchema>;
 
+/** A guide to starting research in one field. See content/research/<field>.yaml.
+ * Strict, so text cut short by an unquoted comma is an error and not a half sentence. */
+const text = z.string().min(1);
+const source = z.strictObject({ kind: z.enum(['Read', 'Watch']), title: text, by: text, url: z.url() });
+export type Source = z.infer<typeof source>;
+/** What you need to try a paper's idea yourself. */
+export const COMPUTE = { laptop: 'Laptop', gpu: 'Needs a GPU', read: 'No training needed' } as const;
+export const paperSchema = z.strictObject({
+  id,
+  title: text,
+  by: text,
+  url: z.url(),
+  code: z.url().optional(),
+  /** Stops to know first. */
+  needs: z.array(id).min(1),
+  compute: z.enum(['laptop', 'gpu', 'read']),
+  question: text,
+  found: text,
+  read: text,
+  skip: text,
+  check: text,
+  answer: text,
+  try: text,
+  /** A later paper that tested or extended it, or the earlier one it questions. */
+  reply: z.strictObject({ label: text.default('What came next'), title: text, by: text, url: z.url(), code: z.url().optional(), says: text }),
+});
+export type Paper = z.infer<typeof paperSchema>;
+export const researchSchema = z.strictObject({
+  title: text,
+  summary: text,
+  /** The day every source was opened and read. */
+  checked: z.coerce.date(),
+  before: z.array(id).min(1),
+  finish: text,
+  jobs: z.array(id).min(1),
+  steps: z.array(z.strictObject({ title: text, text, avoid: text, sources: z.array(source).min(1) })).min(3),
+  worked: z.strictObject({ paper: id, intro: text, notes: z.array(z.strictObject({ ask: text, answer: text, where: text })).min(3) }),
+  reproduction: z.strictObject({
+    /** The script beside the YAML file. Its output is what `results` holds. */
+    file: text,
+    question: text,
+    setup: text,
+    ran: text,
+    results: tableSchema,
+    found: z.array(text).min(1),
+    limits: z.array(text).min(1),
+    next: z.array(text).min(1),
+  }),
+  papers: z.array(paperSchema).min(5),
+  report: z.array(z.strictObject({ part: text, text })).min(3),
+  reportSources: z.array(source).min(1),
+  share: z.array(z.strictObject({ title: text, text, link: source.optional() })).min(1),
+  india: z.array(z.strictObject({ title: text, what: text, needs: text, dates: text, link: source, exams: z.array(id).default([]) })).min(1),
+});
+export type Research = z.infer<typeof researchSchema>;
+
 export const backgroundSchema = z.object({
   /** Where it sits in the picker: a STEM degree, another degree, or no degree yet. */
   group: z.enum(['stem', 'other', 'none']),
@@ -579,4 +635,6 @@ export interface Content {
   skillNames: z.infer<typeof skillNamesSchema>;
   /** Step-by-step lessons, by stop id. Only a few stops have them. */
   lessons: Record<string, LessonSet>;
+  /** Guides to starting research, by field. */
+  research: Record<string, Research>;
 }

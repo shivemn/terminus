@@ -5,6 +5,7 @@ import { designTerms } from '../lib/designs';
 import { compactSources, type SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
 import { plumbFor, repoAnchor } from '../lib/repos';
+import { paperAnchor } from '../lib/research';
 import { withBase } from '../lib/base';
 
 export function GET() {
@@ -48,6 +49,15 @@ export function GET() {
       href: withBase(`/designs/${d.id}`),
       label: 'Design',
     });
+  }
+  // Research guides and their papers, so "resnet" or "attention is all you need" finds them.
+  for (const [field, guide] of Object.entries(c.research)) {
+    docs.push({ id: `research-${field}`, title: guide.title, area: '', summary: guide.summary,
+      sources: 'research papers phd fellowship reproduce read a paper', href: withBase(`/research/${field}`), label: 'Research' });
+    for (const p of guide.papers) {
+      docs.push({ id: `paper-${p.id}`, title: p.title, area: '', summary: '',
+        sources: `${p.by} ${p.id} paper research`, href: withBase(`/research/${field}#${paperAnchor(p.id)}`), label: 'Paper' });
+    }
   }
   for (const group of c.practiceGroups) {
     for (const id of group.resources) {

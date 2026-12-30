@@ -972,6 +972,6 @@ interview:
     - { level: warm-up, title: Histogram of Tweets, by: "DataLemur, asked at Twitter", url: "https://datalemur.com/questions/sql-histogram-tweets", ask: "Count people by how many tweets they sent." }
     - { level: core, title: Highest-Grossing Items, by: "DataLemur, asked at Amazon", url: "https://datalemur.com/questions/sql-highest-grossing", ask: The top two products in each category. }
     - { level: core, title: Tweets' Rolling Averages, by: "DataLemur, asked at Twitter", url: "https://datalemur.com/questions/rolling-average-tweets", ask: "A 3-day rolling average for each person." }
-    - { level: core, title: Top Three Salaries, by: "DataLemur, a common question", url: "https://datalemur.com/questions/sql-top-three-salaries", ask: The top earners in each department, ties included. }
+    - { level: core, title: Top Three Salaries, by: "DataLemur, a common question", url: "https://datalemur.com/questions/sql-top-three-salaries", ask: "The top earners in each department, ties included." }
     - { level: stretch, title: Y-on-Y Growth Rate, by: "DataLemur, asked at Wayfair", url: "https://datalemur.com/questions/yoy-growth-rate", ask: Compare each product's spend with the year before. }
     - { level: stretch, title: Active User Retention, by: "DataLemur, asked at Facebook", url: "https://datalemur.com/questions/user-retention", ask: "Count people active in both this month and last." }
