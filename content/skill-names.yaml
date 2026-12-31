@@ -108,7 +108,7 @@ skills:
   postman: { names: [postman, api testing], near: [insomnia, soapui, rest assured] }
   junit: { names: [junit, mockito], near: [testng] }
   pytest: { names: [pytest] }
-  playwright: { names: [playwright, cypress], near: [puppeteer, webdriverio] }
+  playwright: { names: [playwright], near: [puppeteer, webdriverio] }
   load-testing: { names: [load testing, performance testing, jmeter, k6, stress testing], near: [loadrunner, gatling, locust] }
   programming-basics: { names: [python, python3, coding skills, programming skills, programming fundamentals, python programming] }
   recursion: { names: [recursion] }
@@ -133,7 +133,7 @@ skills:
   haskell: { names: [haskell] }
 
   # Web
-  php: { names: [php], near: [laravel, symfony, codeigniter] }
+  php: { names: [php], near: [symfony, codeigniter] }
   django: { names: [django, django rest framework] }
   fastapi: { names: [fastapi, fast api] }
   aspnet-core: { names: [asp.net, asp.net core, asp.net mvc, entity framework] }
@@ -172,11 +172,11 @@ skills:
   database-internals: { names: [database internals, database architecture, database design, database administration] }
   statistics: { names: [statistics, statistical analysis, statistical methods, statistical modeling, statistical modelling, hypothesis testing, descriptive statistics, statistical model, statistical techniques] }
   spreadsheets: { names: [ms excel, microsoft excel, advanced excel, google sheets, spreadsheet, vlookup, xlookup, pivot table, ms office, microsoft office, vba], cased: [Excel] }
-  pandas: { names: [pandas, data wrangling, data cleaning, polars] }
+  pandas: { names: [pandas, data wrangling, data cleaning] }
   data-visualization: { names: [data visualization, data visualisation, dashboard, visualization, visualisation, matplotlib, seaborn, plotly, visualization tool], near: [d3.js] }
   bi-tools: { names: [power bi, powerbi, dax, power query, business intelligence, bi tool, bi development], near: [looker, looker studio, google data studio, metabase, superset, apache superset, qlik, qlikview, qlik sense, ssrs, quicksight, microstrategy, cognos] }
-  data-warehousing: { names: [data warehouse, data warehousing, data modeling, data modelling, dimensional modeling, star schema, etl, elt, data mart, data lake, bigquery, redshift, azure synapse], near: [clickhouse, informatica, ssis, talend, teradata, apache iceberg] }
-  spark: { names: [apache spark, pyspark, spark sql, spark streaming], cased: [Spark], near: [hadoop, hive, mapreduce, apache flink, flink] }
+  data-warehousing: { names: [data warehouse, data warehousing, data modeling, data modelling, dimensional modeling, star schema, etl, elt, data mart, data lake, redshift, azure synapse], near: [informatica, ssis, talend, teradata, apache iceberg] }
+  spark: { names: [apache spark, pyspark, spark sql, spark streaming], cased: [Spark], near: [hadoop, hive, mapreduce] }
   orchestration: { names: [airflow, apache airflow, data pipeline, workflow orchestration], near: [dagster, prefect, luigi, azure data factory, data factory, aws glue] }
   experiments: { names: [a/b test, a/b testing, ab testing, experimentation, causal inference, experiment design, experimental design, design experiments, designing experiments, design of experiments, causal methods] }
   feature-engineering: { names: [feature engineering, feature store, feature selection] }
@@ -223,7 +223,7 @@ skills:
   classical-ai: { names: [classical ai, knowledge representation, search algorithms] }
   ai-agents: { names: [ai agent, genai agent, agentic, agentic ai, agentic workflow, agentic system, multi-agent, autonomous agent, crewai, autogen, tool calling, function calling, llm agent, agent framework] }
   fine-tuning: { names: [fine-tuning, fine tuning, finetuning, fine-tune, lora, qlora, rlhf, peft] }
-  inference-serving: { names: [vllm, model serving, inference optimization, tensorrt, onnx, triton inference server, llm inference] }
+  inference-serving: { names: [model serving, inference optimization, tensorrt, onnx, triton inference server, llm inference] }
   ai-security: { names: [ai security, prompt injection, llm security] }
   multimodal: { names: [multimodal, multi-modal, vision language model, vision-language] }
   ai-system-design: { names: [ai system design, ml system design, machine learning system design] }
@@ -381,7 +381,7 @@ skills:
   systems-security: { names: [systems security, server hardening, os hardening, memory safety] }
   system-design: { names: [system design, high level design, high-level design, scalable system, system architecture, software architecture, application architecture], cased: [HLD] }
   messaging: { names: [kafka, apache kafka, message queue, message broker, event streaming, event-driven, event driven architecture], near: [rabbitmq, sqs, aws sqs, activemq, pub/sub, kinesis, nats, pulsar] }
-  parallel-computing: { names: [cuda, gpu programming, opencl, parallel computing, openmp, mpi] }
+  parallel-computing: { names: [gpu programming, opencl, parallel computing, openmp, mpi] }
   scaling-load-balancing: { names: [load balancing, load balancer, horizontal scaling, auto-scaling, autoscaling, scalability] }
   caching: { names: [caching, cache], near: [memcached, varnish] }
   partitioning-replication: { names: [sharding, database replication, partitioning] }
@@ -389,3 +389,14 @@ skills:
   reliability-patterns: { names: [site reliability, site reliability engineering, disaster recovery, fault tolerance, fault-tolerant, high availability, resiliency pattern, failure modes, slo, slos, slis], cased: [SRE] }
   performance-engineering: { names: [performance engineering, performance optimization, performance optimisation, low latency, profiling, benchmarking] }
   linux-kernel: { names: [linux kernel, kernel module, device driver, ebpf] }
+
+  # Tools added 31 December 2026
+  laravel: { names: [laravel, eloquent] }
+  cypress: { names: [cypress, cypress.io] }
+  polars: { names: [polars] }
+  bigquery: { names: [bigquery, big query] }
+  clickhouse: { names: [clickhouse] }
+  flink: { names: [flink, apache flink, pyflink] }
+  vllm: { names: [vllm] }
+  cuda: { names: [cuda, nvidia cuda] }
+  ltspice: { names: [ltspice, pspice, spice simulation] }

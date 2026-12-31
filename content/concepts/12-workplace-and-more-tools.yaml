@@ -35,6 +35,10 @@
     - resource: exercism
       locator: "C# track"
       verified: true
+    - resource: csharp-fundamentals-book
+      locator: "Chapters 1–9, then 14 and 20 on classes and objects"
+      role: alternative
+      verified: true
 
 - id: php
   title: PHP
@@ -71,6 +75,10 @@
     - resource: exercism
       locator: "PHP track"
       verified: true
+    - resource: php-right-way
+      locator: "The whole page, for how PHP is written today"
+      role: alternative
+      verified: true
 
 - id: swift
   title: Swift and iOS
@@ -102,6 +110,10 @@
       verified: true
     - resource: exercism
       locator: "Swift track"
+      verified: true
+    - resource: swiftui-tutorials
+      locator: "SwiftUI essentials, building the first screens"
+      role: alternative
       verified: true
 
 - id: r-lang
@@ -141,6 +153,10 @@
       role: alternative
       verified: true
       why: "Teaches R inside R."
+    - resource: advanced-r
+      locator: "Part I, Foundations"
+      role: deep-dive
+      verified: true
 
 # Web frameworks
 
@@ -241,6 +257,10 @@
     - resource: ms-learn-web-api
       locator: "All nine units, writing the code as you go"
       role: alternative
+      verified: true
+    - resource: ms-modern-web-apps
+      locator: "The chapters on architecture and on building the app"
+      role: deep-dive
       verified: true
 
 - id: angular
@@ -411,6 +431,10 @@
       role: alternative
       verified: true
       why: "One app that runs on Android, iOS and the web."
+    - resource: react-native-express
+      locator: "Chapters 4 and 5: core components and app development"
+      role: alternative
+      verified: true
 
 # Data and ML
 
@@ -444,6 +468,10 @@
       verified: true
     - resource: kaggle-learn
       locator: "Intro to Machine Learning, then Intermediate Machine Learning"
+      verified: true
+    - resource: python-ds-handbook
+      locator: "Chapter 5, from Introducing Scikit-Learn to Decision Trees and Random Forests"
+      role: alternative
       verified: true
 
 - id: tensorflow
@@ -548,6 +576,10 @@
       role: alternative
       verified: true
       why: "Runs on your laptop, with no warehouse to pay for."
+    - resource: jenn-dbt
+      locator: "The whole video, typing along"
+      role: alternative
+      verified: true
 
 - id: snowflake
   title: Snowflake
@@ -612,6 +644,10 @@
       verified: true
     - resource: jenkins-maven-tutorial
       locator: "The whole tutorial, then break a test and watch the build fail"
+      role: alternative
+      verified: true
+    - resource: jenkins-handbook
+      locator: "The chapter on Pipeline"
       role: alternative
       verified: true
 
@@ -748,6 +784,10 @@
       locator: "The whole codelab. Delete the project afterwards so nothing is billed"
       role: alternative
       verified: true
+    - resource: gcp-well-architected
+      locator: "Reliability and cost, after your first project"
+      role: deep-dive
+      verified: true
 
 # Testing
 
@@ -781,6 +821,14 @@
       locator: "Form Authentication, then Dynamic Loading"
       role: alternative
       verified: true
+    - resource: ui-test-playground
+      locator: "Dynamic ID, Load Delay and AJAX Data"
+      role: alternative
+      verified: true
+    - resource: saucedemo
+      locator: "Log in, sort the products, then buy one"
+      role: alternative
+      verified: true
 
 - id: postman
   title: Postman
@@ -812,6 +860,10 @@
       locator: "Create, read, update and delete a booking"
       role: alternative
       verified: true
+    - resource: automation-exercise
+      locator: "The API testing list"
+      role: alternative
+      verified: true
 
 - id: junit
   title: JUnit
@@ -841,6 +893,10 @@
       verified: true
     - resource: gilded-rose
       locator: "The Java version: write the tests before you change any code"
+      role: alternative
+      verified: true
+    - resource: practical-test-pyramid
+      locator: "Unit tests and integration tests; the examples are in Java"
       role: alternative
       verified: true
 
@@ -877,6 +933,10 @@
       why: "Messy code that you have to make safe to change."
     - resource: samman-katas
       locator: "Any two katas, written test first"
+      role: alternative
+      verified: true
+    - resource: swe-at-google
+      locator: "Chapter 12, Unit Testing"
       role: alternative
       verified: true
 
@@ -1032,6 +1092,14 @@
       verified: true
     - resource: daily-ui
       locator: "Do the first five prompts in Figma, using components and auto layout"
+      role: alternative
+      verified: true
+    - resource: bezier-game
+      locator: "All the stages, for the pen tool"
+      role: alternative
+      verified: true
+    - resource: figma-beginners
+      locator: "The whole beginner course"
       role: alternative
       verified: true
 
@@ -1277,6 +1345,10 @@
       locator: "The whole tutorial"
       role: alternative
       verified: true
+    - resource: latex-novices
+      locator: "The whole book; it assumes nothing"
+      role: alternative
+      verified: true
 
 - id: aws
   title: "Amazon Web Services (AWS)"
@@ -1348,6 +1420,10 @@
       why: "From the Playwright team."
     - resource: the-internet
       locator: "The same pages, so you can compare the two tools"
+      role: alternative
+      verified: true
+    - resource: ui-test-playground
+      locator: "The same pages, to see which waits you no longer write"
       role: alternative
       verified: true
 
@@ -1493,4 +1569,43 @@
     - resource: ucla-sas
       locator: "Inputting raw data, then merging data files. Run them in the free SAS OnDemand for Academics"
       role: alternative
+      verified: true
+
+- id: cypress
+  title: Cypress
+  area: programming
+  kind: tool
+  summary: "A browser testing tool that runs beside your app, so you can watch each step of a test and step back through it."
+  hours: 12
+  requires: [javascript, test-automation]
+  recommends: [html-css, ci-cd]
+  covers:
+    - topic: "Your first test"
+      detail: "Visiting a page, finding a button, clicking it and checking what changed."
+    - topic: "Finding elements"
+      detail: "Attributes made for tests, and why class names break."
+    - topic: "Waiting"
+      detail: "How commands retry by themselves, and why a fixed pause is a bad fix."
+    - topic: "Network requests"
+      detail: "Watching a request, or answering it yourself to test an error."
+    - topic: "Sign-in"
+      detail: "Logging in once and reusing the session."
+    - topic: "In CI"
+      detail: "Running without a window, with screenshots of what failed."
+  resources:
+    - resource: cypress-learn
+      locator: "Testing Your First Application, then Testing Foundations"
+      role: primary
+      verified: true
+    - resource: fcc-cypress
+      locator: "The whole course"
+      role: primary
+      verified: true
+    - resource: cypress-docs
+      locator: "Why Cypress, then the guides on writing tests"
+      role: alternative
+      verified: true
+    - resource: cypress-rwa
+      locator: "Run the payment app and read its interface tests"
+      role: deep-dive
       verified: true

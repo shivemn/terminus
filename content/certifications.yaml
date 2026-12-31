@@ -819,3 +819,780 @@
   topics: [mlops, machine-learning, gcp]
   question: "A model was accurate at launch and is worse three months later. No code changed. Why?"
   answer: "The world changed. People, prices or products are different from the training data. Compare today’s inputs with those used in training, then retrain and test."
+
+# Added 31 December 2026: each issuer page was opened that day
+
+- id: aws-cloudops-engineer
+  title: "AWS Certified CloudOps Engineer – Associate"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-cloudops-engineer-associate/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
+  group: cloud
+  cost: exam
+  price: "US$150 per exam"
+  why: "Practise running things on AWS once they are built: alarms, backups, permissions and fixes. AWS suggests about a year of hands-on work first."
+  routes: [cloud-engineer, devops-engineer, system-administrator]
+  topics: [aws, observability, incident-management, cloud-networking]
+  question: "A server is fine, but its alarm rings every night at 2 a.m. What do you do?"
+  answer: "Find out what happens at 2 a.m., such as a backup. If it is harmless, change the alarm to something users would notice. An alarm people ignore is worse than none."
+
+- id: aws-security-specialty
+  title: "AWS Certified Security – Specialty"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-security-specialty/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
+  group: security
+  cost: exam
+  price: "US$300 per exam"
+  why: "For people who already secure AWS systems: keys, logs, permissions and what to do after a break-in. AWS suggests five years in IT security."
+  routes: [security-engineer, cloud-engineer, detection-response-engineer]
+  topics: [cloud-iam, cryptography, threat-detection, aws]
+  question: "A key to your AWS account was pushed to a public repository an hour ago. What comes first?"
+  answer: "Switch the key off. Deleting the commit does not help, because someone may already have copied it. Then read the logs to see what the key was used for."
+
+- id: aws-solutions-architect-professional
+  title: "AWS Certified Solutions Architect – Professional"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-solutions-architect-professional/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
+  group: cloud
+  cost: exam
+  price: "US$300 per exam"
+  why: "Design for large companies with many accounts, old systems and tight budgets. AWS suggests two or more years of design work on AWS."
+  routes: [solutions-architect, cloud-engineer, platform-engineer]
+  topics: [cloud-architecture, cloud-networking, reliability-patterns, finops]
+  question: "A company wants to move 200 old servers to the cloud by June. Do you rebuild them all?"
+  answer: "No. Move most as they are, switch off those nobody uses, and rebuild only the few where it pays. Sort them first, because the list decides the plan."
+
+- id: aws-generative-ai-developer
+  title: "AWS Certified Generative AI Developer – Professional"
+  issuer: "Amazon Web Services"
+  url: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
+  feeUrl: https://aws.amazon.com/certification/policies/before-testing/
+  group: data-ai
+  cost: exam
+  price: "US$300 per exam"
+  why: "Put AI features into real products on AWS, with limits on cost, safety and wrong answers. Aimed at developers with two or more years on the cloud."
+  routes: [ai-engineer, agentic-ai-engineer, solutions-architect]
+  topics: [llm-apis, rag, llm-evaluation, aws]
+  question: "Your help bot answers well but costs too much. What do you try before a cheaper model?"
+  answer: "See what you send. Long histories and too many documents are often the cost. Trim them, reuse repeated answers, and send only hard questions to the large model."
+
+- id: azure-administrator
+  title: "Microsoft Certified: Azure Administrator Associate (AZ-104)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/
+  group: cloud
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Look after users, storage, networks and virtual machines on Azure. Microsoft expects you to know operating systems and networking already."
+  routes: [system-administrator, cloud-engineer, devops-engineer]
+  topics: [azure, cloud-networking, cloud-iam]
+  question: "Someone needs to restart one virtual machine. Which access do you give?"
+  answer: "A role that covers that machine only, and only the actions they need. Making them owner of the whole subscription is quicker today and a risk for years."
+
+- id: azure-solutions-architect
+  title: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/
+  group: cloud
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Turn what a business needs into an Azure design. You must hold the Azure Administrator certification as well."
+  routes: [solutions-architect, cloud-engineer]
+  topics: [azure, cloud-architecture, reliability-patterns]
+  question: "A client says the system must never go down. What do you ask?"
+  answer: "Ask what an hour of downtime costs them. A second region adds a lot to the bill, so the design should match a number, not a wish."
+
+- id: azure-network-engineer
+  title: "Microsoft Certified: Azure Network Engineer Associate (AZ-700)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/
+  group: cloud
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Plan and run networks on Azure: private links, routing, load balancing and joining an office to the cloud."
+  routes: [network-software-engineer, cloud-engineer, system-administrator]
+  topics: [cloud-networking, networking, azure]
+  question: "Two private networks use the same address range and now have to talk. Why is that a problem?"
+  answer: "A machine cannot tell which 10.0.0.5 you mean. Change one range or translate addresses between them. Plan ranges before you build."
+
+- id: fabric-data-engineer
+  title: "Microsoft Certified: Fabric Data Engineer Associate (DP-700)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/
+  group: data-ai
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Load, clean and move data on Microsoft Fabric with SQL and PySpark, then keep the pipelines running."
+  routes: [data-engineer, analytics-engineer, bi-developer]
+  topics: [spark, data-warehousing, sql, orchestration]
+  question: "A nightly load ran twice by accident, and sales have doubled. How should it have been built?"
+  answer: "So that running it twice gives the same result. Replace that day’s rows, or match on a key, instead of only adding new ones."
+
+- id: fabric-analytics-engineer
+  title: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/
+  group: data-ai
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Build the data models that many reports share, so that everyone gets the same number for the same question."
+  routes: [analytics-engineer, bi-developer, data-analyst]
+  topics: [bi-tools, data-warehousing, sql]
+  question: "Finance and sales show different revenue for March. Who is right?"
+  answer: "Perhaps both. One may count orders and the other payments. Write one definition in the shared model, and make both reports use it."
+
+- id: azure-ai-agents-developer
+  title: "Microsoft Certified: Azure AI Apps and Agents Developer Associate"
+  issuer: "Microsoft"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/
+  group: data-ai
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Build and run AI apps and agents with Microsoft Foundry. You should be comfortable writing Python first."
+  routes: [ai-engineer, agentic-ai-engineer]
+  topics: [ai-agents, llm-apis, azure]
+  question: "Your agent can read email and also send it. What could go wrong?"
+  answer: "A message it reads could contain instructions, and the agent might follow them. Let it draft, and make a person press send."
+
+- id: github-administration
+  title: "GitHub Administration"
+  issuer: "GitHub"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/github-administration/
+  group: software
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Set up GitHub for a whole company: teams, access, policies and automation. Aimed at people with some experience."
+  routes: [devops-engineer, platform-engineer, system-administrator]
+  topics: [git, github-actions, enterprise-identity]
+  question: "A developer leaves today. How do you make sure they lose access to every repository?"
+  answer: "Give access through teams tied to the company login, not person by person. Then closing one account closes everything."
+
+- id: github-copilot-cert
+  title: "GitHub Copilot"
+  issuer: "GitHub"
+  url: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
+  group: software
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Show that you can use an AI coding assistant well, including knowing when it is wrong."
+  routes: [software-engineer, backend-engineer, full-stack-engineer]
+  topics: [git, testing-debugging, llm-basics]
+  question: "An AI assistant wrote a function and its tests, and all the tests pass. Are you done?"
+  answer: "No. If it misunderstood the task, both can be wrong in the same way. Read the code, and add a test from the requirement in your own words."
+
+- id: gcp-cloud-architect
+  title: "Google Cloud Professional Cloud Architect"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/cloud-architect
+  group: cloud
+  cost: exam
+  price: "US$200 per exam, plus tax where it applies"
+  why: "Design whole systems on Google Cloud, and defend the trade-offs between cost, speed and safety."
+  routes: [solutions-architect, cloud-engineer, platform-engineer]
+  topics: [gcp, cloud-architecture, reliability-patterns]
+  question: "A shop gets most of its visitors in one week of the year. How do you plan for that?"
+  answer: "Let it grow and shrink by itself, and rehearse the busy week with fake traffic. Buying for the peak all year wastes money."
+
+- id: gcp-devops-engineer
+  title: "Google Cloud Professional Cloud DevOps Engineer"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/cloud-devops-engineer
+  group: cloud
+  cost: exam
+  price: "US$200 per exam, plus tax where it applies"
+  why: "Balance shipping quickly with staying reliable, on Google Cloud."
+  routes: [devops-engineer, platform-engineer]
+  topics: [reliability-patterns, ci-cd, observability, gcp]
+  question: "Your service promised 99.9% this month and has already used up its allowed downtime. What changes?"
+  answer: "Stop risky releases until it recovers, and spend the time on what broke. That is what the error budget is for."
+
+- id: gcp-security-engineer
+  title: "Google Cloud Professional Cloud Security Engineer"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/cloud-security-engineer
+  group: security
+  cost: exam
+  price: "US$200 per exam, plus tax where it applies"
+  why: "Set up access, keys, networks and logs on Google Cloud so that one mistake doesn’t open everything."
+  routes: [security-engineer, cloud-engineer, grc-analyst]
+  topics: [cloud-iam, gcp, security-compliance]
+  question: "A program needs to read one storage bucket. Do you give it a downloaded key file?"
+  answer: "Avoid it if you can. A key file can be copied and forgotten. Attach an identity to the program, and allow that identity to read the one bucket."
+
+- id: gcp-generative-ai-leader
+  title: "Google Cloud Generative AI Leader"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/generative-ai-leader
+  group: business
+  cost: exam
+  price: "US$99 per exam, plus tax where it applies"
+  why: "Learn enough about generative AI to choose sensible projects and ask good questions, without writing code."
+  routes: [product-manager, business-analyst, product-marketing-manager, management-consultant]
+  topics: [llm-basics, problem-structuring, ai-safety]
+  question: "A team wants a chatbot because a competitor has one. What do you ask first?"
+  answer: "Ask which customer problem it solves and how you would know that it worked. If nobody can answer, start with the problem."
+
+- id: gcp-data-practitioner
+  title: "Google Cloud Associate Data Practitioner"
+  issuer: "Google Cloud"
+  url: https://cloud.google.com/learn/certification/data-practitioner
+  group: data-ai
+  cost: exam
+  price: "US$125 per exam, plus tax where it applies"
+  why: "A first data exam on Google Cloud: bring data in, prepare it, study it and show it."
+  routes: [data-analyst, data-engineer, analytics-engineer]
+  topics: [sql, data-visualization, gcp]
+  question: "A chart shows a sudden fall on the last day. What do you check first?"
+  answer: "Whether the last day is complete. Half a day of data looks like a fall. Mark it as unfinished, or leave it off."
+
+- id: databricks-genai-engineer
+  title: "Databricks Certified Generative AI Engineer Associate"
+  issuer: "Databricks"
+  url: https://www.databricks.com/learn/certification/genai-engineer-associate
+  group: data-ai
+  cost: exam
+  price: "US$200 per attempt"
+  why: "Build question-answering and agent apps on company data. Databricks suggests six months of doing this first."
+  routes: [ai-engineer, agentic-ai-engineer, data-engineer]
+  topics: [rag, embeddings, databricks]
+  question: "Your search finds the right document, but the answer is still wrong. Where do you look?"
+  answer: "At what the model was given. The useful paragraph may have been cut in half or buried under others. Read the exact text it saw."
+
+- id: databricks-ml-associate
+  title: "Databricks Certified Machine Learning Associate"
+  issuer: "Databricks"
+  url: https://www.databricks.com/learn/certification/machine-learning-associate
+  group: data-ai
+  cost: exam
+  price: "US$200 per attempt"
+  why: "Prepare data, train models and keep track of them on Databricks. Six months of practice is suggested."
+  routes: [ml-engineer, data-scientist, mlops-engineer]
+  topics: [machine-learning, feature-engineering, mlflow, databricks]
+  question: "You tried 40 models last week and one was great. How do you find it again?"
+  answer: "You can’t, unless you recorded the data, settings and score of each run. Turn on tracking before the first run."
+
+- id: databricks-spark-developer
+  title: "Databricks Certified Associate Developer for Apache Spark"
+  issuer: "Databricks"
+  url: https://www.databricks.com/learn/certification/apache-spark-developer-associate
+  group: data-ai
+  cost: exam
+  price: "US$200 per attempt"
+  why: "Write Spark programs that stay fast when the data no longer fits on one machine."
+  routes: [data-engineer, analytics-engineer]
+  topics: [spark, programming-basics, sql]
+  question: "A Spark job is stuck at 99% for an hour. What is probably going on?"
+  answer: "One worker has far more data than the rest, often because one key is very common. Split that key up, or handle it on its own."
+
+- id: nvidia-agentic-ai
+  title: "NVIDIA Agentic AI Professional"
+  issuer: "NVIDIA"
+  url: https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/
+  group: data-ai
+  cost: exam
+  price: "US$200 per exam"
+  why: "Design and look after systems where several AI agents work together. NVIDIA expects one to two years of AI work and a real agent project."
+  routes: [agentic-ai-engineer, ai-engineer]
+  topics: [ai-agents, llm-evaluation, langgraph]
+  question: "An agent keeps calling the same tool again and again. How do you stop it?"
+  answer: "Limit the number of steps, and tell it when a call returned nothing new. Then find out why it couldn’t see that it was finished."
+
+- id: nvidia-accelerated-data-science
+  title: "NVIDIA Accelerated Data Science Associate"
+  issuer: "NVIDIA"
+  url: https://www.nvidia.com/en-us/learn/certification/accelerated-data-science-associate/
+  group: data-ai
+  cost: exam
+  price: "US$125 per exam"
+  why: "An entry-level exam on doing everyday data work on a GPU, and knowing when that is worth it."
+  routes: [data-scientist, ml-engineer]
+  topics: [pandas, parallel-computing, machine-learning]
+  question: "A table has 5,000 rows. Will a GPU make your analysis faster?"
+  answer: "Probably not. Moving the data to the GPU can take longer than the work itself. GPUs pay off when the same step repeats over a lot of data."
+
+- id: hf-ai-agents-course
+  title: "Hugging Face AI Agents Course certificate"
+  issuer: "Hugging Face"
+  url: https://huggingface.co/learn/agents-course/unit0/introduction
+  group: data-ai
+  cost: free
+  price: "Free course and certificate"
+  why: "Build agents with open tools, then finish the assignments to earn the certificate."
+  routes: [agentic-ai-engineer, ai-engineer, ml-engineer]
+  topics: [ai-agents, langgraph, hugging-face]
+  question: "What is the difference between a chatbot and an agent?"
+  answer: "A chatbot only replies. An agent can also act: it picks a tool, looks at the result and decides on the next step."
+
+- id: hf-mcp-course
+  title: "Hugging Face Model Context Protocol Course certificate"
+  issuer: "Hugging Face"
+  url: https://huggingface.co/learn/mcp-course/unit0/introduction
+  group: data-ai
+  cost: free
+  price: "Free course and certificate"
+  why: "Learn a common way to connect AI models to tools and data, and build your own connection."
+  routes: [agentic-ai-engineer, ai-engineer]
+  topics: [mcp, ai-agents, rest-apis]
+  question: "You have three AI apps and four company tools. Why does a shared protocol help?"
+  answer: "Without one you write up to twelve connections. With one, each tool is connected once, and every app can use it."
+
+- id: lf-secure-software
+  title: "Developing Secure Software (LFD121)"
+  issuer: "Linux Foundation and OpenSSF"
+  url: https://training.linuxfoundation.org/training/developing-secure-software-lfd121/
+  group: security
+  cost: free
+  price: "Free course and digital badge"
+  why: "Learn to write software that is hard to break into, in 16 to 20 hours. It assumes you can already code a little."
+  routes: [software-engineer, backend-engineer, security-engineer, full-stack-engineer]
+  topics: [web-security, security-fundamentals, testing-debugging]
+  question: "A form asks for an age. Your page only allows numbers. Is that enough?"
+  answer: "No. Anyone can send data to the server without using your page. Check it again on the server, where the user can’t change the rules."
+
+- id: cilium-associate
+  title: "Cilium Certified Associate (CCA)"
+  issuer: "CNCF and Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/
+  group: cloud
+  cost: exam
+  price: "US$250 for the exam"
+  why: "Show that you understand how Cilium connects, protects and watches the programs in a Kubernetes cluster."
+  routes: [network-software-engineer, platform-engineer]
+  topics: [cloud-networking, kubernetes, linux-kernel]
+  question: "In a new Kubernetes cluster, can any program talk to any other?"
+  answer: "Usually yes, until you add a network policy. Start by blocking everything into one service, then allow only what it needs."
+
+- id: gitops-associate
+  title: "Certified GitOps Associate (CGOA)"
+  issuer: "CNCF and Linux Foundation"
+  url: https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/
+  group: cloud
+  cost: exam
+  price: "US$250 for the exam"
+  why: "Learn to run systems from files in Git, so that every change is reviewed and can be undone."
+  routes: [devops-engineer, platform-engineer]
+  topics: [argo-cd, git, kubernetes, ci-cd]
+  question: "Someone fixes production by hand at night. With GitOps, what happens next?"
+  answer: "The tool sees that production no longer matches Git, and either warns you or puts it back. The fix has to go into Git to last."
+
+- id: finops-practitioner
+  title: "FinOps Certified Practitioner"
+  issuer: "FinOps Foundation"
+  url: https://learn.finops.org/
+  group: cloud
+  cost: programme
+  price: "US$500 for the self-paced course and exam"
+  why: "Learn how engineers and finance people share the job of keeping cloud bills sensible."
+  routes: [cloud-engineer, platform-engineer, financial-analyst]
+  topics: [finops, cloud-basics, spreadsheets]
+  question: "The cloud bill rose by 30%. Is that bad?"
+  answer: "Not by itself. If customers doubled, each one now costs less. Look at the cost per customer or per order, not only at the total."
+
+- id: isc2-cissp
+  title: "CISSP"
+  issuer: "ISC2"
+  url: https://www.isc2.org/certifications/cissp
+  feeUrl: https://www.isc2.org/register-for-exam/isc2-exam-pricing
+  group: security
+  cost: exam
+  price: "US$749 per exam in most regions"
+  why: "A broad qualification for experienced security people. The full title needs five years of work, so plan for it later rather than start with it."
+  routes: [security-engineer, grc-analyst, identity-engineer]
+  topics: [security-fundamentals, security-compliance, enterprise-identity]
+  question: "You can spend money on one of three risks. How do you choose?"
+  answer: "Compare how likely each is, how much it would hurt and what fixing it costs. Then let the person who owns the risk decide, and write it down."
+
+- id: isc2-ccsp
+  title: "CCSP – Certified Cloud Security Professional"
+  issuer: "ISC2"
+  url: https://www.isc2.org/certifications/ccsp
+  feeUrl: https://www.isc2.org/register-for-exam/isc2-exam-pricing
+  group: security
+  cost: exam
+  price: "US$599 per exam in most regions"
+  why: "Cloud security for experienced people: data, platforms, operations and law. It needs five years of work experience."
+  routes: [security-engineer, cloud-engineer, grc-analyst]
+  topics: [cloud-iam, security-compliance, cloud-architecture]
+  question: "Your cloud provider is certified as secure. Is your app secure too?"
+  answer: "No. The provider protects the buildings and machines. You still choose who can log in, what is public and how your code behaves."
+
+- id: isc2-sscp
+  title: "SSCP – Systems Security Certified Practitioner"
+  issuer: "ISC2"
+  url: https://www.isc2.org/certifications/sscp
+  feeUrl: https://www.isc2.org/register-for-exam/isc2-exam-pricing
+  group: security
+  cost: exam
+  price: "US$249 per exam in most regions"
+  why: "A practical step after a first security certificate, for people with about a year in security operations."
+  routes: [security-analyst, system-administrator, identity-engineer]
+  topics: [security-fundamentals, threat-detection, log-analysis]
+  question: "An account logs in from two countries ten minutes apart. What do you do?"
+  answer: "Treat it as stolen until you know better. Lock it, call the person, and check what it touched. A company VPN can also explain it."
+
+- id: isaca-cisa
+  title: "CISA – Certified Information Systems Auditor"
+  issuer: "ISACA"
+  url: https://www.isaca.org/credentialing/cisa
+  group: security
+  cost: exam
+  price: "US$575 for ISACA members, US$760 for others"
+  why: "For people who check whether a company’s IT controls really work. The title needs five years of related work, and study can replace part of it."
+  routes: [grc-analyst, security-analyst]
+  topics: [security-compliance, enterprise-identity, risk-management]
+  question: "A manager says that access is reviewed every month. What do you ask for?"
+  answer: "Evidence: the list they reviewed, the date, who did it and what was removed. A control that leaves no trace can’t be tested."
+
+- id: isaca-crisc
+  title: "CRISC – Certified in Risk and Information Systems Control"
+  issuer: "ISACA"
+  url: https://www.isaca.org/credentialing/crisc
+  group: security
+  cost: exam
+  price: "US$575 for ISACA members, US$760 for others"
+  why: "Learn to describe technology risk so that a business can decide what to do about it."
+  routes: [grc-analyst, risk-analyst]
+  topics: [risk-management, security-compliance, problem-structuring]
+  question: "A supplier holds all your customer data. How do you describe the risk?"
+  answer: "Say what could happen, how likely it is and what it would cost. “The supplier may be hacked” is a worry. A cause, an effect and a number make it a risk."
+
+- id: burp-suite-practitioner
+  title: "Burp Suite Certified Practitioner"
+  issuer: "PortSwigger"
+  url: https://portswigger.net/web-security/certification
+  group: security
+  cost: exam
+  price: "Check the current price with PortSwigger"
+  why: "A four-hour practical exam: find and use real weaknesses in two web apps. The free Web Security Academy labs are the way to prepare."
+  routes: [penetration-tester, security-engineer]
+  topics: [burp-suite, web-security, authentication]
+  question: "A page shows your order at /orders/1001. What is the first thing a tester tries?"
+  answer: "Order 1002. If someone else’s order appears, the server checks that you are logged in but not that the order is yours."
+
+- id: htb-cpts
+  title: "HTB Certified Penetration Testing Specialist"
+  issuer: "Hack The Box"
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist
+  feeUrl: https://academy.hackthebox.com/preview/certifications/
+  group: security
+  cost: programme
+  price: "Listed from US$550"
+  why: "Break into a realistic network and write the report a client would pay for. You finish the whole training path before the exam."
+  routes: [penetration-tester]
+  topics: [nmap, metasploit, enterprise-identity, technical-writing]
+  question: "You have an ordinary user’s password on a company network. Is that worth reporting?"
+  answer: "Yes, and keep going if your agreement allows it. One ordinary account often leads to a stronger one. The report should show each step."
+
+- id: tcm-pnpt
+  title: "Practical Network Penetration Tester (PNPT)"
+  issuer: "TCM Security"
+  url: https://certifications.tcm-sec.com/pnpt/
+  group: security
+  cost: programme
+  price: "US$499"
+  why: "Five days to break into a company-style network, two to write the report, then you explain it live to the assessors."
+  routes: [penetration-tester, security-engineer]
+  topics: [nmap, enterprise-identity, technical-writing]
+  question: "Why does a hacking exam make you present your report out loud?"
+  answer: "Because a client pays to understand and fix the problem. A clever attack that nobody can follow changes nothing."
+
+- id: acfe-cfe
+  title: "Certified Fraud Examiner (CFE)"
+  issuer: "Association of Certified Fraud Examiners"
+  url: https://www.acfe.com/cfe-credential/about-the-cfe-exam
+  group: finance
+  cost: exam
+  price: "Check current fees with ACFE"
+  why: "For people who look into fraud. It needs education and work experience as well as the exam."
+  routes: [fraud-data-scientist, kyc-aml-analyst, grc-analyst, accountant]
+  topics: [aml-kyc, accounting, security-compliance]
+  question: "An employee has not taken a holiday for three years. Why might an auditor care?"
+  answer: "Some frauds need daily hiding, and fall apart when another person does the job for a week. It proves nothing, but it is a reason to look."
+
+- id: nism-research-analyst
+  title: "NISM Series XV: Research Analyst"
+  issuer: "National Institute of Securities Markets"
+  url: https://www.nism.ac.in/research-analyst-certification-examination/
+  group: finance
+  cost: exam
+  price: "₹1,500 plus taxes and charges"
+  why: "India’s exam for people who write reports on shares: 100 questions in 120 minutes, with 60 marks to pass."
+  routes: [financial-analyst, economist, quant-researcher]
+  topics: [corporate-finance, financial-markets, accounting]
+  question: "A company’s profit rose 40% but it has less cash than last year. What might explain that?"
+  answer: "Customers may not have paid yet, or stock is piling up. Read the cash flow statement beside the profit before you praise the growth."
+
+- id: soa-exam-p
+  title: "SOA Exam P: Probability"
+  issuer: "Society of Actuaries"
+  url: https://www.soa.org/education/exam-req/edu-exam-p-detail/
+  group: finance
+  cost: exam
+  price: "US$275 per exam"
+  why: "An early actuarial exam, and hard proof that you know probability. You will need calculus."
+  routes: [actuarial-analyst, statistician, quant-researcher]
+  topics: [probability, calculus, actuarial-maths]
+  question: "A test for a rare illness is 99% accurate and yours is positive. Are you almost certainly ill?"
+  answer: "No. If one person in 10,000 has it, most positive results come from healthy people, simply because there are so many of them."
+
+- id: soa-exam-fm
+  title: "SOA Exam FM: Financial Mathematics"
+  issuer: "Society of Actuaries"
+  url: https://www.soa.org/education/exam-req/edu-exam-fm-detail/
+  group: finance
+  cost: exam
+  price: "US$275 per exam"
+  why: "What money today is worth later, and the other way round: loans, bonds and regular payments."
+  routes: [actuarial-analyst, financial-analyst, quant-researcher]
+  topics: [actuarial-maths, corporate-finance, calculus]
+  question: "Would you rather have ₹1,00,000 now or ₹1,10,000 in two years?"
+  answer: "It depends on what you can earn. At 5% a year, today’s money grows to ₹1,10,250, so the two are almost equal."
+
+- id: scrum-pspo-1
+  title: "Professional Scrum Product Owner I (PSPO I)"
+  issuer: "Scrum.org"
+  url: https://www.scrum.org/assessments/professional-scrum-product-owner-i-certification
+  group: product
+  cost: exam
+  price: "US$200 per attempt"
+  why: "Show that you know what a product owner answers for: choosing what a team builds next, and explaining why."
+  routes: [product-manager, scrum-master, business-analyst]
+  topics: [product-management, agile-scrum, customer-discovery]
+  question: "Three managers each say their request is the most urgent. What do you do?"
+  answer: "Ask each what changes if it waits a month. Then order the list by value to the customer, and show everyone the order and the reason."
+
+- id: iiba-ecba
+  title: "Entry Certificate in Business Analysis (ECBA)"
+  issuer: "IIBA"
+  url: https://www.iiba.org/business-analysis-certifications/ecba/
+  group: business
+  cost: exam
+  price: "US$395 at the standard price, less for members and in sales"
+  why: "A first certificate in finding out what a business needs and writing it down so that a team can build it."
+  routes: [business-analyst, product-manager]
+  topics: [business-processes, customer-discovery, technical-writing]
+  question: "A client asks for a faster report. What do you find out before anyone codes?"
+  answer: "Who reads it and what they decide with it. They may need two numbers by nine o’clock, not a faster version of forty pages."
+
+- id: asq-yellow-belt
+  title: "Six Sigma Yellow Belt (CSSYB)"
+  issuer: "ASQ"
+  url: https://www.asq.org/cert/six-sigma-yellow-belt
+  group: business
+  cost: exam
+  price: "US$434, or US$100 less for members"
+  why: "Learn a common method for finding and removing mistakes in a process. No experience or degree is needed."
+  routes: [operations-analyst, management-consultant, data-center-technician]
+  topics: [process-improvement, statistics, business-processes]
+  question: "Late deliveries fell last month, after you changed the packing. Did the change work?"
+  answer: "Maybe. Deliveries go up and down anyway. Compare it with the normal range of past months before you take the credit."
+
+- id: google-ads-certs
+  title: "Google Ads certifications"
+  issuer: "Google Skillshop"
+  url: https://support.google.com/google-ads/answer/9702955
+  group: business
+  cost: free
+  price: "Free at the basic level; Google says some professional exams will have a fee"
+  why: "Pick one kind of advertising and show that you can plan and read a campaign. Each certificate lasts a year."
+  routes: [digital-marketing-executive, marketing-analyst, product-marketing-manager]
+  topics: [digital-marketing, web-analytics, marketing-fundamentals]
+  question: "An ad gets many clicks and no sales. What do you check?"
+  answer: "The page people land on, and the words that triggered the ad. The ad may promise something the page doesn’t sell."
+
+- id: salesforce-platform-developer
+  title: "Salesforce Certified Platform Developer"
+  issuer: "Salesforce"
+  url: https://trailhead.salesforce.com/credentials/platformdeveloperi
+  group: enterprise
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "For people who write code on Salesforce. The Trailhead lessons that prepare you are free."
+  routes: [salesforce-developer]
+  topics: [salesforce, sql, testing-debugging]
+  question: "Your code works for one record, then fails when a colleague imports 200. Why?"
+  answer: "It probably runs a query for each record and hits a limit. Collect the records first, then run one query for all of them."
+
+- id: salesforce-agentforce
+  title: "Salesforce Certified Agentforce Specialist"
+  issuer: "Salesforce"
+  url: https://trailhead.salesforce.com/credentials/agentforcespecialist
+  group: enterprise
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Set up and improve Salesforce’s AI agents, and decide what they may and may not do."
+  routes: [salesforce-developer, agentic-ai-engineer]
+  topics: [salesforce, ai-agents, llm-evaluation]
+  question: "A service agent may give refunds. Would you let it?"
+  answer: "For small amounts, with a limit and a record of each one. Above the limit, it should collect the facts and hand over to a person."
+
+- id: tableau-data-analyst
+  title: "Salesforce Certified Tableau Data Analyst"
+  issuer: "Salesforce"
+  url: https://trailhead.salesforce.com/en/credentials/tableaudataanalyst
+  group: data-ai
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Prepare data, answer questions with it and share dashboards that people understand."
+  routes: [data-analyst, bi-developer]
+  topics: [tableau, data-visualization, sql]
+  question: "A dashboard has twenty charts and nobody uses it. What do you do?"
+  answer: "Ask what decision it should help with. Keep the three charts that answer it, and put the most important number first."
+
+- id: pega-system-architect
+  title: "Certified Pega System Architect"
+  issuer: "Pega"
+  url: https://academy.pega.com/exam/certified-pega-system-architect
+  group: enterprise
+  cost: exam
+  price: "Check the current price with Pega Academy"
+  why: "For Pega developers: 60 questions in 90 minutes. Check which platform version is current before you book."
+  routes: [pega-developer]
+  topics: [pega, business-processes]
+  question: "A loan request has waited three days for approval. How should the system have handled that?"
+  answer: "With a time limit on the step. Remind the approver after one day, and pass it to someone else after two."
+
+- id: istqb-foundation
+  title: "ISTQB Certified Tester Foundation Level (CTFL)"
+  issuer: "ISTQB"
+  url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  group: software
+  cost: exam
+  price: "Exam fee varies by country and provider"
+  why: "The words and methods that testers share around the world, and the first step to the other ISTQB certificates."
+  routes: [qa-engineer]
+  topics: [testing-debugging, test-automation, software-engineering]
+  question: "A field accepts ages 18 to 60. Which values do you test?"
+  answer: "17, 18, 60 and 61, then something silly such as a word. Mistakes gather at the edges."
+
+- id: python-pcep
+  title: "PCEP – Certified Entry-Level Python Programmer"
+  issuer: "Python Institute"
+  url: https://pythoninstitute.org/pcep
+  group: software
+  cost: exam
+  price: "Check the current price with the Python Institute"
+  why: "A first check that you can read and write simple Python. A small project of your own may tell an employer more."
+  routes: [software-engineer, data-analyst, qa-engineer]
+  topics: [programming-basics, testing-debugging]
+  question: "In Python, what does 7 // 2 give, and why?"
+  answer: "3. Two slashes divide and round down to a whole number. One slash gives 3.5."
+
+- id: python-pcap
+  title: "PCAP – Certified Associate Python Programmer"
+  issuer: "Python Institute"
+  url: https://pythoninstitute.org/pcap
+  group: software
+  cost: exam
+  price: "Check the current price with the Python Institute"
+  why: "The step after the entry-level exam, which is recommended first but not required."
+  routes: [software-engineer, backend-engineer, data-engineer]
+  topics: [python-depth, oop-design, testing-debugging]
+  question: "A function has a list as its default value, and old items keep appearing. Why?"
+  answer: "Python makes that list once, not at each call, so every call shares it. Use None as the default, and make a new list inside."
+
+- id: cpp-associate
+  title: "CPA – C++ Certified Associate Programmer"
+  issuer: "C++ Institute"
+  url: https://cppinstitute.org/cpa
+  group: software
+  cost: exam
+  price: "From US$325 per exam"
+  why: "Covers the core of C++ and writing programs with classes. Nothing else is needed first."
+  routes: [software-engineer, game-developer, embedded-engineer]
+  topics: [cpp, oop-design, c-and-memory]
+  question: "You delete an object through a pointer to its parent class, and memory leaks. What is missing?"
+  answer: "A virtual destructor in the parent. Without one, C++ may never run the child’s own clean-up."
+
+- id: unity-certifications
+  title: "Unity certifications"
+  issuer: "Unity"
+  url: https://unity.com/products/unity-certifications
+  group: software
+  cost: exam
+  price: "Exam fee varies by level and country"
+  why: "Three levels, from student to professional, for programmers and artists. A finished game is still worth showing first."
+  routes: [game-developer]
+  topics: [game-engines, game-programming]
+  question: "A character moves twice as fast on your friend’s computer. What did you forget?"
+  answer: "To multiply by the time since the last frame. Without it, a faster computer moves the character more often."
+
+- id: comptia-a-plus
+  title: "CompTIA A+"
+  issuer: "CompTIA"
+  url: https://www.comptia.org/en-us/certifications/a/core-1-and-2-v15/
+  group: systems
+  cost: exam
+  price: "Two exams; check regional pricing with CompTIA"
+  why: "For IT support and help desk work: hardware, networks, operating systems and fixing things in order."
+  routes: [data-center-technician, support-engineer, system-administrator]
+  topics: [computer-architecture, networking, security-fundamentals]
+  question: "A computer won’t turn on. What do you try first?"
+  answer: "The simple things: the socket, the cable, the switch. Then change one thing at a time, so that you know what fixed it."
+
+- id: comptia-server-plus
+  title: "CompTIA Server+"
+  issuer: "CompTIA"
+  url: https://www.comptia.org/en-us/certifications/server/
+  group: systems
+  cost: exam
+  price: "Check regional exam pricing with CompTIA"
+  why: "Install, look after and repair servers. CompTIA suggests two years around servers first."
+  routes: [data-center-technician, system-administrator]
+  topics: [linux-admin, networking, file-systems]
+  question: "One disk fails in a mirrored pair. Nobody has noticed any trouble. Is it urgent?"
+  answer: "Yes. You now have one copy. Check that the backup works, then replace the disk today."
+
+- id: cisco-ccst
+  title: "Cisco Certified Support Technician"
+  issuer: "Cisco"
+  url: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/support-technician/index.html
+  group: systems
+  cost: exam
+  price: "Exam fee varies by country"
+  why: "Entry-level proof in networking or cybersecurity, and a first step towards the CCNA."
+  routes: [data-center-technician, support-engineer, system-administrator]
+  topics: [networking, security-fundamentals]
+  question: "A laptop shows Wi-Fi as connected, but no website opens. What do you test?"
+  answer: "Whether you can reach the router, then an address such as 1.1.1.1, then a name. The first step that fails tells you where the fault is."
+
+- id: cisco-ccna-automation
+  title: "CCNA Automation"
+  issuer: "Cisco"
+  url: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/automation/ccna-automation/index.html
+  group: systems
+  cost: exam
+  price: "US$300 per exam"
+  why: "Networking for people who would rather write code: APIs, automation and safe changes."
+  routes: [network-software-engineer, system-administrator, devops-engineer]
+  topics: [networking, rest-apis, programming-basics, ansible]
+  question: "You must change one setting on 300 switches. How do you do it safely?"
+  answer: "Script it, try it on one, then a few, then the rest. Check after each group, and have the way back ready."
+
+- id: cisco-ccnp-enterprise
+  title: "CCNP Enterprise"
+  issuer: "Cisco"
+  url: https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html
+  group: systems
+  cost: exam
+  price: "Two exams; check regional pricing with Cisco"
+  why: "For working network engineers: one core exam, and one on a subject you choose."
+  routes: [system-administrator, network-software-engineer, telecom-engineer]
+  topics: [networking, cloud-networking, wireshark]
+  question: "Two routers each think the other is the best way to a network. What happens to a packet?"
+  answer: "It bounces between them until its hop limit runs out. That is a routing loop, and a trace shows the same two addresses repeating."
+
+- id: wireshark-analyst
+  title: "Wireshark Certified Analyst (WCA)"
+  issuer: "Wireshark Foundation"
+  url: https://www.wireshark.org/certifications/
+  group: systems
+  cost: exam
+  price: "US$349 per attempt"
+  why: "Prove that you can read network traffic and explain what went wrong."
+  routes: [network-software-engineer, security-analyst, system-administrator]
+  topics: [wireshark, networking, threat-detection]
+  question: "A download is slow and you see many packets sent twice. What does that suggest?"
+  answer: "Packets are being lost on the way, so the sender tries again. Find the link that drops them before you blame the server."

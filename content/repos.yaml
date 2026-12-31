@@ -3605,3 +3605,226 @@
             - path: geopandas/tools/
               note: joining and cutting shapes
           checked: 2026-12
+    - id: flight-and-simulation
+      title: Flight software and simulators
+      summary: "Code that flies, and the physics engines used to test it first."
+      first: [cpp]
+      repos:
+        - repo: nasa/fprime
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: "NASA’s framework for small spacecraft. Everything is a component with typed ports, so parts can be tested alone and reused on the next mission."
+          start:
+            - path: Svc/CmdDispatcher/
+              note: "how a command from the ground reaches the right part"
+            - path: Svc/ActiveRateGroup/
+              note: "running work at a fixed rate"
+            - path: docs/
+              note: "the guides"
+          checked: 2026-12
+        - repo: PX4/PX4-Autopilot
+          kind: code
+          language: C++
+          licence: BSD-3-Clause
+          learn: "The autopilot in many drones. See how sensor readings become an estimate of position, and how that becomes a motor command."
+          start:
+            - path: src/modules/ekf2/
+              note: "estimating position and speed"
+            - path: src/modules/mc_pos_control/
+              note: "holding a position"
+            - path: src/modules/commander/
+              note: "modes and safety checks"
+          checked: 2026-12
+        - repo: google-deepmind/mujoco
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: "A physics simulator used to train and test robots. The code that moves time forward is plain C and readable."
+          start:
+            - path: python/tutorial.ipynb
+              note: "start here, in a notebook"
+            - path: src/engine/engine_forward.c
+              note: "one step of the simulation"
+          checked: 2026-12
+    - id: networks-inside
+      title: Inside the network
+      summary: "Routers and firewalls as code you can read."
+      first: [networking]
+      repos:
+        - repo: FRRouting/frr
+          kind: code
+          language: C
+          licence: GPL-2.0
+          learn: "Real routing protocols for Linux. Read BGP as a set of states, and OSPF as a shortest-path search."
+          start:
+            - path: bgpd/bgp_fsm.c
+              note: "the states a BGP session moves through"
+            - path: ospfd/ospf_spf.c
+              note: "Dijkstra’s algorithm, doing its job"
+          checked: 2026-12
+        - repo: cilium/cilium
+          kind: code
+          language: Go
+          licence: Apache 2.0, with some files under other terms
+          learn: "Networking and security for Kubernetes, done with small programs loaded into the Linux kernel."
+          start:
+            - path: bpf/bpf_lxc.c
+              note: "what happens to each packet from a container"
+            - path: pkg/policy/
+              note: "turning rules into decisions"
+          checked: 2026-12
+    - id: chips-in-code
+      title: Chips as code
+      summary: "Real hardware designs, and an open tool that turns them into gates."
+      first: [digital-logic, verilog]
+      repos:
+        - repo: lowRISC/opentitan
+          kind: code
+          language: SystemVerilog
+          licence: Apache 2.0
+          learn: "An open security chip. Each block comes with its design, its documents and its tests, which is rare to see in public."
+          start:
+            - path: hw/ip/uart/
+              note: "a small block, to learn the layout"
+            - path: hw/ip/aes/
+              note: "a harder one"
+          checked: 2026-12
+        - repo: YosysHQ/yosys
+          kind: code
+          language: C++
+          licence: ISC
+          learn: "Turns Verilog into gates. Run the small example, then read how it removes logic nobody needs."
+          start:
+            - path: examples/cmos/
+              note: "a tiny design from start to finish"
+            - path: passes/opt/
+              note: "the clean-up steps"
+          checked: 2026-12
+    - id: money-in-code
+      title: Money in code
+      summary: "Pricing, ledgers and bookkeeping, written by people who care about being exact."
+      first: [accounting]
+      repos:
+        - repo: lballabio/QuantLib
+          kind: code
+          language: C++
+          licence: BSD-3-Clause
+          learn: "A large library for pricing options, bonds and swaps. One example prices the same option many ways so that you can compare them."
+          start:
+            - path: Examples/EquityOption/
+              note: "one option, many methods"
+            - path: ql/pricingengines/
+              note: "the methods themselves"
+          checked: 2026-12
+        - repo: tigerbeetle/tigerbeetle
+          kind: code
+          language: Zig
+          licence: Apache 2.0
+          learn: "A database that only records money moving between accounts. The documents explain double entry and safety better than most textbooks."
+          start:
+            - path: docs/
+              note: "start here"
+            - path: src/vsr/
+              note: "agreeing between copies"
+            - path: src/lsm/
+              note: "storing it"
+          checked: 2026-12
+        - repo: beancount/beancount
+          kind: code
+          language: Python
+          licence: GPL-2.0
+          learn: "Bookkeeping in plain text files. A good way to see double entry work on your own spending."
+          start:
+            - path: examples/
+              note: "sample ledgers"
+            - path: beancount/core/
+              note: "accounts, amounts and balances"
+          checked: 2026-12
+    - id: data-engines
+      title: Data engines
+      summary: "The databases and pipelines you’ll meet at work, from the inside."
+      first: [sql]
+      repos:
+        - repo: postgres/postgres
+          kind: code
+          language: C
+          licence: PostgreSQL
+          learn: "The README files inside the source are some of the best writing on databases anywhere."
+          start:
+            - path: src/backend/optimizer/README
+              note: "how a plan is chosen"
+            - path: src/backend/access/nbtree/README
+              note: "how its indexes work"
+          checked: 2026-12
+        - repo: ClickHouse/ClickHouse
+          kind: code
+          language: C++
+          licence: Apache 2.0
+          learn: "A fast analytics database. The storage folder shows how sorted pieces are written and merged."
+          start:
+            - path: src/Storages/MergeTree/
+              note: "the main table type"
+            - path: src/Processors/
+              note: "running a query"
+          checked: 2026-12
+        - repo: apache/kafka
+          kind: code
+          language: Java
+          licence: Apache 2.0
+          learn: "The log that many companies move their events through."
+          start:
+            - path: examples/
+              note: "a producer and a consumer"
+            - path: clients/
+              note: "the code your app would use"
+          checked: 2026-12
+        - repo: apache/flink
+          kind: code
+          language: Java
+          licence: Apache 2.0
+          learn: "Works on streams of events and remembers what it has seen."
+          start:
+            - path: flink-examples/
+              note: "small complete jobs"
+            - path: flink-streaming-java/
+              note: "the streaming part"
+          checked: 2026-12
+        - repo: pola-rs/polars
+          kind: code
+          language: Rust
+          licence: MIT
+          learn: "A DataFrame library that plans a query before running it."
+          start:
+            - path: crates/polars-lazy/
+              note: "where a lazy query is built"
+            - path: crates/polars-plan/
+              note: "where the plan is improved"
+          checked: 2026-12
+    - id: framework-and-tests
+      title: A framework and a tested app
+      summary: "One popular web framework, and one app with a full set of tests."
+      first: [javascript]
+      repos:
+        - repo: laravel/framework
+          kind: code
+          language: PHP
+          licence: MIT
+          learn: "See what happens between a web address and your controller."
+          start:
+            - path: src/Illuminate/Routing/
+              note: "matching an address to code"
+            - path: src/Illuminate/Container/Container.php
+              note: "how objects get what they need"
+          checked: 2026-12
+        - repo: cypress-io/cypress-realworld-app
+          kind: code
+          language: TypeScript
+          licence: MIT
+          learn: "A payment app made to show testing. Read the tests beside the screens they check."
+          start:
+            - path: cypress/tests/ui/
+              note: "tests through the browser"
+            - path: cypress/tests/api/
+              note: "tests on the API alone"
+          checked: 2026-12

@@ -665,7 +665,7 @@
   title: "Towards Scalable Dataframe Systems"
   by: "Petersohn et al., 2020"
   url: "https://arxiv.org/abs/2001.00888"
-  topics: [pandas]
+  topics: [pandas, polars]
   first: [sql]
   found: "pandas struggles even with fairly large data, partly because nobody had defined exactly what a dataframe is. The authors define it, and build a version that runs in parallel."
   read: "Sections 1 and 2, then section 4."
@@ -887,7 +887,7 @@
   title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
   by: "Kwon et al., 2023"
   url: "https://arxiv.org/abs/2309.06180"
-  topics: [inference-serving, project-llm-serving]
+  topics: [inference-serving, project-llm-serving, vllm]
   first: [transformers, os-processes-memory]
   found: "A chat model's working memory is mostly wasted when it's stored in one block. Splitting it into pages, as an operating system does, served 2 to 4 times as many requests."
   read: "Sections 2 and 3, then section 4.1."
@@ -1567,7 +1567,7 @@
   title: "Roofline: An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures"
   by: "Williams, Waterman and Patterson, 2008"
   url: "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf"
-  topics: [performance-engineering, parallel-computing, project-profile-hot-loop, project-cuda-kernel]
+  topics: [performance-engineering, parallel-computing, project-profile-hot-loop, project-cuda-kernel, cuda]
   first: [computer-architecture]
   found: "One simple chart shows whether a program is held back by calculating or by waiting for memory, so you know which to improve."
   read: "Sections 1 and 3, then the common mistakes in section 7."
@@ -1835,7 +1835,7 @@
   title: "Column-Stores vs. Row-Stores: How Different Are They Really?"
   by: "Abadi, Madden and Hachem, 2008"
   url: "http://www.cs.umd.edu/~abadi/papers/abadi-sigmod08.pdf"
-  topics: [data-warehousing]
+  topics: [data-warehousing, clickhouse]
   first: [query-performance]
   found: "Can you get the speed of a column store by rearranging tables in an ordinary database? The authors tried and couldn't. The gains come from how a column store runs a query, such as joining columns back into rows as late as possible."
   read: "Sections 1 and 5. Figure 5 has the main result."
@@ -2071,7 +2071,7 @@
   title: "Dremel: A Decade of Interactive SQL Analysis at Web Scale"
   by: "Melnik et al., 2020"
   url: "https://www.vldb.org/pvldb/vol13/p3461-melnik.pdf"
-  topics: [gcp]
+  topics: [gcp, bigquery]
   first: [data-warehousing]
   found: "The system behind Google BigQuery, ten years on. Its authors say which ideas lasted: keeping storage apart from the machines that compute, reading data where it lies, and sharing machines so that nobody has to manage servers."
   read: "Sections 1 to 3, then section 5."
@@ -3143,7 +3143,7 @@
   title: "An Empirical Analysis of UI-based Flaky Tests"
   by: "Romano et al., 2021"
   url: "https://arxiv.org/abs/2103.02669"
-  topics: [selenium, playwright, project-test-suite, project-test-platform]
+  topics: [selenium, playwright, project-test-suite, project-test-platform, cypress]
   first: [test-automation]
   found: "The authors studied 235 tests of web and Android screens that passed one time and failed the next. In 45.1% the test didn’t wait properly for something to load. The paper shows how developers fixed each kind."
   read: "Table I and the causes. Then search your tests for fixed waits."
@@ -3519,7 +3519,7 @@
   title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
   by: "Dao et al., 2022"
   url: "https://arxiv.org/abs/2205.14135"
-  topics: [project-cuda-kernel]
+  topics: [project-cuda-kernel, cuda]
   found: "On a GPU, moving data often takes longer than the sums. FlashAttention splits the work into blocks that fit in the fastest memory. The answer is the same and GPT-2 trained up to three times as fast as with the usual version."
   read: "Sections 1 and 2, then the algorithm in section 3."
 - id: bitcask
@@ -3669,3 +3669,19 @@
   topics: [project-sensor-display, project-mixed-signal]
   found: "The authors work out how far wrong a simple Arduino resistance meter can be. Their advice covers which resistor to choose and why you shouldn’t rely on the USB supply. It fits most simple sensors."
   read: "All of it. Then work out the error in your own reading."
+- id: clickhouse-paper
+  title: "ClickHouse - Lightning Fast Analytics for Everyone"
+  by: "Schulze et al., 2024"
+  url: "https://www.vldb.org/pvldb/vol17/p3731-schulze.pdf"
+  topics: [clickhouse]
+  first: [sql]
+  found: "The people who build ClickHouse explain why it’s fast. Data is kept sorted in pieces that are merged in the background. A query skips the pieces it doesn’t need and works through the rest in batches."
+  read: "Sections 1 and 2, then sections 3.1 and 3.2 on storage and skipping data."
+- id: flink-state
+  title: "State Management in Apache Flink"
+  by: "Carbone et al., 2017"
+  url: "https://www.vldb.org/pvldb/vol10/p1718-carbone.pdf"
+  topics: [flink]
+  first: [distributed-systems]
+  found: "A streaming job must remember things, and must not lose them in a crash. Flink takes a matching snapshot across all its machines while the work goes on, and returns to it when something fails."
+  read: "Sections 1 and 2, then section 3.2 on how the snapshot is taken."

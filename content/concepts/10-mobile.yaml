@@ -30,6 +30,14 @@
       locator: "The whole course; it doesn’t cover coroutines"
       role: alternative
       verified: true
+    - resource: kotlin-illustrated
+      locator: "Chapters 1–12, from variables to interfaces"
+      role: alternative
+      verified: true
+    - resource: kotlin-koans
+      locator: "Introduction, Classes and Collections"
+      role: alternative
+      verified: true
 
 - id: android
   title: Android development
@@ -67,6 +75,10 @@
       why: "From the Android team."
     - resource: android-basics-compose
       locator: "Unit 1, then build as you go"
+      role: alternative
+      verified: true
+    - resource: android-codelabs
+      locator: "One codelab on state, then one on navigation"
       role: alternative
       verified: true
 

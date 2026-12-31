@@ -35,6 +35,14 @@
       locator: "The scenarios, easiest first"
       verified: true
       role: alternative
+    - resource: debian-handbook
+      locator: "Chapters 5 and 6 on packages, then the chapter on basic services"
+      role: alternative
+      verified: true
+    - resource: linux-from-scratch
+      locator: "Build a whole Linux system by hand, in a virtual machine"
+      role: deep-dive
+      verified: true
 
 - id: docker
   title: Containers and Docker
@@ -112,6 +120,22 @@
     - resource: nana-kubernetes
       locator: "The whole video"
       verified: true
+    - resource: k8s-hard-way
+      locator: "All the labs, once you’ve used a ready-made cluster"
+      role: deep-dive
+      verified: true
+    - resource: cncf-k8s-net
+      locator: "Watch after your first cluster works"
+      role: deep-dive
+      verified: true
+    - resource: bytebytego-k8s
+      locator: "Watch first, for the parts and their names"
+      role: alternative
+      verified: true
+    - resource: kubernetes-goat
+      locator: "Two scenarios, after you can run a cluster of your own"
+      role: alternative
+      verified: true
 
 - id: ci-cd
   title: CI and CD
@@ -142,6 +166,14 @@
       verified: true
     - resource: github-skills
       locator: "Hello GitHub Actions, then Test with Actions"
+      verified: true
+    - resource: swe-at-google
+      locator: "Chapter 23, Continuous Integration"
+      role: alternative
+      verified: true
+    - resource: sre-workbook
+      locator: "Chapter 16, Canarying Releases"
+      role: deep-dive
       verified: true
 
 - id: cloud-basics
@@ -185,6 +217,10 @@
       role: alternative
       verified: true
       why: "One project that touches storage, DNS, functions, a database and CI/CD."
+    - resource: openstax-cs
+      locator: "Chapters 12 and 13, on cloud-native apps and the big clouds"
+      role: alternative
+      verified: true
 
 
 - id: observability
@@ -265,6 +301,10 @@
       role: alternative
       verified: true
       why: "Uses Docker in place of a cloud account, so there is no bill."
+    - resource: terraform-best-practices
+      locator: "Key concepts, code structure and naming conventions"
+      role: alternative
+      verified: true
 
 - id: project-deploy-pipeline
   title: "Project: containerise an app and deploy it with CI"
@@ -361,6 +401,14 @@
       locator: "Challenges 1–6; read each policy before you try anything"
       role: alternative
       verified: true
+    - resource: flaws2
+      locator: "Play as the attacker, then again as the defender"
+      role: alternative
+      verified: true
+    - resource: cloudgoat
+      locator: "One easy scenario, in an account with nothing else in it"
+      role: alternative
+      verified: true
 
 - id: cloud-architecture
   title: Designing for the cloud
@@ -395,6 +443,14 @@
       role: alternative
       verified: true
       why: "Short briefs to design for, alone or in a group."
+    - resource: azure-design-patterns
+      locator: "Read ten patterns, and say when each would be a mistake"
+      role: alternative
+      verified: true
+    - resource: gcp-well-architected
+      locator: "The pillars, to compare with the AWS ones"
+      role: deep-dive
+      verified: true
 
 - id: project-cloud-app
   title: "Project: run a three-tier app on the cloud"

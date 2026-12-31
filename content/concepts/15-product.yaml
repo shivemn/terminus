@@ -34,6 +34,10 @@
       locator: "Run one real two-week sprint on your own project, with a review and a retrospective"
       role: alternative
       verified: true
+    - resource: cohn-scrum-artifacts
+      locator: "The whole video"
+      role: alternative
+      verified: true
 
 - id: product-management
   title: Product management
@@ -66,6 +70,10 @@
       verified: true
     - resource: exponent-questions
       locator: "The Product Manager questions: answer five out loud before reading the replies"
+      role: alternative
+      verified: true
+    - resource: yc-plan-mvp
+      locator: "The whole talk"
       role: alternative
       verified: true
 
@@ -112,6 +120,18 @@
       locator: "The whole game"
       verified: true
       role: alternative
+    - resource: nng-heuristic-eval
+      locator: "The whole video, then review one screen yourself"
+      role: alternative
+      verified: true
+    - resource: sharpen-design
+      locator: "One prompt, finished in an hour"
+      role: alternative
+      verified: true
+    - resource: uxtools-challenges
+      locator: "User Interview first; keep what you make for a portfolio"
+      role: alternative
+      verified: true
 
 - id: technical-writing
   title: Technical writing
@@ -144,6 +164,10 @@
       verified: true
     - resource: good-docs-templates
       locator: "Use the how-to and reference templates to document a small tool you use"
+      role: alternative
+      verified: true
+    - resource: swe-at-google
+      locator: "Chapter 10, Documentation"
       role: alternative
       verified: true
 
@@ -608,6 +632,14 @@
       locator: "Follow the steps with two people, and write down their exact words"
       role: alternative
       verified: true
+    - resource: talking-to-humans
+      locator: "The whole book; it’s short"
+      role: alternative
+      verified: true
+    - resource: openstax-entrepreneurship
+      locator: "Chapter 5, on finding and testing an opportunity"
+      role: alternative
+      verified: true
 
 - id: demos-and-pilots
   title: Demos and pilots
@@ -646,6 +678,14 @@
       why: "From the author of Great Demo!"
     - resource: online-boutique
       locator: "Run the shop, then give a ten-minute demo to someone who plays a shop owner"
+      role: alternative
+      verified: true
+    - resource: openstax-marketing
+      locator: "Section 15.3, Steps in the Personal Selling Process"
+      role: alternative
+      verified: true
+    - resource: yc-founder-sales
+      locator: "The whole talk"
       role: alternative
       verified: true
 

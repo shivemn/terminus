@@ -61,6 +61,10 @@
       locator: "The problems, easiest first"
       verified: true
       role: alternative
+    - resource: drivendata
+      locator: "A practice competition with tabular data"
+      role: alternative
+      verified: true
 
 - id: neural-networks
   title: Neural networks and backpropagation
@@ -100,6 +104,10 @@
     - resource: udl-notebooks
       locator: "Notebooks for chapters 3–9"
       verified: true
+    - resource: deep-ml
+      locator: "The easy deep learning problems, without a library"
+      role: alternative
+      verified: true
 
 - id: cnns
   title: Convolutional networks
@@ -129,6 +137,14 @@
       verified: true
     - resource: udl-notebooks
       locator: "Notebooks for chapters 10–11"
+      verified: true
+    - resource: foundations-cv
+      locator: "Chapter 24, Convolutional Neural Nets"
+      role: alternative
+      verified: true
+    - resource: 3b1b-convolution
+      locator: "The whole video"
+      role: alternative
       verified: true
 
 - id: rnns
@@ -165,6 +181,10 @@
       verified: true
     - resource: pytorch-char-rnn
       locator: "This tutorial, then the next one, which generates names"
+      role: alternative
+      verified: true
+    - resource: statquest-lstm
+      locator: "The whole video"
       role: alternative
       verified: true
 
@@ -222,6 +242,14 @@
       role: alternative
       verified: true
       why: "The original paper as working code."
+    - resource: 3b1b-attention
+      locator: "Watch before reading the paper"
+      role: alternative
+      verified: true
+    - resource: transformer-puzzles
+      locator: "The coding puzzles, after you’ve read how attention works"
+      role: alternative
+      verified: true
 
 - id: computer-vision
   title: Computer vision
@@ -253,6 +281,10 @@
       verified: true
     - resource: kaggle-learn
       locator: "Computer Vision"
+      verified: true
+    - resource: foundations-cv
+      locator: "Chapters 1–3, then 15–18 on filters"
+      role: alternative
       verified: true
 
 - id: nlp
@@ -423,6 +455,10 @@
       role: alternative
       verified: true
       why: "You build the library itself, not just a model on top of one."
+    - resource: tuning-playbook
+      locator: "A scientific approach to improving model performance"
+      role: deep-dive
+      verified: true
 
 - id: mlops
   title: Putting models into production
@@ -459,6 +495,14 @@
       verified: true
     - resource: dvc-start
       locator: "Data versioning, then Data Pipelines and Metrics"
+      role: alternative
+      verified: true
+    - resource: mlsys-book
+      locator: "Chapters 13 and 14, Model Serving and ML Operations"
+      role: alternative
+      verified: true
+    - resource: rules-of-ml
+      locator: "All 43 rules, before your first launch"
       role: alternative
       verified: true
 
@@ -530,6 +574,18 @@
       locator: 'Next token prediction, knowledge, working memory and steerability, with the try-it-out lessons'
       role: alternative
       verified: true
+    - resource: 3b1b-transformers
+      locator: "The whole video"
+      role: alternative
+      verified: true
+    - resource: karpathy-llm-deep-dive
+      locator: "The whole talk, in a few sittings"
+      role: alternative
+      verified: true
+    - resource: minbpe
+      locator: "Steps 1 to 3: train, encode and decode your own tokenizer"
+      role: alternative
+      verified: true
 
 - id: llm-apis
   title: Prompting and LLM APIs
@@ -581,6 +637,14 @@
       locator: "The examples on structured outputs and function calling. Calling the API costs money"
       role: alternative
       verified: true
+    - resource: applied-llms
+      locator: "Section 1.1, Prompting"
+      role: alternative
+      verified: true
+    - resource: prompt-tutorial
+      locator: "Chapters 1 to 7, with their exercises"
+      role: alternative
+      verified: true
 
 - id: embeddings
   title: Embeddings and vector search
@@ -628,6 +692,10 @@
       role: alternative
       verified: true
       why: "Runs on your own computer, with no account."
+    - resource: 3b1b-transformers
+      locator: "The part on word vectors"
+      role: alternative
+      verified: true
 
 
 - id: rag
@@ -665,6 +733,14 @@
       verified: true
     - resource: rag-from-scratch
       locator: "The five notebooks in order; swap in your own documents"
+      role: alternative
+      verified: true
+    - resource: applied-llms
+      locator: "Section 1.2, Information Retrieval and RAG"
+      role: alternative
+      verified: true
+    - resource: rag-from-scratch-video
+      locator: "Indexing, retrieval and generation, then query translation"
       role: alternative
       verified: true
 
@@ -708,6 +784,10 @@
       why: "They work through real traces instead of describing evals in the abstract."
     - resource: inspect-tutorial
       locator: "Benchmarks, then Custom Scorers"
+      role: alternative
+      verified: true
+    - resource: applied-llms
+      locator: "The part on evaluation and monitoring"
       role: alternative
       verified: true
 
@@ -770,6 +850,10 @@
       verified: true
     - resource: learnpytorch-exercises
       locator: "The exercises at the end of chapters 00–06"
+      verified: true
+    - resource: tensor-puzzles
+      locator: "All the puzzles, in order"
+      role: alternative
       verified: true
 
 - id: classical-ai
@@ -905,6 +989,10 @@
       locator: The whole recording
       role: alternative
       verified: true
+    - resource: effective-agents-talk
+      locator: "The whole talk"
+      role: alternative
+      verified: true
 
 
 - id: fine-tuning
@@ -976,6 +1064,10 @@
       role: alternative
       verified: true
       why: "Free online and kept up to date."
+    - resource: cs336-2026
+      locator: "The lectures on post-training"
+      role: deep-dive
+      verified: true
 
 - id: inference-serving
   title: Serving LLMs fast and cheaply
@@ -1059,6 +1151,14 @@
       role: alternative
       verified: true
       why: "Lets you work out what a model will cost before you run it."
+    - resource: ml-engineering-book
+      locator: "The part on inference"
+      role: deep-dive
+      verified: true
+    - resource: jamil-quantization
+      locator: "The whole video, to see what quantizing a model does"
+      role: deep-dive
+      verified: true
 
 - id: ai-security
   title: Securing AI systems
@@ -1195,6 +1295,10 @@
       role: alternative
       verified: true
       why: "A working model gateway on your own computer."
+    - resource: applied-llms
+      locator: "The whole article"
+      role: alternative
+      verified: true
 
 - id: project-kaggle-baseline
   title: 'Project: beat a baseline on a Kaggle competition'
@@ -1682,6 +1786,10 @@
       role: alternative
       verified: true
       why: "A short course by a lab’s own safety team."
+    - resource: fairml-book
+      locator: "The introduction and the chapter on when automated decisions are legitimate"
+      role: alternative
+      verified: true
 
 - id: interpretability
   title: Looking inside language models
@@ -1718,6 +1826,18 @@
     - resource: tbob-llm-facts
       locator: The whole video
       role: primary
+      verified: true
+    - resource: interpretable-ml-book
+      locator: "Chapters 14, 17 and 18: LIME, Shapley values and SHAP"
+      role: alternative
+      verified: true
+    - resource: distill-circuits
+      locator: "Zoom In, the first article in the thread"
+      role: deep-dive
+      verified: true
+    - resource: nanda-mech-interp
+      locator: "The whole talk"
+      role: alternative
       verified: true
 
 - id: jax
@@ -2103,4 +2223,43 @@
     - resource: transformer-circuits
       locator: The sections on induction heads
       role: alternative
+      verified: true
+
+- id: vllm
+  title: vLLM
+  area: ai
+  kind: tool
+  summary: "An open-source server that runs language models on your own GPUs and answers many people at once."
+  hours: 10
+  requires: [llm-basics, docker]
+  recommends: [inference-serving, transformers]
+  covers:
+    - topic: "Your first server"
+      detail: "Loading a model and calling it with the same requests as a paid API."
+    - topic: "Continuous batching"
+      detail: "Letting new requests join while others are still being answered."
+    - topic: "The KV cache and paging"
+      detail: "What fills a GPU’s memory, and how vLLM wastes less of it."
+    - topic: "Fitting the model"
+      detail: "Quantized weights, context length and more than one GPU."
+    - topic: "Measuring"
+      detail: "Time to the first token, tokens per second, and what users notice."
+    - topic: "Running it for real"
+      detail: "Limits, health checks and several copies."
+  resources:
+    - resource: vllm-docs
+      locator: "Quickstart: run a batch offline, then start the server"
+      role: primary
+      verified: true
+    - resource: vllm-launch-post
+      locator: "The whole post"
+      role: primary
+      verified: true
+    - resource: vllm-talk
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+    - resource: vllm-production
+      locator: "Minimal Helm Installation, then the next tutorial"
+      role: deep-dive
       verified: true

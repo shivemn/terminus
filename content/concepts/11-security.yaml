@@ -71,6 +71,18 @@
       locator: "Write up an exercise as an incident report"
       role: alternative
       verified: true
+    - resource: cs161-textbook
+      locator: "Chapters 36 and 37, on detecting intrusions and hiding from detectors"
+      role: alternative
+      verified: true
+    - resource: kc7
+      locator: "The first beginner case"
+      role: alternative
+      verified: true
+    - resource: blue-team-labs
+      locator: "A free, easy investigation in incident response"
+      role: alternative
+      verified: true
 
 - id: project-ctf
   title: "Project: work through beginner CTFs"
@@ -287,6 +299,10 @@
       locator: The course, for turning a rule into a search
       role: alternative
       verified: true
+    - resource: threat-hunter-playbook
+      locator: "Pre-hunt activities, then one guided hunt"
+      role: alternative
+      verified: true
 
 - id: digital-forensics
   title: Digital forensics
@@ -331,6 +347,14 @@
       locator: "Case 001; try it before reading the write-ups"
       role: alternative
       verified: true
+    - resource: 13cubed-dfir
+      locator: "Introduction to Windows Forensics first, then one artefact at a time"
+      role: alternative
+      verified: true
+    - resource: blue-team-labs
+      locator: "A free, easy investigation"
+      role: alternative
+      verified: true
 
 - id: malware-analysis
   title: Malware analysis
@@ -371,6 +395,14 @@
     - resource: volatility-docs
       locator: The Windows tutorial
       role: deep-dive
+      verified: true
+    - resource: re-for-beginners
+      locator: "The first part, reading what a compiler makes of simple C"
+      role: alternative
+      verified: true
+    - resource: hammond-malware-start
+      locator: "The whole conversation, before you set up a lab"
+      role: alternative
       verified: true
 
 - id: security-compliance
@@ -482,6 +514,10 @@
       locator: Configuring realms, then identity brokering
       role: deep-dive
       verified: true
+    - resource: anderson-security
+      locator: "Chapter 6, Access Control"
+      role: deep-dive
+      verified: true
 
 - id: privacy-engineering
   title: Privacy engineering
@@ -567,6 +603,10 @@
       verified: true
     - resource: malware-unicorn-re101
       locator: The sections on static analysis
+      role: alternative
+      verified: true
+    - resource: re-for-beginners
+      locator: "Compile the small examples and read them in Ghidra"
       role: alternative
       verified: true
 

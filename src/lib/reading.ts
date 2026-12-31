@@ -196,4 +196,28 @@ export const reading: Record<string, { question: string; answer: string }> = {
     question: "Which part of this library is ordinary programming, and which needs the science?",
     answer: "Reading files, storing data and testing are ordinary. Write down the few terms you had to look up; those are what to study before contributing.",
   },
+  'flight-and-simulation': {
+    question: "A command to fire a thruster arrives while the craft is in safe mode. Where should the code refuse it?",
+    answer: "In one place that every command passes through, before it reaches the thruster code. Find that place in the dispatcher or the commander, then see what is reported back.",
+  },
+  'networks-inside': {
+    question: "A router loses its link to a neighbour. What must happen before traffic takes another way?",
+    answer: "It has to notice the loss, drop the routes it learned from that neighbour and work out the best paths again. Find each step in the BGP states and the shortest-path code.",
+  },
+  'chips-in-code': {
+    question: "A block passes all its tests in simulation. What could still be wrong?",
+    answer: "The tests may have missed a case, the clock may be too fast for the real gates, or two clocks may meet unsafely. Look for how the design records what its tests covered.",
+  },
+  'money-in-code': {
+    question: "Why do these projects avoid ordinary decimal numbers in floating point for money?",
+    answer: "0.1 + 0.2 isn’t exactly 0.3 in floating point, and small errors add up. Ledgers count whole cents or use exact decimals. Pricing models do use floating point, because their answers are estimates anyway.",
+  },
+  'data-engines': {
+    question: "A query filters on one day out of a year. How could each engine avoid reading the rest?",
+    answer: "An index can jump to the rows, sorted storage can skip whole pieces, and a planner can move the filter into the file reader. Find which of these each project uses.",
+  },
+  'framework-and-tests': {
+    question: "A request for a page that doesn’t exist comes in. Which code decides that, and which test would catch it breaking?",
+    answer: "The router finds no match and raises a not-found error, which becomes a 404. A test should ask for a made-up address and check for that answer.",
+  },
 };

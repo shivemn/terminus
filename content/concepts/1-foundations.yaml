@@ -31,6 +31,18 @@
       role: alternative
       verified: true
       why: "Proofs as a game: the computer accepts each step or it doesn’t."
+    - resource: book-of-proof
+      locator: "Chapters 1 and 2, Sets and Logic, then the chapters on methods of proof"
+      role: alternative
+      verified: true
+    - resource: infinite-descent
+      locator: "Use it for more practice once you can write a simple proof"
+      role: deep-dive
+      verified: true
+    - resource: bazett-discrete
+      locator: "The parts on logic and proof methods"
+      role: alternative
+      verified: true
 
 - id: discrete-math
   title: Discrete maths
@@ -65,6 +77,15 @@
       verified: true
     - resource: project-euler
       locator: "Problems 1–50"
+      role: alternative
+      verified: true
+    - resource: levin-discrete
+      locator: "Logic and proofs, then graph theory, counting and sequences"
+      role: alternative
+      verified: true
+      why: "Interactive, with exercises that check your answers."
+    - resource: bazett-discrete
+      locator: "The parts on sets, relations, counting and graphs"
       role: alternative
       verified: true
 
@@ -106,6 +127,10 @@
     - resource: mit-1806sc
       locator: "The Check Yourself problems at the end of each session"
       why: "Every session has problems with worked solutions, so you can check yourself."
+      verified: true
+    - resource: deep-ml
+      locator: "The easy linear algebra problems"
+      role: alternative
       verified: true
 
 - id: probability
@@ -150,6 +175,14 @@
     - resource: brainstellar
       locator: "The easy and medium puzzles"
       verified: true
+    - resource: mit-6041sc
+      locator: "The lectures in order, with the worked recitation problems"
+      role: alternative
+      verified: true
+    - resource: gfg-aptitude
+      locator: "The probability and counting sets"
+      role: alternative
+      verified: true
 
 - id: calculus
   title: Calculus
@@ -185,6 +218,10 @@
     - resource: khan-math
       locator: "Calculus 1, then Calculus 2"
       verified: true
+    - resource: leonard-calc1
+      locator: "In order, if you want a real classroom pace"
+      role: alternative
+      verified: true
 
 - id: multivariable-calculus
   title: Multivariable calculus
@@ -215,6 +252,10 @@
       verified: true
     - resource: mit-1802-psets
       locator: "The problem sets in each part, with solutions"
+      role: alternative
+      verified: true
+    - resource: bazett-calc3
+      locator: "In order; short videos with pictures"
       role: alternative
       verified: true
 
@@ -251,6 +292,10 @@
       role: alternative
       verified: true
       why: "Turns convex problems on paper into a few lines of Python."
+    - resource: algorithms-for-optimization
+      locator: "The free PDF, for practical methods with code"
+      role: deep-dive
+      verified: true
 
 - id: stochastic-processes
   title: Stochastic processes

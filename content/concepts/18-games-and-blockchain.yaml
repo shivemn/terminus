@@ -41,6 +41,10 @@
       locator: "The first step if you have never opened Unity"
       role: alternative
       verified: true
+    - resource: game-programming-patterns
+      locator: "Game Loop, Update Method and Component"
+      role: alternative
+      verified: true
 
 - id: game-programming
   title: Game programming patterns
@@ -80,6 +84,14 @@
       role: alternative
       verified: true
       why: "Copy ten small classics, each a bit harder than the last."
+    - resource: nature-of-code
+      locator: "Chapters 1–5, from vectors to autonomous agents"
+      role: alternative
+      verified: true
+    - resource: freya-vectors
+      locator: "The whole lecture"
+      role: alternative
+      verified: true
 
 - id: computer-graphics
   title: Computer graphics
@@ -117,6 +129,18 @@
       role: alternative
       verified: true
       why: "A software renderer in 500 lines of C++, which shows what a graphics API does for you."
+    - resource: webgl-fundamentals
+      locator: "The fundamentals, then 2D and 3D"
+      role: alternative
+      verified: true
+    - resource: pbr-book
+      locator: "Chapter 1, for how a full renderer fits together"
+      role: deep-dive
+      verified: true
+    - resource: freya-shaders
+      locator: "Part 1, writing your first shaders"
+      role: alternative
+      verified: true
 
 - id: project-game
   title: "Project: a small finished game"
@@ -244,6 +268,14 @@
       verified: true
     - resource: solidity-docs
       locator: "Security considerations"
+      verified: true
+    - resource: mastering-ethereum
+      locator: "Chapter 9, Smart Contract Security"
+      role: alternative
+      verified: true
+    - resource: eth-contract-practices
+      locator: "General philosophy, then the attacks"
+      role: alternative
       verified: true
 
 - id: project-dapp

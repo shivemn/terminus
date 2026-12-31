@@ -1,0 +1,78 @@
+{
+  "_note": "Version e (31 December 2026), for the routes added at the end of December. Same as version d, plus phrases for KYC, marketing, accounting-side and test-bench skills. python-depth here only means that Python is named, so programming-basics is the tag the routes use.",
+  "extends": "phrases-2026-12.json",
+  "add": {
+    "aml-kyc": [
+      "\\baml\\b",
+      "\\bkyc\\b",
+      "\\bkyb\\b",
+      "due diligence",
+      "financial crime",
+      "sanctions screening",
+      "suspicious activity"
+    ],
+    "marketing-fundamentals": [
+      "positioning",
+      "go[- ]to[- ]market",
+      "\\bgtm\\b",
+      "messaging",
+      "product launch",
+      "buyer personas?",
+      "competitive (intelligence|analysis|landscape)",
+      "ideal customer"
+    ],
+    "technical-writing": [
+      "written communication",
+      "technical (writing|documentation)",
+      "write (clear|clearly)",
+      "runbooks?",
+      "documentation"
+    ],
+    "system-design": [
+      "architecture (design|review|diagram)s?"
+    ],
+    "cloud-networking": [
+      "\\bvpcs?\\b",
+      "load balanc",
+      "\\bbgp\\b",
+      "\\bsd-wan\\b"
+    ],
+    "circuit-analysis": [
+      "oscilloscopes?",
+      "multimeters?",
+      "schematics?",
+      "electrical circuits?",
+      "\\blabview\\b"
+    ],
+    "incident-management": [
+      "on[- ]call",
+      "incident (response|management)",
+      "root cause",
+      "escalations?"
+    ],
+    "financial-markets": [
+      "market microstructure",
+      "equities",
+      "futures",
+      "fixed income"
+    ],
+    "time-series": [
+      "time[- ]series"
+    ],
+    "spreadsheets": [
+      "\\bexcel\\b",
+      "google sheets"
+    ],
+    "networking": [
+      "\\btcp\\b",
+      "\\bbgp\\b",
+      "\\bosi\\b",
+      "switch(es|ing)",
+      "fib(er|re)",
+      "cabling"
+    ],
+    "python-depth": [
+      "\\bpython\\b"
+    ]
+  }
+}

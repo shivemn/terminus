@@ -44,6 +44,26 @@
       locator: "All levels"
       verified: true
       role: alternative
+    - resource: webdev-css
+      locator: "Box model, selectors, the cascade, then layout"
+      role: alternative
+      verified: true
+    - resource: powell-responsive
+      locator: "The whole video"
+      role: alternative
+      verified: true
+    - resource: powell-flexbox
+      locator: "The whole video"
+      role: alternative
+      verified: true
+    - resource: css-diner
+      locator: "All the levels"
+      role: alternative
+      verified: true
+    - resource: cssbattle
+      locator: "The daily target, once you know the box model"
+      role: alternative
+      verified: true
 
 - id: javascript
   title: JavaScript
@@ -86,6 +106,10 @@
       locator: "All 30 projects"
       verified: true
       role: alternative
+    - resource: eloquent-javascript
+      locator: "Part 1, Language"
+      role: alternative
+      verified: true
 
 - id: typescript
   title: TypeScript
@@ -118,6 +142,14 @@
       verified: true
     - resource: type-challenges
       locator: "Warm-up and easy, then medium"
+      verified: true
+    - resource: typescript-deep-dive
+      locator: "TypeScript’s Type System, then the TIPs"
+      role: alternative
+      verified: true
+    - resource: pocock-ts
+      locator: "The whole session"
+      role: alternative
       verified: true
 
 - id: react
@@ -158,6 +190,10 @@
     - resource: frontend-mentor
       locator: "Junior and intermediate challenges, built in React"
       verified: true
+    - resource: fcc-react-tutorial
+      locator: "Components, props and state, then one practice project"
+      role: alternative
+      verified: true
 
 - id: web-accessibility
   title: Accessibility
@@ -191,6 +227,14 @@
     - resource: wai-before-after
       locator: "Audit the inaccessible pages yourself, then open the evaluation reports"
       role: alternative
+      verified: true
+    - resource: webdev-accessibility
+      locator: "All the lessons"
+      role: alternative
+      verified: true
+    - resource: inclusive-components
+      locator: "Tabbed interfaces, cards and data tables"
+      role: deep-dive
       verified: true
 
 - id: web-performance
@@ -312,6 +356,10 @@
       role: alternative
       verified: true
       why: "One app, one spec and over 100 versions to learn from."
+    - resource: flask-mega-tutorial
+      locator: "Follow the parts in order and build the site"
+      role: alternative
+      verified: true
 
 - id: web-security
   title: Web security
@@ -351,6 +399,14 @@
       locator: "The scoreboard challenges, easiest first"
       verified: true
       role: alternative
+    - resource: cs161-textbook
+      locator: "Chapters 17–23, from SQL injection to UI attacks"
+      role: alternative
+      verified: true
+    - resource: webgoat
+      locator: "The injection lessons, then access control"
+      role: alternative
+      verified: true
 
 - id: authentication
   title: Authentication and authorisation
@@ -513,6 +569,10 @@
       verified: true
     - resource: fcc-backend
       locator: "The whole course and its five projects"
+      verified: true
+    - resource: eloquent-javascript
+      locator: "Part 3: Node.js, then the skill-sharing website project"
+      role: alternative
       verified: true
 
 - id: api-styles
@@ -782,4 +842,41 @@
     - resource: mdn-learn
       locator: The JavaScript modules you are unsure of
       role: deep-dive
+      verified: true
+
+- id: laravel
+  title: Laravel
+  area: web
+  kind: tool
+  summary: "The best-known framework for PHP. It gives you routing, database access, sign-in and background jobs that already fit together."
+  hours: 30
+  requires: [php, sql]
+  recommends: [rest-apis, authentication]
+  covers:
+    - topic: "Routes and controllers"
+      detail: "Sending a web address to the code that answers it."
+    - topic: "Blade"
+      detail: "Templates, layouts and components, and why output is escaped by default."
+    - topic: "Migrations"
+      detail: "Changing the database in small steps you can run again on another machine."
+    - topic: "Eloquent"
+      detail: "Rows as objects, relationships between them, and the N+1 query problem."
+    - topic: "Validation and forms"
+      detail: "Checking what people send, and showing them what was wrong."
+    - topic: "Sign-in and permissions"
+      detail: "Accounts, sessions, and rules for who may edit what."
+    - topic: "Queues and tests"
+      detail: "Moving slow work out of the request, and testing a page without a browser."
+  resources:
+    - resource: laracasts-laravel
+      locator: "The first ten days, then build your own version"
+      role: primary
+      verified: true
+    - resource: laravel-docs
+      locator: "Installation, then Routing, Blade and Eloquent"
+      role: primary
+      verified: true
+    - resource: laracasts-laravel-video
+      locator: "The same course in one eight-hour video"
+      role: alternative
       verified: true

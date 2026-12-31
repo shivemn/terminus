@@ -95,6 +95,10 @@
     - resource: build-your-own-x
       locator: "The “Programming Language” section"
       verified: true
+    - resource: codepulse-language
+      locator: "Lexer, parser and interpreter, the first three episodes"
+      role: alternative
+      verified: true
 
 - id: compilers
   title: Compilers and virtual machines
@@ -163,6 +167,18 @@
       locator: "The courses, then the challenges"
       verified: true
       role: alternative
+    - resource: crypto101
+      locator: "The free PDF, if you’re a programmer who wants the working parts first"
+      role: alternative
+      verified: true
+    - resource: illustrated-tls
+      locator: "Follow one connection byte by byte"
+      role: deep-dive
+      verified: true
+    - resource: computerphile-aes
+      locator: "The whole video"
+      role: alternative
+      verified: true
 
 - id: quantum-computing
   title: Quantum computing

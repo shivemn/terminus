@@ -63,7 +63,12 @@ ad-click counting.
 
 Every real-company claim comes from that company's own post, talk or docs.
 
-## 4. Deep, niche career paths (13 more done 27 December; see research/postings/README.md)
+## 4. Deep, niche career paths (13 more done 27 December, 10 more 31 December; see research/postings/README.md)
+
+Done on 31 December: network and eBPF, fraud data science, GNC and flight
+software, and simulation. Looked for and still short of 20 listings: AI
+safety, analog design, operations research, trust and safety, malware and
+vulnerability research. Try Naukri for these at the next review.
 
 Add as routes, each checked against real job postings like the others:
 

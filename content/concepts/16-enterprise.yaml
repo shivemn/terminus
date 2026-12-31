@@ -108,6 +108,10 @@
       locator: "The ABAP track"
       role: alternative
       verified: true
+    - resource: clean-abap
+      locator: "Names, then methods"
+      role: alternative
+      verified: true
 
 - id: mainframe-zos
   title: Mainframes, z/OS and JCL
@@ -137,6 +141,10 @@
       verified: true
     - resource: hs-tech-zos
       locator: "The whole video: ISPF, datasets, batch jobs and z/OS UNIX"
+      role: alternative
+      verified: true
+    - resource: new-mainframe
+      locator: "Part 1, chapters 1–7"
       role: alternative
       verified: true
 
@@ -172,6 +180,14 @@
       verified: true
     - resource: banas-cobol
       locator: "The whole tutorial; files start at 1:03:17"
+      role: alternative
+      verified: true
+    - resource: new-mainframe
+      locator: "Chapters 9 and 10, on languages and compiling"
+      role: alternative
+      verified: true
+    - resource: cobol-check
+      locator: "Run the samples, then write a test for one paragraph of your own"
       role: alternative
       verified: true
 

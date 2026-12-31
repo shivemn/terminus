@@ -31,6 +31,10 @@
       locator: "Problem Sets 1–8, in Units 1 to 6"
       role: alternative
       verified: true
+    - resource: mru-micro
+      locator: "In order"
+      role: alternative
+      verified: true
 
 - id: macroeconomics
   title: Macroeconomics
@@ -64,6 +68,10 @@
       verified: true
     - resource: mit-1402-psets
       locator: "All eight, with solutions"
+      role: alternative
+      verified: true
+    - resource: mru-macro
+      locator: "In order"
       role: alternative
       verified: true
 
@@ -131,6 +139,10 @@
       locator: "Assignments 1 and 5, on capital markets and performance, both with solutions"
       role: alternative
       verified: true
+    - resource: openstax-finance
+      locator: "Chapter 10, Bonds and Bond Valuation"
+      role: alternative
+      verified: true
 
 - id: accounting
   title: Accounting and financial statements
@@ -165,6 +177,10 @@
     - resource: mit-15501-psets
       locator: "Problem Sets 1–7, with solutions"
       role: alternative
+      verified: true
+    - resource: openstax-managerial
+      locator: "Chapter 7, on budgets"
+      role: deep-dive
       verified: true
 
 - id: corporate-finance
@@ -201,6 +217,10 @@
       verified: true
     - resource: mit-15401-psets
       locator: "Problem Sets 1–3, with solutions: present value, bonds and shares"
+      role: alternative
+      verified: true
+    - resource: damodaran-corpfin
+      locator: "In order, beside the notes on his site"
       role: alternative
       verified: true
 
@@ -267,6 +287,10 @@
       locator: "Problem Set 6: Time Series II and Portfolio Theory"
       role: alternative
       verified: true
+    - resource: comp-finance-r
+      locator: "Start with Return Calculations, then the chapters on portfolios"
+      role: deep-dive
+      verified: true
 
 - id: risk-management
   title: Risk management
@@ -297,6 +321,10 @@
       verified: true
     - resource: mit-18s096-psets
       locator: "Problem sets 5 and 6, on volatility and portfolio theory"
+      role: alternative
+      verified: true
+    - resource: openstax-finance
+      locator: "Chapter 20, on commodity, currency and interest rate risk"
       role: alternative
       verified: true
 

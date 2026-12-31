@@ -785,3 +785,57 @@ metasploit:
   exercise: "Write the scope for a test of one lab machine: address, dates, what is allowed and who to call if it breaks."
   question: "A scan finds a second machine on the same network. May you test it?"
   answer: "Only if it is in the written scope. Note what you saw, ask the owner and wait for the answer in writing."
+
+laravel:
+  intro: "Turn a PHP site into an app with accounts, forms and a database. Laravel’s router decides which piece of code answers each address."
+  exercise: "Make a page that lists notes and a form that adds one. Refuse an empty note and show the reason beside the field."
+  question: "A page lists 50 notes with their authors and runs 51 queries. Why, and what fixes it?"
+  answer: "One query fetches the notes and then each author is fetched alone. Ask for the authors together with with('author'), and it takes two."
+
+cypress:
+  intro: "Test a web page the way a person uses it, and watch every step. A Cypress test drives a real browser and keeps a record you can step back through."
+  exercise: "Test a sign-in form with a wrong password. Check that the message appears and that the address has not changed."
+  question: "The test passes on your computer and sometimes fails in CI. Why is adding a two-second pause a poor fix?"
+  answer: "Two seconds may still be too short, and it slows every run. Wait for the thing you need, such as the message or the finished request."
+
+polars:
+  intro: "Clean and summarise a table too slow for pandas. A Polars expression describes a column, and the library works out how to fill it on every core."
+  exercise: "Read a CSV of sales lazily, keep one country, and total the sales by month. Look at the plan before you collect it."
+  question: "Why can a lazy query be faster than running the same steps one by one?"
+  answer: "Polars sees all the steps first. It can skip columns you never use and filter while reading the file."
+
+bigquery:
+  intro: "Ask questions of very large tables without running a database server. BigQuery stores each column apart, so a query reads only the columns it names."
+  exercise: "Pick a public dataset. Write one query that names two columns and one that uses SELECT *, and compare the bytes each would read."
+  question: "Does adding LIMIT 10 to SELECT * make the query cheap?"
+  answer: "Usually not. On an ordinary table it still reads every column in full. Name fewer columns, or filter on the partition."
+
+clickhouse:
+  intro: "Power a dashboard over a very large log table. ClickHouse keeps rows sorted by a key you choose, so a query can skip most of the table."
+  exercise: "In the playground, count the rows in one large table, then group them by day. Note how many rows each query read."
+  question: "A table is ordered by date and every query filters by customer. What goes wrong?"
+  answer: "The rows for one customer are spread everywhere, so little can be skipped. Put the customer first in the key."
+
+flink:
+  intro: "Raise an alert seconds after something happens, in place of the next morning. Flink reads each event as it arrives and keeps running totals."
+  exercise: "List ten card payments with the time each was made and the time it reached you, two of them late. Total them by minute, by hand, using the time they were made."
+  question: "A phone was offline and its events arrive ten minutes late. How does Flink know when to close a window?"
+  answer: "It waits for a watermark, a mark saying that older events are not expected any more. Later ones are dropped or handled apart."
+
+vllm:
+  intro: "Serve an open model to a whole team from one GPU. vLLM adds each new request to the batch that is already running."
+  exercise: "Start the server with a small model. Send one request, then twenty at once, and compare the time each one took."
+  question: "Twenty requests at once take far less than twenty times as long as one. Why?"
+  answer: "The GPU works on a token for every request in the same step. Alone, one request leaves most of it idle."
+
+cuda:
+  intro: "Make a slow loop run on thousands of threads. A CUDA kernel is one function that every thread runs on its own piece of the data."
+  exercise: "Write out how you would add two lists of a million numbers with one thread for each pair. Then plan how to sum one list."
+  question: "Adding two lists is easy to split. Why is summing one list harder?"
+  answer: "Every thread wants to write to the same total. Add in pairs and halve the list each time, or use an atomic add."
+
+ltspice:
+  intro: "Check a circuit before you build it. LTspice works out every voltage and current from the drawing."
+  exercise: "Draw a 5 V source, a 1 kΩ resistor and a 1 µF capacitor. Predict the voltage after one millisecond, then run it."
+  question: "What should the capacitor read after one millisecond?"
+  answer: "About 3.2 V. That is one time constant, when it reaches about 63% of the supply."

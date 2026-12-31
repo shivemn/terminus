@@ -1593,3 +1593,215 @@
   extends: cloud-engineer
   adds: [finops, spreadsheets]
   summary: "Works out where a company’s cloud money goes and how to spend less of it."
+
+# Added 31 December 2026: each title is posted by at least three companies on their own job boards
+- id: fraud-analyst
+  title: "Fraud analyst"
+  extends: fraud-data-scientist
+  drops: [machine-learning]
+  summary: "Reviews suspicious payments and accounts, and spots the next trick from the ones already caught."
+- id: machine-learning-engineer-fraud
+  title: "Machine learning engineer, fraud"
+  extends: fraud-data-scientist
+  adds: [feature-engineering, mlops]
+  summary: "Builds the models that score a payment while the customer is still waiting."
+- id: risk-data-scientist
+  title: "Risk data scientist"
+  extends: fraud-data-scientist
+  drops: [aml-kyc]
+  adds: [linear-models, risk-management]
+  summary: "Predicts who will pay back a loan or cause a loss, and explains the score."
+- id: network-infrastructure-engineer
+  title: "Network infrastructure engineer"
+  extends: network-software-engineer
+  drops: [cpp]
+  adds: [infrastructure-as-code, cloud-networking]
+  summary: "Runs a large company’s network as code, so that a change is reviewed before it goes out."
+- id: network-automation-engineer
+  title: "Network automation engineer"
+  extends: network-software-engineer
+  drops: [cpp]
+  adds: [programming-basics, ansible]
+  summary: "Replaces typing commands into routers with tested scripts."
+- id: ebpf-engineer
+  title: "eBPF and network performance engineer"
+  extends: network-software-engineer
+  adds: [linux-kernel, performance-engineering]
+  summary: "Runs small, safe programs inside the Linux kernel to watch, filter or speed up traffic."
+- id: data-center-operations-engineer
+  title: "Data centre operations engineer"
+  extends: data-center-technician
+  adds: [programming-basics, observability]
+  summary: "Runs the site as well as the hardware: watches it, writes the scripts and plans the changes."
+- id: data-center-network-technician
+  title: "Data centre network technician"
+  extends: data-center-technician
+  adds: [cloud-networking]
+  summary: "Lays and tests the fibre and copper that join thousands of machines."
+- id: it-support-specialist
+  title: "IT support specialist"
+  extends: data-center-technician
+  drops: [computer-architecture]
+  adds: [security-fundamentals, enterprise-identity]
+  summary: "Fixes laptops, accounts and access for the people inside a company."
+- id: customer-success-engineer
+  title: "Customer success engineer"
+  extends: technical-account-manager
+  drops: [program-management]
+  adds: [programming-basics, demos-and-pilots]
+  summary: "Helps customers build with the product, and writes the sample code when the docs run out."
+- id: customer-success-manager
+  title: "Customer success manager"
+  extends: technical-account-manager
+  drops: [rest-apis, sql]
+  adds: [marketing-fundamentals, spreadsheets]
+  summary: "Makes sure customers get what they paid for, so that they stay."
+- id: gnc-engineer
+  title: "Guidance, navigation and control engineer"
+  extends: flight-software-engineer
+  adds: [state-estimation, matlab, ordinary-differential-equations]
+  summary: "Works out where a vehicle is, where it should go and how to steer it there."
+- id: spacecraft-operations-engineer
+  title: "Spacecraft operations engineer"
+  extends: flight-software-engineer
+  drops: [cpp, c-and-memory]
+  adds: [incident-management, programming-basics]
+  summary: "Flies a satellite from the ground: plans its day, watches its health and handles surprises."
+- id: growth-marketing-manager
+  title: "Growth marketing manager"
+  extends: product-marketing-manager
+  drops: [demos-and-pilots]
+  adds: [web-analytics, experiments]
+  summary: "Tries many small ways to win customers, measures each and keeps the ones that pay."
+- id: content-marketing-manager
+  title: "Content marketing manager"
+  extends: product-marketing-manager
+  drops: [demos-and-pilots]
+  summary: "Plans and writes articles, guides and customer stories that people want to read."
+- id: business-development-representative
+  title: "Business development representative"
+  extends: sales-development-representative
+  summary: "The same first sales job under its other common name, often aimed at larger companies."
+- id: account-executive
+  title: "Account executive"
+  extends: sales-development-representative
+  adds: [demos-and-pilots, corporate-finance]
+  summary: "Takes over after the first meeting: shows the product, agrees a price and closes the deal."
+- id: solutions-consultant
+  title: "Solutions consultant"
+  extends: solutions-engineer
+  adds: [business-processes]
+  summary: "Shows a customer how the product would fit the way they already work."
+- id: general-ledger-accountant
+  title: "General ledger accountant"
+  extends: accountant
+  adds: [process-improvement]
+  summary: "Owns the main books and makes sure every other record agrees with them."
+- id: revenue-accountant
+  title: "Revenue accountant"
+  extends: accountant
+  adds: [sql]
+  summary: "Decides when money from a sale counts as earned, which is hard for subscriptions."
+- id: tax-analyst
+  title: "Tax analyst"
+  extends: accountant
+  adds: [risk-management]
+  summary: "Works out what tax a company owes, files it on time and keeps the proof."
+- id: strategic-finance-analyst
+  title: "Strategic finance analyst"
+  extends: financial-analyst
+  adds: [sql, problem-structuring]
+  summary: "Uses the company’s own numbers to test big choices, such as a new price or product."
+- id: electrical-test-engineer
+  title: "Electrical test engineer"
+  extends: hardware-test-engineer
+  adds: [matlab]
+  summary: "Checks power, signals and wiring on boards and machines before they ship."
+- id: hardware-in-the-loop-engineer
+  title: "Hardware-in-the-loop test engineer"
+  extends: hardware-test-engineer
+  adds: [control-systems, embedded-protocols, cpp]
+  summary: "Connects a real controller to a simulated machine, so that mistakes are cheap."
+- id: field-application-engineer
+  title: "Field application engineer"
+  extends: hardware-test-engineer
+  adds: [demos-and-pilots, customer-discovery, microcontrollers]
+  summary: "Helps customers design a chip or board into their product, and brings their problems home."
+- id: robotics-simulation-engineer
+  title: "Robotics simulation engineer"
+  extends: simulation-engineer
+  adds: [ros, state-estimation]
+  summary: "Builds the practice worlds where robots try a task many times before touching the real thing."
+- id: sensor-simulation-engineer
+  title: "Sensor simulation engineer"
+  extends: simulation-engineer
+  adds: [computer-graphics, computer-vision]
+  summary: "Makes simulated cameras and lidar look real enough to train and test on."
+- id: gameplay-engineer
+  title: "Gameplay engineer"
+  extends: game-developer
+  summary: "Writes how a game feels: movement, combat, camera and rules."
+- id: pretraining-engineer
+  title: "Pretraining and distributed training engineer"
+  extends: deep-learning-engineer
+  adds: [parallel-computing, distributed-systems, pytorch]
+  summary: "Keeps one model training across thousands of GPUs, and restarts it quickly when some fail."
+- id: formal-verification-engineer
+  title: "Formal verification engineer"
+  extends: vlsi-engineer
+  adds: [formal-methods, discrete-math]
+  summary: "Proves that a chip design can never do the wrong thing, instead of only testing it."
+- id: soc-architect
+  title: "SoC and accelerator architect"
+  extends: vlsi-engineer
+  adds: [computer-architecture, performance-engineering, parallel-computing]
+  summary: "Decides what goes on a chip, and models how fast it will be before anyone builds it. A senior role."
+- id: experimentation-engineer
+  title: "Experimentation platform engineer"
+  extends: backend-engineer
+  adds: [experiments, statistics]
+  summary: "Builds the system a company uses to run A/B tests, and stops it from giving false answers."
+- id: capacity-engineer
+  title: "Capacity engineer"
+  extends: platform-engineer
+  adds: [statistics, finops]
+  summary: "Predicts how many machines will be needed, and gets them there in time without waste."
+- id: data-governance-engineer
+  title: "Data governance engineer"
+  extends: data-engineer
+  adds: [security-compliance, privacy-engineering]
+  summary: "Keeps track of what data a company has, who owns it and who may use it."
+- id: incident-manager
+  title: "Incident manager"
+  extends: support-engineer
+  adds: [incident-management, observability, technical-writing]
+  summary: "Runs the call when something big breaks, and makes sure the lesson is learned afterwards."
+- id: design-engineer
+  title: "Design engineer"
+  extends: frontend-engineer
+  adds: [figma, ux-design, web-accessibility]
+  summary: "Designs and builds the interface, so nothing is lost between the picture and the page."
+- id: procurement-analyst
+  title: "Procurement and sourcing analyst"
+  extends: operations-analyst
+  summary: "Finds suppliers, compares offers and checks that the company got what it agreed to."
+- id: compensation-analyst
+  title: "Compensation analyst"
+  extends: hr-analyst
+  adds: [statistics]
+  summary: "Works out fair pay for each job, using market data and the company’s own."
+- id: instructional-designer
+  title: "Instructional designer and technical trainer"
+  extends: technical-writer
+  adds: [developer-education, ux-design]
+  summary: "Turns what experts know into lessons that work for people who are new to it."
+- id: ml-security-researcher
+  title: "AI security researcher"
+  extends: penetration-tester
+  adds: [ai-security, llm-basics]
+  summary: "Looks for new ways to break AI systems, and reports them before others find them."
+- id: hardware-validation-engineer
+  title: "Hardware validation engineer"
+  extends: hardware-test-engineer
+  adds: [statistics, computer-architecture]
+  summary: "Pushes a new design past its limits to learn where it really fails."

@@ -71,6 +71,10 @@
       locator: "Pre-Lab Circuit Simulation, then Electronics I; the labs are written for the ADALM2000 board"
       role: alternative
       verified: true
+    - resource: razavi-electronics-1
+      locator: "Start here, then follow the numbered lectures on the channel"
+      role: alternative
+      verified: true
 
 - id: signals-and-systems
   title: Signals and systems
@@ -103,6 +107,10 @@
       locator: "The homework sets, with solutions"
       role: alternative
       verified: true
+    - resource: 3b1b-convolution
+      locator: "The whole video"
+      role: alternative
+      verified: true
 
 - id: control-systems
   title: Control systems
@@ -133,6 +141,10 @@
       verified: true
     - resource: python-control-examples
       locator: "Run an example, then retune its controller"
+      role: alternative
+      verified: true
+    - resource: douglas-control
+      locator: "In order"
       role: alternative
       verified: true
 
@@ -305,6 +317,10 @@
       locator: "Homework 0–10; some problems come from the course textbook"
       role: alternative
       verified: true
+    - resource: nptel-power-dist
+      locator: "After the basics, for converters that feed the grid"
+      role: deep-dive
+      verified: true
 
 - id: plc-scada
   title: PLCs and SCADA
@@ -375,6 +391,14 @@
       locator: "Chapters 2 and 3: robot arms, then basic pick and place"
       role: alternative
       verified: true
+    - resource: artrob-build
+      locator: "The videos on motors, lidar and control"
+      role: alternative
+      verified: true
+    - resource: stachniss-msr
+      locator: "The lectures on localization and mapping"
+      role: deep-dive
+      verified: true
 
 - id: ros
   title: ROS 2
@@ -403,6 +427,14 @@
       verified: true
     - resource: ros2-crash-course
       locator: "The whole course: nodes, topics and services"
+      role: alternative
+      verified: true
+    - resource: artrob-build
+      locator: "In order; follow it in simulation if you have no robot"
+      role: alternative
+      verified: true
+    - resource: artrob-ready
+      locator: "All of it, before the robot series"
       role: alternative
       verified: true
 
@@ -928,6 +960,10 @@
       locator: "The whole course; it doesn’t cover Simulink"
       role: alternative
       verified: true
+    - resource: physical-modeling-matlab
+      locator: "Start to finish; the chapters run in free GNU Octave"
+      role: alternative
+      verified: true
 
 - id: state-estimation
   title: State estimation
@@ -1025,6 +1061,10 @@
       locator: "Lab 6, on motion planning, then lab 7"
       role: alternative
       verified: true
+    - resource: stachniss-astar
+      locator: "The whole lecture"
+      role: alternative
+      verified: true
 
 - id: project-kalman-tracker
   title: "Project: track something with a Kalman filter"
@@ -1085,4 +1125,39 @@
     - resource: ros2-tutorials
       locator: The tutorials on nodes, topics and transforms
       role: alternative
+      verified: true
+
+- id: ltspice
+  title: LTspice
+  area: electrical
+  kind: tool
+  summary: "A free circuit simulator. Draw a circuit, press run, and see the voltages and currents before you solder anything."
+  hours: 8
+  requires: [circuit-analysis]
+  recommends: [analog-electronics, pcb-design]
+  covers:
+    - topic: "Drawing a circuit"
+      detail: "Parts, wires, ground and values."
+    - topic: "Operating point"
+      detail: "The steady voltages, and checking them by hand."
+    - topic: "Transient runs"
+      detail: "What happens over time, such as a capacitor charging."
+    - topic: "AC sweeps"
+      detail: "How a filter treats each frequency."
+    - topic: "Parameter steps"
+      detail: "Trying ten resistor values in one run."
+    - topic: "Models"
+      detail: "Real parts, and where a simulation stops being true."
+  resources:
+    - resource: adi-ltspice
+      locator: "The whole series"
+      role: primary
+      verified: true
+    - resource: sparkfun-ltspice
+      locator: "Build each circuit as you read; the screenshots show an older version"
+      role: primary
+      verified: true
+    - resource: ltwiki
+      locator: "Beginner’s tips, then look things up"
+      role: deep-dive
       verified: true

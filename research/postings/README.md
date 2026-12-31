@@ -52,3 +52,15 @@ Forward deployed, solutions, GPU performance, kernel, database, search and recom
 **AI safety engineer: still a draft.** Only 16 listings from 8 companies matched, under the 20 a route needs. They are saved in `ai-safety-engineer.csv`.
 
 **No route:** privacy, cryptography, quantum computing, bioinformatics, geospatial, FinOps and formal methods. They went in as study topics, some with a job title, because there were too few listings to back a route.
+
+## 31 December 2026: 15 routes, 707 listings
+
+Ten new routes: fraud data scientist, network software engineer, data center technician, technical account manager, flight software engineer, product marketing manager, sales development representative, accountant, hardware test engineer and simulation engineer. Five that were drafts: quant researcher, quant developer, VLSI engineer, KYC and AML analyst, and solutions architect.
+
+- **Where:** the public Greenhouse, Ashby and Lever job boards of 256 companies, read on 31 December 2026: 37,530 open listings. Naukri was **not** searched, so entry-level listings in India are missing. 28 of the 707 name a place in India.
+- **Which listings:** those whose title names the job, at most five per company and 60 per route, taking one from each company in turn. Managers were skipped.
+- **How they were tagged:** by a script, with the phrases in `phrases-2026-12b.json`, which extends `phrases-2026-12.json`. A listing can carry a tag from a passing mention. Phrases that matched other words were tightened first: "unity" had matched "opportunity".
+- **Weakest samples:** KYC and AML analyst has 26 listings, quant developer 31 from ten companies, and quant researcher 44 from only eleven.
+- **Job titles:** 41 were added to `content/variants.yaml`. Each is posted by at least three of the companies.
+
+**Still too few for a route:** AI safety (14), operations research (17), analog design (18), trust and safety (17) and malware analysis (2).

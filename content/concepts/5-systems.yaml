@@ -35,6 +35,18 @@
       locator: "Logic gates, then the logic puzzles"
       role: alternative
       verified: true
+    - resource: dive-into-systems
+      locator: "Sections 5.3 and 5.4, Logic Gates and Circuits"
+      role: alternative
+      verified: true
+    - resource: mutlu-ddca
+      locator: "The first lectures, on logic and Verilog"
+      role: alternative
+      verified: true
+    - resource: eater-8bit
+      locator: "Watch how the registers, ALU and control logic are built"
+      role: alternative
+      verified: true
 
 - id: computer-architecture
   title: How a computer runs a program
@@ -70,6 +82,14 @@
       verified: true
     - resource: nand2tetris-projects
       locator: "Projects 4–6"
+      verified: true
+    - resource: dive-into-systems
+      locator: "Chapter 5, What von Neumann Knew, and chapter 11 on storage and memory"
+      role: alternative
+      verified: true
+    - resource: mutlu-ddca
+      locator: "The lectures on pipelining, branch prediction and memory"
+      role: deep-dive
       verified: true
 
 - id: os-processes-memory
@@ -141,6 +161,14 @@
       verified: true
     - resource: xv6-labs
       locator: "The threads and locks labs"
+      role: alternative
+      verified: true
+    - resource: perfbook
+      locator: "Look here when a lock is too slow"
+      role: deep-dive
+      verified: true
+    - resource: go-concurrency-patterns
+      locator: "The whole talk"
       role: alternative
       verified: true
 
@@ -221,6 +249,14 @@
       why: "Explains why pages are slow, starting from the wire."
     - resource: beej-network
       locator: "Chapters 2–7, for writing your own socket code"
+      role: alternative
+      verified: true
+    - resource: eater-networking
+      locator: "All 14, from signals on a wire up to TCP"
+      role: alternative
+      verified: true
+    - resource: protohackers
+      locator: "Smoke Test, then Prime Time"
       role: alternative
       verified: true
 
@@ -323,6 +359,10 @@
       locator: "The whole post, as a reading order for the papers"
       role: alternative
       verified: true
+    - resource: gossip-glomers
+      locator: "Echo, unique ids, then broadcast"
+      role: alternative
+      verified: true
 
 - id: systems-security
   title: Systems security
@@ -357,6 +397,14 @@
       verified: true
     - resource: building-secure-reliable
       locator: "Chapters 1, 2 and 4"
+      role: alternative
+      verified: true
+    - resource: cs161-textbook
+      locator: "Chapters 2–4, on memory safety"
+      role: alternative
+      verified: true
+    - resource: pwn-college
+      locator: "The first dojos, on Linux and on how programs run"
       role: alternative
       verified: true
 
@@ -406,6 +454,10 @@
       locator: "The design exercise, with numbers for every part"
       role: alternative
       verified: true
+    - resource: hello-system-design
+      locator: "Pick one, solve it yourself, then watch"
+      role: alternative
+      verified: true
 
 - id: messaging
   title: Kafka and message queues
@@ -450,6 +502,15 @@
       locator: "Pick one Kafka tutorial and run it end to end"
       role: alternative
       verified: true
+    - resource: eip-messaging
+      locator: "Message Channel, Message Routing and Request-Reply"
+      role: alternative
+      verified: true
+      why: "Names for problems that every messaging system has."
+    - resource: hello-kafka
+      locator: "The whole video"
+      role: alternative
+      verified: true
 
 - id: microcontrollers
   title: Microcontrollers
@@ -489,6 +550,10 @@
       verified: true
     - resource: wokwi
       locator: "Build each exercise from your course in the Arduino or ESP32 simulator"
+      verified: true
+    - resource: samek-embedded
+      locator: "The first ten lessons"
+      role: alternative
       verified: true
 
 - id: embedded-protocols
@@ -553,6 +618,10 @@
       locator: "Parts 1–11"
       role: alternative
       verified: true
+    - resource: samek-embedded
+      locator: "The lessons that build a small RTOS"
+      role: deep-dive
+      verified: true
 
 - id: embedded-linux
   title: Embedded Linux
@@ -601,6 +670,10 @@
       role: alternative
       verified: true
       why: "Builds a bootable image, then patches the device tree."
+    - resource: opdenacker-embedded-linux
+      locator: "The whole talk"
+      role: alternative
+      verified: true
 
 - id: project-embedded
   title: "Project: build a working device"
@@ -675,6 +748,18 @@
       role: alternative
       verified: true
       why: "Little code and a lot of measuring."
+    - resource: dive-into-systems
+      locator: "Chapter 14 on shared memory, then section 15.1 on GPUs"
+      role: alternative
+      verified: true
+    - resource: art-of-hpc
+      locator: "Volume 2, on MPI and OpenMP"
+      role: deep-dive
+      verified: true
+    - resource: gpu-puzzles
+      locator: "All the puzzles, in a free notebook with a GPU"
+      role: alternative
+      verified: true
 
 - id: scaling-load-balancing
   title: Scaling and load balancing
@@ -717,6 +802,14 @@
       locator: "All the steps, including the health checks"
       role: alternative
       verified: true
+    - resource: sre-book
+      locator: "Chapters 19 and 20, on load balancing"
+      role: alternative
+      verified: true
+    - resource: hello-sharding
+      locator: "The whole video"
+      role: deep-dive
+      verified: true
 
 - id: caching
   title: Caching
@@ -758,6 +851,15 @@
       verified: true
     - resource: caching-proxy
       locator: "Meet every requirement, then add an expiry time"
+      role: alternative
+      verified: true
+    - resource: dive-into-systems
+      locator: "Sections 11.3 and 11.4, Locality and Caching"
+      role: alternative
+      verified: true
+      why: "The same idea inside one computer."
+    - resource: hello-caching
+      locator: "The whole video"
       role: alternative
       verified: true
 
@@ -861,6 +963,15 @@
       role: alternative
       verified: true
       why: "Eleven services in several languages, talking over gRPC."
+    - resource: dotnet-microservices-book
+      locator: "The introduction and the first chapters on containers and design"
+      role: deep-dive
+      verified: true
+      why: "The ideas carry over to other languages."
+    - resource: aws-design-patterns
+      locator: "Circuit breaker, saga and strangler fig"
+      role: deep-dive
+      verified: true
 
 - id: reliability-patterns
   title: Designing for failure
@@ -916,6 +1027,10 @@
       verified: true
     - resource: post-mortems-list
       locator: "The Config Errors and Database sections"
+      role: alternative
+      verified: true
+    - resource: aws-design-patterns
+      locator: "Retry with backoff and circuit breaker"
       role: alternative
       verified: true
 
@@ -1029,6 +1144,10 @@
     - resource: gregg-tools-talk
       locator: The whole talk
       role: alternative
+      verified: true
+    - resource: gregkh-rust
+      locator: "The whole keynote"
+      role: deep-dive
       verified: true
 
 - id: project-profile-hot-loop
@@ -1211,4 +1330,51 @@
     - resource: raft-talk
       locator: The whole talk
       role: alternative
+      verified: true
+
+- id: cuda
+  title: CUDA
+  area: systems
+  kind: tool
+  summary: "NVIDIA’s way to write programs that run on a graphics card, in C++ with a few additions."
+  hours: 30
+  requires: [cpp, computer-architecture]
+  recommends: [parallel-computing, performance-engineering]
+  covers:
+    - topic: "Kernels and threads"
+      detail: "One function run by thousands of threads, each on its own piece."
+    - topic: "Blocks and grids"
+      detail: "How threads are grouped, and what a group can share."
+    - topic: "Memory"
+      detail: "The host, the device, and the small fast memory in between."
+    - topic: "Races and atomics"
+      detail: "When two threads write to the same place."
+    - topic: "Measuring"
+      detail: "Finding whether you wait on sums or on memory."
+    - topic: "When not to"
+      detail: "Libraries that already do it, and work that a GPU does badly."
+  resources:
+    - resource: cuda-guide
+      locator: "Introduction and Programming Model"
+      role: primary
+      verified: true
+    - resource: fcc-cuda
+      locator: "The whole course, typing along"
+      role: primary
+      verified: true
+    - resource: nvidia-cuda-class
+      locator: "The modern C++ way, after the basics"
+      role: alternative
+      verified: true
+    - resource: cuda-refresher
+      locator: "The whole post"
+      role: alternative
+      verified: true
+    - resource: gpu-puzzles
+      locator: "All the puzzles, in a free notebook with a GPU"
+      role: deep-dive
+      verified: true
+    - resource: cuda-samples
+      locator: "Introduction, then one from Concepts and Techniques"
+      role: deep-dive
       verified: true

@@ -33,6 +33,11 @@
       locator: "Problem sets 1 to 9, all with solutions"
       role: alternative
       verified: true
+    - resource: beck-complex
+      locator: "Start to finish; it builds up to the residue theorem"
+      role: alternative
+      verified: true
+      why: "Written for people who haven’t taken real analysis."
 
 - id: ordinary-differential-equations
   title: Ordinary differential equations
@@ -96,6 +101,10 @@
     - resource: mit-18303-psets
       locator: "Problem Sets 1–6, with solutions"
       role: alternative
+      verified: true
+    - resource: fnc-book
+      locator: "Chapters 11 and 12, on solving diffusion and advection equations by computer"
+      role: deep-dive
       verified: true
 
 - id: abstract-algebra
@@ -166,6 +175,10 @@
       locator: "Assignments 1–8; no solutions"
       role: alternative
       verified: true
+    - resource: fnc-book
+      locator: "Chapters 1–6, with code in Julia, MATLAB or Python"
+      role: alternative
+      verified: true
 
 - id: topology
   title: Topology
@@ -198,6 +211,10 @@
       role: alternative
       verified: true
       why: "A searchable database of counterexamples."
+    - resource: topology-without-tears
+      locator: "Read in order, with the author’s videos on writing proofs"
+      role: alternative
+      verified: true
 
 - id: functional-analysis
   title: Functional analysis
@@ -231,6 +248,10 @@
       locator: "The full set of notes; the course has no textbook"
       role: alternative
       verified: true
+    - resource: hunter-applied-analysis
+      locator: "Chapters 5, 6 and 8: Banach spaces, Hilbert spaces and bounded operators"
+      role: alternative
+      verified: true
 
 - id: linear-programming
   title: Linear programming
@@ -261,6 +282,10 @@
       verified: true
     - resource: mit-6046-lp
       locator: "The whole lecture"
+      role: alternative
+      verified: true
+    - resource: hildebrand-or
+      locator: "The parts on linear programming, with examples in Excel and Python"
       role: alternative
       verified: true
 
@@ -297,6 +322,10 @@
       verified: true
     - resource: simpy-examples
       locator: "Bank Renege and Machine Shop"
+      role: alternative
+      verified: true
+    - resource: hildebrand-or
+      locator: "Linear, then integer programming, with the worked examples"
       role: alternative
       verified: true
 

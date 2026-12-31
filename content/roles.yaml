@@ -275,6 +275,34 @@
     hire: [probability, statistics, linear-algebra, calculus, stochastic-processes, time-series, programming-basics, pandas, machine-learning, financial-markets, derivatives, algorithm-practice, project-backtest]
     firstYear: [stochastic-calculus, optimization, portfolio-theory, bayesian-statistics, cpp]
     extra: [deep-learning, reinforcement-learning, econometrics, latex]
+  evidence:
+    postings: 44
+    region: "Global, mixed levels, some for graduates (2 in India)"
+    collected: 2026-12
+    note: "These 44 listings come from 11 companies' own job boards. Programming, nearly always Python (84%), statistics (70%) and machine learning (70%) lead. C++ is in 61%, often as an alternative to Python, so it waits for the first year. 73% mention a PhD, though not always as a must. Probability is rarely written down (11%) but interviews test it, so it stays on the hiring list by judgement. The firms are nearly all trading firms abroad. 3 of the 44 are senior, staff, lead or principal roles, and 11 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 44
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 2 are in India."
+    tagged: 44
+    titles: ["Quantitative researcher", "Graduate quantitative researcher", "Quantitative research intern", "Equity quantitative researcher"]
+    experience: "3 of the 44 are senior, staff, lead or principal roles, and 11 are for interns or new graduates."
+    doing:
+      - "Look for patterns in market data that might predict prices."
+      - "Test an idea on past data, and try hard to prove it wrong."
+      - "Work with traders and developers to put the ones that survive into use."
+      - "Read new research and try what looks useful."
+    asks:
+      - { skill: "Python or other programming", listings: 37 }
+      - { skill: "PhD mentioned", listings: 32 }
+      - { skill: "Statistics", listings: 31 }
+      - { skill: "Machine learning", listings: 31 }
+      - { skill: "Signals or prediction", listings: 31 }
+      - { skill: "C++", listings: 27 }
+      - { skill: "Financial markets", listings: 23 }
+      - { skill: "Options and derivatives", listings: 20 }
+      - { skill: "Time series", listings: 11 }
 
 - id: quant-developer
   title: Quant developer
@@ -282,9 +310,37 @@
   summary: Builds the fast, correct systems quants and traders run on. Pricing libraries, backtesters, market data and execution.
   projects: {beginner: project-options-pricer, intermediate: project-order-book, advanced: project-low-latency}
   tiers:
-    hire: [cpp, linear-structures, hash-tables, trees-heaps, algorithm-practice, concurrency, os-processes-memory, probability, financial-markets, git, shell-tools, project-order-book]
-    firstYear: [derivatives, networking, programming-basics, pandas, testing-debugging, messaging]
+    hire: [cpp, programming-basics, linear-structures, hash-tables, trees-heaps, algorithm-practice, concurrency, os-processes-memory, probability, financial-markets, git, shell-tools, project-order-book]
+    firstYear: [derivatives, networking, performance-engineering, pandas, testing-debugging, messaging]
     extra: [stochastic-processes, distributed-systems, time-series]
+  evidence:
+    postings: 31
+    region: "Global, mixed levels (1 in India)"
+    collected: 2026-12
+    note: "These 31 listings come from 10 companies' own job boards. Python (77%) and C++ (68%) both lead, and speed comes up in 81%. Linux is in 42% and statistics in 45%. Data structures are named less (26%) but interviews test them. The firms are nearly all trading firms abroad. 1 of the 31 are senior, staff, lead or principal roles, and 4 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 31
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 31
+    titles: ["Quantitative developer", "Junior quantitative developer", "Software engineer, trading systems", "Quantitative developer intern"]
+    experience: "1 of the 31 are senior, staff, lead or principal roles, and 4 are for interns or new graduates."
+    doing:
+      - "Turn a researcher’s idea into code that is fast and never wrong about money."
+      - "Build pricing, risk and order systems."
+      - "Feed clean market data to everyone who needs it."
+      - "Find and remove delays, down to millionths of a second at some firms."
+    asks:
+      - { skill: "Speed and performance", listings: 25 }
+      - { skill: "Python or other programming", listings: 24 }
+      - { skill: "C++", listings: 21 }
+      - { skill: "Statistics", listings: 14 }
+      - { skill: "Linux", listings: 13 }
+      - { skill: "Financial markets", listings: 10 }
+      - { skill: "Data structures and algorithms", listings: 8 }
+      - { skill: "Concurrency", listings: 6 }
+      - { skill: "SQL", listings: 6 }
 
 - id: risk-analyst
   title: Risk analyst
@@ -523,9 +579,37 @@
   summary: Designs systems for customers or teams on a cloud platform, and explains the trade-offs to people who'll pay for them.
   projects: {beginner: project-static-site-cloud, intermediate: project-architecture-doc, advanced: project-resilient-cloud}
   tiers:
-    hire: [system-design, cloud-basics, cloud-architecture, cloud-networking, cloud-iam, networking, distributed-systems, rest-apis, sql, project-architecture-doc]
+    hire: [customer-discovery, demos-and-pilots, programming-basics, system-design, cloud-basics, cloud-architecture, cloud-networking, cloud-iam, networking, distributed-systems, rest-apis, sql, project-architecture-doc]
     firstYear: [azure, gcp, infrastructure-as-code, observability]
     extra: [kubernetes, data-warehousing, caching, partitioning-replication, reliability-patterns]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (1 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 42 companies' own job boards. In these listings the job is as much about customers as systems. Demos or trial projects (72%) and finding out what a customer needs (70%) lead, ahead of programming (52%) and cloud (43%), so both joined the hiring list. 87% mention AI. The boards are mostly software companies selling their own product. An architect inside a bank or an IT services firm does more design and less selling. 20 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 60
+    titles: ["Solutions architect", "Senior solutions architect", "Partner solutions architect", "Cloud solutions architect"]
+    experience: "20 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Find out what the customer really needs, and what they already run."
+      - "Draw a design they can afford and look after."
+      - "Show that it works with a demo or a small trial."
+      - "Tell the product team what keeps getting in the way."
+    asks:
+      - { skill: "AI", listings: 52 }
+      - { skill: "Demos and trial projects", listings: 43 }
+      - { skill: "Finding out what customers need", listings: 42 }
+      - { skill: "Programming", listings: 31 }
+      - { skill: "Cloud platforms", listings: 26 }
+      - { skill: "Azure", listings: 22 }
+      - { skill: "SQL", listings: 18 }
+      - { skill: "Kubernetes", listings: 18 }
+      - { skill: "APIs", listings: 13 }
 
 - id: product-manager
   title: Product manager
@@ -862,10 +946,37 @@
   summary: Designs the digital logic inside chips, written in Verilog and checked in simulation. Hires mostly electronics graduates, at chip companies and design-services firms.
   projects: {beginner: project-verilog-basics, intermediate: project-chip-design, advanced: project-riscv-soc}
   tiers:
-    hire: [digital-logic, computer-architecture, verilog, design-verification, project-chip-design, shell-tools]
+    hire: [digital-logic, computer-architecture, verilog, design-verification, project-chip-design, shell-tools, programming-basics]
     firstYear: [asic-flow, git]
-    extra: [programming-basics, c-and-memory]
+    extra: [c-and-memory, cpp]
   search: VLSI design engineer fresher
+  evidence:
+    postings: 58
+    region: "Global, mixed levels (3 in India)"
+    collected: 2026-12
+    note: "These 58 listings come from 16 companies' own job boards. The sample covers design, verification and physical design together. Verilog or SystemVerilog (84%) leads, then scripting, mostly Python and Tcl (74%), the steps from code to layout (74%) and verification (59%). Scripting moved to the hiring list because of these listings. India hires many chip engineers whose jobs aren’t on these boards, so check Naukri too. 18 of the 58 are senior, staff, lead or principal roles, and 9 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 58
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 3 are in India."
+    tagged: 58
+    titles: ["RTL design engineer", "Design verification engineer", "ASIC engineer", "Physical design engineer", "DFT engineer"]
+    experience: "18 of the 58 are senior, staff, lead or principal roles, and 9 are for interns or new graduates."
+    doing:
+      - "Write the logic for part of a chip, and argue about speed, power and area."
+      - "Build tests that try to break it before it’s made."
+      - "Fix paths that are too slow to meet the clock."
+      - "Help bring up the first chips when they come back."
+    asks:
+      - { skill: "Verilog or SystemVerilog", listings: 49 }
+      - { skill: "Scripting (Python, Tcl)", listings: 43 }
+      - { skill: "Synthesis, timing or layout", listings: 43 }
+      - { skill: "Verification", listings: 34 }
+      - { skill: "Shell scripts", listings: 31 }
+      - { skill: "Computer architecture", listings: 16 }
+      - { skill: "Digital logic", listings: 15 }
+      - { skill: "C++", listings: 12 }
 
 - id: game-developer
   title: Game developer
@@ -927,10 +1038,37 @@
   summary: Checks who a bank's customers are and investigates transactions that look like money laundering, then writes up what should be reported. Banks, fintechs and the firms that run their operations hire for it.
   projects: {beginner: project-excel-dashboard, intermediate: project-transaction-monitoring, advanced: project-aml-detection-model}
   tiers:
-    hire: [aml-kyc, financial-markets, spreadsheets, sql, project-transaction-monitoring]
-    firstYear: [accounting, statistics, data-visualization, risk-management]
-    extra: [pandas, machine-learning]
+    hire: [aml-kyc, financial-markets, spreadsheets, technical-writing, project-transaction-monitoring]
+    firstYear: [sql, accounting, statistics, data-visualization, risk-management]
+    extra: [pandas, machine-learning, blockchain-basics]
   search: KYC AML analyst
+  evidence:
+    postings: 26
+    region: "Global, mixed levels (1 in India)"
+    collected: 2026-12
+    note: "These 26 listings come from 12 companies' own job boards. Checking customers and money laundering is the job itself (96%). Writing clear case notes (85%) and sanctions checks (58%) come next. Only 12% name SQL, so it moved to the first year. 54% mention crypto, because crypto exchanges are a large part of this sample. 46% name a certificate such as CAMS or ICA. 9 of the 26 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 26
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 26
+    titles: ["KYC analyst", "AML analyst", "AML investigator", "Sanctions operations analyst", "Financial crime analyst"]
+    experience: "9 of the 26 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Check who a customer is and where their money comes from."
+      - "Look into alerts, and decide which are harmless."
+      - "Write up suspicious cases so that someone else can follow every step."
+      - "Look deeper at high-risk customers, companies and countries."
+    asks:
+      - { skill: "KYC and anti-money-laundering", listings: 25 }
+      - { skill: "Clear written cases", listings: 22 }
+      - { skill: "Sanctions and political exposure", listings: 15 }
+      - { skill: "Crypto", listings: 14 }
+      - { skill: "A certificate such as CAMS or ICA", listings: 12 }
+      - { skill: "Compliance rules", listings: 7 }
+      - { skill: "SQL", listings: 3 }
+      - { skill: "Spreadsheets", listings: 1 }
 
 - id: analog-design-engineer
   title: Analog design engineer
@@ -1655,3 +1793,388 @@
     hire: [python-depth, statistics, machine-learning, llm-apis, llm-evaluation, ai-safety, project-red-team-llm]
     firstYear: [ai-agents, experiments, interpretability, ai-security, pytorch]
     extra: [reinforcement-learning, fine-tuning, transformers, data-visualization]
+
+# Added from company job boards, 31 December 2026
+- id: fraud-data-scientist
+  title: Fraud data scientist
+  family: finance
+  summary: "Finds stolen cards, fake accounts and scams in the data, and stops them without blocking honest customers."
+  search: fraud analytics
+  projects: {beginner: project-transaction-monitoring, intermediate: project-credit-scorecard, advanced: project-aml-detection-model}
+  tiers:
+    hire: [programming-basics, sql, statistics, machine-learning, pandas, data-visualization, experiments, project-transaction-monitoring]
+    firstYear: [feature-engineering, aml-kyc, linear-models, detection-engineering, risk-management]
+    extra: [graph-algorithms, mlops, deep-learning, blockchain-basics, security-fundamentals]
+  evidence:
+    postings: 41
+    region: "Global, mostly senior (1 in India)"
+    collected: 2026-12
+    note: "These 41 listings come from 23 companies' own job boards. Programming, nearly always Python (66%), and SQL (61%) lead, then statistics (51%) and machine learning (46%). 39% mention rules, which are still used beside models. The sample mixes data scientists with fraud and risk analysts. 27 of the 41 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 41
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 41
+    titles: ["Data scientist, fraud", "Fraud analyst", "Risk and fraud analyst", "Machine learning engineer, fraud"]
+    experience: "27 of the 41 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Look for new patterns of fraud in payments, sign-ups and logins."
+      - "Build models and rules that score each transaction or account."
+      - "Measure how much fraud got through, and how many good customers were blocked by mistake."
+      - "Explain what changed to product, operations and engineering teams."
+    asks:
+      - { skill: "Python or other programming", listings: 27 }
+      - { skill: "SQL", listings: 25 }
+      - { skill: "Statistics", listings: 21 }
+      - { skill: "Machine learning", listings: 19 }
+      - { skill: "Rules engines or rules", listings: 16 }
+      - { skill: "Experiments and A/B tests", listings: 14 }
+      - { skill: "KYC and anti-money-laundering", listings: 12 }
+      - { skill: "Charts and dashboards", listings: 9 }
+
+- id: network-software-engineer
+  title: Network software engineer
+  family: software
+  summary: "Writes the software that moves packets: load balancers, tunnels, cloud networks and the tools that watch them."
+  search: network software engineer
+  projects: {beginner: project-linux-scripts, intermediate: project-kernel-module, advanced: project-resilient-cloud}
+  tiers:
+    hire: [networking, cpp, go, linux-admin, os-processes-memory, concurrency, testing-debugging, git, project-kernel-module]
+    firstYear: [linux-kernel, distributed-systems, kubernetes, cloud-networking, observability, scaling-load-balancing, performance-engineering]
+    extra: [rust, cryptography, wireshark, systems-security, infrastructure-as-code]
+  evidence:
+    postings: 45
+    region: "Global, mostly senior (7 in India)"
+    collected: 2026-12
+    note: "These 45 listings come from 23 companies' own job boards. Networking itself (73%) comes first, then C++ (60%) and Go (53%), Linux (49%), Kubernetes (51%) and distributed systems (49%). 29% name packet-level work such as eBPF, XDP or DPDK. Pick Go or C++ first, since 84% ask for at least one and only 29% name both. 26 of the 45 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 45
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 7 are in India."
+    tagged: 45
+    titles: ["Software engineer, networking", "Network software engineer", "Network infrastructure engineer", "Software engineer, network datapath"]
+    experience: "26 of the 45 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Write and tune the code that forwards, balances or encrypts traffic."
+      - "Build the services that configure thousands of machines and routes."
+      - "Find out why connections are slow or dropped, often while on call."
+      - "Automate changes so that nobody has to edit routers by hand."
+    asks:
+      - { skill: "Networking", listings: 33 }
+      - { skill: "C++", listings: 27 }
+      - { skill: "Go", listings: 24 }
+      - { skill: "Kubernetes", listings: 23 }
+      - { skill: "Linux", listings: 22 }
+      - { skill: "Distributed systems", listings: 22 }
+      - { skill: "Rust", listings: 16 }
+      - { skill: "Performance", listings: 16 }
+      - { skill: "Packet-level work (eBPF, XDP, DPDK)", listings: 13 }
+
+- id: data-center-technician
+  title: Data centre technician
+  family: infra
+  summary: "Keeps the machines behind the internet running: racks, cables, failed parts and the Linux tools that find them. One of the few computing jobs that asks for hands more than code."
+  search: data center technician
+  projects: {beginner: project-linux-scripts, intermediate: project-homelab, advanced: project-monitoring-stack}
+  tiers:
+    hire: [linux-admin, networking, shell-tools, computer-architecture, technical-writing, jira, project-homelab]
+    firstYear: [programming-basics, observability, incident-management, log-analysis, process-improvement]
+    extra: [power-systems, ansible, digital-logic, security-fundamentals, parallel-computing]
+  evidence:
+    postings: 42
+    region: "Global, mixed levels (1 in India)"
+    collected: 2026-12
+    note: "These 42 listings come from 20 companies' own job boards. Racks and hardware (71%), networking and cabling (79%) and Linux (69%) lead. 69% mention shifts, weekends or being on call, and 50% mention lifting or physical work. Python or shell scripts help you move up to engineer. 6 of the 42 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 42
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 42
+    titles: ["Data center technician", "Data center operations engineer", "Data center engineer", "Data center hardware technician"]
+    experience: "6 of the 42 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Rack, cable and switch on new servers."
+      - "Trace a failure to a disk, a cable or a power supply, and replace it."
+      - "Keep an exact record of what is where, and of every change."
+      - "Work with suppliers, and with engineers who may be on another continent."
+    asks:
+      - { skill: "Clear written records", listings: 35 }
+      - { skill: "Networking and cabling", listings: 33 }
+      - { skill: "Racks and server hardware", listings: 30 }
+      - { skill: "Linux", listings: 29 }
+      - { skill: "Shift or on-call work", listings: 29 }
+      - { skill: "Shell scripts", listings: 22 }
+      - { skill: "Handling incidents", listings: 22 }
+      - { skill: "Programming", listings: 18 }
+
+- id: technical-account-manager
+  title: Technical account manager
+  family: product
+  summary: "Looks after a few large customers once they have bought: gets them set up, spots trouble early and speaks for them inside the company."
+  search: technical account manager
+  projects: {beginner: project-support-runbook, intermediate: project-customer-pilot, advanced: project-program-plan}
+  tiers:
+    hire: [customer-discovery, technical-writing, incident-management, rest-apis, sql, cloud-basics, program-management, project-support-runbook]
+    firstYear: [demos-and-pilots, observability, networking, product-management, programming-basics]
+    extra: [kubernetes, data-warehousing, salesforce, developer-education, security-fundamentals]
+  evidence:
+    postings: 57
+    region: "Global, mixed levels (4 in India)"
+    collected: 2026-12
+    note: "These 57 listings come from 33 companies' own job boards. 72% mention keeping customers using the product and renewing. Escalations and incidents (61%) and finding out what customers need (49%) come next, then SQL (37%), programming (37%) and cloud (35%). The product decides which technical skills matter most. 16 of the 57 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 57
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 4 are in India."
+    tagged: 57
+    titles: ["Technical account manager", "Customer success engineer", "Senior technical account manager"]
+    experience: "16 of the 57 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Be the person a customer calls, and know their setup better than anyone."
+      - "Plan the first months with the customer and check they get what they paid for."
+      - "Chase a serious problem through support and engineering until it’s fixed."
+      - "Bring what customers ask for back to the product team."
+    asks:
+      - { skill: "Adoption, renewals and retention", listings: 41 }
+      - { skill: "Escalations", listings: 35 }
+      - { skill: "Finding out what customers need", listings: 28 }
+      - { skill: "Clear writing", listings: 25 }
+      - { skill: "SQL", listings: 21 }
+      - { skill: "Programming", listings: 21 }
+      - { skill: "Cloud platforms", listings: 20 }
+      - { skill: "APIs", listings: 13 }
+
+- id: flight-software-engineer
+  title: Flight software engineer
+  family: software
+  summary: "Writes the code that flies rockets, satellites and aircraft, where a bug can’t be fixed after launch without great care."
+  search: flight software engineer
+  projects: {beginner: project-sensor-display, intermediate: project-kalman-tracker, advanced: project-rtos-device}
+  tiers:
+    hire: [cpp, c-and-memory, os-processes-memory, linux-admin, rtos, control-systems, testing-debugging, git, project-rtos-device]
+    firstYear: [state-estimation, embedded-protocols, microcontrollers, matlab, linear-algebra, programming-basics]
+    extra: [motion-planning, embedded-linux, rust, ordinary-differential-equations, formal-methods]
+  evidence:
+    postings: 39
+    region: "Global, mixed levels, some for graduates (none in India)"
+    collected: 2026-12
+    note: "These 39 listings come from 12 companies' own job boards. C++ (79%) leads, with Python (56%) for tools and tests. Control (38%), real-time systems (36%) and state estimation (31%) are split between flight software and guidance roles. 44% mention tests with real hardware in the loop. 82% mention US export rules or citizenship, so most of these jobs are closed to people without US status. Look for space, drone and aviation companies in your own country. 12 of the 39 are senior, staff, lead or principal roles, and 9 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 39
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. None is in India."
+    tagged: 39
+    titles: ["Flight software engineer", "GNC engineer", "Flight software intern", "Guidance, navigation and control engineer"]
+    experience: "12 of the 39 are senior, staff, lead or principal roles, and 9 are for interns or new graduates."
+    doing:
+      - "Write real-time code that reads sensors and moves engines, fins or wheels."
+      - "Turn guidance and control maths into software that always finishes on time."
+      - "Test it in simulation, then with the real hardware connected."
+      - "Read the telemetry after a flight and explain anything odd."
+    asks:
+      - { skill: "C++", listings: 31 }
+      - { skill: "Python or other programming", listings: 22 }
+      - { skill: "Operating system internals", listings: 19 }
+      - { skill: "Linux", listings: 18 }
+      - { skill: "Hardware-in-the-loop tests", listings: 17 }
+      - { skill: "Control systems", listings: 15 }
+      - { skill: "Real-time systems", listings: 14 }
+      - { skill: "State estimation", listings: 12 }
+      - { skill: "MATLAB or Simulink", listings: 11 }
+
+- id: product-marketing-manager
+  title: Product marketing manager
+  family: business
+  summary: "Works out who a product is for and how to say why it matters, then helps sales tell the same story."
+  search: product marketing manager
+  projects: {beginner: project-product-teardown, intermediate: project-market-sizing, advanced: project-campaign}
+  tiers:
+    hire: [marketing-fundamentals, customer-discovery, product-management, technical-writing, demos-and-pilots, digital-marketing, project-product-teardown]
+    firstYear: [web-analytics, spreadsheets, experiments, salesforce, problem-structuring]
+    extra: [sql, developer-education, ux-design, llm-basics]
+  evidence:
+    postings: 60
+    region: "Global, mostly senior (2 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Positioning, messaging or go-to-market is in 100% of them, launches in 90% and helping sales in 70%. 58% mention analytics. Interviewing customers is named less often (25%) but the positioning comes from it, so it’s on the hiring list by judgement. 33 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 2 are in India."
+    tagged: 60
+    titles: ["Product marketing manager", "Senior product marketing manager", "Product marketing lead"]
+    experience: "33 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Write down who the product is for, what it replaces and why it’s better."
+      - "Plan launches with product, sales and design."
+      - "Make the pages, demos and comparison sheets that sales uses."
+      - "Keep an eye on competitors, and check whether the message worked."
+    asks:
+      - { skill: "Positioning, messaging or go-to-market", listings: 60 }
+      - { skill: "Launches", listings: 54 }
+      - { skill: "Helping sales", listings: 42 }
+      - { skill: "Analytics", listings: 35 }
+      - { skill: "Demos", listings: 25 }
+      - { skill: "AI agents or LLM products", listings: 21 }
+      - { skill: "Product management", listings: 19 }
+      - { skill: "Customer interviews", listings: 15 }
+
+- id: sales-development-representative
+  title: Sales development representative
+  family: business
+  summary: "Finds companies that might need the product and books the first meeting. A common first job in software sales, and one that asks for no degree in computing."
+  search: sales development representative
+  projects: {beginner: project-market-sizing, intermediate: project-sales-forecast, advanced: project-demo-app}
+  tiers:
+    hire: [customer-discovery, marketing-fundamentals, salesforce, technical-writing, spreadsheets, project-market-sizing]
+    firstYear: [demos-and-pilots, web-analytics, digital-marketing, product-management]
+    extra: [cloud-basics, llm-basics, security-fundamentals, web-http]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (1 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. 97% mention outbound work, prospecting or building a pipeline. Salesforce or another sales tool is in 80%. The technical stops here come from the products being sold, so learn the one your target company makes. Few listings ask for a technical skill, and that is why this route is short. 2 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. One is in India."
+    tagged: 60
+    titles: ["Sales development representative", "Business development representative", "Enterprise sales development representative"]
+    experience: "2 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Research companies and work out who there has the problem you solve."
+      - "Write, call and message them, and learn from who answers."
+      - "Ask good questions, and pass on only the leads that fit."
+      - "Keep the sales system up to date so nobody drops a customer."
+    asks:
+      - { skill: "Reaching new customers", listings: 58 }
+      - { skill: "Salesforce or other sales tools", listings: 48 }
+      - { skill: "Salesforce by name", listings: 47 }
+      - { skill: "Positioning or go-to-market", listings: 32 }
+      - { skill: "AI tools", listings: 17 }
+      - { skill: "Discovery questions", listings: 16 }
+      - { skill: "Demos", listings: 8 }
+
+- id: accountant
+  title: Accountant
+  family: finance
+  summary: "Keeps a company’s books right: closes each month, checks every balance and gets the numbers ready for the auditors."
+  search: accountant fresher
+  projects: {beginner: project-excel-dashboard, intermediate: project-ratio-analysis, advanced: project-financial-model}
+  tiers:
+    hire: [accounting, spreadsheets, corporate-finance, technical-writing, business-processes, project-ratio-analysis]
+    firstYear: [process-improvement, sap-basics, sql, bi-tools]
+    extra: [security-compliance, rpa-uipath, data-visualization, risk-management]
+  evidence:
+    postings: 59
+    region: "Global, mostly senior (4 in India)"
+    collected: 2026-12
+    note: "These 59 listings come from 57 companies' own job boards. Closing the books (83%), reconciling accounts (90%) and spreadsheets (66%) lead. 83% name an accounting system such as NetSuite, SAP or Oracle, and 73% a professional qualification such as the CPA, so many of these aren’t first jobs. Indian companies will expect Tally, GST and Indian accounting standards, which this global sample can’t show. 37 of the 59 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 59
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. 4 are in India."
+    tagged: 59
+    titles: ["Accountant", "Senior accountant", "Staff accountant", "Revenue accountant", "General ledger accountant"]
+    experience: "37 of the 59 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Close the books each month and explain what moved."
+      - "Match the ledger to the bank, line by line."
+      - "Prepare the papers an auditor will ask for."
+      - "Replace a slow manual step with something that runs itself."
+    asks:
+      - { skill: "Accounting", listings: 59 }
+      - { skill: "Reconciling accounts", listings: 53 }
+      - { skill: "Closing the books", listings: 49 }
+      - { skill: "An accounting system", listings: 49 }
+      - { skill: "CPA, CA or ACCA", listings: 43 }
+      - { skill: "Spreadsheets", listings: 39 }
+      - { skill: "Better processes", listings: 29 }
+      - { skill: "SAP by name", listings: 10 }
+      - { skill: "SQL", listings: 8 }
+
+- id: hardware-test-engineer
+  title: Hardware test engineer
+  family: hardware
+  summary: "Proves that a board or a machine works before a customer gets it, by building the test bench and the scripts that run it."
+  search: hardware test engineer
+  projects: {beginner: project-circuit-sim, intermediate: project-sensor-display, advanced: project-mixed-signal}
+  tiers:
+    hire: [circuit-analysis, programming-basics, analog-electronics, digital-logic, technical-writing, testing-debugging, project-sensor-display]
+    firstYear: [pcb-design, embedded-protocols, microcontrollers, matlab, linux-admin, log-analysis]
+    extra: [communication-systems, electromagnetics, control-systems, power-electronics, cpp, statistics]
+  evidence:
+    postings: 43
+    region: "Global, mixed levels (none in India)"
+    collected: 2026-12
+    note: "These 43 listings come from 20 companies' own job boards. 84% mention automated tests, Python or LabVIEW, and 70% mention building benches, stations or fixtures. Lab tools and schematics (58%) and circuit boards (44%) come next. 42% mention US export rules or citizenship, so those jobs need US status. 15 of the 43 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 43
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. None is in India."
+    tagged: 43
+    titles: ["Hardware test engineer", "Electrical test engineer", "Avionics test engineer", "Integration and test engineer"]
+    experience: "15 of the 43 are senior, staff, lead or principal roles, and none is for interns or new graduates."
+    doing:
+      - "Write the plan: what to measure, and what counts as a pass."
+      - "Build a bench or fixture, with power, sensors and wiring."
+      - "Write scripts that run the test and save every reading."
+      - "Find the cause when a unit fails, with the designers."
+    asks:
+      - { skill: "Automated tests, Python or LabVIEW", listings: 36 }
+      - { skill: "Python or other programming", listings: 32 }
+      - { skill: "Benches, stations and fixtures", listings: 30 }
+      - { skill: "Lab tools and schematics", listings: 25 }
+      - { skill: "Clear test records", listings: 20 }
+      - { skill: "Circuit boards", listings: 19 }
+      - { skill: "Reading logs", listings: 14 }
+      - { skill: "MATLAB", listings: 13 }
+      - { skill: "Embedded protocols (I2C, SPI, CAN)", listings: 9 }
+
+- id: simulation-engineer
+  title: Simulation engineer
+  family: software
+  summary: "Builds the virtual worlds where robots, cars and drones practise before anyone risks the real thing."
+  search: simulation engineer
+  projects: {beginner: project-pong, intermediate: project-line-follower, advanced: project-autonomous-nav}
+  tiers:
+    hire: [cpp, programming-basics, linear-algebra, robotics, game-programming, testing-debugging, git, project-autonomous-nav]
+    firstYear: [state-estimation, computer-graphics, ros, machine-learning, distributed-systems, ci-cd]
+    extra: [reinforcement-learning, computer-vision, performance-engineering, ordinary-differential-equations, docker, generative-models]
+  evidence:
+    postings: 42
+    region: "Global, mixed levels (none in India)"
+    collected: 2026-12
+    note: "These 42 listings come from 18 companies' own job boards. Python (83%), C++ (71%) and robotics (71%) lead. 60% mention physics or dynamics, and 24% name a simulator such as MuJoCo, Isaac Sim or Gazebo. Machine learning is in 38%. 19 of the 42 are senior, staff, lead or principal roles, and 5 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 42
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping most managers and repeats of one role in several cities. None is in India."
+    tagged: 42
+    titles: ["Simulation engineer", "Software engineer, simulation", "Machine learning engineer, sensor simulation", "Autonomy simulation engineer"]
+    experience: "19 of the 42 are senior, staff, lead or principal roles, and 5 are for interns or new graduates."
+    doing:
+      - "Model how a vehicle moves and what its cameras and lidar would see."
+      - "Turn real drives and flights into scenes that can be replayed."
+      - "Run thousands of scenes on every code change, and show which got worse."
+      - "Measure how far the simulation is from the real world, and close the gap."
+    asks:
+      - { skill: "Python or other programming", listings: 35 }
+      - { skill: "C++", listings: 30 }
+      - { skill: "Robotics", listings: 30 }
+      - { skill: "Physics and dynamics", listings: 25 }
+      - { skill: "State estimation", listings: 16 }
+      - { skill: "Machine learning", listings: 16 }
+      - { skill: "Distributed systems", listings: 13 }
+      - { skill: "Computer graphics", listings: 11 }
+      - { skill: "A named simulator (MuJoCo, Isaac, Gazebo)", listings: 10 }

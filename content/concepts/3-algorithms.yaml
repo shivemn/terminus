@@ -94,6 +94,10 @@
     - resource: leetcode-150
       locator: "Top Interview 150: Hashmap"
       verified: true
+    - resource: fiset-structures
+      locator: "The hash table videos"
+      role: alternative
+      verified: true
 
 - id: sorting-searching
   title: Sorting and searching
@@ -202,6 +206,10 @@
     - resource: cses-problemset
       locator: "Graph Algorithms"
       verified: true
+    - resource: fiset-graphs
+      locator: "BFS, DFS, topological sort and shortest paths"
+      role: alternative
+      verified: true
 
 - id: greedy-algorithms
   title: Greedy algorithms
@@ -265,6 +273,10 @@
       verified: true
     - resource: cses-problemset
       locator: "Dynamic Programming"
+      verified: true
+    - resource: reducible-dp
+      locator: "The whole video, before your first problem"
+      role: alternative
       verified: true
 
 - id: algorithm-practice

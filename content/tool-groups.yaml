@@ -4,11 +4,11 @@
 
 - id: languages
   title: Languages
-  tools: [programming-basics, python-depth, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab, julia, elixir, haskell]
+  tools: [programming-basics, python-depth, java, javascript, typescript, csharp, go, cpp, c-and-memory, rust, kotlin, swift, php, r-lang, scala, matlab, julia, elixir, haskell, cuda]
 
 - id: web
   title: Web frameworks
-  tools: [html-css, react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core, ruby-rails, tailwind, svelte]
+  tools: [html-css, react, angular, vue, nextjs, spring-boot, nodejs, django, fastapi, aspnet-core, ruby-rails, tailwind, svelte, laravel]
 
 - id: mobile
   title: Mobile
@@ -16,19 +16,19 @@
 
 - id: ml
   title: Data science and machine learning libraries
-  tools: [pandas, scikit-learn, pytorch, tensorflow, hugging-face, numpy, jax, mlflow]
+  tools: [pandas, scikit-learn, pytorch, tensorflow, hugging-face, numpy, jax, mlflow, polars]
 
 - id: ai-tools
   title: AI apps and automation
-  tools: [langgraph, mcp, ollama, n8n]
+  tools: [langgraph, mcp, ollama, n8n, vllm]
 
 - id: databases
   title: Databases, search and streaming
-  tools: [sql, redis, mongodb, elasticsearch, messaging, postgresql, sqlite, duckdb, neo4j]
+  tools: [sql, redis, mongodb, elasticsearch, messaging, postgresql, sqlite, duckdb, neo4j, clickhouse]
 
 - id: data
   title: Spreadsheets, BI and data engineering
-  tools: [spreadsheets, bi-tools, tableau, sas, dbt, snowflake, databricks, spark, orchestration]
+  tools: [spreadsheets, bi-tools, tableau, sas, dbt, snowflake, databricks, spark, orchestration, bigquery, flink]
 
 - id: devops
   title: Developer tools and DevOps
@@ -44,7 +44,7 @@
 
 - id: testing
   title: Testing
-  tools: [test-automation, selenium, playwright, load-testing, postman, junit, pytest]
+  tools: [test-automation, selenium, playwright, load-testing, postman, junit, pytest, cypress]
 
 - id: security
   title: Security
@@ -60,4 +60,4 @@
 
 - id: hardware-games-web3
   title: Chips, electronics, games and blockchain
-  tools: [verilog, design-verification, microcontrollers, rtos, embedded-linux, pcb-design, plc-scada, ros, game-engines, solidity]
+  tools: [verilog, design-verification, microcontrollers, rtos, embedded-linux, pcb-design, plc-scada, ros, game-engines, solidity, ltspice]

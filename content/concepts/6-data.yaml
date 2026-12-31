@@ -57,6 +57,22 @@
       locator: "All four chapters"
       verified: true
       role: alternative
+    - resource: cs50-sql
+      locator: "Lectures 0 to 3 first"
+      role: alternative
+      verified: true
+    - resource: winand-modern-sql
+      locator: "The whole talk, once you know joins and grouping"
+      role: deep-dive
+      verified: true
+    - resource: sqlnoir
+      locator: "The first beginner cases"
+      role: alternative
+      verified: true
+    - resource: 8-week-sql
+      locator: "Case Study 1, Danny’s Diner, then Pizza Runner"
+      role: alternative
+      verified: true
 
 - id: database-internals
   title: How databases work
@@ -99,6 +115,10 @@
     - resource: bustub
       locator: "The course projects: buffer pool, B+ tree index, query execution"
       verified: true
+    - resource: postgres-internals
+      locator: "Beside your own reading of a real database"
+      role: deep-dive
+      verified: true
 
 - id: statistics
   title: Statistics
@@ -130,6 +150,14 @@
       verified: true
     - resource: khan-math
       locator: "Statistics and probability"
+      verified: true
+    - resource: openintro-ims
+      locator: "Chapters 11–14, on where p-values and intervals come from"
+      role: alternative
+      verified: true
+    - resource: statquest-stats
+      locator: "Pick the video for the idea you’re stuck on"
+      role: alternative
       verified: true
 
 - id: spreadsheets
@@ -169,6 +197,10 @@
       role: alternative
       verified: true
       why: "128 exercises, sorted by skill."
+    - resource: beginning-excel
+      locator: "Chapters 1–4, with the practice at the end of each"
+      role: alternative
+      verified: true
 
 
 - id: pandas
@@ -214,6 +246,10 @@
       verified: true
     - resource: pandas-exercises
       locator: "Every folder, in order"
+      role: alternative
+      verified: true
+    - resource: python-ds-handbook
+      locator: "Chapter 3, Data Manipulation with Pandas"
       role: alternative
       verified: true
 
@@ -263,6 +299,18 @@
       role: alternative
       verified: true
       why: "Lectures by the author of the standard textbook."
+    - resource: healy-dataviz
+      locator: "Chapters 1–4"
+      role: alternative
+      verified: true
+    - resource: ggplot2-book
+      locator: "If you plot in R"
+      role: deep-dive
+      verified: true
+    - resource: makeover-monday
+      locator: "One week’s data: say what is wrong with the original, then redraw it"
+      role: alternative
+      verified: true
 
 - id: bi-tools
   title: Power BI
@@ -327,6 +375,10 @@
       verified: true
     - resource: dbt-dimensional
       locator: "Parts 1 to 7, from the source tables to a finished star schema"
+      role: alternative
+      verified: true
+    - resource: openstax-cs
+      locator: "Section 8.5, Data Warehousing, Data Lakes and Business Intelligence"
       role: alternative
       verified: true
 
@@ -396,6 +448,10 @@
       verified: true
     - resource: airflow-pipeline
       locator: "The whole tutorial, then run the same day twice and check for duplicates"
+      role: alternative
+      verified: true
+    - resource: sre-book
+      locator: "Chapter 25, Data Processing Pipelines"
       role: alternative
       verified: true
 
@@ -525,6 +581,10 @@
       locator: "The whole video; categorical data starts at 10:08"
       role: alternative
       verified: true
+    - resource: rules-of-ml
+      locator: "The rules on features"
+      role: alternative
+      verified: true
 
 - id: project-data-science
   title: "Project: answer a business question with data and a model"
@@ -589,6 +649,14 @@
       locator: "All the steps, testing your server with redis-cli"
       role: alternative
       verified: true
+    - resource: little-redis-book
+      locator: "The whole book; it’s short"
+      role: alternative
+      verified: true
+    - resource: hello-redis
+      locator: "The whole video"
+      role: deep-dive
+      verified: true
 
 - id: mongodb
   title: MongoDB
@@ -622,6 +690,10 @@
       locator: "Paste sample documents and write find and aggregate queries"
       role: alternative
       verified: true
+    - resource: little-mongodb-book
+      locator: "The whole book; it was written for an older version, so check commands against the manual"
+      role: alternative
+      verified: true
 
 - id: tableau
   title: Tableau
@@ -653,6 +725,10 @@
       verified: true
     - resource: kaggle-datasets
       locator: "Pick a dataset you care about and publish a one-page dashboard on Tableau Public"
+      verified: true
+    - resource: makeover-monday
+      locator: "Redraw one week’s chart in Tableau"
+      role: alternative
       verified: true
 
 - id: time-series
@@ -691,6 +767,10 @@
       verified: true
     - resource: kaggle-learn
       locator: "Time Series"
+      verified: true
+    - resource: openstax-data-science
+      locator: "Chapter 5, on time series and forecasting"
+      role: alternative
       verified: true
 
 - id: bayesian-statistics
@@ -760,6 +840,10 @@
       locator: "Problem Sets 1–11; no solutions"
       role: alternative
       verified: true
+    - resource: moderndive
+      locator: "Chapters 7–10, on sampling, intervals and tests"
+      role: alternative
+      verified: true
 
 - id: linear-models
   title: Linear models and regression theory
@@ -793,6 +877,18 @@
       role: alternative
       verified: true
       why: "The same labs in R, SAS, Stata and other tools."
+    - resource: openintro-ims
+      locator: "Chapters 7–9, on linear and logistic regression"
+      role: alternative
+      verified: true
+    - resource: regression-other-stories
+      locator: "The free PDF, for using regression on messy, real questions"
+      role: deep-dive
+      verified: true
+    - resource: statquest-linear
+      locator: "In order"
+      role: alternative
+      verified: true
 
 - id: multivariate-analysis
   title: Multivariate analysis
@@ -1183,6 +1279,10 @@
       locator: Quick Start, then Sequence objects and Sequence Input/Output
       role: alternative
       verified: true
+    - resource: modern-stats-biology
+      locator: "Testing, then High-Throughput Count Data"
+      role: alternative
+      verified: true
 
 - id: postgresql
   title: PostgreSQL
@@ -1226,6 +1326,10 @@
       verified: true
     - resource: pg-backup
       locator: The whole chapter
+      role: deep-dive
+      verified: true
+    - resource: postgres-internals
+      locator: "Start with the chapters on query processing and concurrency control"
       role: deep-dive
       verified: true
 
@@ -1379,6 +1483,18 @@
       locator: "All 100; try each before opening its solution"
       role: alternative
       verified: true
+    - resource: python-ds-handbook
+      locator: "Chapter 2, Introduction to NumPy"
+      role: alternative
+      verified: true
+    - resource: from-python-to-numpy
+      locator: "The parts on vectorisation"
+      role: deep-dive
+      verified: true
+    - resource: tensor-puzzles
+      locator: "The first ten; the same broadcasting rules apply"
+      role: alternative
+      verified: true
 
 - id: project-kv-store
   title: "Project: a key-value store that survives a crash"
@@ -1435,4 +1551,160 @@
     - resource: rocksdb-overview
       locator: The whole page
       role: alternative
+      verified: true
+
+- id: polars
+  title: Polars
+  area: data
+  kind: tool
+  summary: "A fast DataFrame library for Python. You describe the whole query first and it finds a quicker way to run it."
+  hours: 8
+  requires: [python-depth]
+  recommends: [pandas, numpy]
+  covers:
+    - topic: "DataFrames and expressions"
+      detail: "Saying what a column should become, in place of looping over rows."
+    - topic: "Select, filter and group"
+      detail: "The four or five verbs that do most of the work."
+    - topic: "Lazy queries"
+      detail: "Building the plan with scan and lazy, then running it with collect."
+    - topic: "Joins and windows"
+      detail: "Matching tables, and totals beside each row."
+    - topic: "Coming from pandas"
+      detail: "No index, stricter types, and nulls kept apart from NaN."
+    - topic: "Bigger files"
+      detail: "Reading Parquet, and streaming what doesn’t fit in memory."
+  resources:
+    - resource: polars-guide
+      locator: "Getting started, then Expressions and the Lazy API"
+      role: primary
+      verified: true
+    - resource: modern-polars
+      locator: "The chapters that compare Polars and pandas side by side"
+      role: primary
+      verified: true
+    - resource: mulla-polars
+      locator: "The whole video, for a first look"
+      role: alternative
+      verified: true
+    - resource: pandas-exercises
+      locator: "Redo a few of them in Polars"
+      role: deep-dive
+      verified: true
+
+- id: bigquery
+  title: BigQuery
+  area: data
+  kind: tool
+  summary: "Google Cloud’s data warehouse. You write SQL, there are no servers to run, and by default you pay for the data each query reads."
+  hours: 10
+  requires: [sql]
+  recommends: [data-warehousing, gcp]
+  covers:
+    - topic: "Projects, datasets and tables"
+      detail: "Where things live, and who can see them."
+    - topic: "How a query is charged"
+      detail: "Bytes read, and checking the estimate before you press run."
+    - topic: "Partitioned and clustered tables"
+      detail: "Laying out data so that a query reads less of it."
+    - topic: "Nested and repeated columns"
+      detail: "Lists inside a row, and UNNEST to open them."
+    - topic: "Loading data"
+      detail: "From files, from storage and from a stream."
+    - topic: "Public datasets"
+      detail: "Real tables to practise on, already loaded."
+  resources:
+    - resource: bigquery-sandbox
+      locator: "Set up the sandbox and run a query on a public dataset"
+      role: primary
+      verified: true
+    - resource: bigquery-intro
+      locator: "The overview, then partitioned tables"
+      role: primary
+      verified: true
+    - resource: bigquery-codelab
+      locator: "The whole lab"
+      role: alternative
+      verified: true
+    - resource: kaggle-learn
+      locator: "Intro to SQL, which runs on BigQuery"
+      role: deep-dive
+      verified: true
+
+- id: clickhouse
+  title: ClickHouse
+  area: data
+  kind: tool
+  summary: "An open-source database for analytics that answers questions about billions of rows fast enough to sit behind a dashboard."
+  hours: 12
+  requires: [sql]
+  recommends: [data-warehousing, storage-engines]
+  covers:
+    - topic: "Columns, parts and merges"
+      detail: "How inserted data is sorted, stored and tidied up later."
+    - topic: "The ORDER BY key"
+      detail: "The choice that decides which queries are fast."
+    - topic: "Inserting"
+      detail: "Why a thousand small inserts hurt and one big one doesn’t."
+    - topic: "Materialized views"
+      detail: "Doing the sums as data arrives."
+    - topic: "Updates and deletes"
+      detail: "Why they are costly here, and what people do about it."
+    - topic: "Where it fits"
+      detail: "Beside PostgreSQL, not in place of it."
+  resources:
+    - resource: clickhouse-intro
+      locator: "What it is, then Why is ClickHouse so fast?"
+      role: primary
+      verified: true
+    - resource: clickhouse-secrets
+      locator: "The whole talk, once you’ve run a few queries"
+      role: deep-dive
+      verified: true
+    - resource: clickhouse-samples
+      locator: "Load one sample dataset and answer three questions with it"
+      role: primary
+      verified: true
+    - resource: clickhouse-playground
+      locator: "Run queries on the loaded tables without installing anything"
+      role: alternative
+      verified: true
+
+- id: flink
+  title: Apache Flink
+  area: data
+  kind: tool
+  summary: "Works on data as it arrives, event by event, and remembers what it has seen. Used for fraud checks, live totals and alerts."
+  hours: 25
+  requires: [java, messaging]
+  recommends: [spark, distributed-systems]
+  covers:
+    - topic: "Streams and events"
+      detail: "Data that never ends, and how that changes a query."
+    - topic: "Event time and watermarks"
+      detail: "When something happened against when you heard about it."
+    - topic: "Windows"
+      detail: "Totals per minute, per session or per customer."
+    - topic: "State"
+      detail: "What the job remembers, and where it is kept."
+    - topic: "Checkpoints"
+      detail: "Starting again after a crash without counting twice."
+    - topic: "Flink SQL and the DataStream API"
+      detail: "Choosing between them."
+  resources:
+    - resource: flink-101
+      locator: "All the modules"
+      role: primary
+      verified: true
+    - resource: flink-learn
+      locator: "Learn Flink, from the overview to fault tolerance"
+      role: primary
+      verified: true
+    - resource: flink-101-video
+      locator: "The same course as a playlist"
+      role: alternative
+      verified: true
+    - resource: flink-training
+      locator: "Ride cleansing, then rides and fares"
+      role: deep-dive
       verified: true

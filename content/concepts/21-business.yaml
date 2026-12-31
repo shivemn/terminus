@@ -35,6 +35,10 @@
       locator: "The whole page"
       role: alternative
       verified: true
+    - resource: openstax-entrepreneurship
+      locator: "Chapter 6, on solving problems step by step"
+      role: alternative
+      verified: true
 
 - id: process-improvement
   title: Process improvement (Lean and Six Sigma)
@@ -100,6 +104,10 @@
       role: alternative
       verified: true
       why: "Real ads running now, searchable by company."
+    - resource: openstax-marketing
+      locator: "Chapters 1, 5 and 6: the four Ps, choosing a market, and research"
+      role: alternative
+      verified: true
 
 - id: web-analytics
   title: Web analytics (Google Analytics 4)
@@ -134,6 +142,10 @@
       role: alternative
       verified: true
       why: "Real data from Google’s own shop. Needs a Google account."
+    - resource: openstax-marketing
+      locator: "Section 16.3, Metrics Used to Evaluate the Success of Online Marketing"
+      role: alternative
+      verified: true
 
 - id: digital-marketing
   title: Digital marketing
@@ -164,6 +176,10 @@
       verified: true
     - resource: ads-transparency
       locator: "Compare the ads of three brands in one market: the offer, the words and the format"
+      role: alternative
+      verified: true
+    - resource: openstax-marketing
+      locator: "Chapter 16, on direct, online and social media marketing"
       role: alternative
       verified: true
 

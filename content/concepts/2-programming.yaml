@@ -90,6 +90,10 @@
     - resource: leetcode-150
       locator: "Top Interview 150: Backtracking"
       verified: true
+    - resource: reducible-recursion
+      locator: "The whole video"
+      role: alternative
+      verified: true
 
 - id: higher-order-programming
   title: Functions and abstraction
@@ -201,6 +205,10 @@
       locator: "All levels"
       verified: true
       role: alternative
+    - resource: know-git
+      locator: "The whole talk, once you use Git every week"
+      role: deep-dive
+      verified: true
 
 - id: oop-design
   title: Objects and design
@@ -280,6 +288,10 @@
       locator: "Pick one and do it test-first in 30 to 60 minutes"
       role: alternative
       verified: true
+    - resource: toolshop
+      locator: "Test the version with bugs by hand, and write up three of them"
+      role: alternative
+      verified: true
 
 - id: c-and-memory
   title: C and memory
@@ -313,6 +325,18 @@
       verified: true
     - resource: exercism
       locator: "C track"
+      verified: true
+    - resource: dive-into-systems
+      locator: "Chapters 1–3: C, a deeper look at C, and debugging tools"
+      role: alternative
+      verified: true
+    - resource: modern-c
+      locator: "The free PDF, once pointers make sense"
+      role: deep-dive
+      verified: true
+    - resource: sorber-c
+      locator: "The videos on pointers, malloc and free"
+      role: alternative
       verified: true
 
 - id: software-engineering
@@ -348,6 +372,10 @@
       why: "Explains why code that must last years is written differently."
     - resource: samman-katas
       locator: "Do the same kata again from scratch and compare"
+      role: alternative
+      verified: true
+    - resource: openstax-cs
+      locator: "Chapter 9, Software Engineering"
       role: alternative
       verified: true
 
@@ -391,6 +419,10 @@
       verified: true
     - resource: exercism
       locator: "Java track"
+      verified: true
+    - resource: javanotes
+      locator: "Chapters 1–5, then 7–10"
+      role: alternative
       verified: true
 
 - id: test-automation
@@ -441,6 +473,18 @@
       verified: true
     - resource: selenium-page-objects
       locator: "The whole page, for the page objects topic"
+      role: alternative
+      verified: true
+    - resource: swe-at-google
+      locator: "Chapters 11 and 12, Testing Overview and Unit Testing"
+      role: alternative
+      verified: true
+    - resource: practical-test-pyramid
+      locator: "The whole article"
+      role: alternative
+      verified: true
+    - resource: toolshop
+      locator: "Automate one purchase from search to checkout"
       role: alternative
       verified: true
 
@@ -504,6 +548,27 @@
       locator: Every example, in order, running each one yourself
       role: alternative
       verified: true
+    - resource: learn-go-with-tests
+      locator: "Go fundamentals, from Hello, World to Context"
+      role: alternative
+      verified: true
+      why: "You learn Go and testing at the same time."
+    - resource: effective-go
+      locator: "The whole page, once you can write small programs"
+      role: deep-dive
+      verified: true
+    - resource: holiday-go
+      locator: "In order, to structs, interfaces and concurrency"
+      role: alternative
+      verified: true
+    - resource: go-concurrency-patterns
+      locator: "Watch when you reach channels"
+      role: deep-dive
+      verified: true
+    - resource: gophercises
+      locator: "Start with the quiz game and the URL shortener"
+      role: alternative
+      verified: true
 
 
 - id: cpp
@@ -546,6 +611,10 @@
     - resource: exercism
       locator: "C++ track"
       verified: true
+    - resource: cpp-core-guidelines
+      locator: "Resource management (R) and functions (F), then look things up"
+      role: deep-dive
+      verified: true
 
 - id: rust
   title: Rust
@@ -579,6 +648,14 @@
       verified: true
     - resource: rustlings
       locator: "All the exercises, in order"
+      verified: true
+    - resource: rust-by-example
+      locator: "Beside the Rust book, for each new idea"
+      role: alternative
+      verified: true
+    - resource: crust-of-rust
+      locator: "Lifetimes, then smart pointers, once you’ve finished the book"
+      role: deep-dive
       verified: true
 
 - id: project-software
@@ -728,6 +805,10 @@
       role: alternative
       verified: true
       why: "Shows why these features exist, not just their syntax."
+    - resource: whirlwind-python
+      locator: "From Iterators to Modules and Packages"
+      role: alternative
+      verified: true
 
 - id: project-terminal-game
   title: 'Project: a classic game in the terminal'
@@ -890,6 +971,14 @@
       locator: "The whole tutorial"
       role: alternative
       verified: true
+    - resource: eloquent-javascript
+      locator: "The chapter on regular expressions"
+      role: alternative
+      verified: true
+    - resource: regular-expressions-info
+      locator: "The tutorial, up to lookaround"
+      role: deep-dive
+      verified: true
 
 - id: vim
   title: Vim
@@ -963,6 +1052,14 @@
       locator: "The whole video; it doesn’t cover Gradle"
       role: alternative
       verified: true
+    - resource: swe-at-google
+      locator: "Chapter 18, Build Systems and Build Philosophy"
+      role: alternative
+      verified: true
+    - resource: modern-cmake
+      locator: "Getting Started and The Basics, if you build C or C++"
+      role: deep-dive
+      verified: true
 
 - id: julia
   title: Julia
@@ -997,6 +1094,10 @@
     - resource: exercism
       locator: The Julia track
       role: primary
+      verified: true
+    - resource: think-julia
+      locator: "Start to finish"
+      role: alternative
       verified: true
 
 - id: elixir
@@ -1034,6 +1135,14 @@
     - resource: exercism
       locator: The Elixir track
       role: primary
+      verified: true
+    - resource: elixir-school
+      locator: "Basics, then Intermediate"
+      role: alternative
+      verified: true
+    - resource: joy-of-elixir
+      locator: "Parts Two and Three, if this is your first language"
+      role: alternative
       verified: true
 
 - id: haskell
@@ -1074,5 +1183,9 @@
       verified: true
     - resource: cis194
       locator: The lectures and weekly homework
+      role: alternative
+      verified: true
+    - resource: fp-course
+      locator: "Fill in the missing functions, module by module"
       role: alternative
       verified: true
