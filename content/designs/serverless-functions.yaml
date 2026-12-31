@@ -1,0 +1,290 @@
+id: serverless-functions
+title: Design a serverless platform
+like:
+- AWS Lambda
+- Cloudflare Workers
+level: advanced
+group: block
+summary: Upload a function and it runs whenever someone calls it. The platform finds a machine, starts the code
+  in its own sealed space and removes it when things go quiet.
+lesson:
+  term: Cold start
+  definition: The extra wait when no copy of the function is ready and one has to be started.
+  question: A function is called once an hour. Will most calls be fast or slow?
+  answer: Mostly slow. A copy left idle that long has usually been removed, so nearly every call starts a new one.
+stops:
+- cloud-basics
+- system-design
+- scaling-load-balancing
+- messaging
+- caching
+- systems-security
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: user
+    name: Caller
+    sub: App or website
+    kind: edge
+    icon: globe
+    x: 110
+    y: 300
+  - id: front
+    name: Front door
+    sub: Checks and limits
+    kind: service
+    icon: gateway
+    x: 410
+    y: 300
+    stop: scaling-load-balancing
+  - id: queue
+    name: Event queue
+    sub: For later work
+    kind: store
+    icon: queue
+    x: 410
+    y: 510
+    stop: messaging
+  - id: place
+    name: Placement
+    sub: Picks a machine
+    kind: service
+    icon: route
+    x: 710
+    y: 300
+  - id: warm
+    name: Ready list
+    sub: Idle copies
+    kind: store
+    icon: cache
+    x: 710
+    y: 90
+    stop: caching
+  - id: code
+    name: Function code
+    sub: Uploaded packages
+    kind: store
+    icon: code
+    x: 1010
+    y: 90
+  - id: host
+    name: Worker machines
+    sub: One sealed space each
+    kind: service
+    icon: server
+    x: 1010
+    y: 300
+    stop: systems-security
+  edges:
+  - id: user-front
+    from: user
+    to: front
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: call it
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: front-place
+    from: front
+    to: place
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: find a copy
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: place-warm
+    from: place
+    to: warm
+    pts:
+    - - 710
+      - 267
+    - - 710
+      - 123
+    label:
+      text: any ready?
+      x: 722
+      y: 199
+      anchor: start
+    two: true
+  - id: place-host
+    from: place
+    to: host
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: run
+      x: 860
+      y: 286
+      anchor: middle
+    two: true
+  - id: code-host
+    from: code
+    to: host
+    pts:
+    - - 1010
+      - 123
+    - - 1010
+      - 267
+    label:
+      text: load the code
+      x: 1022
+      y: 199
+      anchor: start
+  - id: front-queue
+    from: front
+    to: queue
+    pts:
+    - - 410
+      - 333
+    - - 410
+      - 477
+    label:
+      text: do it later
+      x: 422
+      y: 409
+      anchor: start
+    two: true
+flows:
+- id: warm
+  name: A copy is ready
+  steps:
+  - text: A request arrives. The front door checks who sent it and how many are running.
+    edges:
+    - user-front
+  - text: Placement finds an idle copy.
+    edges:
+    - front-place
+    - place-warm
+  - text: The copy runs the code and the answer goes back.
+    edges:
+    - place-host
+    - place-host
+    - front-place
+    - user-front
+    reverse:
+    - place-host
+    - front-place
+    - user-front
+- id: cold
+  name: A cold start
+  steps:
+  - text: Placement finds no idle copy.
+    edges:
+    - place-warm
+    - place-warm
+    reverse:
+    - place-warm
+  - text: It picks a machine with room, which starts a new sealed space.
+    edges:
+    - place-host
+  - text: The machine loads the function’s code.
+    edges:
+    - code-host
+  - text: The request runs. The copy is kept for a while in case another call comes.
+    nodes:
+    - host
+    - warm
+- id: later
+  name: Work for later
+  steps:
+  - text: A file was uploaded and needs a small preview. The caller doesn’t wait.
+    edges:
+    - user-front
+    - front-queue
+  - text: A worker takes it from the queue and runs the function.
+    edges:
+    - front-queue
+    - front-place
+    - place-host
+    reverse:
+    - front-queue
+  - text: If it fails, the message goes back and is tried again.
+    nodes:
+    - queue
+requirements:
+  features:
+  - Upload code and get an address for it
+  - Run on a call, a schedule or an event
+  - Grow from none to thousands of copies
+  qualities:
+  - One customer’s code can’t reach another’s
+  - Start quickly
+  - Charge only while code runs
+numbers:
+  assumption: 'Our assumption: 1,000 calls a second, 200 ms each, with 128 MB for each copy.'
+  rows:
+  - what: Running at once
+    size: 200 copies
+    how: 1,000 calls × 0.2 seconds.
+  - what: Memory
+    size: about 26 GB
+    how: 200 × 128 MB, before spare copies.
+  - what: Cold starts
+    size: 10 a second
+    how: If 1% of calls find nothing ready.
+  realScale:
+  - name: AWS Lambda
+    text: AWS says the technology behind Lambda powers more than 15 trillion function calls a month.
+    source:
+      title: Firecracker
+      publisher: Amazon Web Services
+      year: '2026'
+      url: https://firecracker-microvm.github.io/
+      verified: true
+decisions:
+- title: Seal off each customer
+  text: A small virtual machine is safer than sharing one system, and still starts in a fraction of a second.
+- title: Keep nothing between calls
+  text: Any copy can take any call. Lasting data belongs in a database.
+- title: Keep idle copies for a while
+  text: Idle memory costs money, and cold starts cost time. The waiting time is the balance between them.
+breaks:
+- what: Traffic jumps and every new copy opens a database connection.
+  fix: Limit the number of copies and share connections through a pool.
+- what: The same event is delivered twice.
+  fix: Give each event an ID and ignore one that is already done.
+companies:
+- name: AWS Lambda
+  text: At first each customer had their own machines. AWS then built Firecracker, which can start a tiny virtual
+    machine in under 125 ms with less than 5 MiB of extra memory.
+  links:
+  - title: Firecracker – Lightweight Virtualization for Serverless Computing
+    publisher: Amazon Web Services
+    year: '2018'
+    url: https://aws.amazon.com/blogs/aws/firecracker-lightweight-virtualization-for-serverless-computing/
+    verified: true
+  - title: Firecracker
+    publisher: Amazon Web Services
+    year: '2026'
+    url: https://firecracker-microvm.github.io/
+    verified: true
+- name: Cloudflare Workers
+  text: Many customers’ code runs inside one process, each in its own V8 isolate. The code starts loading during
+    the secure connection’s handshake, so it is ready when the request arrives.
+  links:
+  - title: How Workers works
+    publisher: Cloudflare
+    year: current
+    url: https://developers.cloudflare.com/workers/reference/how-workers-works/
+    verified: true
+  - title: Eliminating cold starts with Cloudflare Workers
+    publisher: Cloudflare
+    year: '2020'
+    url: https://blog.cloudflare.com/eliminating-cold-starts-with-cloudflare-workers/
+    verified: true

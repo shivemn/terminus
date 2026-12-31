@@ -56,6 +56,12 @@ export function diagramProblems(d: Design) {
     if (pts.some(([x,y], i) => x < 0 || y < 0 || x > width || y > height ||
         (i > 0 && x === pts[i-1]![0] && y === pts[i-1]![1]))) problems.push('invalid path ' + id);
   }
+  // A label past the edge of the drawing is cut off. Letters are at least this wide on average.
+  for (const { id, label: l } of edges) if (l) {
+    const w = l.text.length * 5.8;
+    const left = l.anchor === 'start' ? l.x : l.anchor === 'end' ? l.x - w : l.x - w / 2;
+    if (left < 0 || left + w > width) problems.push('label cut off ' + id);
+  }
   for (const n of nodes) {
     if (!active.has(n.id)) problems.push('unused node ' + n.id);
     if (Math.min(n.x, width - n.x) < (n.w ?? 180) / 2 || Math.min(n.y, height - n.y) < 33)

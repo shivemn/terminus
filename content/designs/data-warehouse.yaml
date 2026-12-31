@@ -1,0 +1,314 @@
+id: data-warehouse
+title: Design a data warehouse
+like:
+- BigQuery
+- Snowflake
+level: advanced
+group: block
+summary: Ask for last week’s sales from a year of orders and get an answer in seconds. The data is stored by column
+  and in blocks, so most of it is never read. Many workers share the rest.
+lesson:
+  term: Column storage
+  definition: Keeping all the values of one column together, so a query reads only the columns it needs.
+  question: A table has 20 columns of equal size. A query adds up one of them. How much does it read?
+  answer: About one twentieth of the table. Stored by row, it would have to read past the other 19 columns too.
+stops:
+- database-internals
+- bigquery
+- snowflake
+- sql
+- query-performance
+- data-warehousing
+- parallel-computing
+- storage-engines
+- orchestration
+- caching
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: user
+    name: Dashboard
+    sub: Asks in SQL
+    kind: edge
+    icon: chart
+    x: 110
+    y: 300
+    stop: sql
+  - id: plan
+    name: Query planner
+    sub: Splits up the work
+    kind: service
+    icon: route
+    x: 410
+    y: 300
+    stop: query-performance
+  - id: cat
+    name: Table catalogue
+    sub: Lowest and highest
+    kind: store
+    icon: folder
+    x: 410
+    y: 90
+    stop: data-warehousing
+  - id: work
+    name: Workers
+    sub: Read, filter, add up
+    kind: service
+    icon: server
+    x: 710
+    y: 300
+    stop: parallel-computing
+  - id: files
+    name: Column files
+    sub: Cheap storage
+    kind: store
+    icon: file
+    x: 710
+    y: 90
+    stop: storage-engines
+  - id: load
+    name: Loader
+    sub: Sorts and packs rows
+    kind: service
+    icon: upload
+    x: 1010
+    y: 90
+    stop: orchestration
+  - id: src
+    name: Source apps
+    sub: Orders, clicks
+    kind: external
+    icon: cart
+    x: 1010
+    y: 300
+  - id: cache
+    name: Result cache
+    sub: Recent answers
+    kind: store
+    icon: cache
+    x: 410
+    y: 510
+    stop: caching
+  edges:
+  - id: user-plan
+    from: user
+    to: plan
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: sales by day?
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: plan-cat
+    from: plan
+    to: cat
+    pts:
+    - - 410
+      - 267
+    - - 410
+      - 123
+    label:
+      text: which blocks?
+      x: 422
+      y: 199
+      anchor: start
+    two: true
+  - id: plan-work
+    from: plan
+    to: work
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: read these
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: work-files
+    from: work
+    to: files
+    pts:
+    - - 710
+      - 267
+    - - 710
+      - 123
+    label:
+      text: two columns
+      x: 722
+      y: 199
+      anchor: start
+    two: true
+  - id: src-load
+    from: src
+    to: load
+    pts:
+    - - 1010
+      - 267
+    - - 1010
+      - 123
+    label:
+      text: new rows
+      x: 1022
+      y: 199
+      anchor: start
+  - id: load-files
+    from: load
+    to: files
+    pts:
+    - - 920
+      - 90
+    - - 800
+      - 90
+    label:
+      text: packed blocks
+      x: 860
+      y: 76
+      anchor: middle
+  - id: files-cat
+    from: files
+    to: cat
+    pts:
+    - - 620
+      - 90
+    - - 500
+      - 90
+    label:
+      text: block facts
+      x: 560
+      y: 76
+      anchor: middle
+  - id: plan-cache
+    from: plan
+    to: cache
+    pts:
+    - - 410
+      - 333
+    - - 410
+      - 477
+    label:
+      text: asked before?
+      x: 422
+      y: 409
+      anchor: start
+    two: true
+flows:
+- id: query
+  name: A question
+  steps:
+  - text: A dashboard asks for sales by day for last week.
+    edges:
+    - user-plan
+  - text: The planner checks whether the same question was just answered.
+    edges:
+    - plan-cache
+    - plan-cache
+    reverse:
+    - plan-cache
+  - text: The catalogue knows the first and last date in each block, so the planner skips every block outside last
+      week.
+    edges:
+    - plan-cat
+    - plan-cat
+    reverse:
+    - plan-cat
+  - text: Workers share the remaining blocks and read only the date and price columns.
+    edges:
+    - plan-work
+    - work-files
+  - text: Each worker adds up its part. The parts are combined and sent back.
+    edges:
+    - work-files
+    - plan-work
+    - user-plan
+    reverse:
+    - work-files
+    - plan-work
+    - user-plan
+- id: load
+  name: New data arrives
+  steps:
+  - text: Orders arrive from the shop’s own database.
+    edges:
+    - src-load
+  - text: The loader groups many rows, sorts them by date and packs each column.
+    edges:
+    - load-files
+  - text: The lowest and highest value of each block go into the catalogue.
+    edges:
+    - files-cat
+requirements:
+  features:
+  - Answer questions in SQL over years of data
+  - Load new data all day
+  - Let many teams ask at once
+  qualities:
+  - Fast answers over billions of rows
+  - Cost follows the data read
+  - One huge query can’t block the others
+numbers:
+  assumption: 'Our assumption: 10 billion rows a day of 100 bytes, in 20 columns of equal size. The table holds
+    one year.'
+  rows:
+  - what: A year of data
+    size: 365 TB
+    how: 10 billion × 100 bytes is 1 TB a day. Packing makes it several times smaller.
+  - what: One day, two columns
+    size: 100 GB
+    how: 'Skip 364 days, then read 2 of 20 columns: 1 TB × 2 ÷ 20.'
+  - what: Time with 100 workers
+    size: about 5 seconds
+    how: 1 GB each at 200 MB a second. One worker would need more than 8 minutes.
+  realScale:
+  - name: Snowflake
+    text: Tables are split into blocks holding 50 to 500 MB of data before packing.
+    source:
+      title: Micro-partitions & Data Clustering
+      publisher: Snowflake
+      year: current
+      url: https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
+      verified: true
+decisions:
+- title: Keep storage and workers apart
+  text: Add workers for a busy hour and remove them after. The data stays where it is.
+- title: Skip before you read
+  text: Knowing the lowest and highest value in each block saves more time than faster disks.
+- title: Add rows in groups
+  text: Packed blocks are costly to change, so new rows are written in large groups.
+breaks:
+- what: Someone forgets the date filter and reads the whole year.
+  fix: Show the amount before running, and set a limit for each query.
+- what: One customer has most of the rows, so one worker gets most of the work.
+  fix: Split that customer’s rows over several workers, then add up their answers.
+companies:
+- name: BigQuery
+  text: A query becomes a tree. “Slots” at the leaves read the data and “mixers” add up the results. Storage is
+    a separate system, reached over Google’s own network.
+  links:
+  - title: BigQuery under the hood
+    publisher: Google Cloud
+    year: '2016'
+    url: https://cloud.google.com/blog/products/bigquery/bigquery-under-the-hood
+    verified: true
+- name: Snowflake
+  text: One central store holds the tables, and separate groups of machines run the queries. Each block’s range
+    of values is recorded so queries can skip it.
+  links:
+  - title: Snowflake key concepts and architecture
+    publisher: Snowflake
+    year: current
+    url: https://docs.snowflake.com/en/user-guide/intro-key-concepts
+    verified: true
+  - title: Micro-partitions & Data Clustering
+    publisher: Snowflake
+    year: current
+    url: https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions
+    verified: true

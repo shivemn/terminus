@@ -1,0 +1,272 @@
+id: experiment-platform
+title: Design an A/B testing platform
+like:
+- Spotify experiments
+level: core
+group: block
+summary: Show a new button to half the people and find out whether it helps. Everyone keeps the same version each
+  time they open the app. The result counts only people who saw it.
+lesson:
+  term: Bucket
+  definition: A small, fixed group that a person falls into, worked out from their ID.
+  question: Why not flip a coin each time someone opens the app?
+  answer: They would see different versions on different days, so you couldn’t tell which one changed what they
+    did.
+stops:
+- feature-engineering
+- statistics
+- experiments
+- messaging
+- data-warehousing
+- statistical-inference
+- product-management
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: app
+    name: App
+    sub: Shows a version
+    kind: edge
+    icon: phone
+    x: 110
+    y: 300
+  - id: conf
+    name: Settings service
+    sub: ID to bucket to version
+    kind: service
+    icon: filter
+    x: 410
+    y: 300
+    stop: experiments
+  - id: plan
+    name: Experiment plan
+    sub: Who, what, how long
+    kind: store
+    icon: file
+    x: 410
+    y: 90
+  - id: log
+    name: Event log
+    sub: Who saw what
+    kind: store
+    icon: queue
+    x: 410
+    y: 510
+    stop: messaging
+  - id: data
+    name: Results data
+    sub: Views joined to orders
+    kind: store
+    icon: database
+    x: 710
+    y: 510
+    stop: data-warehousing
+  - id: stats
+    name: Analysis
+    sub: Is it real or luck?
+    kind: service
+    icon: chart
+    x: 710
+    y: 300
+    stop: statistical-inference
+  - id: team
+    name: Product team
+    sub: Has an idea
+    kind: edge
+    icon: users
+    x: 1010
+    y: 300
+    stop: product-management
+  edges:
+  - id: team-plan
+    from: team
+    to: plan
+    pts:
+    - - 1010
+      - 267
+    - - 1010
+      - 90
+    - - 500
+      - 90
+  - id: plan-conf
+    from: plan
+    to: conf
+    pts:
+    - - 410
+      - 123
+    - - 410
+      - 267
+    label:
+      text: 50% / 50%
+      x: 422
+      y: 199
+      anchor: start
+  - id: app-conf
+    from: app
+    to: conf
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: my version?
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: app-log
+    from: app
+    to: log
+    pts:
+    - - 110
+      - 333
+    - - 110
+      - 510
+    - - 320
+      - 510
+    label:
+      text: saw version B
+      x: 122
+      y: 409
+      anchor: start
+  - id: log-data
+    from: log
+    to: data
+    pts:
+    - - 500
+      - 510
+    - - 620
+      - 510
+    label:
+      text: join
+      x: 560
+      y: 496
+      anchor: middle
+  - id: data-stats
+    from: data
+    to: stats
+    pts:
+    - - 710
+      - 477
+    - - 710
+      - 333
+    label:
+      text: by group
+      x: 722
+      y: 409
+      anchor: start
+  - id: stats-team
+    from: stats
+    to: team
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: the result
+      x: 860
+      y: 286
+      anchor: middle
+flows:
+- id: start
+  name: Starting a test
+  steps:
+  - text: The team writes down the idea, the number it should change and how long to run.
+    edges:
+    - team-plan
+  - text: The settings service learns how to split people.
+    edges:
+    - plan-conf
+- id: open
+  name: Someone opens the app
+  steps:
+  - text: The app asks which version to show.
+    edges:
+    - app-conf
+  - text: The service turns the person’s ID into a bucket. The same ID always gives the same bucket.
+    edges:
+    - app-conf
+    nodes:
+    - conf
+    reverse:
+    - app-conf
+  - text: When the button appears on screen, the app logs it.
+    edges:
+    - app-log
+- id: read
+  name: Reading the result
+  steps:
+  - text: Views are joined to what people did later.
+    edges:
+    - log-data
+  - text: The two groups are compared, with a range for how large the effect could be.
+    edges:
+    - data-stats
+  - text: The team sees the result and decides.
+    edges:
+    - stats-team
+requirements:
+  features:
+  - Split people into groups
+  - Change the app without a new release
+  - Compare the groups fairly
+  qualities:
+  - The same person always sees the same version
+  - Tests don’t spoil each other
+  - A slow settings service never blocks the app
+numbers:
+  assumption: 'Our assumption: 20 million people a day, five opens each. 5% of people buy, and we want to notice
+    a change to 5.5%.'
+  rows:
+  - what: Settings requests
+    size: about 1,160 a second
+    how: 100 million opens a day. Keep the answer on the phone in case the service is down.
+  - what: People needed
+    size: about 30,000 in each group
+    how: 'A common rule: 16 × 5% × 95% ÷ (0.5%)². Smaller effects need many more people.'
+  - what: Events
+    size: at least 100 million a day
+    how: One for each view. Log it only when the person could really see the change.
+  realScale:
+  - name: Spotify
+    text: Events from the old testing system grew to almost 25% of all the events it logged.
+    source:
+      title: Spotify’s New Experimentation Platform (Part 1)
+      publisher: Spotify
+      year: '2020'
+      url: https://engineering.atspotify.com/2020/10/spotifys-new-experimentation-platform-part-1
+      verified: true
+decisions:
+- title: Work out the bucket, don’t store it
+  text: Mixing the ID with the test’s name gives the same answer on every server, with nothing to look up.
+- title: Ship a default
+  text: If the settings don’t load, the app shows the usual version.
+- title: Choose the measure before starting
+  text: Picking it afterwards makes it easy to find a “win” that is only luck.
+breaks:
+- what: People stop the test as soon as it looks good.
+  fix: Fix the length in advance, or use a method made for looking early.
+- what: The groups should be equal but one has far more people.
+  fix: Check the split first. A mismatch means something is broken, so don’t trust the result.
+companies:
+- name: Spotify
+  text: The app keeps defaults and fetches only the settings that differ. A person counts as part of the test only
+    once the app has used those settings.
+  links:
+  - title: Spotify’s New Experimentation Platform (Part 1)
+    publisher: Spotify
+    year: '2020'
+    url: https://engineering.atspotify.com/2020/10/spotifys-new-experimentation-platform-part-1
+    verified: true
+- name: Spotify, reusing people
+  text: People are hashed into buckets and reshuffled between tests, so the last test doesn’t colour the next one.
+    Some people are held back each quarter to measure everything together.
+  links:
+  - title: Spotify’s New Experimentation Platform (Part 2)
+    publisher: Spotify
+    year: '2020'
+    url: https://engineering.atspotify.com/2020/11/spotifys-new-experimentation-platform-part-2
+    verified: true

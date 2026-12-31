@@ -1,0 +1,308 @@
+id: git-hosting
+title: Design a service that hosts code
+like:
+- GitHub
+- GitLab
+level: advanced
+group: app
+summary: Push a commit and see it on the website a moment later. Three servers each keep a full copy. The push counts
+  once two of them have saved it, so one can fail without anyone noticing.
+lesson:
+  term: Replica
+  definition: A full copy of the same data on another machine.
+  question: A push is saved on two of three servers, then the third comes back. What must happen before it can answer
+    readers?
+  answer: It has to catch up first. Otherwise someone could read an old version and think the push was lost.
+stops:
+- git
+- distributed-systems
+- authentication
+- messaging
+- partitioning-replication
+- file-systems
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: dev
+    name: Your laptop
+    sub: git push, git pull
+    kind: edge
+    icon: laptop
+    x: 110
+    y: 300
+    stop: git
+  - id: front
+    name: Git front door
+    sub: Who are you?
+    kind: service
+    icon: gateway
+    x: 410
+    y: 300
+    stop: authentication
+  - id: map
+    name: Repository map
+    sub: Where the copies are
+    kind: store
+    icon: route
+    x: 410
+    y: 90
+  - id: jobs
+    name: After a push
+    sub: Tests, emails, search
+    kind: store
+    icon: queue
+    x: 410
+    y: 510
+    stop: messaging
+  - id: rep
+    name: Copy manager
+    sub: Writes to all three
+    kind: service
+    icon: sync
+    x: 710
+    y: 300
+    stop: partitioning-replication
+  - id: s1
+    name: Server 1
+    sub: Full repository
+    kind: store
+    icon: server
+    x: 1010
+    y: 90
+  - id: s2
+    name: Server 2
+    sub: Full repository
+    kind: store
+    icon: server
+    x: 1010
+    y: 300
+    stop: file-systems
+  - id: s3
+    name: Server 3
+    sub: Full repository
+    kind: store
+    icon: server
+    x: 1010
+    y: 510
+  edges:
+  - id: dev-front
+    from: dev
+    to: front
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: push, pull
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: front-map
+    from: front
+    to: map
+    pts:
+    - - 410
+      - 267
+    - - 410
+      - 123
+    label:
+      text: which servers?
+      x: 422
+      y: 199
+      anchor: start
+    two: true
+  - id: front-rep
+    from: front
+    to: rep
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: new commits
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: front-jobs
+    from: front
+    to: jobs
+    pts:
+    - - 410
+      - 333
+    - - 410
+      - 477
+    label:
+      text: branch moved
+      x: 422
+      y: 409
+      anchor: start
+  - id: rep-s1
+    from: rep
+    to: s1
+    pts:
+    - - 710
+      - 267
+    - - 710
+      - 90
+    - - 920
+      - 90
+    two: true
+  - id: rep-s2
+    from: rep
+    to: s2
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: save this
+      x: 860
+      y: 286
+      anchor: middle
+    two: true
+  - id: rep-s3
+    from: rep
+    to: s3
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 510
+    - - 920
+      - 510
+    two: true
+flows:
+- id: push
+  name: A push
+  steps:
+  - text: Your laptop sends only the commits the server doesn’t have.
+    edges:
+    - dev-front
+  - text: The front door checks your key and looks up the three servers.
+    edges:
+    - front-map
+    - front-map
+    reverse:
+    - front-map
+  - text: The commits go to all three at the same time.
+    edges:
+    - front-rep
+    - rep-s1
+    - rep-s2
+    - rep-s3
+  - text: Two servers confirm, so the push is accepted.
+    edges:
+    - rep-s1
+    - rep-s2
+    - front-rep
+    - dev-front
+    reverse:
+    - rep-s1
+    - rep-s2
+    - front-rep
+    - dev-front
+  - text: Tests, emails and search updates start from a queue.
+    edges:
+    - front-jobs
+- id: pull
+  name: A pull
+  steps:
+  - text: Someone pulls the project.
+    edges:
+    - dev-front
+    - front-map
+  - text: Any up-to-date copy can answer, so busy projects share the load.
+    edges:
+    - front-rep
+    - rep-s3
+    - rep-s3
+    - front-rep
+    - dev-front
+    reverse:
+    - rep-s3
+    - front-rep
+    - dev-front
+- id: down
+  name: A server fails
+  steps:
+  - text: Three requests in a row fail on server 1, so it is skipped.
+    nodes:
+    - s1
+  - text: The other two keep taking pushes and pulls.
+    edges:
+    - rep-s2
+    - rep-s3
+  - text: A new third copy is made on another server.
+    edges:
+    - rep-s2
+    nodes:
+    - rep
+    reverse:
+    - rep-s2
+requirements:
+  features:
+  - Push, pull and browse code
+  - Control who can read or write
+  - Start tests when code changes
+  qualities:
+  - Never lose an accepted push
+  - Stay up when a server fails
+  - Everyone sees the same latest commit
+numbers:
+  assumption: 'Our assumption: 10 million repositories of 100 MB on average, and 5 million pushes a day.'
+  rows:
+  - what: Storage
+    size: 3 PB
+    how: 10 million × 100 MB is 1 PB. Three copies make 3 PB.
+  - what: Pushes
+    size: about 58 a second
+    how: 5 million ÷ 86,400.
+  - what: Pulls
+    size: about 1,200 a second
+    how: If there are 20 pulls for each push. Automatic tests make many of them.
+  realScale:
+  - name: GitHub
+    text: In 2016 it stored more than 38 million repositories with at least three copies of each.
+    source:
+      title: Building resilience in Spokes
+      publisher: GitHub
+      year: '2016'
+      url: https://github.blog/engineering/infrastructure/building-resilience-in-spokes/
+      verified: true
+decisions:
+- title: Copy the repository, not the disk
+  text: Git already knows how to send commits between copies, and the copies can live on any server.
+- title: Two of three must save it
+  text: One slow or broken server doesn’t block pushes, and one failure can’t lose them.
+- title: Do the slow work later
+  text: Tests and emails wait in a queue, so the push itself is quick.
+breaks:
+- what: Two people push to the same branch at the same moment.
+  fix: Move a branch only if it still points where the pusher thought. The second person pulls first, then pushes.
+- what: Thousands of test machines clone the same project at once.
+  fix: Reuse the packed answer for repeated clones, and add copies for very busy projects.
+companies:
+- name: GitHub
+  text: Its system, first called DGit and now Spokes, keeps three copies on different servers and saves a write
+    once two confirm. Reads go to any copy.
+  links:
+  - title: Introducing DGit
+    publisher: GitHub
+    year: '2016'
+    url: https://github.blog/engineering/infrastructure/introducing-dgit/
+    verified: true
+- name: GitHub, spotting failures
+  text: It watches real requests as well as regular check-ins. Three failures in a row take a server out, and one
+    good check-in brings it back.
+  links:
+  - title: Building resilience in Spokes
+    publisher: GitHub
+    year: '2016'
+    url: https://github.blog/engineering/infrastructure/building-resilience-in-spokes/
+    verified: true

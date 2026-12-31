@@ -1,0 +1,276 @@
+id: ddos-protection
+title: Design protection from traffic floods
+like:
+- Cloudflare
+level: advanced
+group: block
+summary: Thousands of hacked devices send junk to a website at once. Spread the flood over many locations, spot
+  what the junk has in common and drop it before it reaches the site.
+lesson:
+  term: DDoS attack
+  definition: Sending so much traffic from many places at once that real visitors can’t get through.
+  question: Why not block every address that sends junk?
+  answer: There can be many thousands, some are faked, and others belong to real people. It works better to block
+    what the junk packets have in common.
+stops:
+- security-fundamentals
+- web-security
+- networking
+- linux-kernel
+- nginx
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: users
+    name: Visitors
+    sub: Real people
+    kind: edge
+    icon: users
+    x: 110
+    y: 90
+  - id: bots
+    name: Hacked devices
+    sub: Junk traffic
+    kind: external
+    icon: spider
+    x: 110
+    y: 510
+  - id: edge
+    name: Nearest location
+    sub: One address everywhere
+    kind: service
+    icon: globe
+    x: 410
+    y: 300
+    stop: networking
+  - id: filter
+    name: Packet filter
+    sub: Drops junk early
+    kind: service
+    icon: filter
+    x: 710
+    y: 300
+    stop: linux-kernel
+  - id: find
+    name: Attack finder
+    sub: Looks at samples
+    kind: service
+    icon: eye
+    x: 710
+    y: 510
+  - id: proxy
+    name: Web proxy
+    sub: Checks full requests
+    kind: service
+    icon: gateway
+    x: 1010
+    y: 300
+    stop: nginx
+  - id: site
+    name: Your site
+    sub: Hidden behind it
+    kind: external
+    icon: home
+    x: 1010
+    y: 90
+  - id: all
+    name: All locations
+    sub: Share what they learn
+    kind: service
+    icon: cloud
+    x: 1010
+    y: 510
+  edges:
+  - id: users-edge
+    from: users
+    to: edge
+    pts:
+    - - 200
+      - 90
+    - - 410
+      - 90
+    - - 410
+      - 267
+    label:
+      text: page, please
+      x: 422
+      y: 199
+      anchor: start
+  - id: bots-edge
+    from: bots
+    to: edge
+    pts:
+    - - 200
+      - 510
+    - - 410
+      - 510
+    - - 410
+      - 333
+    label:
+      text: junk
+      x: 422
+      y: 409
+      anchor: start
+  - id: edge-filter
+    from: edge
+    to: filter
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: every packet
+      x: 560
+      y: 286
+      anchor: middle
+  - id: filter-find
+    from: filter
+    to: find
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 477
+    label:
+      text: sample, rule
+      x: 722
+      y: 409
+      anchor: start
+    two: true
+  - id: filter-proxy
+    from: filter
+    to: proxy
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: clean traffic
+      x: 860
+      y: 286
+      anchor: middle
+  - id: proxy-site
+    from: proxy
+    to: site
+    pts:
+    - - 1010
+      - 267
+    - - 1010
+      - 123
+    label:
+      text: real requests
+      x: 1022
+      y: 199
+      anchor: start
+    two: true
+  - id: find-all
+    from: find
+    to: all
+    pts:
+    - - 800
+      - 510
+    - - 920
+      - 510
+    label:
+      text: warn others
+      x: 860
+      y: 496
+      anchor: middle
+    two: true
+flows:
+- id: normal
+  name: A normal visit
+  steps:
+  - text: A visitor’s request goes to the nearest location, because every location shares one address.
+    edges:
+    - users-edge
+  - text: The filter finds nothing wrong.
+    edges:
+    - edge-filter
+    - filter-proxy
+  - text: The proxy answers from its cache or asks the site.
+    edges:
+    - proxy-site
+- id: flood
+  name: A flood of packets
+  steps:
+  - text: Hacked devices around the world send junk. Each reaches the location nearest to it, so the flood is already
+      split up.
+    edges:
+    - bots-edge
+  - text: The filter sends a small sample to the attack finder.
+    edges:
+    - edge-filter
+    - filter-find
+  - text: The finder sees that the junk shares a port, a size and a pattern. It writes a rule for exactly that.
+    nodes:
+    - find
+  - text: The filter drops matching packets before the system spends time on them.
+    edges:
+    - filter-find
+    reverse:
+    - filter-find
+  - text: Other locations get the rule before the flood reaches them.
+    edges:
+    - find-all
+requirements:
+  features:
+  - Keep the site reachable during an attack
+  - Find attacks without a person
+  - Show the owner what was blocked
+  qualities:
+  - Block junk within seconds
+  - Let real visitors through
+  - Spend as little work as possible on each bad packet
+numbers:
+  assumption: 'Our assumption: an attack of 1 Tbit/s and 2 billion packets a second, spread evenly over 200 locations.'
+  rows:
+  - what: Traffic at each location
+    size: 5 Gbit/s
+    how: 1,000 Gbit/s ÷ 200. One ordinary server link can carry this.
+  - what: Packets at each location
+    size: 10 million a second
+    how: 2 billion ÷ 200. Too many for normal processing on a few cores, so drop them early.
+  - what: Samples
+    size: 1,000 a second
+    how: One packet in 10,000 is enough to see a pattern.
+  realScale:
+  - name: Cloudflare
+    text: One attack in 2024 peaked at 3.8 Tbit/s and lasted 65 seconds. It was stopped without anyone stepping
+      in.
+    source:
+      title: How Cloudflare auto-mitigated world record 3.8 Tbps DDoS attack
+      publisher: Cloudflare
+      year: '2024'
+      url: https://blog.cloudflare.com/how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack/
+      verified: true
+decisions:
+- title: Use many locations with one address
+  text: The internet splits the flood for you. No single place has to take all of it.
+- title: Drop at the lowest level
+  text: The earlier a packet is thrown away, the less work it costs.
+- title: Block the pattern, not the sender
+  text: A narrow rule stops the junk and lets real visitors on the same network through.
+breaks:
+- what: The junk looks like real page requests.
+  fix: Look at whole requests in the proxy. Limit the rate, or ask the browser to prove itself.
+- what: Attackers find the site’s real address and skip the protection.
+  fix: Make the site accept traffic only from the protection service.
+companies:
+- name: Cloudflare
+  text: Every server runs its own attack finder. It samples packets, works out a fingerprint and loads a rule into
+    the Linux kernel to drop matches. Servers pass rules to each other within a location and around the world.
+  links:
+  - title: How Cloudflare auto-mitigated world record 3.8 Tbps DDoS attack
+    publisher: Cloudflare
+    year: '2024'
+    url: https://blog.cloudflare.com/how-cloudflare-auto-mitigated-world-record-3-8-tbps-ddos-attack/
+    verified: true
+  - title: A deep-dive into Cloudflare’s autonomous edge DDoS protection
+    publisher: Cloudflare
+    year: '2021'
+    url: https://blog.cloudflare.com/deep-dive-cloudflare-autonomous-edge-ddos-protection/
+    verified: true

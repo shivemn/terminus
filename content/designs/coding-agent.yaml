@@ -1,0 +1,317 @@
+id: coding-agent
+title: Design a coding agent
+like:
+- GitHub Copilot
+- Cursor
+- Claude Code
+level: advanced
+group: app
+summary: Ask for a failing test to be fixed and follow what happens. A model suggests one step at a time, a sandbox
+  carries it out, and the result decides the next step. A person still reviews the change.
+lesson:
+  term: Agent loop
+  definition: The cycle of asking a model for the next step, doing it and showing the model what happened.
+  question: The agent says the test is fixed. What should you check before trusting it?
+  answer: Look at the test run, not the message. The log should show the test ran and passed, and the change shouldn’t
+    have deleted or weakened the test.
+stops:
+- llm-basics
+- system-design
+- ai-agents
+- llm-apis
+- embeddings
+- docker
+- git
+- ai-security
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: dev
+    name: You
+    sub: Editor or terminal
+    kind: edge
+    icon: terminal
+    x: 110
+    y: 300
+  - id: agent
+    name: Agent loop
+    sub: Keeps the task going
+    kind: service
+    icon: sync
+    x: 410
+    y: 300
+    stop: ai-agents
+  - id: model
+    name: Language model
+    sub: Picks the next step
+    kind: service
+    icon: brain
+    x: 410
+    y: 90
+    stop: llm-apis
+  - id: index
+    name: Code index
+    sub: Finds related code
+    kind: store
+    icon: search
+    x: 410
+    y: 510
+    stop: embeddings
+  - id: box
+    name: Sandbox
+    sub: Files, commands, tests
+    kind: service
+    icon: box
+    x: 710
+    y: 300
+    stop: docker
+  - id: repo
+    name: Repository
+    sub: Branch and review
+    kind: store
+    icon: code
+    x: 1010
+    y: 300
+    stop: git
+  - id: rules
+    name: Permission check
+    sub: Allow, ask or refuse
+    kind: service
+    icon: shield
+    x: 710
+    y: 510
+    stop: ai-security
+  edges:
+  - id: dev-agent
+    from: dev
+    to: agent
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: fix this test
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: agent-model
+    from: agent
+    to: model
+    pts:
+    - - 410
+      - 267
+    - - 410
+      - 123
+    label:
+      text: what next?
+      x: 422
+      y: 199
+      anchor: start
+    two: true
+  - id: agent-index
+    from: agent
+    to: index
+    pts:
+    - - 410
+      - 333
+    - - 410
+      - 477
+    label:
+      text: where is it?
+      x: 422
+      y: 409
+      anchor: start
+    two: true
+  - id: agent-box
+    from: agent
+    to: box
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: do this step
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: box-repo
+    from: box
+    to: repo
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: commit
+      x: 860
+      y: 286
+      anchor: middle
+  - id: box-rules
+    from: box
+    to: rules
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 477
+    label:
+      text: is this safe?
+      x: 722
+      y: 409
+      anchor: start
+    two: true
+  - id: dev-index
+    from: dev
+    to: index
+    pts:
+    - - 110
+      - 333
+    - - 110
+      - 510
+    - - 320
+      - 510
+    label:
+      text: changed files
+      x: 122
+      y: 409
+      anchor: start
+flows:
+- id: fix
+  name: Fixing a test
+  steps:
+  - text: You ask for a failing test to be fixed.
+    edges:
+    - dev-agent
+  - text: The agent searches the index for the code the test uses.
+    edges:
+    - agent-index
+    - agent-index
+    reverse:
+    - agent-index
+  - text: It sends the model the task, that code and a list of tools. The model answers with one step, such as “run
+      the test”.
+    edges:
+    - agent-model
+    - agent-model
+    reverse:
+    - agent-model
+  - text: The sandbox runs the step and returns the output, including any error.
+    edges:
+    - agent-box
+    - agent-box
+    reverse:
+    - agent-box
+  - text: The output goes back to the model, which picks the next step. This repeats until the test passes.
+    edges:
+    - agent-model
+    - agent-model
+    reverse:
+    - agent-model
+  - text: The change is saved on its own branch for a person to review.
+    edges:
+    - box-repo
+- id: risky
+  name: A risky step
+  steps:
+  - text: The model suggests deleting a folder.
+    edges:
+    - agent-model
+    reverse:
+    - agent-model
+  - text: Before running it, the sandbox checks the rules. This step needs a yes.
+    edges:
+    - agent-box
+    - box-rules
+  - text: The agent stops and asks you. Nothing runs until you answer.
+    edges:
+    - dev-agent
+    reverse:
+    - dev-agent
+- id: index
+  name: You edit a file
+  steps:
+  - text: Your editor sends only the files that changed.
+    edges:
+    - dev-index
+  - text: Changed pieces are indexed again. The rest is kept.
+    nodes:
+    - index
+requirements:
+  features:
+  - Take a task in plain words
+  - Read, edit and test code
+  - Hand back a change someone can review
+  qualities:
+  - Never run a risky command without asking
+  - Show every step it took
+  - Stop when it is stuck or over budget
+numbers:
+  assumption: 'Our assumption: 100,000 tasks a day, 20 model calls and 10 minutes of sandbox time each.'
+  rows:
+  - what: Model calls
+    size: about 23 a second
+    how: 100,000 × 20 is 2 million a day, spread over 86,400 seconds.
+  - what: Text sent to the model
+    size: 60 billion tokens a day
+    how: About 30,000 tokens a call, since each call resends the work so far. Reusing the unchanged start of the
+      text cuts the cost.
+  - what: Sandboxes running
+    size: about 700 at once
+    how: 1 million minutes a day, divided by 1,440 minutes.
+  realScale:
+  - name: Cursor
+    text: Copies of one codebase within an organisation are 92% alike on average, so a new teammate can start from
+      an existing index.
+    source:
+      title: Securely indexing large codebases
+      publisher: Cursor
+      year: '2026'
+      url: https://cursor.com/blog/secure-codebase-indexing
+      verified: true
+decisions:
+- title: One step at a time
+  text: Running each step gives the model real output to react to. A long plan made in advance would go wrong at
+    the first surprise.
+- title: A throwaway sandbox
+  text: The agent can break its own copy. It can’t touch production or read secrets it wasn’t given.
+- title: Work lands as a proposal
+  text: The change goes on a branch, so the usual tests and reviews still apply.
+breaks:
+- what: The model repeats the same failing step.
+  fix: Count repeats and set a limit on steps and cost. Then stop and say what was tried.
+- what: A file in the project contains instructions meant to trick the agent.
+  fix: Treat file contents as data. Keep the permission check outside the model, where text can’t change it.
+companies:
+- name: GitHub Copilot
+  text: The coding agent starts its own machine using GitHub Actions, clones the repository and pushes to a draft
+    pull request as it works. A person must approve before the checks run.
+  links:
+  - title: 'GitHub Copilot: Meet the new coding agent'
+    publisher: GitHub
+    year: '2025'
+    url: https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/
+    verified: true
+- name: Cursor
+  text: A tree of file hashes shows which files changed, so only those are sent. Search results are dropped unless
+    the user can prove they have the file.
+  links:
+  - title: Securely indexing large codebases
+    publisher: Cursor
+    year: '2026'
+    url: https://cursor.com/blog/secure-codebase-indexing
+    verified: true
+- name: Claude Code
+  text: The loop gathers context, takes action and checks the result. Tools read files, search, edit and run commands,
+    and each result feeds the next choice.
+  links:
+  - title: How Claude Code works
+    publisher: Anthropic
+    year: current
+    url: https://code.claude.com/docs/en/how-claude-code-works
+    verified: true

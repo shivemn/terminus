@@ -1,0 +1,234 @@
+id: model-training
+title: Design a system to train large models
+like:
+- Llama training at Meta
+level: advanced
+group: block
+summary: Follow one training job across thousands of GPUs. They work in step, so one broken machine stops them all.
+  Saving progress often is what keeps a failure from costing days.
+lesson:
+  term: Checkpoint
+  definition: A saved copy of the model and the training state, used to carry on after a failure.
+  question: A job saves every 30 minutes. A machine fails 20 minutes after a save. How much work is lost?
+  answer: The 20 minutes since the last save, plus the time to replace the machine and load the checkpoint again.
+stops:
+- deep-learning
+- pytorch
+- reliability-patterns
+- kubernetes
+- parallel-computing
+- file-systems
+- observability
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: job
+    name: Training job
+    sub: Code and settings
+    kind: edge
+    icon: code
+    x: 110
+    y: 300
+  - id: sched
+    name: Scheduler
+    sub: Finds free machines
+    kind: service
+    icon: calendar
+    x: 410
+    y: 300
+    stop: kubernetes
+  - id: gpus
+    name: GPU group
+    sub: Trains in step
+    kind: service
+    icon: gpu
+    x: 710
+    y: 300
+    stop: parallel-computing
+  - id: data
+    name: Training data
+    sub: Shuffled pieces
+    kind: store
+    icon: file
+    x: 710
+    y: 90
+  - id: ckpt
+    name: Checkpoints
+    sub: Saved progress
+    kind: store
+    icon: database
+    x: 710
+    y: 510
+    stop: file-systems
+  - id: health
+    name: Health checks
+    sub: Errors and slow GPUs
+    kind: service
+    icon: heartbeat
+    x: 1010
+    y: 300
+    stop: observability
+  edges:
+  - id: job-sched
+    from: job
+    to: sched
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: start this
+      x: 260
+      y: 286
+      anchor: middle
+  - id: sched-gpus
+    from: sched
+    to: gpus
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: use these GPUs
+      x: 560
+      y: 286
+      anchor: middle
+  - id: data-gpus
+    from: data
+    to: gpus
+    pts:
+    - - 710
+      - 123
+    - - 710
+      - 267
+    label:
+      text: next batch
+      x: 722
+      y: 199
+      anchor: start
+  - id: gpus-ckpt
+    from: gpus
+    to: ckpt
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 477
+    label:
+      text: save and load
+      x: 722
+      y: 409
+      anchor: start
+    two: true
+  - id: gpus-health
+    from: gpus
+    to: health
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: errors, speed
+      x: 860
+      y: 286
+      anchor: middle
+flows:
+- id: step
+  name: One training step
+  steps:
+  - text: The job asks for a group of GPUs.
+    edges:
+    - job-sched
+  - text: The scheduler picks machines that are close together on the network.
+    edges:
+    - sched-gpus
+  - text: Each GPU loads a different part of the batch.
+    edges:
+    - data-gpus
+  - text: The GPUs work out their updates, share them with each other and all apply the same change.
+    nodes:
+    - gpus
+  - text: Every so often the whole state is saved.
+    edges:
+    - gpus-ckpt
+- id: fail
+  name: A GPU fails
+  steps:
+  - text: The health check sees that one GPU has stopped answering.
+    edges:
+    - gpus-health
+  - text: The scheduler swaps in a spare machine.
+    edges:
+    - sched-gpus
+  - text: Every GPU loads the last checkpoint and training carries on from there.
+    edges:
+    - gpus-ckpt
+    reverse:
+    - gpus-ckpt
+requirements:
+  features:
+  - Run one job on thousands of GPUs
+  - Save progress and carry on after a failure
+  - Show speed, errors and training loss
+  qualities:
+  - Keep GPUs busy
+  - Lose little work when a machine fails
+  - Get the same result after a restart
+numbers:
+  assumption: 'Our assumption: 4,096 GPUs training a model with 70 billion numbers. Each GPU fails about once in
+    five years.'
+  rows:
+  - what: Model size
+    size: 140 GB
+    how: 70 billion numbers at 2 bytes each. It doesn’t fit on one 80 GB GPU.
+  - what: One checkpoint
+    size: about 840 GB
+    how: 'The model and two running averages for each number, at 4 bytes each: 70 billion × 12 bytes.'
+  - what: Failures
+    size: about 2 a day
+    how: 4,096 GPUs ÷ (5 × 365 days). Large groups fail often even when each part is reliable.
+  realScale:
+  - name: Meta
+    text: Two training clusters were announced in 2024, each with 24,576 GPUs.
+    source:
+      title: Building Meta’s GenAI Infrastructure
+      publisher: Meta
+      year: '2024'
+      url: https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/
+      verified: true
+decisions:
+- title: All GPUs move together
+  text: Each step waits for every GPU, so the model stays the same everywhere. The price is that the slowest one
+    sets the pace.
+- title: Save often, but not always
+  text: Saving costs time and failures cost work. Compare the two to choose how often.
+- title: Keep spare machines ready
+  text: A swap takes minutes. Waiting for a repair can take days.
+breaks:
+- what: One slow GPU holds up thousands.
+  fix: Compare step times between machines and replace the slow one, even if it isn’t broken.
+- what: Thousands of GPUs save at the same moment and storage can’t keep up.
+  fix: Spread the checkpoint over many storage servers, and let training go on while it is copied.
+companies:
+- name: Meta
+  text: Its two clusters use different networks, one RoCE and one InfiniBand, tuned to perform equally. Frequent
+    failures included GPUs dropping off a machine, memory errors and network cables.
+  links:
+  - title: How Meta trains large language models at scale
+    publisher: Meta
+    year: '2024'
+    url: https://engineering.fb.com/2024/06/12/data-infrastructure/training-large-language-models-at-scale-meta/
+    verified: true
+- name: Meta’s storage
+  text: Checkpoints and training data sit in Tectonic, Meta’s own storage system. It lets thousands of GPUs save
+    and load at the same time.
+  links:
+  - title: Building Meta’s GenAI Infrastructure
+    publisher: Meta
+    year: '2024'
+    url: https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/
+    verified: true

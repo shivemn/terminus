@@ -144,9 +144,9 @@ diagram:
       - 153.0
     label:
       text: every few hundred changes
-      x: 936
+      x: 904
       y: 224
-      anchor: start
+      anchor: end
   - id: doc-pres
     from: doc
     to: pres

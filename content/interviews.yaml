@@ -3,6 +3,9 @@
 # routes that usually follow this loop (titles follow their route). `practice`
 # are resource ids; `revise` are Terminus stops worth going over before it.
 # Reviewed November 2026; the shape of these loops changes slowly.
+# The last five were added 31 December 2026. Where `who` names a company, its
+# own job ad or hiring page lists those steps. Where it says few publish
+# their steps, the rounds follow what the listings in research/postings ask for.
 
 - id: it-services
   prompt: "A teammate says your project is ready. How would you confirm that?"
@@ -88,7 +91,7 @@
   check: "Check for overlap between training and evaluation data and for features unavailable at prediction time. Compare with a simple baseline on unseen examples."
   title: Data science and machine learning
   who: "Data scientist and ML engineer roles at product companies, AI startups and research labs."
-  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer, search-recommendation-engineer, gpu-performance-engineer, ai-safety-engineer]
+  routes: [data-scientist, ml-engineer, deep-learning-engineer, ai-engineer, mlops-engineer, statistician, agentic-ai-engineer, inference-engineer, search-recommendation-engineer, gpu-performance-engineer, ai-safety-engineer, fraud-data-scientist]
   rounds:
     - name: Coding and SQL
       what: "Python with pandas or NumPy, an easy-to-medium algorithm, and SQL."
@@ -260,12 +263,15 @@
   prompt: "A customer asks for a feature your product doesn’t have. What do you say?"
   check: "Ask what they are trying to do before you answer. Say plainly that the feature isn’t there, offer what works today and agree what you will find out."
   title: Customer-facing engineering
-  who: "Forward deployed engineers, solutions engineers and developer advocates at software and AI companies."
-  routes: [forward-deployed-engineer, solutions-engineer, developer-advocate]
+  who: "Forward deployed engineers, solutions engineers, technical account managers and developer advocates at software and AI companies. ClickHouse, Databricks and Fivetran list steps like these in their job ads."
+  routes: [forward-deployed-engineer, solutions-engineer, developer-advocate, technical-account-manager]
   rounds:
     - name: Coding or a small build
       what: "Call an API, handle its errors and get something useful working. Expect questions about why you built it that way."
       practice: [neetcode-150]
+    - name: SQL or a take-home task
+      what: "Common when the product is a database or a data tool. ClickHouse gives a take-home task, then asks you to explain it and write SQL live without AI tools."
+      practice: [datalemur, clickhouse-playground]
     - name: Case with a pretend customer
       what: "Someone plays a customer with a vague problem. Ask questions first, agree on what success means and only then suggest something."
       practice: [exponent-questions]
@@ -275,3 +281,102 @@
       what: "A time you disagreed with a customer or teammate, a promise you couldn’t keep and what you did next."
       practice: [tih-behavioral]
   revise: [customer-discovery, demos-and-pilots, rest-apis, llm-apis, system-design]
+
+- id: sales-development
+  prompt: "You call a busy manager who has never heard of your company. What do you say first?"
+  check: "Say who you are and why you called them in particular, in one or two sentences. Ask if it’s a good time, then ask one question about their work."
+  title: Sales development
+  who: "Software companies hiring people to find and contact new customers. GitLab and Bitwarden publish steps like these."
+  routes: [sales-development-representative]
+  rounds:
+    - name: Recruiter call
+      what: "Why sales, why this company and what it sells. Learn the product well enough to explain it to a friend in a minute."
+    - name: Interview with the team’s manager
+      what: "How you handle hearing no, how you plan a day, and a target you met or missed. Say what you changed afterwards."
+      practice: [tih-behavioral]
+    - name: Skills test
+      what: "GitLab ends with a writing test, and Bitwarden sets a skills test. To prepare, pick a real company, find a reason to contact it and write a short email. Then say it out loud."
+    - name: Talk with a senior leader
+      what: "Where you want to go next, and how you take feedback. Have two questions ready about how the team works."
+  revise: [customer-discovery, marketing-fundamentals, salesforce]
+
+- id: product-marketing
+  prompt: "A product has 40 features. How would you choose the three to put on its page?"
+  check: "Start with one kind of customer and the problem they’d pay to solve. Keep the features that solve it better than what they use now, and check with a few customers."
+  title: Product marketing
+  who: "Software companies hiring people to explain products and run launches. Bitwarden lists steps like these."
+  routes: [product-marketing-manager]
+  rounds:
+    - name: Hiring manager interview
+      what: "A launch you worked on: who it was for, what you said, what happened and what you’d change. Bring numbers."
+      practice: [tih-behavioral]
+    - name: Interviews with product and sales
+      what: "How you work out what customers need, and how you’d help a salesperson answer “why not your competitor?”"
+      practice: [exponent-questions, interview-method]
+    - name: Take-home task and presentation
+      what: "Often a launch plan or a page for a real product. Say who it’s for, the problem, your message and how you’d measure it. Practise the talk with a timer."
+    - name: Senior leader interview
+      what: "Your view of the market and what the company should say differently. Read its site and two competitors’ sites first."
+  revise: [marketing-fundamentals, customer-discovery, product-management, web-analytics]
+
+- id: accounting-compliance
+  prompt: "The bank says ₹1,20,000 and your books say ₹1,35,000. Where do you look?"
+  check: "List what is in one record but not the other: cheques not yet cleared, bank charges, payments entered twice. Explain every rupee before you change an entry."
+  title: Accounting and financial crime checks
+  who: "Accountants, and analysts who check customers for money laundering, at companies, banks and payment apps. Veeva lists a manager interview, a case exercise and a talk with a senior leader. Few others publish their steps, so the rest follows what the listings ask for."
+  routes: [accountant, kyc-aml-analyst]
+  rounds:
+    - name: Hiring manager interview
+      what: "What you did each month and which system you used. For accounting, know how the month is closed. For compliance, explain how you’d check a new customer."
+      practice: [tih-behavioral]
+    - name: Practical case
+      what: "Accounting: write the entries, reconcile an account and explain a change. Compliance: read a case, list what looks odd and decide whether to pass it on."
+      practice: [mit-15501-psets, ofac-search, ibm-amlsim]
+    - name: Spreadsheet or writing task
+      what: "Accounting tasks use lookups and pivots. Compliance ones ask for a short case note that someone else could check: what you saw, what you did and why."
+      practice: [wiseowl-excel]
+    - name: Final interview
+      what: "A mistake you found, and a time someone pressed you to skip a check. Say what you did, plainly."
+  revise: [accounting, spreadsheets, aml-kyc, technical-writing]
+
+- id: flight-simulation-test
+  prompt: "Your code passes in simulation but the real robot shakes. What would you check?"
+  check: "Compare the real sensor readings with the simulated ones. Look for delay, noise and a loop that runs late, and change one thing at a time."
+  title: Flight software, simulation and hardware test
+  who: "Space, drone, robotics and self-driving companies. Wayve lists its steps for simulation engineers. Few others publish theirs, so the rest follows what the listings ask for."
+  routes: [flight-software-engineer, simulation-engineer, hardware-test-engineer]
+  rounds:
+    - name: Recruiter call
+      what: "Your background and whether you may work on the project. Many of these jobs, especially in the US, are limited by citizenship or export rules. Ask early."
+    - name: Programming
+      what: "C++ or Python, with questions about memory, timing and what happens when an input is wrong. For test roles, a script that reads a measurement and decides pass or fail."
+      practice: [neetcode-150, exercism]
+    - name: Your field in depth
+      what: "Flight software: real-time tasks and control. Simulation: physics, rotations and how close to reality is close enough. Hardware test: read a circuit diagram and plan how to test it."
+      practice: [python-control-examples, modern-robotics-code, falstad-circuit]
+    - name: Project deep dive
+      what: "One thing you built, with its failures. Bring a photo, a plot or a log, and explain how you found a fault."
+    - name: Working with others
+      what: "How you say that something isn’t ready, and a time a check of yours stopped a problem."
+      practice: [tih-behavioral]
+  revise: [cpp, c-and-memory, control-systems, testing-debugging, circuit-analysis]
+
+- id: networks-data-centers
+  prompt: "One server can’t reach another in the next rack. What do you check first?"
+  check: "Start at the bottom: is the cable in and the light on? Then the address, then the route, then a firewall. Say what each check rules out."
+  title: Networks and data centers
+  who: "Cloud, hosting and network companies. Few of them publish their steps for these jobs, so this follows what the listings ask for."
+  routes: [network-software-engineer, data-center-technician]
+  rounds:
+    - name: First call
+      what: "For technicians, shifts, being on call and lifting come up early: 69% of the listings we read mention shifts, weekends or on-call work, and 50% lifting or physical work. For engineers, expect questions about your main language."
+    - name: Networking and Linux
+      what: "What happens between typing an address and seeing the page. How two machines find each other, what a port is and which commands you’d run to find a fault."
+      practice: [subnet-practice, sadservers]
+    - name: Hands-on or coding
+      what: "Technicians: name server parts, trace a cable and describe replacing a failed disk safely. Engineers: write Go or C++ that handles many connections, then explain what limits its speed."
+      practice: [protohackers, killercoda-k8s]
+    - name: Fault stories
+      what: "A problem you tracked down step by step. Say what you checked, what you wrote down and when you asked for help."
+      practice: [tih-behavioral]
+  revise: [networking, linux-admin, shell-tools, computer-architecture, concurrency]

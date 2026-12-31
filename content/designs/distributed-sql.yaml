@@ -1,0 +1,290 @@
+id: distributed-sql
+title: Design a database spread over many machines
+like:
+- Spanner
+- CockroachDB
+- TiDB
+level: advanced
+group: block
+summary: Move ₹500 between two accounts stored on different machines. Both sides change or neither does, even if
+  a machine fails halfway. To the app it still looks like one SQL database.
+lesson:
+  term: Quorum
+  definition: More than half of the copies. A change counts once that many have saved it.
+  question: Each row has three copies and one machine fails. Can the database still save changes?
+  answer: Yes. Two of three is more than half. If a second one fails, it has to stop rather than risk losing or
+    splitting data.
+stops:
+- distributed-systems
+- database-internals
+- postgresql
+- sql
+- partitioning-replication
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: app
+    name: App
+    sub: Ordinary SQL
+    kind: edge
+    icon: phone
+    x: 110
+    y: 300
+  - id: sql
+    name: SQL layer
+    sub: Any machine can answer
+    kind: service
+    icon: gateway
+    x: 410
+    y: 300
+    stop: sql
+  - id: map
+    name: Range map
+    sub: Which machine has what
+    kind: store
+    icon: route
+    x: 410
+    y: 90
+    stop: partitioning-replication
+  - id: a
+    name: Range A–M
+    sub: Asha’s lead copy
+    kind: store
+    icon: database
+    x: 710
+    y: 90
+    stop: distributed-systems
+  - id: b
+    name: Range N–Z
+    sub: Ravi’s lead copy
+    kind: store
+    icon: database
+    x: 710
+    y: 510
+    stop: distributed-systems
+  - id: a2
+    name: Two more copies
+    sub: Of A–M
+    kind: store
+    icon: database
+    x: 1010
+    y: 90
+  - id: b2
+    name: Two more copies
+    sub: Of N–Z
+    kind: store
+    icon: database
+    x: 1010
+    y: 510
+  edges:
+  - id: app-sql
+    from: app
+    to: sql
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: SQL
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: sql-map
+    from: sql
+    to: map
+    pts:
+    - - 410
+      - 267
+    - - 410
+      - 123
+    label:
+      text: who has Asha?
+      x: 422
+      y: 199
+      anchor: start
+    two: true
+  - id: sql-a
+    from: sql
+    to: a
+    pts:
+    - - 500
+      - 286
+    - - 710
+      - 286
+    - - 710
+      - 123
+    label:
+      text: Asha’s row
+      x: 722
+      y: 199
+      anchor: start
+    two: true
+  - id: sql-b
+    from: sql
+    to: b
+    pts:
+    - - 500
+      - 314
+    - - 710
+      - 314
+    - - 710
+      - 477
+    label:
+      text: Ravi’s row
+      x: 722
+      y: 409
+      anchor: start
+    two: true
+  - id: a-a2
+    from: a
+    to: a2
+    pts:
+    - - 800
+      - 90
+    - - 920
+      - 90
+    label:
+      text: save this?
+      x: 860
+      y: 76
+      anchor: middle
+    two: true
+  - id: b-b2
+    from: b
+    to: b2
+    pts:
+    - - 800
+      - 510
+    - - 920
+      - 510
+    label:
+      text: save this?
+      x: 860
+      y: 496
+      anchor: middle
+    two: true
+flows:
+- id: read
+  name: Reading one row
+  steps:
+  - text: The app asks for Asha’s balance.
+    edges:
+    - app-sql
+  - text: The map says which machine holds names from A to M.
+    edges:
+    - sql-map
+    - sql-map
+    reverse:
+    - sql-map
+  - text: That range’s lead copy answers.
+    edges:
+    - sql-a
+    - sql-a
+    - app-sql
+    reverse:
+    - sql-a
+    - app-sql
+- id: move
+  name: Moving money
+  steps:
+  - text: The transfer touches two ranges.
+    edges:
+    - app-sql
+  - text: Each lead copy writes down its half without making it final.
+    edges:
+    - sql-a
+    - sql-b
+  - text: Each half waits until at least two of its three copies have saved it.
+    edges:
+    - a-a2
+    - a-a2
+    - b-b2
+    - b-b2
+    reverse:
+    - a-a2
+    - b-b2
+  - text: Only then is the whole transfer marked final. Both changes appear together.
+    edges:
+    - sql-a
+    - sql-b
+    - app-sql
+    reverse:
+    - sql-a
+    - sql-b
+    - app-sql
+- id: fail
+  name: A machine fails
+  steps:
+  - text: The lead copy of A–M stops answering.
+    nodes:
+    - a
+  - text: The other two copies agree on a new lead between them.
+    nodes:
+    - a2
+  - text: The map is updated and requests carry on. A new third copy is made elsewhere.
+    edges:
+    - sql-map
+requirements:
+  features:
+  - Ordinary SQL, with transactions
+  - Grow by adding machines
+  - Survive losing a machine
+  qualities:
+  - Never show half a transfer
+  - Reads see the latest saved change
+  - No data lost when one machine fails
+numbers:
+  assumption: 'Our assumption: 10 TB of data in ranges of 500 MB, three copies each, on 30 machines.'
+  rows:
+  - what: Ranges
+    size: 20,000
+    how: 10 TB ÷ 500 MB.
+  - what: Stored on each machine
+    size: 1 TB
+    how: 30 TB in all, over 30 machines. That is 2,000 range copies each.
+  - what: Shortest save
+    size: one trip to another copy
+    how: If the nearest copy is 60 ms away and back, no save can finish in less.
+decisions:
+- title: Split by ranges of keys
+  text: Rows close together stay together, so “all of Asha’s orders” is quick. The risk is one busy range.
+- title: More than half must agree
+  text: Two groups can’t both be more than half, so the data can’t split into two versions.
+- title: Let any machine take a request
+  text: The app doesn’t need to know where data is. The extra step costs a little time.
+breaks:
+- what: New orders all go to the last range because their IDs keep growing.
+  fix: Put something evenly spread at the start of the key, or split busy ranges.
+- what: A long transaction holds rows others need.
+  fix: Keep transactions short, set a time limit and let the app try again.
+companies:
+- name: CockroachDB
+  text: Data is broken into ranges, each with at least three copies by default. A change needs most of a range’s
+    copies to agree. Any machine accepts SQL and finds the right one.
+  links:
+  - title: Architecture Overview
+    publisher: Cockroach Labs
+    year: current
+    url: https://www.cockroachlabs.com/docs/stable/architecture/overview
+    verified: true
+- name: TiDB
+  text: SQL servers keep no data, so more can be added easily. A separate group of at least three servers keeps
+    the map and tells storage machines what to move.
+  links:
+  - title: TiDB Architecture
+    publisher: PingCAP
+    year: current
+    url: https://docs.pingcap.com/tidb/stable/tidb-architecture/
+    verified: true
+- name: Google Spanner
+  text: It spreads data over the whole world and still keeps transactions correct. It does this with a clock that
+    reports how unsure it is about the time.
+  links:
+  - title: 'Spanner: Google’s Globally-Distributed Database'
+    publisher: Google
+    year: '2012'
+    url: https://research.google/pubs/spanner-googles-globally-distributed-database-2/
+    verified: true

@@ -81,7 +81,7 @@ diagram:
     - - 290
       - 340
     label:
-      text: comments in, out
+      text: comments
       x: 242
       y: 322
       anchor: middle

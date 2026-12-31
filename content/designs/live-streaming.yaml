@@ -127,11 +127,6 @@ diagram:
       - 110
     - - 710.0
       - 110
-    label:
-      text: segments
-      x: 685
-      y: 92
-      anchor: middle
   - id: o-sh
     from: origin
     to: shield

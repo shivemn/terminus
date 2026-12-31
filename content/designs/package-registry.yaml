@@ -1,0 +1,306 @@
+id: package-registry
+title: Design a package registry
+like:
+- npm
+- PyPI
+- crates.io
+level: core
+group: block
+summary: Publish a library once and let millions of projects install it. A version never changes after it is published,
+  so copies can be kept close to everyone and checked against a fingerprint.
+lesson:
+  term: Checksum
+  definition: A short fingerprint of a file. If one byte changes, the fingerprint changes.
+  question: Why should version 1.2.0 never be replaced, even to fix a bug?
+  answer: Projects rely on getting the same file every time. A quiet change could break them or hide something harmful.
+    Publish 1.2.1 instead.
+stops:
+- web-security
+- web-http
+- authentication
+- security-fundamentals
+- build-tools
+- caching
+- database-internals
+diagram:
+  width: 820
+  height: 600
+  nodes:
+  - id: dev
+    name: Author
+    sub: Runs publish
+    kind: edge
+    icon: upload
+    x: 110
+    y: 90
+  - id: api
+    name: Publish service
+    sub: Who may publish?
+    kind: service
+    icon: gateway
+    x: 410
+    y: 90
+    stop: authentication
+  - id: scan
+    name: Checks
+    sub: Lookalikes, malware
+    kind: service
+    icon: shield
+    x: 710
+    y: 90
+    stop: security-fundamentals
+  - id: user
+    name: Install command
+    sub: On any machine
+    kind: edge
+    icon: terminal
+    x: 110
+    y: 300
+    stop: build-tools
+  - id: cdn
+    name: Nearby copies
+    sub: Answers most installs
+    kind: store
+    icon: cloud
+    x: 410
+    y: 300
+    stop: caching
+  - id: files
+    name: Package files
+    sub: Never change
+    kind: store
+    icon: file
+    x: 710
+    y: 300
+  - id: index
+    name: Version list
+    sub: Versions, checksums
+    kind: store
+    icon: folder
+    x: 410
+    y: 510
+    stop: database-internals
+  edges:
+  - id: dev-api
+    from: dev
+    to: api
+    pts:
+    - - 200
+      - 90
+    - - 320
+      - 90
+    label:
+      text: 1.2.0
+      x: 260
+      y: 76
+      anchor: middle
+  - id: api-scan
+    from: api
+    to: scan
+    pts:
+    - - 500
+      - 90
+    - - 620
+      - 90
+    label:
+      text: look at this
+      x: 560
+      y: 76
+      anchor: middle
+  - id: scan-files
+    from: scan
+    to: files
+    pts:
+    - - 710
+      - 123
+    - - 710
+      - 267
+    label:
+      text: store once
+      x: 722
+      y: 199
+      anchor: start
+  - id: user-cdn
+    from: user
+    to: cdn
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: 1.2.0, please
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: cdn-files
+    from: cdn
+    to: files
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: first time only
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: cdn-index
+    from: cdn
+    to: index
+    pts:
+    - - 410
+      - 333
+    - - 410
+      - 477
+    label:
+      text: which versions?
+      x: 422
+      y: 409
+      anchor: start
+    two: true
+  - id: files-index
+    from: files
+    to: index
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 510
+    - - 500
+      - 510
+    label:
+      text: checksum
+      x: 722
+      y: 409
+      anchor: start
+flows:
+- id: pub
+  name: Publishing
+  steps:
+  - text: The author sends version 1.2.0 and proves who they are.
+    edges:
+    - dev-api
+  - text: The service checks that the version is new and the name isn’t a lookalike of a popular one.
+    edges:
+    - api-scan
+  - text: The file is stored for good.
+    edges:
+    - scan-files
+  - text: The version and its checksum join the list.
+    edges:
+    - files-index
+- id: inst
+  name: Installing
+  steps:
+  - text: The install command asks which versions exist and picks one that fits.
+    edges:
+    - user-cdn
+    - cdn-index
+    - cdn-index
+    reverse:
+    - cdn-index
+  - text: The file comes from a nearby copy. Only the first request in a region reaches storage.
+    edges:
+    - cdn-files
+    - cdn-files
+    - user-cdn
+    reverse:
+    - cdn-files
+    - user-cdn
+  - text: Your machine compares the file with the checksum before using it.
+    nodes:
+    - user
+- id: bad
+  name: A harmful package
+  steps:
+  - text: Someone reports a package that steals passwords.
+    nodes:
+    - files
+  - text: It is taken off the version list, so new installs can’t choose it.
+    nodes:
+    - index
+  - text: The nearby copies are cleared and the account is locked.
+    nodes:
+    - cdn
+    - api
+requirements:
+  features:
+  - Publish, find and install versions
+  - Let teams share a package
+  - Remove harmful packages
+  qualities:
+  - A published version never changes
+  - Installs keep working when publishing is down
+  - A stolen password isn’t enough to publish
+numbers:
+  assumption: 'Our assumption: 3 million packages with 10 versions each, 500 KB a file, and 2 billion installs a
+    day.'
+  rows:
+  - what: Storage
+    size: 15 TB
+    how: 30 million files × 500 KB.
+  - what: Installs
+    size: about 23,000 a second
+    how: 2 billion ÷ 86,400.
+  - what: Reaching storage
+    size: about 230 a second
+    how: If nearby copies answer 99% of installs.
+  realScale:
+  - name: PyPI
+    text: Files on PyPI can carry a signed note saying which code and build made them. By November 2024 more than
+      20,000 had been published.
+    source:
+      title: PyPI now supports digital attestations
+      publisher: Python Package Index
+      year: '2024'
+      url: https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/
+      verified: true
+decisions:
+- title: Versions never change
+  text: Copies never go out of date, and yesterday’s build works tomorrow.
+- title: Keep the list apart from the files
+  text: The list is small and changes often. The files are large and never change.
+- title: Hide a version before deleting it
+  text: Hiding stops new projects from choosing it. Deleting can break projects that already use it.
+breaks:
+- what: An attacker publishes a name one letter away from a popular one.
+  fix: Compare new names with popular ones and hold close matches for a person to check.
+- what: A popular author’s password is stolen.
+  fix: Ask for a second factor, and let trusted build systems publish without a stored password.
+companies:
+- name: npm
+  text: Early on, package files were stored inside its database. With more than 250,000 versions this became too
+    hard to maintain, so the files moved to separate storage behind a delivery network.
+  links:
+  - title: New npm Registry Architecture
+    publisher: npm
+    year: '2014'
+    url: https://blog.npmjs.org/post/75707294465/new-npm-registry-architecture
+    verified: true
+- name: crates.io
+  text: The index has one file for each package, with one line for each version. In 2023 the team removed nine packages
+    with names close to popular ones that tried to send details of the user’s computer to a chat channel.
+  links:
+  - title: Registry Index
+    publisher: The Cargo Book
+    year: current
+    url: https://doc.rust-lang.org/cargo/reference/registry-index.html
+    verified: true
+  - title: 'crates.io Postmortem: User Uploaded Malware'
+    publisher: Rust
+    year: '2023'
+    url: https://blog.rust-lang.org/inside-rust/2023/09/01/crates-io-malware-postmortem/
+    verified: true
+- name: PyPI
+  text: Signed notes tie a file to the repository and build that made it. PyPI checks the signature when the file
+    is uploaded.
+  links:
+  - title: PyPI now supports digital attestations
+    publisher: Python Package Index
+    year: '2024'
+    url: https://blog.pypi.org/posts/2024-11-14-pypi-now-supports-digital-attestations/
+    verified: true

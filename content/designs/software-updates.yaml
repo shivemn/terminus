@@ -1,0 +1,265 @@
+id: software-updates
+title: Design a system for software updates
+like:
+- Android system updates
+- Google Play staged rollouts
+level: core
+group: block
+summary: Send a new version to 100 million devices, a few at a time. Each device keeps the old version until the
+  new one starts properly. If reports turn bad, the rollout stops.
+lesson:
+  term: Staged rollout
+  definition: Giving a new version to a small share of devices first, then to more as reports stay good.
+  question: One device in 1,000 crashes on the new version. Would testing on 100 devices find it?
+  answer: Probably not. You’d expect 0.1 crashes. A first stage of 1% of 100 million devices gives about 1,000 crashes,
+    which is easy to see.
+stops:
+- reliability-patterns
+- security-fundamentals
+- ci-cd
+- caching
+- file-systems
+- observability
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: build
+    name: Release tool
+    sub: Builds and signs
+    kind: service
+    icon: tag
+    x: 110
+    y: 300
+    stop: ci-cd
+  - id: files
+    name: Update files
+    sub: Copies near people
+    kind: store
+    icon: cloud
+    x: 410
+    y: 90
+    stop: caching
+  - id: plan
+    name: Rollout control
+    sub: 1%, 10%, then all
+    kind: service
+    icon: filter
+    x: 410
+    y: 300
+  - id: device
+    name: Device
+    sub: Runs from slot A
+    kind: edge
+    icon: phone
+    x: 710
+    y: 300
+  - id: slot
+    name: Spare slot
+    sub: New version goes here
+    kind: store
+    icon: box
+    x: 1010
+    y: 300
+    stop: file-systems
+  - id: health
+    name: Health reports
+    sub: Did it start?
+    kind: service
+    icon: chart
+    x: 710
+    y: 510
+    stop: observability
+  edges:
+  - id: build-files
+    from: build
+    to: files
+    pts:
+    - - 110
+      - 267
+    - - 110
+      - 90
+    - - 320
+      - 90
+    label:
+      text: signed file
+      x: 122
+      y: 199
+      anchor: start
+  - id: build-plan
+    from: build
+    to: plan
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: new version
+      x: 260
+      y: 286
+      anchor: middle
+  - id: plan-device
+    from: plan
+    to: device
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: anything new?
+      x: 560
+      y: 286
+      anchor: middle
+    two: true
+  - id: files-device
+    from: files
+    to: device
+    pts:
+    - - 500
+      - 90
+    - - 710
+      - 90
+    - - 710
+      - 267
+    label:
+      text: download
+      x: 722
+      y: 199
+      anchor: start
+  - id: device-slot
+    from: device
+    to: slot
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: write, restart
+      x: 860
+      y: 286
+      anchor: middle
+    two: true
+  - id: device-health
+    from: device
+    to: health
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 477
+    label:
+      text: started OK
+      x: 722
+      y: 409
+      anchor: start
+  - id: health-plan
+    from: health
+    to: plan
+    pts:
+    - - 620
+      - 510
+    - - 410
+      - 510
+    - - 410
+      - 333
+    label:
+      text: go on or stop
+      x: 422
+      y: 409
+      anchor: start
+flows:
+- id: good
+  name: A good update
+  steps:
+  - text: The release tool signs the new version and copies it to servers around the world.
+    edges:
+    - build-files
+  - text: Rollout control starts with 1% of devices.
+    edges:
+    - build-plan
+  - text: A device checks in and is told there is an update.
+    edges:
+    - plan-device
+    - plan-device
+    reverse:
+    - plan-device
+  - text: It downloads the file and checks the signature.
+    edges:
+    - files-device
+  - text: It writes the update to the spare slot while you keep using the phone, then restarts into it.
+    edges:
+    - device-slot
+  - text: It reports that it started well. The rollout grows to 10%.
+    edges:
+    - device-health
+    - health-plan
+- id: bad
+  name: A bad update
+  steps:
+  - text: The new version won’t start.
+    edges:
+    - device-slot
+  - text: The device goes back to the old slot by itself, so it still works.
+    edges:
+    - device-slot
+    reverse:
+    - device-slot
+  - text: Failure reports climb, and rollout control stops offering the version.
+    edges:
+    - device-health
+    - health-plan
+requirements:
+  features:
+  - Offer the right version to each device
+  - Send it to a few devices first
+  - Go back if the new version won’t start
+  qualities:
+  - Never leave a device unable to start
+  - Accept only files signed by the maker
+  - Notice a bad version early
+numbers:
+  assumption: 'Our assumption: 100 million devices, a 500 MB update and a two-week rollout.'
+  rows:
+  - what: Check-ins
+    size: about 1,200 a second
+    how: Each device asks once a day. Pick a random time for each, or they all arrive together.
+  - what: Data sent
+    size: 50 PB
+    how: 100 million × 500 MB. Sending only the differences makes this much smaller.
+  - what: Average speed
+    size: about 330 Gbit/s
+    how: 50 PB spread over 14 days. Copies close to people carry most of it.
+decisions:
+- title: Two slots
+  text: The old version stays whole until the new one has started. The cost is extra storage.
+- title: Devices ask, the server doesn’t push
+  text: A device that was off for a month simply asks when it wakes.
+- title: The device decides if it is healthy
+  text: It can go back even with no connection, when the server can’t help.
+breaks:
+- what: The update server is broken into and offers a fake version.
+  fix: Devices accept only files signed with a key kept away from that server.
+- what: Every device checks in at midnight.
+  fix: Give each one a random time, and let the server say “try again later”.
+companies:
+- name: Android
+  text: The update is written to the unused slot while the phone runs. If the new version doesn’t start, the phone
+    restarts into the old one. From Android 10, a newer version of this scheme replaced it.
+  links:
+  - title: A/B (seamless) system updates
+    publisher: Android Open Source Project
+    year: current
+    url: https://source.android.com/docs/core/ota/ab
+    verified: true
+- name: Google Play
+  text: A developer picks what percentage of people get an app update and raises it by hand. Stopping a rollout
+    keeps more people from getting it, but those who have it stay on it.
+  links:
+  - title: Release app updates with staged rollouts
+    publisher: Google Play Console Help
+    year: current
+    url: https://support.google.com/googleplay/android-developer/answer/6346149
+    verified: true

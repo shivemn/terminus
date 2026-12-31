@@ -25,6 +25,8 @@ describe('Designs', () => {
     expect(diagramProblems(d)).toEqual(expect.arrayContaining([
       'send has invalid reverse traversal gw-msg', 'a-lb does not meet store'
     ]));
+    d.diagram.edges[1]!.label = { text: 'a label that runs past the edge', x: d.diagram.width - 20, y: 20, anchor: 'start' };
+    expect(diagramProblems(d)).toContain('label cut off ' + d.diagram.edges[1]!.id);
     d.diagram.width = 0;
     expect(designSchema.safeParse(d).success).toBe(false);
   });

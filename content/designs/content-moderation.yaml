@@ -1,0 +1,315 @@
+id: content-moderation
+title: Design a content moderation system
+like:
+- Discord safety tools
+- Facebook
+level: core
+group: block
+summary: Someone posts a message. Clear spam is stopped at once, most posts go through, and unsure cases go to a
+  person. Every decision has a reason, and the poster can appeal.
+lesson:
+  term: False positive
+  definition: A harmless post that gets stopped by mistake.
+  question: A model is right 99.9% of the time. Is that good enough for 10 million posts a day?
+  answer: It still makes 10,000 mistakes a day. People need a way to appeal, and the harshest actions need more
+    care than a model alone.
+stops:
+- system-design
+- reliability-patterns
+- backend-framework
+- machine-learning
+- log-analysis
+diagram:
+  width: 1120
+  height: 600
+  nodes:
+  - id: post
+    name: Posting service
+    sub: A new message
+    kind: edge
+    icon: message
+    x: 110
+    y: 300
+  - id: rules
+    name: Rules engine
+    sub: Adds up the signals
+    kind: service
+    icon: filter
+    x: 410
+    y: 300
+    stop: backend-framework
+  - id: model
+    name: Models
+    sub: Spam and harm scores
+    kind: service
+    icon: brain
+    x: 410
+    y: 90
+    stop: machine-learning
+  - id: files
+    name: Rule list
+    sub: Changed in minutes
+    kind: store
+    icon: file
+    x: 410
+    y: 510
+  - id: review
+    name: Human review
+    sub: Unsure cases
+    kind: service
+    icon: eye
+    x: 710
+    y: 300
+  - id: log
+    name: Decision log
+    sub: What, why, by whom
+    kind: store
+    icon: database
+    x: 710
+    y: 510
+    stop: log-analysis
+  - id: act
+    name: Action
+    sub: Hide, limit or ban
+    kind: service
+    icon: shield
+    x: 1010
+    y: 300
+  - id: person
+    name: The poster
+    sub: Can appeal
+    kind: edge
+    icon: users
+    x: 1010
+    y: 510
+  edges:
+  - id: post-rules
+    from: post
+    to: rules
+    pts:
+    - - 200
+      - 300
+    - - 320
+      - 300
+    label:
+      text: is this OK?
+      x: 260
+      y: 286
+      anchor: middle
+    two: true
+  - id: rules-model
+    from: rules
+    to: model
+    pts:
+    - - 410
+      - 267
+    - - 410
+      - 123
+    label:
+      text: score this
+      x: 422
+      y: 199
+      anchor: start
+    two: true
+  - id: files-rules
+    from: files
+    to: rules
+    pts:
+    - - 410
+      - 477
+    - - 410
+      - 333
+    label:
+      text: new rule
+      x: 422
+      y: 409
+      anchor: start
+  - id: rules-review
+    from: rules
+    to: review
+    pts:
+    - - 500
+      - 300
+    - - 620
+      - 300
+    label:
+      text: not sure
+      x: 560
+      y: 286
+      anchor: middle
+  - id: review-act
+    from: review
+    to: act
+    pts:
+    - - 800
+      - 300
+    - - 920
+      - 300
+    label:
+      text: decision
+      x: 860
+      y: 286
+      anchor: middle
+    two: true
+  - id: review-log
+    from: review
+    to: log
+    pts:
+    - - 710
+      - 333
+    - - 710
+      - 477
+    label:
+      text: reason
+      x: 722
+      y: 409
+      anchor: start
+  - id: act-person
+    from: act
+    to: person
+    pts:
+    - - 1010
+      - 333
+    - - 1010
+      - 477
+    label:
+      text: notice, appeal
+      x: 1022
+      y: 409
+      anchor: start
+    two: true
+  - id: log-files
+    from: log
+    to: files
+    pts:
+    - - 620
+      - 510
+    - - 500
+      - 510
+    label:
+      text: new pattern
+      x: 560
+      y: 496
+      anchor: middle
+flows:
+- id: spam
+  name: Clear spam
+  steps:
+  - text: A new account sends the same link to 200 people. The posting service asks before delivering.
+    edges:
+    - post-rules
+  - text: The model gives the link a high spam score.
+    edges:
+    - rules-model
+    - rules-model
+    reverse:
+    - rules-model
+  - text: A rule combines the score, the account’s age and the number of messages, and says no.
+    edges:
+    - post-rules
+    nodes:
+    - rules
+    reverse:
+    - post-rules
+- id: unsure
+  name: An unsure case
+  steps:
+  - text: The message could be a threat or a joke.
+    edges:
+    - post-rules
+    - rules-model
+    - rules-model
+    reverse:
+    - rules-model
+  - text: The rules send it to a person who can see what came before it.
+    edges:
+    - rules-review
+  - text: The reviewer decides and writes the reason.
+    edges:
+    - review-act
+    - review-log
+  - text: The poster is told which rule was broken.
+    edges:
+    - act-person
+- id: appeal
+  name: An appeal
+  steps:
+  - text: The poster says it was a joke among friends.
+    edges:
+    - act-person
+    reverse:
+    - act-person
+  - text: A different reviewer looks again and undoes the action.
+    edges:
+    - review-act
+    - review-act
+    reverse:
+    - review-act
+  - text: The mistake is logged, and the rule is improved.
+    edges:
+    - review-log
+    - log-files
+    - files-rules
+requirements:
+  features:
+  - Check posts before or soon after they appear
+  - Send unsure cases to people
+  - Explain decisions and allow appeals
+  qualities:
+  - Stop obvious abuse within a second
+  - Change a rule without a new release
+  - Protect reviewers and private messages
+numbers:
+  assumption: 'Our assumption: 10 million posts a day, 1% unsure, and 500 decisions a day for each reviewer.'
+  rows:
+  - what: Posts to check
+    size: about 116 a second
+    how: 10 million ÷ 86,400. Expect several times more at busy hours.
+  - what: People needed
+    size: 200 reviewers a day
+    how: 100,000 unsure posts ÷ 500.
+  - what: Mistakes at 99.9% right
+    size: 10,000 a day
+    how: This is why appeals are part of the design.
+  realScale:
+  - name: Meta
+    text: A system announced in 2021 works in more than 100 languages and learns a new kind of harmful post in weeks
+      rather than months.
+    source:
+      title: Harmful content can evolve quickly. Our new AI system adapts to tackle it.
+      publisher: Meta
+      year: '2021'
+      url: https://ai.meta.com/blog/harmful-content-can-evolve-quickly-our-new-ai-system-adapts-to-tackle-it/
+      verified: true
+decisions:
+- title: Rules on top of models
+  text: A model gives a score. A rule decides what happens, can be read by people and can change in minutes.
+- title: Match the action to the certainty
+  text: Hide a likely spam link at once. Ask a person before banning an account.
+- title: Keep the reason
+  text: A log of what was decided and why makes appeals and fixes possible.
+breaks:
+- what: The checking service is slow or down.
+  fix: Let low-risk posts through and check them afterwards. Hold back risky ones, such as links from new accounts.
+- what: Spammers change one letter to get past a rule.
+  fix: 'Look at behaviour as well as words: account age, speed and how many people get the same message.'
+companies:
+- name: Discord
+  text: Its rule engine, Osprey, takes events, runs rules written in a small Python-like language and can answer
+    with a verdict right away. New rules reach the workers without a new release, and results go to a database that
+    investigators search.
+  links:
+  - title: 'Osprey: Open Sourcing our Rule Engine'
+    publisher: Discord
+    year: '2026'
+    url: https://discord.com/blog/osprey-open-sourcing-our-rule-engine
+    verified: true
+- name: Meta
+  text: The model first learns general language, then examples of posts that break the rules, then short text that
+    explains a new rule. It can act on a new rule with few or no examples.
+  links:
+  - title: Harmful content can evolve quickly. Our new AI system adapts to tackle it.
+    publisher: Meta
+    year: '2021'
+    url: https://ai.meta.com/blog/harmful-content-can-evolve-quickly-our-new-ai-system-adapts-to-tackle-it/
+    verified: true
