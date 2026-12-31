@@ -1,8 +1,9 @@
-# Free research papers for topic and tool pages. Papers with a full guide are in
+# Free research papers for topic, tool and project pages. Papers with a full guide are in
 # content/research/ and show on topic pages too, so don't repeat them here.
 # - url: a free copy from arXiv, the publisher or an author. Never a copy that a
 #   third party put up without saying it may.
-# - topics: every stop whose page shows the paper.
+# - topics: every topic, tool or project whose page shows the paper. The first one
+#   sets its subject on the Research page.
 # - first: other stops to know before reading it, besides the topic itself.
 # - found: what the paper itself reports. Take figures from the paper.
 # - read: the parts worth reading first, named as the paper names them.
@@ -142,14 +143,14 @@
   title: "Simple Testing Can Prevent Most Critical Failures"
   by: "Yuan et al., 2014"
   url: "https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-yuan.pdf"
-  topics: [testing-debugging, reliability-patterns]
+  topics: [testing-debugging, reliability-patterns, project-software]
   found: "The authors studied 198 failures in systems such as Cassandra, HBase and Redis. Almost all needed three machines or fewer to reproduce, and simple tests of the error-handling code could have caught most of the catastrophic ones."
   read: "Sections 1 and 3, then section 4.1 on trivial mistakes in error handlers."
 - id: flaky-tests
   title: "An Empirical Analysis of Flaky Tests"
   by: "Luo, Hariri, Eloussi and Marinov, 2014"
   url: "https://mir.cs.illinois.edu/lamyaa/publications/fse14.pdf"
-  topics: [test-automation, junit]
+  topics: [test-automation, junit, project-test-suite]
   found: "Some tests pass and fail on the same code. The authors sort the causes in 201 fixes from 51 open-source projects, and show how developers fixed each kind."
   read: "Section 3 on causes and section 5 on fixes."
 - id: modern-code-review
@@ -185,7 +186,7 @@
   title: "Unix Shell Programming: The Next 50 Years"
   by: "Greenberg, Kallas and Vasilakis, 2021"
   url: "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s06-greenberg.pdf"
-  topics: [shell-tools]
+  topics: [shell-tools, project-linux-scripts]
   found: "The shell is powerful and widely disliked, yet it survives every attempt to replace it. The authors say which of its faults matter and which can be fixed."
   read: "Section 2, “The Good, the Bad, and the Ugly”. The whole paper is eight pages."
 - id: build-systems
@@ -307,7 +308,7 @@
   title: "The Implementation of Lua 5.0"
   by: "Ierusalimschy, de Figueiredo and Celes, 2005"
   url: "https://www.lua.org/doc/jucs05.pdf"
-  topics: [interpreters]
+  topics: [interpreters, project-build-your-own]
   found: "The authors explain how a small, fast language works inside: its values, its tables, its closures and a virtual machine that uses registers."
   read: "Sections 2 to 4, then section 7 on the virtual machine."
 - id: llvm
@@ -393,14 +394,14 @@
   title: "A fork() in the road"
   by: "Baumann, Appavoo, Krieger and Roscoe, 2019"
   url: "https://www.microsoft.com/en-us/research/uploads/prod/2019/04/fork-hotos19.pdf"
-  topics: [os-processes-memory]
+  topics: [os-processes-memory, project-xv6-feature]
   found: "Most courses teach fork() as the natural way to start a process. The authors say it was a clever trick for 1970s machines and is now a burden, and suggest replacements."
   read: "Sections 2 to 4. It's an opinion paper, so look for points you disagree with."
 - id: scheduler-wasted-cores
   title: "The Linux Scheduler: a Decade of Wasted Cores"
   by: "Lozi et al., 2016"
   url: "https://people.ece.ubc.ca/sasha/papers/eurosys16-final29.pdf"
-  topics: [linux-kernel]
+  topics: [linux-kernel, project-xv6-feature]
   first: [os-processes-memory]
   found: "Processor cores sat idle for seconds while work was waiting. The authors traced it to four bugs in the Linux scheduler and fixed them, and one commercial database gained 14 to 23%."
   read: "Section 2 on how the scheduler works, then the bugs in section 3."
@@ -408,7 +409,7 @@
   title: "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications"
   by: "Pillai et al., 2014"
   url: "https://www.usenix.org/system/files/conference/osdi14/osdi14-paper-pillai.pdf"
-  topics: [file-systems]
+  topics: [file-systems, project-kv-store]
   found: "Programs often rely on a file system saving things in a certain order. Six popular Linux file systems behaved differently, and the authors found 60 weak spots in eleven systems, including Git, SQLite and PostgreSQL."
   read: "Sections 1 and 2, then the common patterns in section 4.4."
 - id: congestion-avoidance
@@ -422,7 +423,7 @@
   title: "End-to-End Arguments in System Design"
   by: "Saltzer, Reed and Clark, 1984"
   url: "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf"
-  topics: [networking, system-design]
+  topics: [networking, system-design, project-chat-system, project-architecture-doc]
   found: "Some jobs can only be done fully by the programs at each end. Doing them lower down as well can make things faster, but never makes them complete."
   read: "Up to “Performance aspects”. The file transfer example carries the whole argument."
 - id: spdy
@@ -437,7 +438,7 @@
   title: "In Search of an Understandable Consensus Algorithm (Extended Version)"
   by: "Ongaro and Ousterhout, 2014"
   url: "https://raft.github.io/raft.pdf"
-  topics: [distributed-systems]
+  topics: [distributed-systems, project-raft-kv]
   found: "Raft lets several machines agree on one list of commands, even when some fail. It was designed to be easy to understand, and students in a study learned it more easily than Paxos."
   read: "Sections 1, 2 and 5. Section 5 is enough to start building it."
 - id: time-clocks
@@ -512,7 +513,7 @@
   title: "Metastable Failures in Distributed Systems"
   by: "Bronson, Aghayev, Charapko and Zhu, 2021"
   url: "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf"
-  topics: [reliability-patterns, incident-management]
+  topics: [reliability-patterns, incident-management, project-support-runbook]
   first: [distributed-systems]
   found: "Some outages carry on after their cause has gone, because retries or a cold cache keep the system overloaded. The authors describe the pattern and how teams have dealt with it."
   read: "Sections 1 to 3. The case studies in section 2 are short and clear."
@@ -520,14 +521,14 @@
   title: "Producing Wrong Data Without Doing Anything Obviously Wrong!"
   by: "Mytkowicz, Diwan, Hauswirth and Sweeney, 2009"
   url: "https://users.cs.northwestern.edu/~robby/courses/322-2013-spring/mytkowicz-wrong-data.pdf"
-  topics: [performance-engineering]
+  topics: [performance-engineering, project-profile-hot-loop]
   found: "Changing the link order, or even the size of the shell's environment, was enough to change which version of a program looked faster."
   read: "Sections 1 and 4, then the solutions in section 7."
 - id: kafka
   title: "Kafka: a Distributed Messaging System for Log Processing"
   by: "Kreps, Narkhede and Rao, 2011"
   url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf"
-  topics: [messaging]
+  topics: [messaging, project-streaming-pipeline]
   found: "LinkedIn built a message system around plain files that only grow. Readers keep track of their own position, which keeps the servers simple and fast."
   read: "Section 3. The whole paper is seven pages."
 
@@ -536,21 +537,21 @@
   title: "Why Most Published Research Findings Are False"
   by: "Ioannidis, 2005"
   url: "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124"
-  topics: [statistics, statistical-inference]
+  topics: [statistics, statistical-inference, project-empirical-study]
   found: "A result can be statistically significant and still be more likely wrong than right. Small studies, small effects, many tests and flexible methods all make that worse."
   read: "Up to the list of corollaries. The argument needs only a small table."
 - id: better-figures
   title: "Ten Simple Rules for Better Figures"
   by: "Rougier, Droettboom and Bourne, 2014"
   url: "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003833"
-  topics: [data-visualization]
+  topics: [data-visualization, project-hr-dashboard, project-data-analysis, project-sales-dashboard]
   found: "Ten rules for clearer charts, such as knowing your audience, not trusting the default settings and not misleading the reader. Each comes with an example."
   read: "All ten rules, then redraw one chart of your own."
 - id: query-optimisers
   title: "How Good Are Query Optimizers, Really?"
   by: "Leis et al., 2015"
   url: "https://www.vldb.org/pvldb/vol9/p204-leis.pdf"
-  topics: [query-performance, postgresql]
+  topics: [query-performance, postgresql, project-database-ops]
   first: [sql]
   found: "Databases guess how many rows each step will return, and with several joins those guesses go badly wrong in every system tested. Bad guesses hurt more than a poor cost formula."
   read: "Sections 1 and 3, then section 4.1. Compare its examples with EXPLAIN on a query of yours."
@@ -566,14 +567,14 @@
   title: "WiscKey: Separating Keys from Values in SSD-Conscious Storage"
   by: "Lu et al., 2016"
   url: "https://www.usenix.org/system/files/conference/fast16/fast16-papers-lu.pdf"
-  topics: [storage-engines]
+  topics: [storage-engines, project-storage-engine]
   found: "Many stores rewrite the same data again and again to keep it sorted. Keeping only the keys sorted, with the values elsewhere, made loading a database at least 2.5 times faster than LevelDB."
   read: "Section 2 for how these stores work, then sections 3.1 to 3.3."
 - id: lsm-survey
   title: "LSM-based Storage Techniques: A Survey"
   by: "Luo and Carey, 2018"
   url: "https://arxiv.org/abs/1812.07527"
-  topics: [storage-engines]
+  topics: [storage-engines, project-storage-engine]
   found: "A tour of the storage design behind many NoSQL databases. It covers how the design works, how people have improved it and what each change costs."
   read: "Section 2 for the basics. Use section 3 as a guide to further papers."
 - id: lakehouse
@@ -587,7 +588,7 @@
   title: "Trustworthy Online Controlled Experiments: Five Puzzling Outcomes Explained"
   by: "Kohavi et al., 2012"
   url: "https://exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf"
-  topics: [experiments, product-management]
+  topics: [experiments, product-management, project-ship-feature, project-growth-experiments, project-analytics-case]
   first: [statistics]
   found: "A bug at Bing made results worse, yet searches per person rose by 10% and revenue by 30%, because people had to search again. A better number in a test isn't always good news."
   read: "Section 3. Try to explain each result before you read the answer."
@@ -595,7 +596,7 @@
   title: "Leakage and the Reproducibility Crisis in ML-based Science"
   by: "Kapoor and Narayanan, 2022"
   url: "https://arxiv.org/abs/2207.07048"
-  topics: [feature-engineering, machine-learning]
+  topics: [feature-engineering, machine-learning, project-data-science, project-ml-service, project-kaggle-baseline]
   found: "Information from the test data often slips into training and makes models look far better than they are. The authors found the problem in 17 fields, affecting 329 papers."
   read: "Section 1 and the eight types of leakage. Check your last project against them."
 - id: linear-forecasting
@@ -657,7 +658,7 @@
   title: "Tidy Data"
   by: "Wickham, 2014"
   url: "https://vita.had.co.nz/papers/tidy-data.pdf"
-  topics: [pandas, r-lang]
+  topics: [pandas, r-lang, project-data-analysis, project-excel-dashboard, project-sql-etl]
   found: "Data is easier to work with when each variable is a column and each observation is a row. Most messy tables break that rule in one of five ways."
   read: "Sections 2 and 3, then tidy one messy file of your own."
 - id: dataframes
@@ -687,7 +688,7 @@
   title: "Spreadsheet Errors: What We Know. What We Think We Can Do"
   by: "Panko, 2008"
   url: "https://arxiv.org/abs/0802.3457"
-  topics: [spreadsheets]
+  topics: [spreadsheets, project-financial-model, project-lp-spreadsheet, project-excel-dashboard]
   found: "Recent audits found errors in at least 86% of the spreadsheets they checked. Only one method had been shown to work: another person checking every cell."
   read: "All nine pages. Then ask someone to check one of your own sheets that way."
 - id: spark-rdd
@@ -739,7 +740,7 @@
   title: "A Few Useful Things to Know About Machine Learning"
   by: "Domingos, 2012"
   url: "https://homes.cs.washington.edu/~pedrod/papers/cacm12.pdf"
-  topics: [machine-learning, scikit-learn]
+  topics: [machine-learning, scikit-learn, project-data-science, project-kaggle-baseline]
   found: "Twelve lessons that people usually learn the hard way. One is that doing well on new data is what counts, and another is that features matter more than the choice of algorithm."
   read: "“It's Generalization that Counts” onwards. It's an easy read."
 - id: seq2seq
@@ -841,14 +842,14 @@
   title: "Lost in the Middle: How Language Models Use Long Contexts"
   by: "Liu et al., 2023"
   url: "https://arxiv.org/abs/2307.03172"
-  topics: [rag, llm-apis]
+  topics: [rag, llm-apis, project-llm-app]
   found: "The models tested used facts at the start and end of a long prompt well, and often missed the ones in the middle. Adding more text isn't always better."
   read: "Sections 1 and 2, then section 5. Run the same test on the model you use."
 - id: rag
   title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
   by: "Lewis et al., 2020"
   url: "https://arxiv.org/abs/2005.11401"
-  topics: [rag]
+  topics: [rag, project-llm-app]
   first: [transformers]
   found: "Letting a model look things up in Wikipedia before it answers made the answers more specific and more accurate. Its knowledge can be updated by changing the documents."
   read: "Sections 1 and 2, then section 4.5."
@@ -856,7 +857,7 @@
   title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
   by: "Zheng et al., 2023"
   url: "https://arxiv.org/abs/2306.05685"
-  topics: [llm-evaluation]
+  topics: [llm-evaluation, project-eval-harness]
   found: "A strong model agreed with people more than 80% of the time when it judged answers. It also had biases, such as preferring longer answers and the one shown first."
   read: "Sections 1 and 3, which cover the biases and how to reduce them."
 - id: alphazero
@@ -879,14 +880,14 @@
   title: "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering"
   by: "Yang et al., 2024"
   url: "https://arxiv.org/abs/2405.15793"
-  topics: [ai-agents]
+  topics: [ai-agents, project-agent-system]
   found: "The tools you give an agent matter, not only the model. With simple commands made for it, the same model fixed 10.7 percentage points more real bugs than with a plain Linux shell."
   read: "Sections 1 to 3."
 - id: vllm
   title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
   by: "Kwon et al., 2023"
   url: "https://arxiv.org/abs/2309.06180"
-  topics: [inference-serving]
+  topics: [inference-serving, project-llm-serving]
   first: [transformers, os-processes-memory]
   found: "A chat model's working memory is mostly wasted when it's stored in one block. Splitting it into pages, as an operating system does, served 2 to 4 times as many requests."
   read: "Sections 2 and 3, then section 4.1."
@@ -894,7 +895,7 @@
   title: "Fast Inference from Transformers via Speculative Decoding"
   by: "Leviathan, Kalman and Matias, 2022"
   url: "https://arxiv.org/abs/2211.17192"
-  topics: [inference-serving]
+  topics: [inference-serving, project-llm-serving]
   first: [transformers, probability]
   found: "A small model guesses the next few words and the large one checks them together. That ran 2 to 3 times faster with exactly the same output."
   read: "Sections 1 and 2."
@@ -902,7 +903,7 @@
   title: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection"
   by: "Greshake et al., 2023"
   url: "https://arxiv.org/abs/2302.12173"
-  topics: [ai-security]
+  topics: [ai-security, project-agent-system, project-red-team-llm]
   first: [llm-basics]
   found: "Instructions hidden in a web page or email can take over an assistant that reads it. The authors showed this on Bing Chat and on test apps built on GPT-4."
   read: "Sections 1 and 3. Then list every outside text your own app feeds to a model."
@@ -926,7 +927,7 @@
   title: "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning"
   by: "Chen et al., 2018"
   url: "https://arxiv.org/abs/1802.04799"
-  topics: [ml-compilers]
+  topics: [ml-compilers, project-tiny-ml-compiler]
   first: [compilers, neural-networks]
   found: "A compiler can turn one model into fast code for many kinds of chip. It ran 1.2 to 3.8 times as fast as frameworks that use hand-tuned libraries."
   read: "Sections 1 to 3."
@@ -934,7 +935,7 @@
   title: "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models"
   by: "Thakur et al., 2021"
   url: "https://arxiv.org/abs/2104.08663"
-  topics: [information-retrieval]
+  topics: [information-retrieval, project-search-engine]
   found: "On 18 varied datasets, an old keyword method called BM25 was hard to beat. Some newer neural methods did worse on subjects they weren't trained on."
   read: "Sections 1 and 3, then section 5."
 - id: pagerank-beyond-web
@@ -949,14 +950,14 @@
   title: "Are We Really Making Much Progress? A Worrying Analysis of Recent Neural Recommendation Approaches"
   by: "Dacrema, Cremonesi and Jannach, 2019"
   url: "https://arxiv.org/abs/1907.06902"
-  topics: [recommender-systems]
+  topics: [recommender-systems, project-movie-recommender]
   found: "The authors could reproduce only 7 of 18 recent methods. Simple methods could often beat 6 of those 7."
   read: "Sections 1 and 2, then two of the methods in section 3."
 - id: ml-technical-debt
   title: "Hidden Technical Debt in Machine Learning Systems"
   by: "Sculley et al., 2015"
   url: "https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf"
-  topics: [mlops, ai-system-design]
+  topics: [mlops, ai-system-design, project-ml-platform]
   found: "The model is a small part of a real machine learning system. The data, settings and code around it are where the lasting upkeep comes from."
   read: "All nine pages. Figure 1 is the main idea, and section 9 has questions to ask your team."
 - id: concrete-safety
@@ -1037,7 +1038,7 @@
   title: "Accessibility in Software Practice: A Practitioner’s Perspective"
   by: "Bi et al., 2021"
   url: "https://arxiv.org/abs/2103.08778"
-  topics: [web-accessibility]
+  topics: [web-accessibility, project-component-library]
   found: "From 15 interviews and 365 survey replies, people who build software say accessibility comes up often but is handled in a shallow way. Tight deadlines, small budgets and missing know-how are common reasons."
   read: "Sections 1 and 3. Note which reasons you've met yourself."
 - id: polaris
@@ -1080,10 +1081,10 @@
   title: "Feral Concurrency Control: An Empirical Investigation of Modern Application Integrity"
   by: "Bailis et al., 2015"
   url: "http://www.bailis.org/papers/feral-sigmod2015.pdf"
-  topics: [backend-framework, ruby-rails]
+  topics: [backend-framework, ruby-rails, django, spring-boot, project-saas]
   first: [database-internals]
   found: "Rails apps mostly check their own data, in code, instead of letting the database do it. When two requests arrive together, some of those checks let duplicates and broken links through."
-  read: "Sections 1 and 3, then the uniqueness test in section 5.2."
+  read: "Sections 1 and 3, then the uniqueness test in section 5.2. Section 6 covers Django, Laravel and Java."
 - id: rest-dissertation
   title: "Architectural Styles and the Design of Network-based Software Architectures"
   by: "Fielding, 2000"
@@ -1111,14 +1112,14 @@
   title: "Zanzibar: Google's Consistent, Global Authorization System"
   by: "Pang et al., 2019"
   url: "https://www.usenix.org/system/files/atc19-pang.pdf"
-  topics: [cloud-iam]
+  topics: [cloud-iam, project-access-governance]
   found: "One system decides who may see what across Google Drive, Photos, YouTube and more. Permissions are stored as simple links between people, groups and objects."
   read: "Sections 1 and 2."
 - id: serverless-view
   title: "Cloud Programming Simplified: A Berkeley View on Serverless Computing"
   by: "Jonas et al., 2019"
   url: "https://arxiv.org/abs/1902.03383"
-  topics: [cloud-architecture]
+  topics: [cloud-architecture, cloud-basics]
   found: "Serverless hides the machines, as high-level languages once hid the processor. In 2019 it still handled shared data and close teamwork between functions badly."
   read: "Sections 1 and 2, then the fallacies in section 5."
 - id: skypilot
@@ -1162,7 +1163,7 @@
   title: "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure"
   by: "Sigelman et al., 2010"
   url: "https://research.google.com/archive/papers/dapper-2010-1.pdf"
-  topics: [observability, opentelemetry]
+  topics: [observability, opentelemetry, project-monitoring-stack]
   first: [distributed-systems]
   found: "Google followed requests across thousands of machines by building tracing into a few shared libraries. Recording only a small sample was enough to be useful."
   read: "Section 2, then section 4 on keeping it cheap."
@@ -1170,14 +1171,14 @@
   title: "Taming Google-Scale Continuous Testing"
   by: "Memon et al., 2017"
   url: "https://research.google.com/pubs/archive/45861.pdf"
-  topics: [ci-cd, test-automation]
+  topics: [ci-cd, test-automation, project-test-platform]
   found: "More than 99% of the tests Google ran either passed or were flaky. Failures were more likely near the changed code and in files that many people edit."
   read: "Sections I and II, then the findings in section IV."
 - id: iac-security-smells
   title: "Security Smells in Ansible and Chef Scripts: A Replication Study"
   by: "Rahman et al., 2019"
   url: "https://arxiv.org/abs/1907.07159"
-  topics: [infrastructure-as-code]
+  topics: [infrastructure-as-code, ansible, project-compliance-automation, project-cloud-app, project-ansible-fleet]
   found: "The authors found 46,600 signs of weak security in 50,323 public setup scripts, including 7,849 passwords written straight into the code."
   read: "Section 3, which shows each kind with an example. Check your own scripts for them."
 - id: log-parsing-benchmark
@@ -1208,14 +1209,14 @@
   title: "99% False Positives: A Qualitative Study of SOC Analysts' Perspectives on Security Alarms"
   by: "Alahmadi, Axon and Martinovic, 2022"
   url: "https://www.usenix.org/system/files/sec22-alahmadi.pdf"
-  topics: [detection-engineering]
+  topics: [detection-engineering, project-log-investigation]
   found: "Analysts said most of their false alarms weren't mistakes: the rule had fired correctly on something harmless. They wanted alarms that explain themselves and show the context."
   read: "Sections 1 and 6, then what makes a good alarm in section 7."
 - id: cold-boot
   title: "Lest We Remember: Cold Boot Attacks on Encryption Keys"
   by: "Halderman et al., 2008"
   url: "https://www.usenix.org/legacy/event/sec08/tech/full_papers/halderman/halderman.pdf"
-  topics: [digital-forensics]
+  topics: [digital-forensics, project-incident-investigation]
   first: [computer-architecture]
   found: "Memory chips keep their contents for seconds after the power goes, and longer when cold. The authors used that to recover the keys of encrypted disks."
   read: "Sections 1 and 3, then section 7. It shows why investigators care about a machine that's still on."
@@ -1230,7 +1231,7 @@
   title: "Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites"
   by: "Mathur et al., 2019"
   url: "https://arxiv.org/abs/1907.07032"
-  topics: [ux-design]
+  topics: [ux-design, project-product-design]
   found: "A crawl of about 11,000 shops found 1,818 designs that push people into choices they may not want, such as false countdowns and hidden costs."
   read: "Section 5, which shows an example of each kind."
 - id: netflix-privacy
@@ -1253,14 +1254,14 @@
   title: "Why Johnny Can't Encrypt: A Usability Evaluation of PGP 5.0"
   by: "Whitten and Tygar, 1999"
   url: "https://www.usenix.org/legacy/events/sec99/full_papers/whitten/whitten.pdf"
-  topics: [ux-design, security-fundamentals]
+  topics: [ux-design, security-fundamentals, project-design-case-study, project-redesign-screen]
   found: "Given 90 minutes, most of the twelve people tested couldn't sign and encrypt an email, though the program looked friendly. Security that people can't use doesn't protect them."
   read: "Sections 1 to 3, then the test results in section 5."
 - id: android-app-security
   title: "A Study of Android Application Security"
   by: "Enck, Octeau, McDaniel and Chaudhuri, 2011"
   url: "https://www.usenix.org/legacy/event/sec11/tech/full_papers/Enck.pdf"
-  topics: [android]
+  topics: [android, project-android-app]
   first: [security-fundamentals]
   found: "The authors studied the code of 1,100 popular free apps. Many sent out phone identifiers and location, often to advertising networks, but none turned out to be malware."
   read: "Sections 1 and 2, then what they found in section 5."
@@ -1278,7 +1279,7 @@
   title: "Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics"
   by: "Weber et al., 2019"
   url: "https://arxiv.org/abs/1908.02591"
-  topics: [aml-kyc]
+  topics: [aml-kyc, project-aml-detection-model]
   first: [machine-learning]
   found: "The authors published over 200,000 Bitcoin payments, some labelled illegal, for others to study. A random forest found the illegal ones better than newer graph methods."
   read: "All seven pages. Section 1 explains who gets hurt by today's rules."
@@ -1286,7 +1287,7 @@
   title: "DeepTriangle: A Deep Learning Approach to Loss Reserving"
   by: "Kuo, 2018"
   url: "https://arxiv.org/abs/1804.09253"
-  topics: [loss-models]
+  topics: [loss-models, project-reserving]
   first: [neural-networks]
   found: "Insurers must guess what past claims will still cost. A neural network that used paid and unpaid claims together was more accurate than the usual methods on real insurers' data."
   read: "Sections 1 and 3, then the results in section 4."
@@ -1294,7 +1295,7 @@
   title: "A Theory of Scrum Team Effectiveness"
   by: "Verwijs and Russo, 2021"
   url: "https://arxiv.org/abs/2105.12439"
-  topics: [agile-scrum]
+  topics: [agile-scrum, project-run-a-sprint, project-agile-coaching]
   found: "Data from about 2,000 Scrum teams points to five things that help: responding quickly, caring about users, improving steadily, freedom to decide and support from managers."
   read: "Sections 1 and 5, then the discussion in section 7."
 
@@ -1397,7 +1398,7 @@
   title: "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania"
   by: "Card and Krueger, 1994"
   url: "https://davidcard.berkeley.edu/papers/njmin-aer.pdf"
-  topics: [econometrics, microeconomics]
+  topics: [econometrics, microeconomics, project-causal-study]
   first: [statistics]
   found: "New Jersey raised its minimum wage and next-door Pennsylvania didn't. Comparing 410 fast-food restaurants before and after showed no sign that jobs were lost."
   read: "The opening pages, then the first comparison of the two states. The method is called difference in differences."
@@ -1405,7 +1406,7 @@
   title: "Econophysics: Empirical facts and agent-based models"
   by: "Chakraborti, Muni Toke, Patriarca and Abergel, 2009"
   url: "https://arxiv.org/abs/0909.1974"
-  topics: [financial-markets]
+  topics: [financial-markets, project-returns-analysis]
   first: [statistics]
   found: "Prices share the same patterns in many markets. Huge moves happen more often than a bell curve predicts, and wild days tend to come together."
   read: "Sections I and II. Plot a share price you can download and look for the same patterns."
@@ -1413,14 +1414,14 @@
   title: "The theory and practice of corporate finance: evidence from the field"
   by: "Graham and Harvey, 2001"
   url: "https://people.duke.edu/~charvey/Research/Published_Papers/P67_The_theory_and.pdf"
-  topics: [corporate-finance]
+  topics: [corporate-finance, project-financial-model, project-equity-report]
   found: "Of 392 finance chiefs, about 75% nearly always used net present value. Many still judged a project by the risk of the whole company, which textbooks warn against."
   read: "Sections 1 and 3, then section 4."
 - id: coherent-risk
   title: "Coherent Measures of Risk"
   by: "Artzner, Delbaen, Eber and Heath, 1998"
   url: "https://people.math.ethz.ch/~delbaen/ftp/preprints/CoherentMF.pdf"
-  topics: [risk-management]
+  topics: [risk-management, project-risk-report]
   first: [probability]
   found: "The authors list four rules any sensible measure of risk should follow. Value at risk, which banks use widely, can break one: joining two portfolios may seem to add risk."
   read: "Sections 1 and 2, then the examples against value at risk in section 3."
@@ -1428,7 +1429,7 @@
   title: "Pseudo-Mathematics and Financial Charlatanism: The Effects of Backtest Overfitting on Out-of-Sample Performance"
   by: "Bailey, Borwein, López de Prado and Zhu, 2013"
   url: "https://www.davidhbailey.com/dhbpapers/backtest-pseudo.pdf"
-  topics: [portfolio-theory]
+  topics: [portfolio-theory, project-backtest, project-alpha-research]
   first: [statistics]
   found: "Test enough trading rules on old prices and one will look brilliant by luck. With five years of data, trying more than about 45 is almost sure to mislead you."
   read: "Sections 1 to 3."
@@ -1436,7 +1437,7 @@
   title: "StMoMo: An R Package for Stochastic Mortality Modeling"
   by: "Villegas, Millossovich and Kaishev, 2018"
   url: "https://cran.r-project.org/web/packages/StMoMo/vignettes/StMoMoVignette.pdf"
-  topics: [actuarial-maths]
+  topics: [actuarial-maths, project-life-table]
   first: [statistics]
   found: "Pension funds and insurers need to know how long people will live. Many well-known models turn out to be one model with different parts switched on."
   read: "Sections 1 and 2, then the Lee-Carter model in section 3.1."
@@ -1444,14 +1445,14 @@
   title: "How API Documentation Fails"
   by: "Uddin and Robillard, 2015"
   url: "https://www.cs.mcgill.ca/~martin/papers/ieeesw2015.pdf"
-  topics: [technical-writing, developer-education]
+  topics: [technical-writing, developer-education, project-docs-portfolio, project-docs-site]
   found: "In surveys of 323 IBM staff, the worst problems were unclear, missing and wrong content. Bad layout mattered less."
   read: "All nine pages. Then check a page you've written against the ten problems."
 - id: paid-search
   title: "Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment"
   by: "Blake, Nosko and Tadelis, 2014"
   url: "https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf"
-  topics: [marketing-fundamentals, digital-marketing]
+  topics: [marketing-fundamentals, digital-marketing, project-campaign, project-attribution]
   first: [experiments]
   found: "eBay switched off some of its search ads. Ads on its own name brought almost no extra sales, since people clicked the free result instead. Ads helped only with new and rare customers."
   read: "Sections 1 and 2."
@@ -1482,28 +1483,28 @@
   title: "Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges"
   by: "Daian et al., 2019"
   url: "https://arxiv.org/abs/1904.05234"
-  topics: [smart-contract-security]
+  topics: [smart-contract-security, project-defi-protocol]
   found: "Trades wait in public before they're recorded, so bots see them and pay to jump ahead. Those who order the trades can profit too, which threatens the chain itself."
   read: "Sections I to III."
 - id: defi-attacks
   title: "SoK: Decentralized Finance (DeFi) Attacks"
   by: "Zhou et al., 2022"
   url: "https://arxiv.org/abs/2208.13035"
-  topics: [smart-contract-security]
+  topics: [smart-contract-security, project-defi-protocol]
   found: "Attacks and accidents cost users at least 3.24 billion dollars in four years. The most common kind fed a contract a false price, which researchers had rarely studied."
   read: "Section I, then the analysis in section IV."
 - id: smart-contract-tools
   title: "Empirical Review of Automated Analysis Tools on 47,587 Ethereum Smart Contracts"
   by: "Durieux, Ferreira, Abreu and Cruz, 2019"
   url: "https://arxiv.org/abs/1910.10601"
-  topics: [solidity]
+  topics: [solidity, project-dapp]
   found: "Nine tools together found only 42% of the known flaws in a test set. On real contracts they flagged 97%, so many warnings must be false."
   read: "Sections 1 and 3. Don't rely on one tool to check your contract."
 - id: deep-learning-radio
   title: "An Introduction to Deep Learning for the Physical Layer"
   by: "O’Shea and Hoydis, 2017"
   url: "https://arxiv.org/abs/1702.00832"
-  topics: [communication-systems]
+  topics: [communication-systems, project-comms-link]
   first: [neural-networks]
   found: "A radio link sends a message through noise and rebuilds it at the other end. A neural network can learn both ends at once, in place of designing each step by hand."
   read: "Sections I to III-A."
@@ -1535,7 +1536,7 @@
   title: "Past, Present, and Future of Simultaneous Localization And Mapping: Towards the Robust-Perception Age"
   by: "Cadena et al., 2016"
   url: "https://arxiv.org/abs/1606.05830"
-  topics: [state-estimation]
+  topics: [state-estimation, project-autonomous-nav, project-slam-2d]
   first: [probability]
   found: "A robot in a new place must build a map and find itself on it at the same time. The authors explain how that's done, and where it still fails."
   read: "Sections I and II."
@@ -1551,14 +1552,14 @@
   title: "Robot Operating System 2: Design, Architecture, and Uses In The Wild"
   by: "Macenski et al., 2022"
   url: "https://arxiv.org/abs/2211.07752"
-  topics: [ros]
+  topics: [ros, project-robot, project-autonomous-nav]
   found: "The first ROS was built for research, not for security or running without a break. Its designers explain what they rebuilt, and show robots that use it on land, sea, air and in space."
   read: "Sections I and III, then one of the case studies in section IV."
 - id: plc-security
   title: "SoK: Security of Programmable Logic Controllers"
   by: "López-Morales et al., 2024"
   url: "https://arxiv.org/abs/2403.00280"
-  topics: [plc-scada]
+  topics: [plc-scada, project-scada-system]
   first: [security-fundamentals]
   found: "The authors sort 133 studies into 119 attacks and 70 defences for the computers that run factories and water plants. Many of their connections still don't check who is speaking."
   read: "Sections 1 and 2, then the attacks in section 5."
@@ -1566,7 +1567,7 @@
   title: "Roofline: An Insightful Visual Performance Model for Floating-Point Programs and Multicore Architectures"
   by: "Williams, Waterman and Patterson, 2008"
   url: "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.pdf"
-  topics: [performance-engineering, parallel-computing]
+  topics: [performance-engineering, parallel-computing, project-profile-hot-loop, project-cuda-kernel]
   first: [computer-architecture]
   found: "One simple chart shows whether a program is held back by calculating or by waiting for memory, so you know which to improve."
   read: "Sections 1 and 3, then the common mistakes in section 7."
@@ -1665,7 +1666,7 @@
   title: "Looking Back at Postgres"
   by: "Hellerstein, 2019"
   url: "https://arxiv.org/abs/1901.01973"
-  topics: [postgresql]
+  topics: [postgresql, neon]
   found: "Postgres began as a research project at Berkeley in the 1980s. Letting users add their own data types was one of its main ideas, and it's still why so many extensions and companies are built on it."
   read: "Sections 1 and 2.1, then section 3 on what became of it."
 - id: feature-engineering-study
@@ -1804,7 +1805,7 @@
   title: "Simulating and Evaluating Rebalancing Strategies for Dockless Bike-Sharing Systems"
   by: "Barabonkov et al., 2020"
   url: "https://arxiv.org/abs/2004.11565"
-  topics: [operations-research]
+  topics: [operations-research, project-optimization]
   first: [linear-programming]
   found: "Shared bikes pile up in the wrong places, so vans move them back. Using 30 days of trips in Singapore, the authors set the problem up as an optimisation and show how a larger fleet needs fewer van trips."
   read: "Sections 1 and 2 for the model, then the charts in section 4."
@@ -1812,7 +1813,7 @@
   title: "Forecast Evaluation for Data Scientists: Common Pitfalls and Best Practices"
   by: "Hewamalage, Ackermann and Bergmeir, 2022"
   url: "https://arxiv.org/abs/2203.10716"
-  topics: [time-series]
+  topics: [time-series, project-inventory-sim, project-sales-forecast]
   found: "Many impressive forecasts lose to the simplest one, which repeats the last value seen. On some kinds of series nothing can beat it, and plots can hide that. The paper explains how to test a forecast fairly."
   read: "Section 3 for the pitfalls, with its plots. Come back to sections 5 and 6 when you need them."
 - id: twitter-cache
@@ -1842,21 +1843,21 @@
   title: "Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores"
   by: "Armbrust et al., 2020"
   url: "https://www.vldb.org/pvldb/vol13/p3411-armbrust.pdf"
-  topics: [databricks]
+  topics: [databricks, project-streaming-pipeline]
   found: "Cloud storage is cheap but has no transactions. In Databricks' first years, around half its serious support cases came from that. Delta Lake keeps a log of changes beside the files, so a table can be updated safely and viewed as it was before."
   read: "Sections 1 and 2, then 3.1 and 4.1."
 - id: experiment-rules
   title: "Seven Rules of Thumb for Web Site Experimenters"
   by: "Kohavi, Deng, Longbotham and Xu, 2014"
   url: "https://exp-platform.com/Documents/2014%20experimentersRulesOfThumb.pdf"
-  topics: [experiments]
+  topics: [experiments, project-ship-feature, project-marketing-analysis, project-growth-experiments]
   found: "Seven lessons from thousands of A/B tests at Bing, Amazon and LinkedIn. Tiny changes sometimes earn a fortune, but most ideas fail: only about 10 to 20% of those tried at Bing worked."
   read: "Rules 1 to 4. Each comes with real examples."
 - id: heart-metrics
   title: "Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications"
   by: "Rodden, Hutchinson and Fu, 2010"
   url: "https://research.google.com/pubs/archive/36299.pdf"
-  topics: [product-management]
+  topics: [product-management, project-product-teardown]
   found: "Page views and earnings don't tell you whether people are happy. Google's HEART framework adds five kinds of measure: happiness, engagement, adoption, retention and task success."
   read: "All four pages. The part on goals, signals and metrics is the one to copy."
 - id: split-apply-combine
@@ -1885,7 +1886,7 @@
   title: "How to write a financial contract"
   by: "Peyton Jones and Eber, 2000"
   url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2000/09/pj-eber.pdf"
-  topics: [higher-order-programming, derivatives]
+  topics: [higher-order-programming, derivatives, project-options-pricer]
   first: [haskell]
   found: "Banks list hundreds of contract types by name. The authors use a few small Haskell functions that combine to describe a wide variety of them, and then work out what each one is worth."
   read: "Sections 1 to 3."
@@ -1900,7 +1901,7 @@
   title: "Purposes, Concepts, Misfits, and a Redesign of Git"
   by: "Perez De Rosso and Jackson, 2016"
   url: "https://spderosso.github.io/oopsla16.pdf"
-  topics: [git]
+  topics: [git, project-build-your-own]
   found: "If Git confuses you, some of the blame lies with its design. The authors trace common problems, such as being stopped from switching branches, to ideas that don't fit their purpose, and test a simpler version called Gitless."
   read: "Sections 2 and 3, then section 7."
 - id: learning-cpp
@@ -1928,7 +1929,7 @@
   title: "Disruptor: High performance alternative to bounded queues for exchanging data between concurrent threads"
   by: "Thompson et al., 2011"
   url: "https://lmax-exchange.github.io/disruptor/files/Disruptor-1.0.pdf"
-  topics: [linear-structures]
+  topics: [linear-structures, project-low-latency]
   first: [concurrency]
   found: "A trading exchange found that ordinary queues were its bottleneck. It moved to a fixed ring of slots that threads read in turn, and got about 8 times the throughput."
   read: "Sections 3 and 4."
@@ -1996,7 +1997,7 @@
   title: "Benchmarking Large Language Models for Automated Verilog RTL Code Generation"
   by: "Thakur et al., 2022"
   url: "https://arxiv.org/abs/2212.11140"
-  topics: [verilog]
+  topics: [verilog, project-chip-design, project-verilog-basics]
   first: [llm-basics]
   found: "Language models that had only seen ordinary code wrote Verilog that compiled 11.9% of the time. After more training on Verilog it was 64.6%, and compiling still doesn't mean correct."
   read: "Sections II and IV. The list of 17 test problems makes good practice."
@@ -2011,7 +2012,7 @@
   title: "An Empirical Study of Rust-for-Linux: The Success, Dissatisfaction, and Compromise"
   by: "Li et al., 2024"
   url: "https://www.usenix.org/system/files/atc24-li-hongyu.pdf"
-  topics: [linux-kernel]
+  topics: [linux-kernel, project-kernel-module, project-device-driver]
   first: [rust]
   found: "What did adding Rust to the Linux kernel achieve? It makes drivers easier to secure but not fully safe, because they still need unsafe code, and some run slower than the C ones."
   read: "Sections 1 and 5."
@@ -2026,14 +2027,14 @@
   title: "Hints for Computer System Design"
   by: "Lampson, 1983"
   url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/acrobat-17.pdf"
-  topics: [system-design]
+  topics: [system-design, project-architecture-doc]
   found: "Short pieces of advice from building some of the first personal computers: do one thing well, keep secrets, cache answers, plan to throw one away. Each comes with a story of a system that followed it or didn't."
   read: "Figure 1 lists the hints. Read section 2, then dip into the rest."
 - id: https-adoption
   title: "Measuring HTTPS Adoption on the Web"
   by: "Felt et al., 2017"
   url: "https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-felt.pdf"
-  topics: [web-http]
+  topics: [web-http, project-static-site-cloud]
   found: "In early 2017 most desktop browsing already used HTTPS, but half of the top websites still didn't use it by default. The answer changes with what you count, and the paper shows several ways."
   read: "Sections 1 to 3."
 - id: telematic-failures
@@ -2078,7 +2079,7 @@
   title: "Why Does the Cloud Stop Computing? Lessons from Hundreds of Service Outages"
   by: "Gunawi et al., 2016"
   url: "https://ucare.cs.uchicago.edu/pdf/socc16-cos.pdf"
-  topics: [incident-management]
+  topics: [incident-management, project-support-runbook, project-resilient-cloud]
   found: "597 outages at 32 popular services from 2009 to 2015. More than half gave no cause in public. Among the rest, upgrades, networks and bugs came up most, often because the backup plan failed too."
   read: "Sections 1, 4 and 5. The outage stories are short and memorable."
 - id: andromeda
@@ -2093,14 +2094,14 @@
   title: "Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization"
   by: "Cutler et al., 2024"
   url: "https://arxiv.org/abs/2403.04651"
-  topics: [cloud-iam]
+  topics: [cloud-iam, project-access-governance]
   found: "Instead of burying access checks in code, write them as short policies that a tool can check for mistakes. In tests, Cedar decided 28.7 to 35.2 times faster than OpenFGA, another open system."
   read: "Sections 1 and 2, which build a policy step by step."
 - id: borg-omega-kubernetes
   title: "Borg, Omega, and Kubernetes"
   by: "Burns, Grant, Oppenheimer, Brewer and Wilkes, 2016"
   url: "https://research.google.com/pubs/archive/44843.pdf"
-  topics: [kubernetes]
+  topics: [kubernetes, project-k8s-platform]
   found: "Google had run containers for more than ten years before Kubernetes. Its builders explain what they learned from two earlier systems, such as giving containers labels rather than numbers."
   read: "The whole article is easy to read. The part on things to avoid explains many odd choices in Kubernetes."
 - id: dynamodb
@@ -2115,14 +2116,14 @@
   title: "Empirical Study of the Docker Smells Impact on the Image Size"
   by: "Durieux, 2023"
   url: "https://arxiv.org/abs/2312.13888"
-  topics: [docker]
+  topics: [docker, project-deploy-pipeline, project-dockerise]
   found: "Small habits in a Dockerfile, such as leaving a package manager's cache behind, add 48.06 MB to an image on average. In 34 real projects the author offered fixes, and 26 were accepted."
   read: "Sections 1 and 2, then the results in section 4."
 - id: gorilla
   title: "Gorilla: A Fast, Scalable, In-Memory Time Series Database"
   by: "Pelkonen et al., 2015"
   url: "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf"
-  topics: [observability]
+  topics: [observability, project-monitoring-stack]
   found: "At Facebook, at least 85% of monitoring queries asked about the past 26 hours. So this system keeps that window in memory, squeezed to an average of 1.37 bytes per reading, and queries got 73 times faster."
   read: "Sections 1 and 2, then 4.1 on the compression."
 - id: hindsight-tracing
@@ -2137,7 +2138,7 @@
   title: "The Promise and Reality of Continuous Integration Caching: An Empirical Study of Travis CI Builds"
   by: "Ghaleb et al., 2026"
   url: "https://arxiv.org/abs/2601.19146"
-  topics: [ci-cd]
+  topics: [ci-cd, project-deploy-pipeline]
   found: "Saving downloads between builds should make them quicker. Out of 1,279 projects on GitHub, only 30% used it, and the paper looks at what goes wrong when they do."
   read: "Sections 1 and 2, then the headline results in section 4."
 - id: puppet-verification
@@ -2165,28 +2166,28 @@
   title: "Daily Stand-Up Meetings: Start Breaking the Rules"
   by: "Stray, Moe and Sjøberg, 2018"
   url: "https://arxiv.org/abs/1808.07650"
-  topics: [agile-scrum]
+  topics: [agile-scrum, project-run-a-sprint]
   found: "The authors watched 102 daily stand-ups and interviewed 60 people. Reporting status to a manager was a common complaint. What people valued most was solving problems, which the official rules tell you to save for later."
   read: "All 12 pages. Table 2 sums up what helps and what hurts."
 - id: it-project-risk
   title: "Why Your IT Project Might Be Riskier Than You Think"
   by: "Flyvbjerg and Budzier, 2013"
   url: "https://arxiv.org/abs/1304.0265"
-  topics: [program-management]
+  topics: [program-management, project-program-plan]
   found: "Across 1,471 IT projects the average overspend was 27%, which sounds fine. But one in six went over budget by 200% on average, and those are the ones that sink companies."
   read: "The whole article is seven pages."
 - id: github-readmes
   title: "Categorizing the Content of GitHub README Files"
   by: "Prana et al., 2018"
   url: "https://arxiv.org/abs/1802.06997"
-  topics: [technical-writing]
+  topics: [technical-writing, project-docs-portfolio, project-readme-rewrite]
   found: "After sorting 4,226 sections from 393 README files, the authors found that most explain what a project is and how to use it. Many never say why it exists or whether it's still looked after."
   read: "Section 1, then the list of eight kinds of content in section 3."
 - id: gsm1k
   title: "A Careful Examination of Large Language Model Performance on Grade School Arithmetic"
   by: "Zhang et al., 2024"
   url: "https://arxiv.org/abs/2405.00332"
-  topics: [llm-evaluation]
+  topics: [llm-evaluation, project-eval-harness]
   found: "Did models learn school maths or memorise the test? The authors wrote about a thousand new questions in the same style. Some models scored up to 8% lower on the new ones."
   read: "Sections 1, 3 and 4."
 - id: othello-solved
@@ -2200,7 +2201,7 @@
   title: "Why Do Multi-Agent LLM Systems Fail?"
   by: "Cemri et al., 2025"
   url: "https://arxiv.org/abs/2503.13657"
-  topics: [langgraph]
+  topics: [langgraph, project-agent-system]
   found: "The authors studied more than 1,600 recorded runs of systems where several AI agents work together, and sorted the failures into 14 kinds. Many come from how the system was set up, not from the model."
   read: "Sections 1 and 4. Figure 1 shows how often each failure happens."
 - id: llava
@@ -2215,7 +2216,7 @@
   title: "MLIR: A Compiler Infrastructure for the End of Moore's Law"
   by: "Lattner et al., 2020"
   url: "https://arxiv.org/abs/2002.11054"
-  topics: [ml-compilers]
+  topics: [ml-compilers, project-tiny-ml-compiler]
   first: [compilers]
   found: "Every machine learning framework was building its own compiler. MLIR is a shared base where each layer, from a whole model down to one chip instruction, is its own small language that translates to the next."
   read: "Sections 1 and 2, then the examples in section 5."
@@ -2223,7 +2224,7 @@
   title: "How Algorithmic Confounding in Recommendation Systems Increases Homogeneity and Decreases Utility"
   by: "Chaney, Stewart and Engelhardt, 2017"
   url: "https://arxiv.org/abs/1710.11214"
-  topics: [recommender-systems]
+  topics: [recommender-systems, project-two-stage-ranking]
   found: "A recommender learns from what people click, but it chose what they saw. In simulations that loop makes people's choices more and more alike without making them any happier."
   read: "Sections 1 and 2, then the charts in section 5."
 - id: mlops-interviews
@@ -2265,14 +2266,14 @@
   title: "How effective is multifactor authentication at deterring cyberattacks?"
   by: "Meyer et al., 2023"
   url: "https://arxiv.org/abs/2305.00945"
-  topics: [authentication]
+  topics: [authentication, project-sso-lab]
   found: "Among Microsoft business accounts under suspicion, a second login step cut the risk of a break-in by 99.22%, and by 98.56% even when the password had leaked. An app did better than text messages."
   read: "All five pages."
 - id: rest-design-rules
   title: "Do RESTful API Design Rules Have an Impact on the Understandability of Web APIs? A Web-Based Experiment with API Descriptions"
   by: "Bogner, Kotstein and Pfaff, 2023"
   url: "https://arxiv.org/abs/2305.07346"
-  topics: [rest-apis]
+  topics: [rest-apis, project-portfolio-api]
   found: "Are the usual rules for naming and shaping an API worth following? 105 people read APIs that kept or broke 12 of them. For 11 of the 12, breaking the rule made the API harder to understand."
   read: "The introduction and the table of rules, then the results."
 - id: typescript-quality
@@ -2286,7 +2287,7 @@
   title: "Thou Shalt Not Depend on Me: Analysing the Use of Outdated JavaScript Libraries on the Web"
   by: "Lauinger et al., 2018"
   url: "https://arxiv.org/abs/1811.00918"
-  topics: [javascript]
+  topics: [javascript, project-web-app]
   found: "Of more than 133,000 websites, 37% loaded at least one JavaScript library with a known security hole. Many were years behind the latest version, and some were pulled in by adverts."
   read: "Sections I, IV and V."
 - id: ml-security-pitfalls
@@ -2301,7 +2302,7 @@
   title: "Ruling the Unruly: Designing Effective, Low-Noise Network Intrusion Detection Rules for Security Operations Centers"
   by: "Teuwen, Mulders, Zambon and Allodi, 2025"
   url: "https://arxiv.org/abs/2501.09808"
-  topics: [detection-engineering]
+  topics: [detection-engineering, project-detection-lab]
   found: "Why do some detection rules bury analysts in false alarms? By studying the rules at a working security centre and talking to the people who write them, the authors reach six principles for quieter ones."
   read: "Sections 1, 2 and 5."
 - id: whatsapp-forensics
@@ -2330,7 +2331,7 @@
   title: "BeyondCorp: Design to Deployment at Google"
   by: "Osborn, McWilliams, Beyer and Saltonstall, 2016"
   url: "https://research.google.com/pubs/archive/44860.pdf"
-  topics: [enterprise-identity]
+  topics: [enterprise-identity, project-sso-lab]
   found: "Google stopped trusting its own office network. Access now depends on who you are and how well your device is looked after. This is the story of moving everyone over without stopping their work."
   read: "All eight pages. The part on lessons learned is worth reading twice."
 - id: wide-scanning
@@ -2344,7 +2345,7 @@
   title: "Android Permissions: User Attention, Comprehension, and Behavior"
   by: "Felt et al., 2012"
   url: "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.pdf"
-  topics: [android]
+  topics: [android, project-android-app]
   found: "Android used to list an app's permissions before you installed it. Only 17% of people looked at the list, and just 3% could answer three questions about what the permissions meant. A warning that nobody reads protects nobody."
   read: "Sections 1 and 4, then section 7 on what to do about it."
 
@@ -2352,14 +2353,14 @@
   title: "Realistic Synthetic Financial Transactions for Anti-Money Laundering Models"
   by: "Altman et al., 2023"
   url: "https://arxiv.org/abs/2306.16424"
-  topics: [aml-kyc]
+  topics: [aml-kyc, project-transaction-monitoring, project-aml-detection-model]
   found: "Banks can't share real records of money laundering, so the authors built an invented economy with known criminals in it and published the data. It lets anyone test whether a detector works."
   read: "Sections 1 and 3. The diagrams show eight shapes that laundering takes."
 - id: insurance-trees
   title: "Boosting insights in insurance tariff plans with tree-based machine learning methods"
   by: "Henckaerts, Côté, Antonio and Verbelen, 2019"
   url: "https://arxiv.org/abs/1904.10890"
-  topics: [loss-models]
+  topics: [loss-models, project-pricing-model]
   first: [machine-learning]
   found: "Insurers price a policy from how often claims come and how large they are. On real car insurance data from Belgium, boosted trees beat the traditional model, and the authors show how to explain their prices."
   read: "Sections 1 and 2, then the pictures in section 4."
@@ -2367,21 +2368,21 @@
   title: "The Credibility Revolution in Empirical Economics: How Better Research Design is Taking the Con out of Econometrics"
   by: "Angrist and Pischke, 2010"
   url: "https://docs.iza.org/dp4800.pdf"
-  topics: [econometrics]
+  topics: [econometrics, project-empirical-study, project-causal-study]
   found: "In 1983 an economist complained that nobody believed anyone else's data analysis. The authors say it's better now, because people look for real or natural experiments rather than cleverer equations."
   read: "The introduction and the part on better research design."
 - id: limit-order-books
   title: "Limit order books"
   by: "Gould et al., 2010"
   url: "https://arxiv.org/abs/1012.0349"
-  topics: [financial-markets]
+  topics: [financial-markets, project-low-latency, project-order-book]
   found: "More than half of the world's markets match buyers with sellers through a list of waiting orders. This survey explains how the list works, what the data shows, and why most models of it fall short."
   read: "Sections I and II for the terms, then dip into section IV."
 - id: expected-shortfall
   title: "Expected Shortfall: a natural coherent alternative to Value at Risk"
   by: "Acerbi and Tasche, 2001"
   url: "https://arxiv.org/abs/cond-mat/0105191"
-  topics: [risk-management]
+  topics: [risk-management, project-risk-report]
   first: [probability]
   found: "Value at Risk says how bad a bad day gets, but not how much worse the worst days are. Expected Shortfall is the average of those worst losses, and unlike the older measure it never punishes you for spreading your risk."
   read: "Section 1, then section 2 step by step."
@@ -2397,7 +2398,7 @@
   title: "Broken Limits to Life Expectancy"
   by: "Oeppen and Vaupel, 2002"
   url: "https://user.demogr.mpg.de/jwv/pdf/scienceMay2002.pdf"
-  topics: [actuarial-maths]
+  topics: [actuarial-maths, project-life-table]
   found: "Experts have often named a limit to how long people can live on average, and it has been broken each time. The best national figure for women rose by almost 3 months a year for 160 years."
   read: "Both pages, and look closely at figure 1."
 - id: game-engine-study
@@ -2411,7 +2412,7 @@
   title: "An empirical analysis of smart contracts: platforms, applications, and design patterns"
   by: "Bartoletti and Pompianu, 2017"
   url: "https://arxiv.org/abs/1703.06322"
-  topics: [solidity]
+  topics: [solidity, project-dapp]
   found: "What are smart contracts used for? The authors sorted 834 of them by purpose, then read the code to find the patterns that keep coming up, such as tokens, permission checks and time limits."
   read: "Section 4.1 describes each pattern. Section 3 has the numbers."
 - id: what-will-5g-be
@@ -2425,7 +2426,7 @@
   title: "A Practical Guide to PID Controller Implementation"
   by: "Sundström, Bauer, Guzmán, Hägglund and Soltesz, 2026"
   url: "https://arxiv.org/abs/2604.15918"
-  topics: [control-systems]
+  topics: [control-systems, project-inverter, project-line-follower]
   found: "The textbook PID formula is a few lines of code, and it won't work on real equipment. Motors have limits, sensors are noisy and people switch to manual. The paper deals with each problem and gives code."
   read: "Sections 1 to 3. Listings 1 and 2 are the code."
 - id: renewables-reply
@@ -2439,14 +2440,14 @@
   title: "Analysis and Observations from the First Amazon Picking Challenge"
   by: "Correll et al., 2016"
   url: "https://arxiv.org/abs/1601.05484"
-  topics: [robotics]
+  topics: [robotics, project-robot]
   found: "26 teams built robots to take items off a warehouse shelf. A person manages about 400 an hour with almost no mistakes. The best robot managed about 30 and failed 16% of the time."
   read: "Sections I and II, then section VI."
 - id: kalman-introduction
   title: "An Elementary Introduction to Kalman Filtering"
   by: "Pei, Biswas, Fussell and Pingali, 2017"
   url: "https://arxiv.org/abs/1710.04055"
-  topics: [state-estimation]
+  topics: [state-estimation, project-kalman-tracker]
   first: [probability]
   found: "Two thermometers disagree. Average them, but trust the better one more. The whole Kalman filter grows out of that one idea, built up here with only basic probability and calculus."
   read: "Sections 1 to 3, then section 6."
@@ -2522,7 +2523,7 @@
   title: "An Empirical Study of Obsolete Answers on Stack Overflow"
   by: "Zhang, Wang, Chen, Zou and Hassan, 2019"
   url: "https://arxiv.org/abs/1903.12282"
-  topics: [developer-education]
+  topics: [developer-education, project-tutorial-series]
   found: "Of the out-of-date answers studied, 58.4% were probably already out of date when posted, and only 20.5% were ever updated. If you teach developers, date your material and go back to it."
   read: "Sections 1 and 4."
 - id: phase-plots
@@ -2552,7 +2553,7 @@
   title: "Advertising and Brand Attitudes: Evidence from 575 Brands over Five Years"
   by: "Du, Joo and Wilbur, 2018"
   url: "https://arxiv.org/abs/1810.07783"
-  topics: [marketing-fundamentals]
+  topics: [marketing-fundamentals, project-campaign]
   found: "Ten million survey answers about 575 brands, set beside the $264 billion they spent on adverts. National campaigns in traditional media went with better opinions of a brand's quality and value. Online adverts only went with better opinions of its value."
   read: "Section 1, then the summary in section 6."
 - id: sql-nulls
@@ -2566,14 +2567,1105 @@
   title: "A Review of Cybersecurity Incidents in the Water Sector"
   by: "Hassanzadeh et al., 2020"
   url: "https://arxiv.org/abs/2001.11144"
-  topics: [plc-scada]
+  topics: [plc-scada, project-scada-system]
   found: "Fifteen real attacks on water systems, each with what happened, how people responded and what they learned. In several of them the attacker was someone who worked there, or used to."
   read: "The incidents section reads like short stories. Read section 2 first for how the control networks fit together."
 - id: rails-in-the-wild
   title: "Database-Backed Web Applications in the Wild: How Well Do They Work?"
   by: "Yan, Lu and Cheung, 2016"
   url: "https://arxiv.org/abs/1607.02561"
-  topics: [ruby-rails, backend-framework]
+  topics: [ruby-rails, backend-framework, project-saas]
   first: [sql]
   found: "A framework that hides the database makes it easy to write slow pages. The authors looked at 27 open-source Rails apps and found the same waste across them, such as fetching data that the page never uses."
   read: "Sections 1 and 2, then section 5."
+
+# More topics
+- id: analysis-in-reverse
+  title: "Real Analysis in Reverse"
+  by: "Propp, 2012"
+  url: "https://arxiv.org/abs/1204.4483"
+  topics: [real-analysis]
+  found: "Most courses prove calculus theorems from the completeness of the real numbers. Propp goes backwards. The intermediate value theorem and several other familiar results each turn out to be completeness in another form."
+  read: "The first two sections. Then pick one theorem and try to get back to completeness yourself."
+- id: takagi-function
+  title: "The Takagi Function and Its Properties"
+  by: "Lagarias, 2011"
+  url: "https://arxiv.org/abs/1112.4205"
+  topics: [real-analysis]
+  found: "The Takagi function is continuous but has no derivative anywhere. The survey shows how one simple recipe, adding up smaller and smaller zigzags, leads into number theory, probability and analysis."
+  read: "Sections 1 to 3."
+- id: kotlin-app-quality
+  title: "An Empirical Study on Quality of Android Applications written in Kotlin language"
+  by: "Góis Mateus and Martinez, 2018"
+  url: "https://arxiv.org/abs/1808.00025"
+  topics: [kotlin]
+  first: [android]
+  found: "The authors checked 2,167 open-source Android apps and found Kotlin in 11.26% of them. In most apps that began in Java, adding Kotlin meant fewer code smells, which are signs of poor structure."
+  read: "The introduction and the results. Compare the smells they count with your own code."
+- id: why-move-to-kotlin
+  title: "Why did developers migrate Android applications from Java to Kotlin?"
+  by: "Martinez and Gois Mateus, 2020"
+  url: "https://arxiv.org/abs/2003.12730"
+  topics: [kotlin, project-android-app]
+  first: [java]
+  found: "The authors asked 98 developers who had moved Android code from Java to Kotlin. They wanted features that Java for Android lacked, such as extension functions and smart casts, and safer code with fewer null-pointer errors."
+  read: "The introduction, then the reasons developers gave."
+- id: debt-and-growth-errors
+  title: "Does High Public Debt Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff"
+  by: "Herndon, Ash and Pollin, 2013"
+  url: "https://peri.umass.edu/images/WP322.pdf"
+  topics: [macroeconomics, project-empirical-study, project-causal-study]
+  first: [spreadsheets]
+  found: "A well-known paper said growth averages −0.1% a year once public debt passes 90% of GDP. Its spreadsheet had a coding error and left out some data. Put right, the figure is 2.2%."
+  read: "The introduction and the parts on excluded data and the spreadsheet error."
+- id: economy-tipping-points
+  title: "Tipping points in macroeconomic Agent-Based models"
+  by: "Gualdi et al., 2013"
+  url: "https://arxiv.org/abs/1307.5319"
+  topics: [macroeconomics]
+  first: [probability]
+  found: "In a simple simulated economy, unemployment stays low until a tipping point, and then the economy suddenly collapses. The cause is a gap between how fast firms hire and how fast they fire."
+  read: "The introduction and conclusion, then the simpler model in the middle."
+- id: double-entry-maths
+  title: "On Double-Entry Bookkeeping: The Mathematical Treatment"
+  by: "Ellerman, 2014"
+  url: "https://arxiv.org/abs/1407.1898"
+  topics: [accounting]
+  found: "Double-entry bookkeeping is over five centuries old, but mathematicians only wrote down the idea behind it in the 19th century. The two sides of a T-account work like a pair of numbers that stand for their difference."
+  read: "The introduction, then the worked example with assets, liabilities and equity."
+- id: odd-journal-entries
+  title: "Detection of Anomalies in Large-Scale Accounting Data using Deep Autoencoder Networks"
+  by: "Schreyer et al., 2017"
+  url: "https://arxiv.org/abs/1709.05254"
+  topics: [accounting]
+  first: [neural-networks]
+  found: "A neural network learns what a company’s ordinary journal entries look like, then flags the ones it can’t rebuild well. On two real datasets it raised fewer false alarms than the methods it was compared with."
+  read: "Section 1, then section 3 on how an entry gets its score."
+- id: failing-ratios-india
+  title: "Evidence of Predicting Early Signs of Corporate Bankruptcy Using Financial Ratios in the Indian Landscape"
+  by: "Bansal, Chopra and Wadhwa, 2020"
+  url: "https://arxiv.org/abs/2008.04782"
+  topics: [accounting, project-ratio-analysis, project-equity-report]
+  first: [linear-models]
+  found: "The authors took 90 listed Indian companies, half of them bankrupt. A few ratios for profit, debt and efficiency sorted them correctly 81.4% of the time one year ahead. The sample is small, so treat it as a sign, not a rule."
+  read: "The introduction and section 3, which defines each ratio."
+- id: startup-pivots
+  title: "How do Software Startups Pivot? Empirical Results from a Multiple Case Study"
+  by: "Bajwa et al., 2017"
+  url: "https://arxiv.org/abs/1711.00760"
+  topics: [customer-discovery]
+  found: "The authors followed four software startups and wrote down each time they changed direction. Negative feedback from customers was one of the triggers. It’s a small study, so use it for examples, not statistics."
+  read: "All of it. It’s short, and the table of pivots is the useful part."
+- id: mvps-to-pivots
+  title: "From MVPs to pivots: a hypothesis-driven journey of two software startups"
+  by: "Khanna, Nguyen-Duc and Wang, 2018"
+  url: "https://arxiv.org/abs/1808.05630"
+  topics: [customer-discovery, project-prd]
+  found: "Two startups were traced from first idea to pivot. The founders did learn by testing their guesses, but some guesses were never tested, and some early products tested nothing."
+  read: "The introduction and the findings for each startup."
+- id: free-trial-length
+  title: "Design and Evaluation of Personalized Free Trials"
+  by: "Yoganarasimhan, Barzegary and Pani, 2020"
+  url: "https://arxiv.org/abs/2006.13420"
+  topics: [demos-and-pilots, project-customer-pilot]
+  first: [experiments]
+  found: "A software company gave new users a free trial of 7, 14 or 30 days, chosen at random. A 7-day trial for everyone worked best as a single rule, with 5.59% more subscriptions."
+  read: "Sections 1 and 3, then the simple results in section 4."
+- id: ai-at-work
+  title: "Generative AI at Work"
+  by: "Brynjolfsson, Li and Raymond, 2023"
+  url: "https://arxiv.org/abs/2304.11771"
+  topics: [demos-and-pilots, project-customer-pilot]
+  first: [statistics]
+  found: "An AI assistant was rolled out in stages to 5,172 support agents. They resolved 15% more issues an hour on average. Newer agents gained most, and the best agents gained little."
+  read: "Section 2 on the setting and section 3 on the rollout. Note how the staged rollout lets them compare."
+- id: sap-event-logs
+  title: "An Event Data Extraction Approach from SAP ERP for Process Mining"
+  by: "Berti et al., 2021"
+  url: "https://arxiv.org/abs/2110.03467"
+  topics: [business-processes, sap-basics, project-process-map, project-sap-process, project-sap-fit-gap]
+  found: "To see how a company really buys and sells, you first need the record of each step. SAP spreads those steps over many tables. The authors show how to find the right tables and join them into one log."
+  read: "Sections 1 to 3. Follow the purchase order example."
+- id: robots-for-processes
+  title: "Towards Intelligent Robotic Process Automation for BPMers"
+  by: "Agostinelli, Marrella and Mecella, 2020"
+  url: "https://arxiv.org/abs/2001.00804"
+  topics: [business-processes, rpa-uipath, project-automation, project-rpa-basic, project-rpa-orchestrated]
+  found: "After trying the RPA tools on the market, the authors found that software robots suit only simple, predictable routines. Someone still has to spot the routine, map it and keep the robot working."
+  read: "All of it. It’s seven pages, and the seven steps of an RPA project are near the start."
+- id: xmainframe
+  title: "XMainframe: A Large Language Model for Mainframe Modernization"
+  by: "Dau et al., 2024"
+  url: "https://arxiv.org/abs/2408.04660"
+  topics: [mainframe-zos, project-zxplore]
+  first: [llm-basics]
+  found: "General AI models know little about mainframes. The authors trained one on mainframe material and built a test for it. It scored 30% higher than DeepSeek-Coder on their multiple-choice questions."
+  read: "The introduction and the section on the benchmark. Try the sample questions yourself."
+- id: mainframe-apis
+  title: "Enabling Communication via APIs for Mainframe Applications"
+  by: "Kanvar et al., 2024"
+  url: "https://arxiv.org/abs/2408.04230"
+  topics: [mainframe-zos, project-mainframe-api]
+  first: [cobol]
+  found: "Banks want new apps to use old mainframe programs. The authors list which parts of a COBOL application can be offered as an API, and how to cut that code out without breaking the rest."
+  read: "Sections 1 and 2."
+- id: hardfails
+  title: "When a Patch is Not Enough - HardFails: Software-Exploitable Hardware Bugs"
+  by: "Dessouky et al., 2018"
+  url: "https://arxiv.org/abs/1812.00197"
+  topics: [design-verification, project-chip-design]
+  first: [verilog]
+  found: "In a 12-week contest, 54 teams hunted for security bugs planted in a chip design. Some kinds of bug slip past the usual verification tools, even though software can later use them to attack the chip."
+  read: "Section 1, then the part on the contest and what the teams missed."
+- id: processorfuzz
+  title: "ProcessorFuzz: Guiding Processor Fuzzing using Control and Status Registers"
+  by: "Canakci et al., 2022"
+  url: "https://arxiv.org/abs/2209.01789"
+  topics: [design-verification, project-riscv-soc]
+  first: [computer-architecture]
+  found: "The authors fed random programs to three open RISC-V processors and compared each with a reference model. They found eight new bugs in the processors and one in the model, all confirmed by the developers."
+  read: "Sections 1 and 2, then the list of bugs."
+- id: hard-maths-easy-uvm
+  title: "Hard Math – Easy UVM: Pragmatic solutions for verifying hardware algorithms using UVM"
+  by: "Litterick, Ivankovic, Arsov and Kumar, 2024"
+  url: "https://arxiv.org/abs/2412.04919"
+  topics: [design-verification]
+  found: "The authors checked the maths blocks in real radar chips. They began with data whose right answer was known in advance, and added test modes to the design so that bugs showed up early."
+  read: "Sections II to IV. The figures show the steps."
+- id: intro-course-failures
+  title: "Failure Rates in Introductory Programming — 12 Years Later"
+  by: "Bennedsen and Caspersen, 2019"
+  url: "https://users-cs.au.dk/mec/publications/journal/60-inroads-failure-rates-12.pdf"
+  topics: [programming-basics]
+  found: "About 28% of students fail their first university programming course, down from 33% in the authors’ study 12 years earlier. First courses in college algebra fail more. If you’re finding it hard, you’re not alone."
+  read: "All of it. It’s short."
+- id: ai-and-beginners
+  title: "The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers"
+  by: "Prather et al., 2024"
+  url: "https://arxiv.org/abs/2405.17739"
+  topics: [programming-basics, project-terminal-game]
+  found: "The authors watched 21 beginners code with AI tools. Those who already knew what they wanted got faster and ignored bad suggestions. Those who struggled went on struggling, and often thought they understood more than they did."
+  read: "The introduction and the discussion."
+- id: solid-principles-test
+  title: "Investigating the Impact of SOLID Design Principles on Machine Learning Code Understanding"
+  by: "Cabral et al., 2024"
+  url: "https://arxiv.org/abs/2402.05337"
+  topics: [oop-design]
+  first: [python-depth]
+  found: "Does tidy design help the reader? The authors showed 100 data scientists real industry code, either as it was or rebuilt with the SOLID principles. People understood the rebuilt version better."
+  read: "The introduction, then the code before and after."
+- id: java-exception-rules
+  title: "Unveiling Exception Handling Guidelines Adopted by Java Developers"
+  by: "Melo, Coelho and Treude, 2019"
+  url: "https://arxiv.org/abs/1901.08718"
+  topics: [java]
+  found: "Of 98 Java developers who answered, 70% said their project has rules for handling exceptions, and 54% said nobody has written them down. The authors collected 48 such rules."
+  read: "The findings. Pick five rules and write them down for your own project."
+- id: java-streams
+  title: "Profiling and Optimizing Java Streams"
+  by: "Rosales et al., 2023"
+  url: "https://arxiv.org/abs/2302.10006"
+  topics: [java]
+  found: "Java streams are neat to read but can cost time, because they create extra objects. With a tool that measures each stream, the authors changed a few lines in two programs and made parts of them up to five times faster."
+  read: "Section 1, then the two fixes in section 3."
+- id: python-idiom-speed
+  title: "Faster or Slower? Performance Mystery of Python Idioms Unveiled with Empirical Evidence"
+  by: "Zhang et al., 2023"
+  url: "https://arxiv.org/abs/2301.12633"
+  topics: [python-depth]
+  found: "People often say that Python idioms such as list comprehensions are faster. The authors timed nine idioms on 54,879 pairs of real code. Some sped the code up and some slowed it down, and toy examples often misled."
+  read: "Sections I and II, then the findings for the idioms you use most."
+- id: python-flaky-tests
+  title: "An Empirical Study of Flaky Tests in Python"
+  by: "Gruber et al., 2021"
+  url: "https://arxiv.org/abs/2101.09077"
+  topics: [python-depth, pytest]
+  found: "A flaky test passes one time and fails the next with no change to the code. In Python, 59% of the ones studied failed because of the order the tests ran in, and 28% because of the test machine."
+  read: "Section I and the causes. Then run your own tests in a random order."
+- id: infinite-resistors
+  title: "Application of the lattice Green’s function for calculating the resistance of infinite networks of resistors"
+  by: "Cserti, 1999"
+  url: "https://arxiv.org/abs/cond-mat/9909120"
+  topics: [circuit-analysis]
+  first: [multivariable-calculus]
+  found: "Imagine an endless square grid of equal resistors. Between two neighbouring points the resistance is exactly half of one resistor. The paper gives a method for any two points on many kinds of grid."
+  read: "Section I, then the square grid. The rest needs Fourier series."
+- id: random-walks-circuits
+  title: "Random walks and electric networks"
+  by: "Doyle and Snell, 2000"
+  url: "https://arxiv.org/abs/math/0001057"
+  topics: [circuit-analysis]
+  first: [probability]
+  found: "A voltage in a circuit of resistors is also a probability, the chance that a random walker gets to one end before the other. The authors use circuits to show why such a walker always comes home in two dimensions but not in three."
+  read: "The first part. It’s a short book, written for college students."
+- id: guitar-pedal-model
+  title: "A Comparison of Virtual Analog Modelling Techniques for Desktop and Embedded Implementations"
+  by: "Chowdhury, 2020"
+  url: "https://arxiv.org/abs/2009.02833"
+  topics: [analog-electronics, project-analog-circuit, project-circuit-sim]
+  first: [signals-and-systems]
+  found: "The author turns a real guitar pedal, the Klon Centaur, into software in three ways: circuit equations, wave filters and a small neural network. Each is judged on sound and on whether it runs on a small chip."
+  read: "Sections 1 and 2, with the pedal’s circuit beside you."
+- id: shazam
+  title: "An Industrial-Strength Audio Search Algorithm"
+  by: "Wang, 2003"
+  url: "https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf"
+  topics: [signals-and-systems, project-signal-analysis]
+  found: "How Shazam names a song from a few noisy seconds. It keeps only the strongest points of the sound’s spectrum and turns pairs of them into short codes. It searched over a million tracks this way."
+  read: "All of it. It’s seven pages, and section 2 holds the idea."
+- id: sampling-after-shannon
+  title: "Sampling—50 Years After Shannon"
+  by: "Unser, 2000"
+  url: "https://bigwww.epfl.ch/publications/unser0001.pdf"
+  topics: [signals-and-systems, project-signal-analysis]
+  first: [linear-algebra]
+  found: "Shannon’s sampling theorem assumes perfect filters that nobody can build. The survey explains it again as a kind of projection, then shows how splines give simpler ways to rebuild a signal from its samples."
+  read: "Section I and the start of section II."
+- id: faraday-cage
+  title: "Mathematics of the Faraday Cage"
+  by: "Chapman, Hewett and Trefethen, 2015"
+  url: "https://people.maths.ox.ac.uk/trefethen/chapman_hewett_trefethen.pdf"
+  topics: [electromagnetics]
+  found: "Everyone knows a wire cage blocks electric fields, but the authors couldn’t find a sound analysis of it. They worked it out. The shield is weaker than most people expect, and thicker wires matter."
+  read: "Sections 1 to 3. The pictures in section 3 show the effect."
+- id: wireless-energy
+  title: "Efficient wireless non-radiative mid-range energy transfer"
+  by: "Karalis, Joannopoulos and Soljačić, 2006"
+  url: "https://arxiv.org/abs/physics/0611063"
+  topics: [electromagnetics]
+  found: "Two objects tuned to the same frequency can pass energy to each other across a room, with little lost to things in between. This paper worked out on paper and by simulation how well it could work."
+  read: "The first three pages, then the section on two coils."
+- id: ev-motor-choice
+  title: "Multi-Criteria Analysis of Electric Vehicle Motor Technologies: A Review"
+  by: "Kinoti, Mosetlhe and Yusuff, 2024"
+  url: "https://www.mdpi.com/2032-6653/15/12/541"
+  topics: [electrical-machines]
+  found: "Most electric cars use permanent magnet motors. The authors scored each type on several needs at once, and the induction motor came out matching them best. The result depends on the weights they chose."
+  read: "The section comparing the motor types. Then change the weights and see what wins."
+- id: wide-bandgap-devices
+  title: "Wide Band Gap Devices and Their Application in Power Electronics"
+  by: "Kumar et al., 2022"
+  url: "https://www.mdpi.com/1996-1073/15/23/9172"
+  topics: [power-electronics, project-power-converter, project-power-sim]
+  found: "Silicon switches are near their limits. Devices made from silicon carbide and gallium nitride switch faster and lose less power, so converters can be smaller. The review compares them and where each is used."
+  read: "The introduction and table 1, then the application you care about."
+- id: grid-inverter-duality
+  title: "Revisiting Grid-Forming and Grid-Following Inverters: A Duality Theory"
+  by: "Li, Gu and Green, 2021"
+  url: "https://arxiv.org/abs/2105.13094"
+  topics: [power-electronics, project-inverter]
+  first: [control-systems, power-systems]
+  found: "Some inverters set the grid’s voltage and some follow it. The authors show the two are mirror images: swap voltage with current and one becomes the other. What is hard for one is easy for the other."
+  read: "The introduction and the first comparison table. The rest needs control theory."
+- id: jagged-frontier
+  title: "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality"
+  by: "Dell'Acqua et al., 2023"
+  url: "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf"
+  topics: [problem-structuring, project-business-case]
+  found: "758 consultants worked on realistic cases, some with AI. On most tasks AI made them faster and better. On one task chosen to be beyond it, those using AI were 19 percentage points less likely to be right."
+  read: "Sections 1 and 2. Look at what made the last task different."
+- id: management-in-india
+  title: "Does Management Matter? Evidence from India"
+  by: "Bloom et al., 2011"
+  url: "https://cep.lse.ac.uk/pubs/download/dp1042.pdf"
+  topics: [problem-structuring, process-improvement, project-business-case, project-strategy-engagement]
+  found: "Some Indian textile plants, chosen at random, got five months of free consulting. Better quality checks, less waste and lower stock raised productivity by 11%. Most firms had simply not known about the methods."
+  read: "Sections I to III, which list the practices."
+- id: nobody-gets-credit
+  title: "Nobody Ever Gets Credit for Fixing Problems that Never Happened: Creating and Sustaining Process Improvement"
+  by: "Repenning and Sterman, 2001"
+  url: "https://web.mit.edu/nelsonr/www/Repenning=Sterman_CMR_su01_.pdf"
+  topics: [process-improvement, project-process-map, project-operations]
+  found: "Under pressure, teams work harder and skip improvement. It helps today and hurts later, so they must work harder still. The authors call this the capability trap and show how some companies got out."
+  read: "All of it. Draw the loops for a place you’ve worked or studied."
+- id: working-from-home
+  title: "Does Working from Home Work? Evidence from a Chinese Experiment"
+  by: "Bloom et al., 2013"
+  url: "https://cep.lse.ac.uk/pubs/download/dp1194.pdf"
+  topics: [hr-fundamentals, project-people-analytics]
+  found: "A Chinese travel company let call centre staff work from home, chosen at random from volunteers, for nine months. Their performance rose 13%, mostly because they took fewer breaks and sick days."
+  read: "Sections I and II, then the results for performance and for people leaving."
+- id: resume-audit
+  title: "Hiring Discrimination and the Task Content of Jobs: Evidence from a Large-Scale Résumé Audit"
+  by: "Braun et al., 2026"
+  url: "https://arxiv.org/abs/2604.01933"
+  topics: [hr-fundamentals, project-pay-equity]
+  first: [statistics]
+  found: "The authors sent 36,880 made-up applications that differed only in the name on them. For management jobs in the United States, some groups got 18 to 28% fewer replies than White men with the same résumé."
+  read: "Section 1."
+- id: remote-onboarding
+  title: "Please Turn Your Cameras On: Remote Onboarding of Software Developers during a Pandemic"
+  by: "Rodeghero et al., 2020"
+  url: "https://arxiv.org/abs/2011.08130"
+  topics: [hr-fundamentals]
+  found: "267 people who joined Microsoft’s software teams from home told the authors what was hard about it. Getting to know the team was a large part. The paper ends with advice for managers."
+  read: "The introduction and the recommendations."
+- id: mcunet
+  title: "MCUNet: Tiny Deep Learning on IoT Devices"
+  by: "Lin et al., 2020"
+  url: "https://arxiv.org/abs/2007.10319"
+  topics: [microcontrollers]
+  first: [neural-networks]
+  found: "A common microcontroller has about 320 kB of memory, too little for ordinary image models. By designing the model and the code that runs it together, the authors passed 70% accuracy on ImageNet on a chip like that."
+  read: "Section 1 and the table comparing a cloud GPU, a phone and a microcontroller."
+- id: hello-edge
+  title: "Hello Edge: Keyword Spotting on Microcontrollers"
+  by: "Zhang et al., 2017"
+  url: "https://arxiv.org/abs/1711.07128"
+  topics: [microcontrollers]
+  first: [neural-networks]
+  found: "A device that wakes to a spoken word must listen all day on very little power. The authors fitted several small neural networks onto a microcontroller. The best one got 95.4% of the words right."
+  read: "Sections 1 and 2, then the table of memory and operations."
+- id: real-time-survey
+  title: "An Empirical Survey-based Study into Industry Practice in Real-time Systems"
+  by: "Akesson et al., 2020"
+  url: "https://eprints.whiterose.ac.uk/167644/1/akesson20_rtss.pdf"
+  topics: [rtos, project-rtos-device]
+  found: "120 people who build real-time systems described their work. 78% use a real-time operating system or something like it, 56% use Linux, and 37% have parts with no operating system at all."
+  read: "The questions and answers. Read each result before the comment on it."
+- id: debugging-embedded
+  title: "Debugging Behaviour of Embedded-Software Developers: An Exploratory Study"
+  by: "Arafa et al., 2017"
+  url: "https://arxiv.org/abs/1704.03397"
+  topics: [rtos, project-rtos-device, project-embedded]
+  found: "The authors watched 14 programmers hunt for seven bugs in embedded code, such as badly set-up hardware and memory leaks. They compare what people did when they found the bug and when they didn’t."
+  read: "All five pages. Then note your own steps the next time you debug a board."
+- id: linux-latency-bounds
+  title: "Demystifying the Real-Time Linux Scheduling Latency"
+  by: "Bristot de Oliveira et al., 2020"
+  url: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol165-ecrts2020/LIPIcs.ECRTS.2020.9/LIPIcs.ECRTS.2020.9.pdf"
+  topics: [embedded-linux]
+  first: [linux-kernel]
+  found: "How long can Linux keep an urgent task waiting? People usually run a test called cyclictest and hope it catches the worst case. The authors worked out a safe upper limit from the kernel’s own rules."
+  read: "Section 1, then the experiments at the end."
+- id: raspberry-pi-real-time
+  title: "Scheduling Analysis of UAV Flight Control Workloads on PREEMPT_RT Linux using a Raspberry Pi 5"
+  by: "Giacomossi et al., 2026"
+  url: "https://arxiv.org/abs/2604.19275"
+  topics: [embedded-linux]
+  first: [rtos]
+  found: "Can a Raspberry Pi 5 fly a drone? Under heavy load, ordinary Linux sometimes kept the control loop waiting more than 9 ms. With the real-time version of the kernel, the worst delay was under 225 μs."
+  read: "The introduction and the results."
+- id: unused-css
+  title: "Automated Analysis of CSS Rules to Support Style Maintenance"
+  by: "Mesbah and Mirshokraie, 2012"
+  url: "https://people.ece.ubc.ca/amesbah/resources/papers/icse12.pdf"
+  topics: [html-css, project-static-site]
+  found: "CSS files collect rules that nothing uses. On 15 web systems, about 60% of the selectors matched nothing on the pages. The authors’ tool finds them by running the site."
+  read: "Sections I and II. Then open your browser’s coverage tool on your own site."
+- id: repeated-css
+  title: "Discovering Refactoring Opportunities in Cascading Style Sheets"
+  by: "Mazinanian, Tsantalis and Mesbah, 2014"
+  url: "https://people.ece.ubc.ca/amesbah/resources/papers/fse14.pdf"
+  topics: [html-css, tailwind, project-component-library]
+  found: "The same styles are often written again and again. The authors studied 91 CSS files from 38 real web systems, found repeats almost everywhere, and showed how to merge them without changing how the page looks."
+  read: "Section 1 and the three kinds of repetition."
+- id: design-to-code
+  title: "Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering"
+  by: "Si et al., 2024"
+  url: "https://arxiv.org/abs/2403.03163"
+  topics: [html-css]
+  found: "Can an AI build a web page from a screenshot? The authors tested several models on 484 real pages. They mostly fell short by leaving out things that were in the picture and by getting the layout wrong."
+  read: "The introduction and the examples of good and bad results."
+- id: configuration-errors
+  title: "An Empirical Study on Configuration Errors in Commercial and Open Source Systems"
+  by: "Yin et al., 2011"
+  url: "https://www.sigops.org/s/conferences/sosp/2011/current/2011-Cascais/printable/12-yin.pdf"
+  topics: [linux-admin, project-homelab, project-kb-articles]
+  found: "The authors read real support cases for storage systems, CentOS, MySQL, Apache and OpenLDAP. At least 70% of setup mistakes were in the value of a setting, and many of those broke a clear rule the software could have checked."
+  read: "The introduction and the examples of each kind of mistake."
+- id: admins-and-command-lines
+  title: "System Administrators Prefer Command Line Interfaces, Don’t They? An Exploratory Study of Firewall Interfaces"
+  by: "Voronkov, Martucci and Lindskog, 2019"
+  url: "https://arxiv.org/abs/1905.13582"
+  topics: [linux-admin]
+  found: "People assume administrators love the command line. Of 300 asked how they manage firewalls, 60% preferred a graphical tool and 32% the command line. The paper lists what each is good for."
+  read: "The introduction and the strengths and limits of each."
+- id: to-patch-or-not
+  title: "To Patch, or not To Patch? That is the Question: A Case Study of System Administrators’ Online Collaborative Behaviour"
+  by: "Jenkins, Wolters and Vaniea, 2023"
+  url: "https://arxiv.org/abs/2307.03609"
+  topics: [linux-admin, project-homelab]
+  found: "Two Microsoft patches looked safe when they came out and later caused trouble. The authors follow how administrators worked it out together online, sharing warnings, tests and fixes."
+  read: "The introduction, then the timeline of one of the two patches."
+- id: above-the-clouds
+  title: "Above the Clouds: A Berkeley View of Cloud Computing"
+  by: "Armbrust et al., 2009"
+  url: "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2009/EECS-2009-28.pdf"
+  topics: [cloud-basics]
+  found: "Written when the cloud was new, this explains why it caught on. You pay only for what you use, so 1,000 servers for one hour cost the same as one server for 1,000 hours. It also lists ten things holding it back."
+  read: "Section 1, then the list of ten obstacles. Which of them are solved now?"
+
+# More tools
+- id: pentestgpt
+  title: "PentestGPT: Evaluating and Harnessing Large Language Models for Automated Penetration Testing"
+  by: "Deng et al., 2023"
+  url: "https://arxiv.org/abs/2308.06782"
+  topics: [metasploit, project-ctf, project-pentest-report]
+  first: [web-security, llm-basics]
+  found: "AI models can run a hacking tool and read what it prints, but they lose track of the whole test. The authors split the job into three parts that keep notes for each other, and it finished over three times as many tasks as GPT-3.5."
+  read: "Sections 1 and 2, then the section on where the models went wrong."
+- id: ai-written-php
+  title: "LLMs in Web Development: Evaluating LLM-Generated PHP Code Unveiling Vulnerabilities and Limitations"
+  by: "Tóth, Bisztray and Erdodi, 2024"
+  url: "https://arxiv.org/abs/2404.14459"
+  topics: [php, burp-suite, project-security-review]
+  first: [web-security]
+  found: "The authors had GPT-4 write 2,500 PHP websites, ran them and attacked them. Burp Suite could break into 11.56% of them. With code checks added, 26% had at least one hole an attacker could use."
+  read: "Sections 4 and 5. Look for the same holes in your own PHP."
+- id: black-box-scanners
+  title: "Why Johnny Can’t Pentest: An Analysis of Black-box Web Vulnerability Scanners"
+  by: "Doupé, Cova and Vigna, 2010"
+  url: "https://sites.cs.ucsb.edu/~vigna/publications/2010_doupe_cova_vigna_dimva10.pdf"
+  topics: [burp-suite, project-security-review, project-pentest-report]
+  first: [web-security]
+  found: "The authors built a web app full of known holes and ran eleven scanners on it, Burp among them. Some holes were found by none of them. Just finding all the pages was as hard for the tools as spotting the holes."
+  read: "Sections 1 and 3, then section 4.3 on what was missed."
+- id: swift-reference-counting
+  title: "Biased Reference Counting: Minimizing Atomic Operations in Garbage Collection"
+  by: "Choi, Shull and Torrellas, 2018"
+  url: "http://iacoma.cs.uiuc.edu/iacoma-papers/pact18.pdf"
+  topics: [swift, project-ios-app]
+  first: [concurrency]
+  found: "Swift frees memory by counting how many places use each object. That counting took 32% of the running time in the programs tested. Letting one thread count cheaply made client programs 22.5% faster."
+  read: "Sections 1 and 2, which explain how Swift counts."
+- id: fastapi-or-triton
+  title: "Scalable and Secure AI Inference in Healthcare: A Comparative Benchmarking of FastAPI and Triton Inference Server on Kubernetes"
+  by: "Ali et al., 2026"
+  url: "https://arxiv.org/abs/2602.00053"
+  topics: [fastapi, project-ml-service]
+  first: [docker, inference-serving]
+  found: "The same small model was served in two ways. FastAPI answered one request at a time quickly, in about 22 ms. Triton, which groups requests together, handled far more at once: 780 a second on one GPU."
+  read: "All four pages. Check how each side was set up before you trust the numbers."
+- id: framework-rendering
+  title: "Modern Web Frameworks: A Comparison of Rendering Performance"
+  by: "Ollila, Mäkitalo and Mikkonen, 2022"
+  url: "https://helda.helsinki.fi/server/api/core/bitstreams/a301a028-2441-41d2-b13e-e6ab8aa6e4d5/content"
+  topics: [angular, vue, react, svelte, aspnet-core, project-web-app]
+  first: [javascript]
+  found: "Angular, React, Vue, Svelte and Blazor were given the same page updates. In some cases one was hundreds of times slower than another. The best ones cut the work down first, for example by compiling ahead of time."
+  read: "Section 1, then the part on how your framework updates the page."
+- id: angular-code-smells
+  title: "An Empirical Evaluation of Code Smell Detection in Angular Applications"
+  by: "Nunes et al., 2026"
+  url: "https://arxiv.org/abs/2604.27893"
+  topics: [angular]
+  first: [typescript]
+  found: "From articles and forum posts, the authors list 11 signs of poor structure in Angular code. Six of them turn up in React code too. They also built a tool that finds them."
+  read: "The introduction and the list of smells. Look for each one in a project of yours."
+- id: hooklens
+  title: "HookLens: Visual Analytics for Understanding React Hooks Structures"
+  by: "Hwang et al., 2026"
+  url: "https://arxiv.org/abs/2602.17891"
+  topics: [react]
+  found: "React Hooks can tie components together in ways that are hard to see. The authors drew those ties as a diagram. In a test with 12 React developers, people understood the code better with it."
+  read: "The introduction and the list of patterns to avoid."
+- id: static-sites-at-the-edge
+  title: "Implications of Edge Computing for Static Site Generation"
+  by: "Vepsäläinen, Hellas and Vuorimaa, 2023"
+  url: "https://arxiv.org/abs/2309.05669"
+  topics: [nextjs, github-pages, cloudflare, vercel, netlify, project-static-site-cloud]
+  first: [web-http]
+  found: "A static site is quick and cheap to host but can’t change for each visitor. The authors look at running small pieces of code close to the visitor, which adds the changing parts and keeps most of the speed."
+  read: "Sections 1 and 2 explain the choices. Then see the results in section 4."
+- id: edge-isolation
+  title: "Dynamic Process Isolation"
+  by: "Schwarzl et al., 2021"
+  url: "https://arxiv.org/abs/2110.04751"
+  topics: [cloudflare]
+  first: [systems-security]
+  found: "Cloudflare Workers runs many customers’ code in one process, which is fast but risky. The authors stole secrets across that wall, slowly, at 120 bits an hour. The fix moves only suspicious code into its own process."
+  read: "The introduction and background."
+- id: native-or-shared
+  title: "Cross-Platform vs Native Mobile Development: An Empirical Study of Software Quality Trade-offs"
+  by: "Ilovan, 2026"
+  url: "https://arxiv.org/abs/2609.21544"
+  topics: [flutter, react-native, project-mobile-starter]
+  first: [android]
+  found: "One author built the same plant-care app five times: iOS, Android, Flutter, React Native and Kotlin Multiplatform. The order of speed changed between phones. On Android native was fastest, and on iOS React Native was."
+  read: "The introduction, then the conclusions. Remember that it is one app by one person."
+- id: cross-platform-screen-readers
+  title: "Developing Accessible Mobile Applications with Cross-Platform Development Frameworks"
+  by: "Mascetti et al., 2020"
+  url: "https://arxiv.org/abs/2005.06875"
+  topics: [react-native]
+  first: [web-accessibility]
+  found: "iOS and Android both give apps ways to work with screen readers. In 2020 React Native and Xamarin passed on only some of them, so developers had to write native code for the rest."
+  read: "Sections 1 to 4. Check the current React Native docs, because much has been added since."
+- id: lucene-is-enough
+  title: "Vector Search with OpenAI Embeddings: Lucene Is All You Need"
+  by: "Lin et al., 2023"
+  url: "https://arxiv.org/abs/2308.14963"
+  topics: [elasticsearch, project-search-engine]
+  first: [embeddings, information-retrieval]
+  found: "Do you need a separate vector database? The authors ran vector search inside Lucene, the library Elasticsearch is built on, and got good results on a standard test. For many teams the search tool they already have will do."
+  read: "All of it. It’s nine pages and argues its case plainly."
+- id: data-pipeline-quality
+  title: "Data Pipeline Quality: Influencing Factors, Root Causes of Data-related Issues, and Processing Problem Areas for Developers"
+  by: "Foidl et al., 2023"
+  url: "https://arxiv.org/abs/2309.07067"
+  topics: [dbt, orchestration, project-data-pipeline, project-dbt-models]
+  found: "What goes wrong in data pipelines? The authors list 41 things that affect quality. In the projects they studied, wrong data types caused 33% of data problems, and 35% of problems appeared while cleaning the data."
+  read: "Section 1, then the list of factors in section 4. Use it as a checklist."
+- id: gamekins
+  title: "Gamekins: Gamifying Software Testing in Jenkins"
+  by: "Straubinger and Fraser, 2022"
+  url: "https://arxiv.org/abs/2202.06562"
+  topics: [jenkins]
+  first: [testing-debugging]
+  found: "Writing tests is dull, so the authors made it a game inside Jenkins. After each build, developers get challenges such as covering an untested line, and earn points. You can install it."
+  read: "All of it. It’s five pages. Look at how it hooks into a build."
+- id: flash-web-server
+  title: "Flash: An Efficient and Portable Web Server"
+  by: "Pai, Druschel and Zwaenepoel, 1999"
+  url: "https://www.usenix.org/legacy/event/usenix99/full_papers/pai/pai.pdf"
+  topics: [nginx]
+  first: [os-processes-memory, web-http]
+  found: "One process can serve thousands of visitors if it never waits. Flash handles every connection in one loop and gives slow disk reads to helpers. It was up to 50% faster than Apache and Zeus. Nginx works in a similar way."
+  read: "Sections 1 to 3. The diagrams in section 3 compare the designs."
+- id: azure-storage
+  title: "Windows Azure Storage: A Highly Available Cloud Storage Service with Strong Consistency"
+  by: "Calder et al., 2011"
+  url: "https://www.sigops.org/s/conferences/sosp/2011/current/2011-Cascais/printable/11-calder.pdf"
+  topics: [azure]
+  first: [distributed-systems]
+  found: "How Azure stores files, tables and queues on one system. Customers wanted to read back at once what they had just written, so one layer copies data within a site and another copies it between sites later."
+  read: "Sections 1 to 3."
+- id: azure-smart-nics
+  title: "Azure Accelerated Networking: SmartNICs in the Public Cloud"
+  by: "Firestone et al., 2018"
+  url: "https://www.usenix.org/system/files/conference/nsdi18/nsdi18-firestone.pdf"
+  topics: [azure]
+  first: [cloud-networking]
+  found: "Running a cloud’s network rules in software uses up processors that customers could rent. Microsoft moved the rules onto programmable chips in over a million servers. Messages between machines take under 15 μs."
+  read: "Sections 1 and 2, then the lessons near the end."
+- id: flaky-ui-tests
+  title: "An Empirical Analysis of UI-based Flaky Tests"
+  by: "Romano et al., 2021"
+  url: "https://arxiv.org/abs/2103.02669"
+  topics: [selenium, playwright, project-test-suite, project-test-platform]
+  first: [test-automation]
+  found: "The authors studied 235 tests of web and Android screens that passed one time and failed the next. In 45.1% the test didn’t wait properly for something to load. The paper shows how developers fixed each kind."
+  read: "Table I and the causes. Then search your tests for fixed waits."
+- id: restler
+  title: "REST-ler: Automatic Intelligent REST API Fuzzing"
+  by: "Atlidakis, Godefroid and Polishchuk, 2018"
+  url: "https://arxiv.org/abs/1806.09739"
+  topics: [postman, project-api-tests]
+  first: [rest-apis]
+  found: "REST-ler reads an API’s description, works out which calls need which, and tries long chains of them by itself. It found new bugs in GitLab. Many appear only after several calls in the right order."
+  read: "Section 1 and the worked example."
+- id: smart-home-traffic
+  title: "Spying on the Smart Home: Privacy Attacks and Defenses on Encrypted IoT Traffic"
+  by: "Apthorpe et al., 2017"
+  url: "https://arxiv.org/abs/1708.05044"
+  topics: [wireshark]
+  first: [networking]
+  found: "Encryption hides what a smart device says, but not when it speaks. From traffic rates alone, the authors could tell when someone slept or moved about. About 40 KB/s of extra traffic was enough to hide it."
+  read: "Sections 1 and 5. Then watch the traffic of a device you own."
+- id: figmatrace
+  title: "FigmaTrace: Capturing Creative Nuances in Human Figma Design Workflows"
+  by: "Deshpande et al., 2026"
+  url: "https://arxiv.org/abs/2608.21460"
+  topics: [figma, project-product-design]
+  found: "The authors recorded over 200 hours of expert designers working in Figma. They also set out the skills involved, from tidy layers to edge cases and accessibility. The recordings were then used to train AI models."
+  read: "The list of design skills. Use it to review a file of your own."
+- id: public-jira-data
+  title: "An Alternative Issue Tracking Dataset of Public Jira Repositories"
+  by: "Montgomery, Lüders and Maalej, 2022"
+  url: "https://arxiv.org/abs/2201.08368"
+  topics: [jira, project-agile-board]
+  found: "The authors collected 2.7 million issues from 16 public Jira sites, with their history, comments and links. It shows how differently organisations set up the same tool."
+  read: "All five pages. Then open one of the public sites and follow an issue through."
+- id: crm-arena
+  title: "CRMArena: Understanding the Capacity of LLM Agents to Perform Professional CRM Tasks in Realistic Environments"
+  by: "Huang et al., 2024"
+  url: "https://arxiv.org/abs/2411.02305"
+  topics: [salesforce, project-platform-basics]
+  first: [ai-agents]
+  found: "Salesforce built a practice company with realistic linked records and asked AI agents to do the work of service agents, analysts and managers. The best finished fewer than 65% of the tasks, even with tools made for them."
+  read: "The introduction and the list of tasks. Try a few yourself in a free developer org."
+- id: low-code-questions
+  title: "An Empirical Study of Developer Discussions on Low-Code Software Development Challenges"
+  by: "Alamin et al., 2021"
+  url: "https://arxiv.org/abs/2103.11429"
+  topics: [salesforce, pega, project-platform-app, project-platform-integration, project-pega-case-app, project-pega-integrated-app]
+  found: "The authors read about 5,000 Stack Overflow posts on nine low-code platforms, Salesforce among them but not Pega. Over 40% of the questions were about changing what the platform gives you, and many never got an accepted answer."
+  read: "The introduction and the list of topics. It’s a good guide to what is hard."
+- id: work-arena
+  title: "WorkArena: How Capable are Web Agents at Solving Common Knowledge Work Tasks?"
+  by: "Drouin et al., 2024"
+  url: "https://arxiv.org/abs/2403.07718"
+  topics: [servicenow, project-platform-app]
+  first: [ai-agents]
+  found: "The authors turned everyday ServiceNow work, such as filling in forms and sorting lists, into 33 kinds of task for AI agents. The agents managed some, but were far from doing them all."
+  read: "The introduction and the list of tasks, which is a fair picture of the daily work."
+- id: latex-or-word
+  title: "An Efficiency Comparison of Document Preparation Systems Used in Academic Research and Development"
+  by: "Knauff and Nejasmic, 2014"
+  url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0115069"
+  topics: [latex]
+  found: "Forty researchers copied the same pages in Word or LaTeX. Word users were quicker and made fewer mistakes on plain text and tables. LaTeX users did better on equations and enjoyed it more. People still argue about how fair the test was."
+  read: "The method and results. Decide for yourself whether copying a page is a fair test."
+- id: open-or-closed-load
+  title: "Open Versus Closed: A Cautionary Tale"
+  by: "Schroeder, Wierman and Harchol-Balter, 2006"
+  url: "https://www.usenix.org/legacy/event/nsdi06/tech/full_papers/schroeder/schroeder.pdf"
+  topics: [load-testing]
+  first: [performance-engineering]
+  found: "Some load tests start a new request only when the last one ends. Others keep sending however slow the server is. At the same load the two give very different waiting times, so know which one your tool runs."
+  read: "Sections 1 and 2, then the eight principles."
+- id: malicious-powershell
+  title: "Detecting Malicious PowerShell Commands using Deep Neural Networks"
+  by: "Hendler, Kels and Rubin, 2018"
+  url: "https://arxiv.org/abs/1804.04177"
+  topics: [powershell, project-detection-lab]
+  first: [threat-detection]
+  found: "Attackers like PowerShell because it is already on every Windows machine and its commands are easy to disguise. The authors trained models to tell harmful commands from harmless ones, and mixing two kinds worked best."
+  read: "Sections 1 and 2, which show the usual tricks."
+- id: row-access-rules
+  title: "Extracting Database Access-Control Policies From Web Applications"
+  by: "Zhang et al., 2024"
+  url: "https://arxiv.org/abs/2411.11380"
+  topics: [supabase]
+  first: [sql, authentication]
+  found: "Rules about who may see which row are often scattered through an app’s code. The authors’ tool works them out by watching the queries. It showed mistakes in policies that had been written by hand."
+  read: "Sections 1 and 2. Then write out the rules for one table of yours."
+- id: firestore
+  title: "Firestore: The NoSQL Serverless Database for the Application Developer"
+  by: "Kesavan et al., 2023"
+  url: "https://storage.googleapis.com/gweb-research2023-media/pubtools/7076.pdf"
+  topics: [firebase, project-mobile-advanced]
+  first: [web-http]
+  found: "The people who run Firestore explain how it works. Apps talk to the database directly, hear about changes as they happen, and keep working offline. Every query uses an index, which is why some queries aren’t allowed."
+  read: "Sections I to III."
+- id: app-analytics-logging
+  title: "Logging Practices with Mobile Analytics: An Empirical Study on Firebase"
+  by: "Harty et al., 2021"
+  url: "https://arxiv.org/abs/2104.02513"
+  topics: [firebase]
+  first: [android]
+  found: "The authors looked at how 57 open-source Android apps use Firebase Analytics. Teams wrote less of this logging than ordinary logging, and looked after it less."
+  read: "All five pages. Then check whether each event you log answers a question."
+- id: ai-and-abap
+  title: "Benchmarking Large Language Models for ABAP Code Generation: An Empirical Study on Iterative Improvement by Compiler Feedback"
+  by: "Wallraven et al., 2026"
+  url: "https://arxiv.org/abs/2601.15188"
+  topics: [sap-abap]
+  first: [llm-basics]
+  found: "The authors gave AI models 180 ABAP tasks. The strongest solved about 75% after they were shown the compiler’s errors and tried again. Smaller models did much worse."
+  read: "Sections 1, 3 and 5. Try some of the tasks without help first."
+- id: cobol-on-github
+  title: "X-COBOL: A Dataset of COBOL Repositories"
+  by: "Ali, Manjunath and Chimalakonda, 2023"
+  url: "https://arxiv.org/abs/2306.04892"
+  topics: [cobol, project-cobol-batch]
+  found: "COBOL still runs much of banking, but little of it can be read in public. The authors gathered 84 open COBOL projects from GitHub, with 1,255 files. It’s a good place to find real code to read."
+  read: "All five pages. Then open one of the projects."
+- id: ai-circuit-boards
+  title: "DeepPCB: Can AI Models Function as Practical PCB Co-Designers?"
+  by: "Ashfield and Rupawalla, 2026"
+  url: "https://arxiv.org/abs/2612.22897"
+  topics: [pcb-design, project-pcb, project-mixed-signal]
+  found: "AI models laid out 672 circuit boards. 97% passed the automatic rule check, but only 31% met everything the engineers asked for. They put capacitors too far from the pins they serve. Passing the check isn’t enough."
+  read: "Sections 1 and 3, then the failures in section 5. Use them as a checklist."
+- id: unity-dependencies
+  title: "Keep Me Updated: An Empirical Study of Third-Party Dependencies in Unity Games"
+  by: "Ni, Dietrich and Wen, 2026"
+  url: "https://arxiv.org/abs/2612.21120"
+  topics: [game-engines]
+  found: "The authors checked 40,000 Unity games on Google Play. 79.3% contained at least one security flaw already fixed in a newer release of some package they used. Packages were about two years out of date."
+  read: "Section 1. Then list the packages in a project of yours and their ages."
+- id: text-editor-design
+  title: "On the design of text editors"
+  by: "Rougier, 2020"
+  url: "https://arxiv.org/abs/2008.06030"
+  topics: [vim]
+  found: "Code editors nearly all look the same, and few people ask why. The author goes through layout, fonts, colour and keys, showing other choices for each. The examples use Emacs, but the ideas fit any editor."
+  read: "All five pages, with your own settings open beside them."
+- id: ten-years-of-vim
+  title: "An anthropological account of the Vim text editor: features and tweaks after 10 years of usage"
+  by: "Fabbri, 2017"
+  url: "https://arxiv.org/abs/1712.06933"
+  topics: [vim]
+  found: "One person’s notes after more than ten years with Vim: what they use every day, what they changed and why. It’s not an experiment, but it shows what a long-time user finds worth learning."
+  read: "Sections 1 and 2. Pick two things to try this week."
+- id: elixir-types
+  title: "The Design Principles of the Elixir Type System"
+  by: "Castagna, Duboc and Valim, 2023"
+  url: "https://arxiv.org/abs/2306.06391"
+  topics: [elixir]
+  first: [higher-order-programming]
+  found: "Elixir checks types while a program runs, and its users asked for checks before that. The authors, one of whom created Elixir, explain a system that can be added a little at a time and learns from checks already in the code."
+  read: "The introduction and the short examples."
+- id: matlab-python-octave
+  title: "Some remarks on the performance of Matlab, Python and Octave in simulating dynamical systems"
+  by: "Guedes and Nepomuceno, 2019"
+  url: "https://arxiv.org/abs/1910.06117"
+  topics: [matlab]
+  first: [numerical-analysis]
+  found: "The same two chaotic systems were simulated in Matlab, Python and Octave. Matlab was the fastest and Octave’s answers were the most reliable. Tiny rounding differences grow in chaotic systems, so the tool matters."
+  read: "Sections 1 and 4."
+- id: server-side-analytics
+  title: "SST-Guard: Detecting and Characterizing Server-Side Google Analytics in the Wild"
+  by: "Jazlan et al., 2026"
+  url: "https://arxiv.org/abs/2604.27497"
+  topics: [web-analytics]
+  first: [web-http]
+  found: "Some sites now send Google Analytics data through their own server, where ad blockers can’t see it. The authors found this on 4% of the 10,000 most visited sites. It makes the data fuller and privacy harder."
+  read: "Sections 1 and 2."
+- id: polaris-charts
+  title: "Polaris: A System for Query, Analysis and Visualization of Multi-dimensional Relational Databases"
+  by: "Stolte and Hanrahan, 2000"
+  url: "https://graphics.stanford.edu/papers/polaris/polaris.pdf"
+  topics: [bi-tools, tableau, project-sales-dashboard]
+  first: [data-visualization]
+  found: "Polaris grew from the pivot table. You say which fields go across, down and into colour or shape, and it writes the database queries and draws the chart. This research led to Tableau."
+  read: "Sections 1, 3 and 4. Rebuild one of the pictures in your own tool."
+- id: mlflow-lifecycle
+  title: "Accelerating the Machine Learning Lifecycle with MLflow"
+  by: "Zaharia et al., 2018"
+  url: "https://people.eecs.berkeley.edu/~matei/papers/2018/ieee_mlflow.pdf"
+  topics: [mlflow, project-ml-platform]
+  first: [machine-learning]
+  found: "The team behind MLflow explains the three problems it was made for: keeping track of experiments, getting the same result again, and putting a model into use. It works with any library because its parts are so plain."
+  read: "Sections 1 to 3."
+- id: mcp-threats
+  title: "Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions"
+  by: "Hou et al., 2025"
+  url: "https://arxiv.org/abs/2503.23278"
+  topics: [mcp, project-mcp-servers]
+  first: [ai-security]
+  found: "The authors follow an MCP server from creation to upkeep in 16 steps, and list what an attacker could do. One example is tool poisoning, where the description of a tool hides instructions for the AI."
+  read: "The introduction, how MCP works, and the list of threats."
+- id: mcp-in-numbers
+  title: "A Measurement Study of Model Context Protocol Ecosystem"
+  by: "Guo et al., 2025"
+  url: "https://arxiv.org/abs/2509.25292"
+  topics: [mcp, project-mcp-servers]
+  found: "The authors collected MCP servers from six directories for two weeks. More than half of the projects listed were broken or of little use. Many of the rest rely on the same few packages."
+  read: "The introduction and the answers to each question. Check a server’s upkeep before you install it."
+- id: which-quantisation
+  title: "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct"
+  by: "Kurt, 2026"
+  url: "https://arxiv.org/abs/2601.14277"
+  topics: [ollama]
+  first: [llm-basics]
+  found: "Local models are shrunk to fit your computer, and the names, such as Q4_K_M, are confusing. On one 8B model, 5-bit versions kept nearly all the quality. The smallest 3-bit one lost the most, above all in reasoning."
+  read: "Section 2 for the names, then section 4 for the results."
+- id: n8n-workflows
+  title: "Characterizing Large Language Model Agentic Workflows: A Study on N8n Ecosystem"
+  by: "Tang, Zhou and Chen, 2026"
+  url: "https://arxiv.org/abs/2606.29116"
+  topics: [n8n]
+  first: [ai-agents]
+  found: "The authors studied over 6,000 public n8n workflows that use AI models. Few of them had a plan for when the model fails, such as a fallback path, an alert or a person to approve the result."
+  read: "Section 1 and the findings on reliability. Add one of those to your own workflow."
+- id: actions-security
+  title: "Automatic Security Assessment of GitHub Actions Workflows"
+  by: "Benedetti, Verderame and Merlo, 2022"
+  url: "https://arxiv.org/abs/2208.03837"
+  topics: [github-actions]
+  first: [security-fundamentals]
+  found: "A workflow can change your code and see your secrets. The authors’ tool checked 50 open-source projects and reported 24,905 security issues."
+  read: "Section 1 and table 1, which lists what to check in your own workflows."
+- id: actions-survey
+  title: "Developers’ Perception of GitHub Actions: A Survey Analysis"
+  by: "Saroar and Nayebi, 2023"
+  url: "https://arxiv.org/abs/2303.04084"
+  topics: [github-actions]
+  found: "90 people who write or use Actions said how they choose them. They look for a verified author and more stars, and switch when they meet bugs or poor instructions."
+  read: "The introduction and the recommendations."
+- id: helm-chart-quality
+  title: "Quality Assessment and Improvement of Helm Charts for Kubernetes-Based Cloud Applications"
+  by: "Spillner, 2019"
+  url: "https://arxiv.org/abs/1901.00644"
+  topics: [helm]
+  first: [kubernetes]
+  found: "The author checked 153 stable public Helm charts in 2018. A chart can be correct in form and still have problems that Helm’s own check doesn’t look for. The paper describes a tool that finds them."
+  read: "Sections 1 and 2."
+- id: helm-chart-security
+  title: "Analyzing and Mitigating (with LLMs) the Security Misconfigurations of Helm Charts from Artifact Hub"
+  by: "Minna, Massacci and Tuma, 2024"
+  url: "https://arxiv.org/abs/2403.09537"
+  topics: [helm]
+  first: [kubernetes, security-fundamentals]
+  found: "This is a plan for a study, with early results. It runs several security checkers on public Helm charts, compares what they report, and asks whether an AI model can fix the problems."
+  read: "Sections 1 and 2. Then run one of the checkers on a chart you use."
+- id: gitops-at-fermilab
+  title: "Accelerating Control Systems with GitOps: A Path to Automation and Reliability"
+  by: "Gonzalez and Acosta, 2025"
+  url: "https://arxiv.org/abs/2511.05663"
+  topics: [argo-cd, project-k8s-platform]
+  first: [kubernetes, git]
+  found: "Fermilab, a physics laboratory, is moving the software that controls its particle accelerators to GitOps. The files in Git say what should run, and a tool keeps the system matching them. They use Flux, which does the same job as Argo CD."
+  read: "All five pages. Follow a change from Git to the running system."
+- id: csharp-test-smells
+  title: "xNose: A Test Smell Detector for C#"
+  by: "Paul et al., 2024"
+  url: "https://arxiv.org/abs/2405.04063"
+  topics: [csharp]
+  first: [testing-debugging]
+  found: "A test smell is a sign that a test is badly written, such as one that checks many things with no message. The authors list 16 that apply to C#, and built a Visual Studio extension that finds them."
+  read: "Sections 1 and 3, which describe the smells. Look for them in your own tests."
+
+# Projects
+- id: local-first
+  title: "Local-First Software: You Own Your Data, in spite of the Cloud"
+  by: "Kleppmann et al., 2019"
+  url: "https://martin.kleppmann.com/papers/local-first.pdf"
+  topics: [project-mobile-advanced]
+  found: "Apps that keep your work on a server stop when the server does. The authors set seven goals for apps that keep the main copy on your device and still let people work together, then test several apps against them."
+  read: "Sections 1 and 2. Score your own app on the seven goals."
+- id: bug-bounty-crowds
+  title: "Given Enough Eyeballs, All Bugs Are Shallow? Revisiting Eric Raymond with Bug Bounty Programs"
+  by: "Maillart et al., 2016"
+  url: "https://arxiv.org/abs/1608.03445"
+  topics: [project-bug-bounty]
+  found: "Each new bug in a bug bounty programme is harder to find than the last. So it makes sense for researchers to move on when a new programme opens, and programmes need many different people looking."
+  read: "The introduction and the conclusion."
+- id: holmes
+  title: "HOLMES: Real-time APT Detection through Correlation of Suspicious Information Flows"
+  by: "Milajerdi et al., 2018"
+  url: "https://arxiv.org/abs/1810.01594"
+  topics: [project-log-investigation, project-incident-investigation]
+  found: "One odd log line means little. HOLMES links odd events that depend on each other into the stages of an attack and draws the story. The authors tested it on nine realistic attacks and in a two-week live exercise."
+  read: "The introduction and the example attack. Draw your own case in the same way."
+- id: openid-connect-analysis
+  title: "The Web SSO Standard OpenID Connect: In-Depth Formal Security Analysis and Security Guidelines"
+  by: "Fett, Küsters and Schmitz, 2017"
+  url: "https://arxiv.org/abs/1704.08539"
+  topics: [project-oidc-login, project-sso-lab]
+  found: "The authors list the known attacks on OpenID Connect logins and how to stop each one. Then they prove that a login which follows all of their rules is secure, within their model of the web."
+  read: "The introduction and the list of attacks and rules. Check your login against it."
+- id: formulaic-alphas
+  title: "101 Formulaic Alphas"
+  by: "Kakushadze, 2016"
+  url: "https://arxiv.org/abs/1601.00991"
+  topics: [project-alpha-research]
+  found: "The author prints 101 real trading signals as short formulas you can code. They hold a stock for 0.6 to 6.4 days on average and overlap little, with an average correlation of 15.9%."
+  read: "Sections 1 and 2, then pick a few formulas. Test them with costs included."
+- id: naming-the-pain
+  title: "Naming the Pain in Requirements Engineering: Contemporary Problems, Causes, and Effects in Practice"
+  by: "Méndez Fernández et al., 2016"
+  url: "https://arxiv.org/abs/1611.10288"
+  topics: [project-requirements, project-uat, project-prd]
+  found: "228 companies in ten countries said what goes wrong with requirements. Missing or hidden requirements came up most, along with poor communication with the customer. Some said these had made projects fail."
+  read: "The introduction, then the tables of problems, causes and effects."
+- id: application-class-processor
+  title: "The Cost of Application-Class Processing: Energy and Performance Analysis of a Linux-ready 1.7GHz 64bit RISC-V Core in 22nm FDSOI Technology"
+  by: "Zaruba and Benini, 2019"
+  url: "https://arxiv.org/abs/1904.05442"
+  topics: [project-riscv-soc]
+  found: "Ariane is an open RISC-V processor that can run Linux. The authors made the chip and measured where its energy goes. The parts that an operating system needs cost extra, and they conclude that simpler cores could do most of the computing."
+  read: "The section on the design. Compare its six stages with your own core."
+- id: game-postmortems
+  title: "Dataset of Video Game Development Problems"
+  by: "Politowski et al., 2020"
+  url: "https://arxiv.org/abs/2001.00491"
+  topics: [project-game, project-game-release]
+  found: "After release, teams often write about what went wrong. The authors read over 200 of these accounts and sorted 1,035 problems into 20 kinds. All of the data is free to use."
+  read: "All five pages. Use the 20 kinds as a checklist before you start."
+- id: playing-atari
+  title: "Playing Atari with Deep Reinforcement Learning"
+  by: "Mnih et al., 2013"
+  url: "https://arxiv.org/abs/1312.5602"
+  topics: [project-pong]
+  found: "One neural network learned seven Atari games, Pong among them, from nothing but the screen and the score. It played three of them better than a human expert."
+  read: "Sections 1 and 5. Once your game runs, you could train a player for it."
+- id: pyvrp
+  title: "PyVRP: a high-performance VRP solver package"
+  by: "Wouda, Lan and Kool, 2024"
+  url: "https://arxiv.org/abs/2403.13795"
+  topics: [project-vehicle-routing, project-optimization]
+  found: "PyVRP is a free Python tool for planning delivery routes with time windows. On standard test problems its answers were on average 0.22% longer than the best known. The paper explains how it searches."
+  read: "Sections 1 to 3. Use the tool to check your own routes."
+- id: llm-plc
+  title: "LLM4PLC: Harnessing Large Language Models for Verifiable Programming of PLCs in Industrial Control Systems"
+  by: "Fakih et al., 2024"
+  url: "https://arxiv.org/abs/2401.05443"
+  topics: [project-plc-line, project-ladder-basics]
+  found: "AI models often write PLC code that doesn’t work. The authors ran each attempt through a grammar check, a compiler and a verifier, and sent the errors back. Working programs rose from 47% to 72%."
+  read: "The introduction and the diagram of the steps. The checks matter for hand-written code too."
+- id: aircraft-signals
+  title: "On the Security of the Automatic Dependent Surveillance-Broadcast Protocol"
+  by: "Strohmeier, Lenders and Martinovic, 2013"
+  url: "https://arxiv.org/abs/1307.3664"
+  topics: [project-sdr-receiver]
+  found: "Aircraft broadcast their position with no encryption and no proof of who sent it, which is why a cheap radio can pick it up. The paper explains the signal, what could go wrong and the fixes people have proposed."
+  read: "Sections I and II, which explain the message you’ll be decoding. Only ever receive, never send."
+- id: pvlib
+  title: "pvlib python: a python package for modeling solar energy systems"
+  by: "Holmgren, Hansen and Mikofski, 2018"
+  url: "https://joss.theoj.org/papers/10.21105/joss.00884"
+  topics: [project-solar-design]
+  found: "pvlib is a free Python library for working out how much power solar panels will make. It covers the sun’s position, the light on the panels and the electrical output. Use it to check the numbers in your design."
+  read: "All of it. It’s very short, and lists what the library covers."
+- id: generative-engines
+  title: "GEO: Generative Engine Optimization"
+  by: "Aggarwal et al., 2023"
+  url: "https://arxiv.org/abs/2311.09735"
+  topics: [project-seo-audit]
+  found: "AI search tools answer in their own words and cite a few sites. Adding quotes, figures and sources to a page made it up to 40% more visible in those answers. Repeating keywords didn’t help."
+  read: "The introduction and the table of methods."
+- id: rideshare-pay-gap
+  title: "The Gender Earnings Gap in the Gig Economy: Evidence from over a Million Rideshare Drivers"
+  by: "Cook et al., 2020"
+  url: "https://web.stanford.edu/~diamondr/UberPayGap.pdf"
+  topics: [project-pay-equity]
+  found: "Uber’s pay formula ignores gender, yet men earned about 7% more an hour. The authors explain the whole gap with three things: experience on the app, where people drive and how fast they drive."
+  read: "Section 1. See how each cause is taken out in turn, then do the same with your data."
+- id: flash-attention
+  title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+  by: "Dao et al., 2022"
+  url: "https://arxiv.org/abs/2205.14135"
+  topics: [project-cuda-kernel]
+  found: "On a GPU, moving data often takes longer than the sums. FlashAttention splits the work into blocks that fit in the fastest memory. The answer is the same and GPT-2 trained up to three times as fast as with the usual version."
+  read: "Sections 1 and 2, then the algorithm in section 3."
+- id: bitcask
+  title: "Bitcask: A Log-Structured Hash Table for Fast Key/Value Data"
+  by: "Sheehy and Smith, 2010"
+  url: "https://riak.com/assets/bitcask-intro.pdf"
+  topics: [project-kv-store, project-build-your-own]
+  found: "A whole key-value store in six pages. Every write goes to the end of a file, and a table in memory remembers where each value is, so a read needs at most one trip to the disk. It’s small enough to build."
+  read: "All of it. Build it in the order the paper explains it."
+- id: transferable-features
+  title: "How transferable are features in deep neural networks?"
+  by: "Yosinski et al., 2014"
+  url: "https://arxiv.org/abs/1411.1792"
+  topics: [project-image-classifier]
+  found: "The first layers of an image network learn general patterns and the last ones learn the task. The authors measured where the change happens. Starting from a trained network helped even when the two tasks were far apart."
+  read: "The introduction and figure 2. Use it to choose which layers to freeze."
+- id: tinystories
+  title: "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?"
+  by: "Eldan and Li, 2023"
+  url: "https://arxiv.org/abs/2305.07759"
+  topics: [project-train-from-scratch]
+  found: "Trained only on simple stories with words a small child knows, models with fewer than 10 million parameters wrote clear and mostly correct English. That’s small enough to train yourself."
+  read: "Sections 1 and 2. The stories are free to download."
+- id: speak-freely
+  title: "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models"
+  by: "Tam et al., 2024"
+  url: "https://arxiv.org/abs/2408.02442"
+  topics: [project-llm-tool]
+  found: "Asking a model to answer only in JSON makes it easier to use but can make it reason worse. The stricter the format, the bigger the drop. On sorting tasks a strict format sometimes helped."
+  read: "The introduction and the results. Try your own prompt both ways."
+- id: frugalgpt
+  title: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance"
+  by: "Chen, Zaharia and Zou, 2023"
+  url: "https://arxiv.org/abs/2305.05176"
+  topics: [project-model-router]
+  found: "Ask a cheap model first, and call a dearer one only when the answer looks weak. In the authors’ tests this matched the best single model at up to 98% lower cost."
+  read: "Sections 1 to 3."
+- id: routellm
+  title: "RouteLLM: Learning to Route LLMs with Preference Data"
+  by: "Ong et al., 2024"
+  url: "https://arxiv.org/abs/2406.18665"
+  topics: [project-model-router]
+  found: "A small model reads each question and decides whether the cheap or the strong model should answer. It learned from people’s votes on answers, and in some tests cut the cost to less than half without losing quality."
+  read: "The introduction, then how they score a router."
+- id: red-teaming-lms
+  title: "Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned"
+  by: "Ganguli et al., 2022"
+  url: "https://arxiv.org/abs/2209.07858"
+  topics: [project-red-team-llm]
+  found: "324 people tried to make AI models say harmful things, and the authors published all 38,961 attempts. They also explain how they set up the work, looked after the people doing it, and what was hard to agree on."
+  read: "The introduction and the methods. Some examples are upsetting."
+- id: ioi-circuit
+  title: "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small"
+  by: "Wang et al., 2022"
+  url: "https://arxiv.org/abs/2211.00593"
+  topics: [project-interpretability]
+  found: "Given a sentence with two names, GPT-2 small usually picks the right one to finish it. The authors traced how. They found 26 attention heads in seven groups, and tested whether that account was complete."
+  read: "Sections 1 to 3. Then try the same steps on a simpler behaviour."
+- id: short-urls
+  title: "Gone in Six Characters: Short URLs Considered Harmful for Cloud Services"
+  by: "Georgiev and Shmatikov, 2016"
+  url: "https://arxiv.org/abs/1604.02734"
+  topics: [project-url-shortener]
+  found: "Short links with five or six random characters can simply be guessed, all of them. The authors did so and found private files and map directions. 7% of the OneDrive accounts they found this way let anyone change the files."
+  read: "The introduction and the advice at the end. Then choose the length of your links."
+- id: f1-schema-change
+  title: "Online, Asynchronous Schema Change in F1"
+  by: "Rae et al., 2013"
+  url: "http://www.vldb.org/pvldb/vol6/p1045-rae.pdf"
+  topics: [project-db-migration]
+  found: "Google changes the tables of a live database without stopping it. For a while some servers use the old layout and some the new, and that can damage data. Going through small in-between steps keeps it safe."
+  read: "Sections 1 and 2, then the example of adding an index."
+- id: youtube-recommendations
+  title: "Deep Neural Networks for YouTube Recommendations"
+  by: "Covington, Adams and Sargin, 2016"
+  url: "https://research.google.com/pubs/archive/45530.pdf"
+  topics: [project-two-stage-ranking]
+  found: "YouTube picks videos in two steps. One model cuts millions of videos to hundreds, and a second puts those in order. The authors share lessons, such as aiming for watch time and not clicks."
+  read: "Sections 1 to 3."
+- id: media-mix
+  title: "Challenges And Opportunities In Media Mix Modeling"
+  by: "Chan and Perry, 2017"
+  url: "https://research.google.com/pubs/archive/45998.pdf"
+  topics: [project-attribution, project-marketing-metrics]
+  found: "Two people at Google explain why it’s hard to tell which adverts led to sales. There is little data, spending on different channels rises together, and people who were about to buy see more adverts anyway."
+  read: "The introduction and the list of challenges. Say which of them your own numbers face."
+- id: ragas
+  title: "Ragas: Automated Evaluation of Retrieval Augmented Generation"
+  by: "Es et al., 2023"
+  url: "https://arxiv.org/abs/2309.15217"
+  topics: [project-llm-app]
+  found: "How do you test an app that looks things up and then answers? Ragas asks three things: does the answer stick to the sources, does it answer the question, and were the sources to the point? No hand-written answers are needed."
+  read: "Section 3, which defines each measure."
+- id: are-test-cases-needed
+  title: "Are test cases needed? Replicated comparison between exploratory and test-case-based software testing"
+  by: "Itkonen and Mäntylä, 2013"
+  url: "https://mmantyla.github.io/ESEJ_ET%20Replication_Itkonen_2013.pdf"
+  topics: [project-manual-testing]
+  found: "51 students tested a text editor, some from written test cases and some by exploring. Both ways found about as many bugs. Exploring needed less preparation and led to fewer false reports."
+  read: "The introduction and the discussion."
+- id: good-bug-reports
+  title: "What Makes a Good Bug Report?"
+  by: "Zimmermann et al., 2010"
+  url: "https://thomas-zimmermann.com/publications/files/zimmermann-tse-2010.pdf"
+  topics: [project-manual-testing]
+  found: "The authors asked developers and reporters on Apache, Eclipse and Mozilla, and got 466 answers. Developers most want the steps to reproduce the bug. Reporters often find those the hardest part to give."
+  read: "The introduction and the survey results. Then rewrite one of your own reports."
+- id: risk-matrices
+  title: "Problems with Risk Matrices Using Ordinal Scales"
+  by: "Krisper, 2021"
+  url: "https://arxiv.org/abs/2103.05440"
+  topics: [project-risk-register]
+  found: "Multiplying “likely” by “serious” on a coloured grid looks exact but isn’t. The author lists 24 problems, such as two very different risks landing in one box, and suggests using ranges of real numbers."
+  read: "The introduction and the list of problems. Look for them in your own register."
+- id: compliance-as-code
+  title: "Compliance as Code: A Study of Linux Distributions and Beyond"
+  by: "Ruohonen, Tuli and Morita, 2026"
+  url: "https://arxiv.org/abs/2603.01520"
+  topics: [project-compliance-automation, project-control-mapping]
+  found: "An open project turns security rules for Linux into checks a computer can run. The authors studied about 1,500 of its rules, and how each one is matched to official lists of controls."
+  read: "The introduction and the results. Then open one rule in the project and read it."
+- id: explainable-credit
+  title: "Transparency, Auditability and eXplainability of Machine Learning Models in Credit Scoring"
+  by: "Bücker et al., 2020"
+  url: "https://arxiv.org/abs/2009.13384"
+  topics: [project-credit-scorecard]
+  found: "Is a complex model worth it for lending? On one public dataset the complex models were only slightly better than a plain scorecard. The authors show how to explain either kind to an auditor."
+  read: "The introduction, then the comparison with the scorecard."
+- id: erc20-double-withdrawal
+  title: "Resolving the Multiple Withdrawal Attack on ERC20 Tokens"
+  by: "Rahimian, Eskandari and Clark, 2019"
+  url: "https://arxiv.org/abs/1907.00903"
+  topics: [project-token]
+  found: "If you change how many tokens someone may spend, they can sometimes spend both the old and the new amount. The flaw is in the ERC20 standard itself. The authors compare ten fixes and propose two of their own."
+  read: "The introduction and the example of the attack. Then check your own approve function."
+- id: home-energy-split
+  title: "A comparison of non-intrusive load monitoring methods for commercial and residential buildings"
+  by: "Batra et al., 2014"
+  url: "https://arxiv.org/abs/1408.6595"
+  topics: [project-home-load]
+  found: "Can one meter tell you what each appliance uses? The authors compared methods on homes and on a university campus in India. What works in a home doesn’t work as well in a large building."
+  read: "The introduction and the comparison of home and office loads."
+- id: arduino-ohmmeter
+  title: "How accurate is an Arduino Ohmmeter?"
+  by: "Makan, Mingesz and Gingl, 2019"
+  url: "https://arxiv.org/abs/1901.03811"
+  topics: [project-sensor-display, project-mixed-signal]
+  found: "The authors work out how far wrong a simple Arduino resistance meter can be. Their advice covers which resistor to choose and why you shouldn’t rely on the USB supply. It fits most simple sensors."
+  read: "All of it. Then work out the error in your own reading."

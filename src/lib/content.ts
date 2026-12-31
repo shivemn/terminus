@@ -269,11 +269,13 @@ function researchProblems(c: Content): string[] {
 /** Papers point at stops that exist, and no paper is listed twice or in a guide as well. */
 function paperProblems(c: Content): string[] {
   const problems: string[] = [];
-  const stops = new Set(c.concepts.filter((x) => x.kind !== 'project').map((x) => x.id));
+  const stops = new Set(c.concepts.map((x) => x.id));
+  const projects = new Set(c.concepts.filter((x) => x.kind === 'project').map((x) => x.id));
   const seen = new Set(Object.values(c.research ?? {}).flatMap((g) => g.papers.flatMap((p) => [`paper ${p.id}`, p.url])));
   for (const p of c.papers ?? []) {
     const label = `papers.yaml: "${p.id}"`;
     for (const x of [...p.topics, ...p.first]) if (!stops.has(x)) problems.push(`${label} names unknown topic "${x}"`);
+    for (const x of p.first) if (projects.has(x)) problems.push(`${label} lists the project "${x}" as something to know first`);
     for (const x of p.first) if (p.topics.includes(x)) problems.push(`${label} lists "${x}" as both its topic and something to know first`);
     for (const k of [`paper ${p.id}`, p.url]) {
       if (seen.has(k)) problems.push(`${label} is listed twice, or is already in a research guide`);

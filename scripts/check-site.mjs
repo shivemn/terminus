@@ -355,19 +355,20 @@ async function checkCatalogues() {
   }
   if (lessonSize) await p.setViewportSize(lessonSize);
   console.log('Research guide, topic link and code passed');
-  // Papers on topic and tool pages: link out, offer a wider search and fit every width.
-  for (const path of ['/concepts/distributed-systems/', '/concepts/reinforcement-learning/', '/tools/git/']) {
+  // Papers on topic, tool and project pages: link out and fit every width. Topics and tools also offer a wider search.
+  for (const path of ['/concepts/distributed-systems/', '/concepts/reinforcement-learning/', '/tools/git/', '/concepts/project-raft-kv/']) {
     await p.goto(url(path));
     const papers = p.locator('section[aria-labelledby="papers"]');
     assert.ok(await papers.locator('li h3 a').count() > 0, 'No papers on ' + path);
-    assert.match(await papers.locator('.more a').getAttribute('href'), /^https:\/\/arxiv\.org\/search\/\?/);
+    if (path.includes('/project-')) assert.equal(await papers.locator('.more').count(), 0);
+    else assert.match(await papers.locator('.more a').getAttribute('href'), /^https:\/\/arxiv\.org\/search\/\?/);
     for (const width of [390, 1024, 1280]) {
       await p.setViewportSize({ width, height: 850 });
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false, 'Papers overflow on ' + path + ' at ' + width);
     }
   }
   if (lessonSize) await p.setViewportSize(lessonSize);
-  console.log('Papers on topic and tool pages passed');
+  console.log('Papers on topic, tool and project pages passed');
   // The Research page lists them all, filters them and remembers what you saved. The menu stays on one row.
   await p.goto(url('/research/'));
   assert.equal(await p.locator('.masthead [aria-current=page]').textContent(), 'Research');
@@ -762,8 +763,8 @@ async function smoke() {
 
 try {
   // search.json is only fetched when someone opens search. Raised from 95 kB in December 2026, when 280 entries were added,
-  // from 110 kB when 204 research papers were, and from 120 kB when there were 341.
-  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 130000 };
+  // from 110 kB when 204 research papers were, from 120 kB when there were 341, and from 130 kB when there were 487.
+  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 140000 };
   const allStops = JSON.parse(readFileSync(dist + '/stops.json', 'utf8'));
   const sizes = Object.entries(allStops).map(([id, expected]) => {
     const stop = readFileSync(dist + '/stops/' + id + '.json');

@@ -2,6 +2,7 @@
 
 ## 31 December 2026
 
+- **Papers for the remaining pages.** 146 more free papers, 487 in all. Papers now show on 474 of the 479 topic, tool and project pages. Many projects share a paper with the skill they practise, and their section says you can finish the project without reading it. SAS, Render and three projects (a demo app, a building's electrical installation, market sizing) have none, because no good free paper turned up. Every arXiv paper on the list was also checked for withdrawal, and none has been withdrawn.
 - **A Research page.** Every paper in one place, by subject, with search, a subject filter, and Save and Mark as done. It is in the menu before Certifications and opens with a link to the machine learning research guide. With eight links, the menu button now appears up to 940 pixels wide.
 - **Research papers on topic pages.** 341 free papers, two or three on each of 203 topic and tool pages. Corporate finance has one. Each says what it found, which parts to read first and what to know beforehand. Every one was opened, and its title, authors and main figures were checked against the paper itself. Links go only to arXiv, publishers, authors, or copies that carry permission. A link below searches arXiv for more, and says those results aren't checked. The papers are in search too. Topics without a good free paper don't have the section.
 

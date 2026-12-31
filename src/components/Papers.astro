@@ -12,6 +12,7 @@ const { stop, title } = Astro.props;
 const c = content();
 const guided = papersFor(c.research, stop);
 const papers = topicPapers(c.papers, stop);
+const project = c.concepts.find((x) => x.id === stop)?.kind === 'project';
 const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
 const tiles = (ids: string[]) => ids.map((id) => ({
   title: c.concepts.find((x) => x.id === id)!.title,
@@ -22,7 +23,7 @@ const tiles = (ids: string[]) => ids.map((id) => ({
 {guided.length + papers.length > 0 && (
   <section class="k-sec" aria-labelledby="papers">
     <h2 id="papers" class="k-h2">{guided.length + papers.length === 1 ? 'A research paper to read next' : 'Research papers to read next'}</h2>
-    <p class="k-note">Free to read. Learn the basics of this topic first.</p>
+    <p class="k-note">{project ? `Free to read. You can finish the project without ${guided.length + papers.length === 1 ? 'it' : 'them'}.` : 'Free to read. Learn the basics of this topic first.'}</p>
     <ul class="papers">
       {guided.map(({ field, paper }) => (
         <li>
@@ -43,7 +44,7 @@ const tiles = (ids: string[]) => ids.map((id) => ({
         </li>
       ))}
     </ul>
-    <p class="more"><a href={morePapers(stop, title)} rel="noopener">Find more free papers on arXiv <span aria-hidden="true">&nearr;</span></a> <span>We haven't checked these results.</span></p>
+    {!project && <p class="more"><a href={morePapers(stop, title)} rel="noopener">Find more free papers on arXiv <span aria-hidden="true">&nearr;</span></a> <span>We haven't checked these results.</span></p>}
   </section>
 )}
 

@@ -40,6 +40,12 @@ describe('papers on topic pages', () => {
     expect(Object.keys(SEARCH_WORDS).filter((x) => !stops.has(x))).toEqual([]);
   });
 
+  it('shows papers on projects, which nobody has to know first', () => {
+    expect(topicPapers(c.papers, 'project-raft-kv').map((p) => p.id)).toContain('raft');
+    const problems = checkContent({ ...c, papers: [{ ...c.papers[0]!, first: ['project-raft-kv'] }] }).join('\n');
+    expect(problems).toContain('lists the project "project-raft-kv" as something to know first');
+  });
+
   it('reports unknown topics, a paper listed twice and one that already has a guide', () => {
     const p = c.papers[0]!;
     const guided = Object.values(c.research)[0]!.papers[0]!;
