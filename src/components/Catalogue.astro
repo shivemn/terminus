@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: 'roles' | 'practice' | 'repos' | 'certifications' | 'topics';
+  kind: 'roles' | 'practice' | 'repos' | 'certifications' | 'topics' | 'research';
   unit?: string;
   placeholder?: string;
   types?: Record<string, string>;
@@ -13,8 +13,8 @@ const { kind, unit, placeholder, types, languages, roles } = Astro.props;
   {unit && (
     <form hidden class="filters" role="search" aria-label={'Filter ' + unit}>
       <input type="search" id={kind === 'roles' ? 'role-filter' : undefined} name="q" placeholder={placeholder} aria-label={placeholder} autocomplete="off" />
-      {types && <select name="type" aria-label={kind === 'certifications' ? 'Fee type' : 'Filter by type'}>
-        <option value="">{kind === 'certifications' ? 'All fees' : kind === 'practice' ? 'All groups' : kind === 'topics' ? 'Everything' : 'All types'}</option>
+      {types && <select name="type" aria-label={kind === 'certifications' ? 'Fee type' : kind === 'research' ? 'Subject' : 'Filter by type'}>
+        <option value="">{kind === 'certifications' ? 'All fees' : kind === 'practice' ? 'All groups' : kind === 'topics' ? 'Everything' : kind === 'research' ? 'All subjects' : 'All types'}</option>
         {Object.entries(types).map(([id, title]) => <option value={id}>{title}</option>)}
       </select>}
       {languages && <select name="language" aria-label="Language">

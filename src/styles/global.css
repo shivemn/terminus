@@ -208,9 +208,9 @@ select { color-scheme: inherit; }
 .menu-open .menu-icon::before { transform: translateY(5px) rotate(45deg); }
 .menu-open .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
 
-/* The seven links need about 900px to sit on one row. */
-@media (max-width: 1100px) { .masthead nav { column-gap: 16px; } .masthead-inner { column-gap: 20px; } }
-@media (max-width: 900px) {
+/* The eight links need about 940px to sit on one row. Search.astro uses the same two widths. */
+@media (max-width: 1200px) { .masthead nav { column-gap: 14px; } .masthead-inner { column-gap: 16px; } }
+@media (max-width: 940px) {
   .masthead-inner { padding: 10px 16px; gap: 10px; }
   .menu-toggle { display: inline-flex; margin-left: auto; }
   .masthead-menu {

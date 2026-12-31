@@ -355,6 +355,43 @@ async function checkCatalogues() {
   }
   if (lessonSize) await p.setViewportSize(lessonSize);
   console.log('Research guide, topic link and code passed');
+  // Papers on topic and tool pages: link out, offer a wider search and fit every width.
+  for (const path of ['/concepts/distributed-systems/', '/concepts/reinforcement-learning/', '/tools/git/']) {
+    await p.goto(url(path));
+    const papers = p.locator('section[aria-labelledby="papers"]');
+    assert.ok(await papers.locator('li h3 a').count() > 0, 'No papers on ' + path);
+    assert.match(await papers.locator('.more a').getAttribute('href'), /^https:\/\/arxiv\.org\/search\/\?/);
+    for (const width of [390, 1024, 1280]) {
+      await p.setViewportSize({ width, height: 850 });
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false, 'Papers overflow on ' + path + ' at ' + width);
+    }
+  }
+  if (lessonSize) await p.setViewportSize(lessonSize);
+  console.log('Papers on topic and tool pages passed');
+  // The Research page lists them all, filters them and remembers what you saved. The menu stays on one row.
+  await p.goto(url('/research/'));
+  assert.equal(await p.locator('.masthead [aria-current=page]').textContent(), 'Research');
+  const everyPaper = await p.locator('[data-entry]').count();
+  assert.match(await p.locator('.filters output').textContent(), new RegExp('^' + everyPaper + ' papers$'));
+  await p.locator('.filters input[name=q]').fill('raft');
+  await p.locator('#paper-raft').waitFor();
+  assert(await p.locator('[data-entry]:visible').count() < 10, 'Research search did not narrow the list');
+  await p.locator('#paper-raft [data-list=saved]').click();
+  await p.goto(url('/research/?status=saved'));
+  assert.deepEqual(await p.locator('[data-entry]:visible').evaluateAll(x => x.map(e => e.id)), ['paper-raft']);
+  await p.locator('#paper-raft [data-list=saved]').click();
+  await p.goto(url('/research/'));
+  for (const width of [390, 941, 1024, 1101, 1201, 1280]) {
+    await p.setViewportSize({ width, height: 850 });
+    const seen = await p.evaluate(() => ({
+      wide: document.documentElement.scrollWidth > innerWidth + 2,
+      rows: new Set([...document.querySelectorAll('.masthead nav a')].map(a => Math.round(a.getBoundingClientRect().top))).size,
+    }));
+    assert.equal(seen.wide, false, 'Research overflows at ' + width);
+    if (width > 940) assert.equal(seen.rows, 1, 'The menu wraps at ' + width);
+  }
+  if (lessonSize) await p.setViewportSize(lessonSize);
+  console.log('Research page, its filters and the menu row passed');
   // A link to one card or group must land below the header, also where the header wraps onto two rows.
   const size = p.viewportSize();
   for (const width of [375, 820, 1280]) {
@@ -724,8 +761,9 @@ async function smoke() {
 }
 
 try {
-  // search.json is only fetched when someone opens search. Raised from 95 kB in December 2026, when 280 entries were added.
-  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 110000 };
+  // search.json is only fetched when someone opens search. Raised from 95 kB in December 2026, when 280 entries were added,
+  // from 110 kB when 204 research papers were, and from 120 kB when there were 341.
+  const budgets = { 'index.html': 45000, 'roles/backend-engineer/index.html': 25000, 'search.json': 130000 };
   const allStops = JSON.parse(readFileSync(dist + '/stops.json', 'utf8'));
   const sizes = Object.entries(allStops).map(([id, expected]) => {
     const stop = readFileSync(dist + '/stops/' + id + '.json');

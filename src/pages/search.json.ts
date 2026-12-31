@@ -59,6 +59,12 @@ export function GET() {
         sources: `${p.by} ${p.id} paper research`, href: withBase(`/research/${field}#${paperAnchor(p.id)}`), label: 'Paper' });
     }
   }
+  // Papers on topic pages open on the first topic that shows them. The id is the name people know, like "raft".
+  for (const p of c.papers) {
+    const at = p.topics[0]!;
+    docs.push({ id: `paper-${p.id}`, title: p.title, area: '', summary: '', sources: `${p.by} ${p.id} paper research`,
+      href: withBase(`/${shelved.has(at) ? 'tools' : 'concepts'}/${at}#${paperAnchor(p.id)}`), label: 'Paper' });
+  }
   for (const group of c.practiceGroups) {
     for (const id of group.resources) {
       const r = resources.get(id)!;

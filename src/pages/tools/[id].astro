@@ -5,6 +5,7 @@ import Checkpoint from '../../components/Checkpoint.astro';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import Lessons from '../../components/Lessons.astro';
+import Papers from '../../components/Papers.astro';
 import Tiles from '../../components/Tiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
 import RolePlanner from '../../components/RolePlanner';
@@ -125,6 +126,8 @@ const titles = (k: number) => `${k} job ${k === 1 ? 'title' : 'titles'}`;
       <h2 id="learn" class="k-h2">{lessons ? 'Whole courses' : 'Where to learn it'}</h2>
       <LearnTiles title={tool.title} detail={detail} availableOnly />
     </section>
+
+    <Papers stop={tool.id} title={tool.title} />
 
     <section aria-labelledby="route">
       <h2 id="route" class="k-h2">Your route to {tool.title}</h2>

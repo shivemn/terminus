@@ -23,6 +23,7 @@ const targets = [
   ...c.resources.map((r) => ({ id: r.id, url: r.url })),
   ...Object.entries(c.lessons).flatMap(([stop, set]) => lessonLinks(set).map((l) => ({ id: `${stop} lessons: ${l.id}`, url: l.url }))),
   ...Object.entries(c.research).flatMap(([field, guide]) => researchLinks(guide).map((l) => ({ id: `${field} research: ${l.id}`, url: l.url }))),
+  ...c.papers.map((p) => ({ id: `paper ${p.id}`, url: p.url })),
   ...c.certifications.map((x) => ({ id: `certificate ${x.id}`, url: x.url })),
   ...c.certifications.flatMap(x => x.feeUrl ? [{ id: `fees for ${x.id}`, url: x.feeUrl }] : []),
   ...c.designs.flatMap((d) => [

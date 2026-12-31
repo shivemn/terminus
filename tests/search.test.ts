@@ -54,3 +54,9 @@ it('prioritises exact titles over longer matching names even after repeated sear
   expect(search(entries, 'javascript')[0]?.doc.title).toBe('JavaScript');
   expect(search(entries, 'JAVA')[0]?.doc.title).toBe('Java');
 });
+
+it('puts a paper first when you type the short name it is known by', () => {
+  const paper = { id: 'paper-raft', title: 'In Search of an Understandable Consensus Algorithm', area: '', summary: '', sources: 'raft paper', href: '/concepts/distributed-systems#paper-raft' };
+  const other = { id: 'x', title: 'All File Systems: Crafting Applications', area: '', summary: '', sources: '' };
+  expect(search([other, paper], 'raft')[0]?.doc.id).toBe('paper-raft');
+});

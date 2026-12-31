@@ -1,0 +1,61 @@
+---
+// The research papers for one stop: those with a full guide first, then the
+// others from content/papers.yaml. Shows nothing when there are none.
+import { withBase } from '../lib/base';
+import { morePapers, paperAnchor, papersFor, topicPapers } from '../lib/research';
+import { content } from '../lib/site';
+import Tiles from './Tiles.astro';
+
+interface Props { stop: string; title: string }
+const { stop, title } = Astro.props;
+
+const c = content();
+const guided = papersFor(c.research, stop);
+const papers = topicPapers(c.papers, stop);
+const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
+const tiles = (ids: string[]) => ids.map((id) => ({
+  title: c.concepts.find((x) => x.id === id)!.title,
+  href: withBase(`/${tools.has(id) ? 'tools' : 'concepts'}/${id}`),
+}));
+---
+
+{guided.length + papers.length > 0 && (
+  <section class="k-sec" aria-labelledby="papers">
+    <h2 id="papers" class="k-h2">{guided.length + papers.length === 1 ? 'A research paper to read next' : 'Research papers to read next'}</h2>
+    <p class="k-note">Free to read. Learn the basics of this topic first.</p>
+    <ul class="papers">
+      {guided.map(({ field, paper }) => (
+        <li>
+          <h3 class="k-box-t"><a href={withBase(`/research/${field}#${paperAnchor(paper.id)}`)}>{paper.title}</a></h3>
+          <p class="by">{paper.by}</p>
+          <p>{paper.found}</p>
+          <p><b>Read first:</b> {paper.read}</p>
+          <p class="quiet">The link opens our reading guide, with questions and something to try.</p>
+        </li>
+      ))}
+      {papers.map((p) => (
+        <li id={paperAnchor(p.id)}>
+          <h3 class="k-box-t"><a href={p.url} rel="noopener">{p.title}&nbsp;<span aria-hidden="true">&nearr;</span></a></h3>
+          <p class="by">{p.by}</p>
+          <p>{p.found}</p>
+          <p><b>Read first:</b> {p.read}</p>
+          {p.first.length > 0 && <div class="first"><span>Know first</span> <Tiles items={tiles(p.first)} /></div>}
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a href={morePapers(stop, title)} rel="noopener">Find more free papers on arXiv <span aria-hidden="true">&nearr;</span></a> <span>We haven't checked these results.</span></p>
+  </section>
+)}
+
+<style>
+  .k-h2 { scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
+  .papers { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .papers > li { display: grid; gap: 8px; align-content: start; padding: 16px 0 24px; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--head-h, 64px) + 24px); }
+  .papers > li:only-child { max-width: 80ch; }
+  .papers h3 { overflow-wrap: anywhere; }
+  .by, .quiet, .more > span { font-size: var(--t-md); color: var(--ink-2); }
+  .first { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; font-size: var(--t-md); }
+  .first > span { color: var(--ink-2); }
+  .more { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--rule); }
+  @media (max-width: 760px) { .papers { grid-template-columns: minmax(0, 1fr); } }
+</style>

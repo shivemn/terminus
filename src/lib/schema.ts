@@ -206,6 +206,21 @@ export const researchSchema = z.strictObject({
 });
 export type Research = z.infer<typeof researchSchema>;
 
+/** A free paper for topic and tool pages. See content/papers.yaml. */
+export const topicPaperSchema = z.strictObject({
+  id,
+  title: text,
+  by: text,
+  url: z.url(),
+  /** Every stop whose page shows it. */
+  topics: z.array(id).min(1),
+  /** Other stops to know before reading it. */
+  first: z.array(id).default([]),
+  found: text,
+  read: text,
+});
+export type TopicPaper = z.infer<typeof topicPaperSchema>;
+
 export const backgroundSchema = z.object({
   /** Where it sits in the picker: a STEM degree, another degree, or no degree yet. */
   group: z.enum(['stem', 'other', 'none']),
@@ -637,4 +652,6 @@ export interface Content {
   lessons: Record<string, LessonSet>;
   /** Guides to starting research, by field. */
   research: Record<string, Research>;
+  /** Free papers on topic and tool pages. */
+  papers: TopicPaper[];
 }

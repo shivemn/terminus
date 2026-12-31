@@ -1,5 +1,10 @@
 # Changelog
 
+## 31 December 2026
+
+- **A Research page.** Every paper in one place, by subject, with search, a subject filter, and Save and Mark as done. It is in the menu before Certifications and opens with a link to the machine learning research guide. With eight links, the menu button now appears up to 940 pixels wide.
+- **Research papers on topic pages.** 341 free papers, two or three on each of 203 topic and tool pages. Corporate finance has one. Each says what it found, which parts to read first and what to know beforehand. Every one was opened, and its title, authors and main figures were checked against the paper itself. Links go only to arXiv, publishers, authors, or copies that carry permission. A link below searches arXiv for more, and says those results aren't checked. The papers are in search too. Topics without a good free paper don't have the section.
+
 ## 30 December 2026
 
 - **Machine learning research.** A guide to starting research: how to read a paper, one paper worked through, our own small test of its claim with the code and results, eight papers in order, how to write up what you find, where to share it, and ways in from India. Topics and three machine learning jobs link to it, and so does search.

@@ -5,11 +5,11 @@ import { content } from '../../lib/site';
 import { TIERS } from '../../lib/schema';
 import { stopDetails } from '../../lib/stops';
 import { shortTitle } from '../../lib/designs';
-import { paperAnchor, papersFor } from '../../lib/research';
 import CoverBoxes from '../../components/CoverBoxes.astro';
 import LearnTiles from '../../components/LearnTiles.astro';
 import Tiles from '../../components/Tiles.astro';
 import RoleTiles from '../../components/RoleTiles.astro';
+import Papers from '../../components/Papers.astro';
 
 export function getStaticPaths() {
   return content().concepts.map((x) => ({ params: { id: x.id } }));
@@ -33,8 +33,6 @@ const roleGroups = [
 ].filter((g) => g.roles.length);
 const roleCount = new Set(roleGroups.flatMap((g) => g.roles.map((r) => r.id))).size;
 const designs = c.designs.filter((d) => d.stops.includes(concept.id));
-
-const papers = papersFor(c.research, concept.id);
 
 const detail = stopDetails(c).find((d) => d.id === concept.id)!;
 const shelf = c.toolGroups.find((g) => g.tools.includes(concept.id));
@@ -118,21 +116,7 @@ const HOSTED_AREAS = new Set(['programming', 'web', 'data', 'ai', 'infra', 'mobi
       <LearnTiles title={concept.title} detail={detail} />
     </section>
 
-    {papers.length > 0 && (
-      <section class="k-sec" aria-labelledby="papers">
-        <h2 id="papers" class="k-h2">{papers.length === 1 ? 'A research paper to read next' : 'Research papers to read next'}</h2>
-        <ul class="k-grid">
-          {papers.map(({ field, paper }) => (
-            <li>
-              <div class="k-card">
-                <a class="k-card-t cover" href={withBase(`/research/${field}#${paperAnchor(paper.id)}`)}>{paper.title}</a>
-                <p class="k-card-s">{paper.question}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <Papers stop={concept.id} title={concept.title} />
 
     {designs.length > 0 && (
       <section class="k-sec" aria-labelledby="designs">

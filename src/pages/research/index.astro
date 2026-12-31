@@ -1,0 +1,69 @@
+---
+// Every research paper on Terminus, by subject. The same papers sit on their topic pages.
+import Base from '../../layouts/Base.astro';
+import Catalogue from '../../components/Catalogue.astro';
+import ShowAll from '../../components/ShowAll.astro';
+import StudyActions from '../../components/StudyActions.astro';
+import Tiles from '../../components/Tiles.astro';
+import { withBase } from '../../lib/base';
+import { paperAnchor, paperShelves } from '../../lib/research';
+import { content } from '../../lib/site';
+
+const c = content();
+const shelves = paperShelves(c);
+const total = shelves.reduce((n, s) => n + s.papers.length, 0);
+const title = new Map(c.concepts.map((x) => [x.id, x.title]));
+const tools = new Set(c.toolGroups.flatMap((g) => g.tools));
+const guides = Object.entries(c.research);
+---
+
+<Base
+  wide
+  title="Research"
+  description={`${total} free research papers in ${shelves.length} subjects, with what each one found and which parts to read first.`}
+>
+  <header class="k-head">
+    <div class="k-head-id">
+      <h1><span class="board">Research</span></h1>
+      <p class="k-lede">Free research papers by subject, with what each one found and which parts to read first.</p>
+      {guides.map(([field, guide]) => (
+        <p>New to research? <a href={withBase(`/research/${field}`)}>{guide.title}</a> shows how to read a paper, test its claim and share what you find.</p>
+      ))}
+    </div>
+  </header>
+
+  <Catalogue kind="research" unit="papers" placeholder="Search a paper, author or topic" types={Object.fromEntries(shelves.map((s) => [s.id, s.title]))} />
+  <nav class="k-chips" aria-label="Subjects">
+    {shelves.map((s) => <a class="k-chip" data-jump={s.id} data-total={s.papers.length} data-area={s.id} href={`#${s.id}`}>{s.title} <b>{s.papers.length}</b></a>)}
+  </nav>
+
+  {
+    shelves.map((s) => (
+      <section class="k-sec" data-section data-area={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
+        <h2 id={`${s.id}-title`} class="k-h2">{s.title}</h2>
+        <ul class="k-grid fold">
+          {s.papers.map((p) => (
+            <li id={paperAnchor(p.id)} data-entry={p.id} data-type={s.id}
+              data-text={[s.title, p.id, p.title, p.by, p.found, ...p.topics.map((t) => title.get(t))].join(' ')}>
+              <div class="k-card">
+                {p.guide
+                  ? <a class="k-card-t" href={withBase(`/research/${p.guide}#${paperAnchor(p.id)}`)}>{p.title}</a>
+                  : <a class="k-card-t" href={p.url} rel="noopener">{p.title}&nbsp;<span class="ext" aria-hidden="true">&nearr;</span></a>}
+                <p class="k-card-m">{p.by}{p.guide && ', with our reading guide'}</p>
+                <p class="k-card-s">{p.found}</p>
+                <p class="k-card-s"><b>Read first:</b> {p.read}</p>
+                <StudyActions id={p.id} name={p.title} activity />
+                <Tiles label="Topics" shown={3} items={p.topics.map((t) => ({ title: title.get(t)!, href: withBase(`/${tools.has(t) ? 'tools' : 'concepts'}/${t}`) }))} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <ShowAll count={s.papers.length} />
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .ext { font-family: var(--text); font-size: var(--t-sm); }
+</style>

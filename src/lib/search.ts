@@ -37,7 +37,7 @@ export function compactSources(doc: SearchDoc): SearchDoc {
   return { ...doc, sources: words.filter((w) => !words.some((x) => x !== w && x.includes(w))).join(' ') };
 }
 
-const fields = new WeakMap<SearchDoc, { title: string; titleWords: string[]; sources: string; summary: string }>();
+const fields = new WeakMap<SearchDoc, { title: string; titleWords: string[]; sources: string; summary: string; known: string }>();
 
 /** Every word in the query has to match somewhere. Title matches count most. */
 export function search(docs: readonly SearchDoc[], query: string, limit = 8): Hit[] {
@@ -49,11 +49,13 @@ export function search(docs: readonly SearchDoc[], query: string, limit = 8): Hi
     let row = fields.get(doc);
     if (!row) {
       const title = normalise(doc.title);
-      row = { title, titleWords: title.split(' '), sources: normalise(doc.sources), summary: normalise(doc.summary) };
+      row = { title, titleWords: title.split(' '), sources: normalise(doc.sources), summary: normalise(doc.summary),
+        // The name a paper is known by, from its link: "raft" in #paper-raft.
+        known: normalise(doc.href?.split('#paper-')[1] ?? '') };
       fields.set(doc, row);
     }
-    const { title, titleWords, sources, summary } = row;
-    let score = title === phrase ? 20 : 0;
+    const { title, titleWords, sources, summary, known } = row;
+    let score = title === phrase ? 20 : known === phrase ? 12 : 0;
     let all = true;
     for (const w of words) {
       if (titleWords.some((t) => t.startsWith(w))) score += 10;
