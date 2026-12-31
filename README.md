@@ -16,28 +16,28 @@ Terminus starts from a ticket: *From a maths graduate, To Backend engineer.* Eac
 
 ## What's here
 
-- **376 job titles on 78 job routes, and eight exams.** A title like Java developer or SOC analyst is a route plus the skills that title adds. The routes, by line:
+- **434 job titles on 95 job routes, and eight exams.** A title like Java developer or SOC analyst is a route plus the skills that title adds. The routes, by line:
   - Software: software engineer, backend, frontend, full-stack, Android, iOS, QA/SDET, embedded, game, blockchain, Salesforce, ServiceNow, Linux kernel, databases.
-  - Data and ML: data analyst, data scientist, data engineer, analytics engineer, BI developer, product analyst, operations research analyst, ML engineer, MLOps engineer, deep learning engineer, AI/LLM engineer, agentic AI engineer, inference engineer, GPU performance, search and recommendations, AI safety.
-  - Infrastructure and security: DevOps/SRE, platform engineer, cloud engineer, solutions architect, system administrator, database administrator, application support, security analyst, security engineer, penetration tester, detection and response, identity, GRC.
+  - Data and ML: data analyst, data scientist, data engineer, analytics engineer, BI developer, product analyst, operations research analyst, ML engineer, MLOps engineer, deep learning engineer, AI/LLM engineer, agentic AI engineer, inference engineer, GPU performance, search and recommendations, AI safety, fraud, AI research.
+  - Infrastructure and security: DevOps/SRE, platform engineer, cloud engineer, solutions architect, system administrator, database administrator, application support, security analyst, security engineer, penetration tester, detection and response, identity, GRC, data centers, ML infrastructure, company IT.
   - Finance, economics and quant: quant researcher, quant developer, risk analyst, financial analyst, KYC and AML analyst, actuarial analyst, economist, statistician.
-  - Product, design and delivery: product manager, UI/UX designer, business analyst, technical writer, scrum master, technical program manager, forward deployed engineer, solutions engineer, developer advocate.
+  - Product, design and delivery: product manager, UI/UX designer, business analyst, technical writer, scrum master, technical program manager, forward deployed engineer, solutions engineer, developer advocate, engineering manager.
   - Enterprise IT: SAP consultant, mainframe developer, RPA developer, Pega developer.
   - Electronics and electrical: VLSI, analog design, electrical, power electronics, automation, robotics, perception and telecom engineers.
-  - Business: management consultant, marketing analyst, digital marketing, HR analyst, operations analyst, sales operations analyst.
+  - Business: management consultant, marketing analyst, digital marketing, HR analyst, operations analyst, sales operations analyst, strategy and operations, recruiter, supply chain.
   - Exams: GATE CS, DA, ST, MA, EC and EE, IIT JAM MS and UGC NET CS, each mapped from its official syllabus.
 - **A network map** on the Roles page: every job is a terminus, each family of jobs is a line, and the stops that lines share are interchanges where one career can change to another.
 - **Switching jobs.** Start from "Already working as" a job you have, and the route leaves out everything that job already covers.
 - **What the job looks like** on every job role: live searches on Naukri, LinkedIn and Indeed, and for five roles a summary of real entry-level listings.
-- **A practice page** with 273 free places to practise in nineteen groups, each listing the stops it tests.
+- **A practice page** with 358 free places to practise in nineteen groups, each listing the stops it tests.
 - **A topics page** listing every study topic and project by subject, with filters for length, prerequisites, video and practice.
 - **Match a job** (prototype): choose a job title or paste an ad, share a résumé without personal details or tick what you know, and get a route through only the missing stops. It runs in the browser, so nothing you paste is uploaded or saved.
-- **A tools page** with 131 tools on fifteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust and Ruby, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP, Pega and SAS. Each tool page has the three picks and the route to it from your background. SQL also has nine step-by-step lessons with exercises and a checkpoint.
-- **A repos page** with 307 GitHub repositories grouped into 49 topics, most of them picked because they teach something: study plans and small projects, algorithms, system design, languages, security, AI from scratch to production, coding agents, scraping and documents, self-hosted apps, UI libraries, free alternatives to paid tools, and famous codebases from Linux, CPython and SQLite to Kubernetes, VS Code and React. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
+- **A tools page** with 152 tools on fifteen shelves, including where to host your projects for free, for learning one thing on its own: languages from Python to Rust and Ruby, web and mobile frameworks, ML libraries, databases, BI, DevOps, cloud, testing, security, and platforms like Jira, Salesforce, SAP, Pega and SAS. Each tool page has the three picks and the route to it from your background. SQL also has nine step-by-step lessons with exercises and a checkpoint.
+- **A repos page** with 324 GitHub repositories grouped into 49 topics, most of them picked because they teach something: study plans and small projects, algorithms, system design, languages, security, AI from scratch to production, coding agents, scraping and documents, self-hosted apps, UI libraries, free alternatives to paid tools, and famous codebases from Linux, CPython and SQLite to Kubernetes, VS Code and React. Each says what reading it gives you and which files to open first, and code in Python, Java, JavaScript or TypeScript links to [Plumb](https://shivemn.github.io/Plumb/) to have it explained.
 - **A designs page** with 86 worked system designs, from a URL shortener and a load balancer to UPI payments, ride hailing and ad serving, each drawn as a diagram whose request flows you can follow step by step.
-- **A certifications page** with 62 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
+- **A certifications page** with 121 certificates: the free ones worth doing, and the paid ones job posts ask for, each with its price from the issuer's own page.
 - **Ten starting points, nothing assumed:** CS or IT, maths or stats, electronics, electrical, other engineering or science graduates; commerce, economics or any other degree; or no degree yet. Or start from a job you already do. Until you pick one, the route starts from the very beginning.
-- **One shared graph** of 184 concepts, 113 tools and 182 projects, linked to 953 resources, all but three of them free.
+- **One shared graph** of 189 concepts, 134 tools and 188 projects, linked to 1,363 resources, all but three of them free.
 - **Read, watch, practise.** Each stop has one pick of each. Open a stop to see them, along with why it's on your route and what it leads to.
 - **Ticking off progress.** What you finish counts for every role. Each stop can say why it's there, and you can skip what you already know.
 - **A map of the route,** drawn by a layout algorithm written for this project.

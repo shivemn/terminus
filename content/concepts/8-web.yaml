@@ -64,6 +64,15 @@
       locator: "The daily target, once you know the box model"
       role: alternative
       verified: true
+    - resource: html-for-people
+      locator: "The whole book"
+      role: alternative
+      verified: true
+      why: "For someone who has never written a line of code."
+    - resource: resilient-web
+      locator: "Chapters 1 to 4"
+      role: deep-dive
+      verified: true
 
 - id: javascript
   title: JavaScript
@@ -110,6 +119,11 @@
       locator: "Part 1, Language"
       role: alternative
       verified: true
+    - resource: event-loop-talk
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "Still the clearest picture of why JavaScript waits the way it does."
 
 - id: typescript
   title: TypeScript
@@ -312,6 +326,15 @@
       role: alternative
       verified: true
       why: "Designs one app’s API from scratch, so every rule lands on a real screen."
+    - resource: google-aip
+      locator: "Resource-oriented design, then the standard methods"
+      role: deep-dive
+      verified: true
+      why: "The rules Google's own API designers follow."
+    - resource: bloch-api
+      locator: "The whole talk"
+      role: deep-dive
+      verified: true
 
 - id: backend-framework
   title: A backend framework
@@ -360,6 +383,10 @@
       locator: "Follow the parts in order and build the site"
       role: alternative
       verified: true
+    - resource: cosmic-python
+      locator: "Part 1"
+      role: deep-dive
+      verified: true
 
 - id: web-security
   title: Web security
@@ -405,6 +432,10 @@
       verified: true
     - resource: webgoat
       locator: "The injection lessons, then access control"
+      role: alternative
+      verified: true
+    - resource: cs253
+      locator: "The lectures on cookies, cross-site requests and scripting"
       role: alternative
       verified: true
 
@@ -539,6 +570,10 @@
       role: alternative
       verified: true
       why: "The Spring team’s own sample app."
+    - resource: fcc-spring-boot
+      locator: "The whole tutorial, building as you watch"
+      role: alternative
+      verified: true
 
 - id: nodejs
   title: Node.js and Express
@@ -573,6 +608,10 @@
     - resource: eloquent-javascript
       locator: "Part 3: Node.js, then the skill-sharing website project"
       role: alternative
+      verified: true
+    - resource: node-best
+      locator: "Project structure and error handling"
+      role: deep-dive
       verified: true
 
 - id: api-styles
@@ -618,6 +657,10 @@
       verified: true
     - resource: grpc-python-basics
       locator: "Define the service, generate the code, then call it"
+      role: alternative
+      verified: true
+    - resource: howtographql
+      locator: "GraphQL Fundamentals"
       role: alternative
       verified: true
 

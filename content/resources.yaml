@@ -9783,3 +9783,1569 @@
   url: https://ltwiki.org/index.php?title=Main_Page
   free: true
   medium: read
+
+- id: claude-code-practices
+  title: "Best practices for Claude Code"
+  author: "Anthropic"
+  type: site
+  url: https://code.claude.com/docs/en/best-practices
+  free: true
+  medium: read
+
+- id: missing-agentic
+  title: "Agentic Coding (The Missing Semester, 2026)"
+  author: "Anish Athalye, Jon Gjengset, Jose Javier Gonzalez Ortiz"
+  type: course
+  url: https://missing.csail.mit.edu/2026/agentic-coding/
+  free: true
+  medium: read
+  short: "Missing Semester"
+
+- id: agentic-patterns
+  title: "Agentic Engineering Patterns"
+  author: "Simon Willison"
+  type: site
+  url: https://simonwillison.net/guides/agentic-engineering-patterns/
+  free: true
+  medium: read
+
+- id: agents-md
+  title: "AGENTS.md"
+  author: "The AGENTS.md project"
+  type: site
+  url: https://agents.md/
+  free: true
+  medium: read
+
+- id: claude-code-course
+  title: "Claude Code in Action"
+  author: "Anthropic"
+  type: course
+  url: https://anthropic.skilljar.com/claude-code-in-action
+  free: true
+  medium: practice
+  note: "Free. You need a free account."
+
+- id: missing-agentic-video
+  title: "Lecture 7: Agentic Coding"
+  author: "Missing Semester (MIT)"
+  type: video
+  url: https://www.youtube.com/watch?v=sTdz6PZoAnw
+  free: true
+  medium: watch
+
+- id: claude-code-talk
+  title: "Claude Code best practices (Code w/ Claude)"
+  author: "Anthropic"
+  type: video
+  url: https://www.youtube.com/watch?v=gv0WHhKelSE
+  free: true
+  medium: watch
+
+- id: mysql-tutorial
+  title: "MySQL Reference Manual: Tutorial"
+  author: "Oracle"
+  type: site
+  url: https://dev.mysql.com/doc/refman/8.4/en/tutorial.html
+  free: true
+  medium: read
+
+- id: planetscale-mysql
+  title: "MySQL for Developers"
+  author: "PlanetScale"
+  type: course
+  url: https://planetscale.com/learn/courses/mysql-for-developers
+  free: true
+  medium: watch
+
+- id: jcole-innodb
+  title: "InnoDB, explained from its files up"
+  author: "Jeremy Cole"
+  type: site
+  url: https://blog.jcole.us/innodb/
+  free: true
+  medium: read
+
+- id: sakila-db
+  title: "Sakila sample database"
+  author: "Oracle"
+  type: site
+  url: https://dev.mysql.com/doc/sakila/en/
+  free: true
+  medium: practice
+
+- id: mysql-employees
+  title: "Employees sample database"
+  author: "Oracle"
+  type: site
+  url: https://dev.mysql.com/doc/employee/en/
+  free: true
+  medium: practice
+
+- id: pg-mysql-indexes
+  title: "Postgres vs MySQL: Indexes edition"
+  author: "PlanetScale"
+  type: video
+  url: https://www.youtube.com/watch?v=ctHkImMR43E
+  free: true
+  medium: watch
+
+- id: dynamodb-guide
+  title: "DynamoDB, explained"
+  author: "Alex DeBrie"
+  type: site
+  url: https://www.dynamodbguide.com/what-is-dynamo-db/
+  free: true
+  medium: read
+
+- id: dynamodb-best
+  title: "Best practices for designing with DynamoDB"
+  author: "Amazon Web Services"
+  type: site
+  url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html
+  free: true
+  medium: read
+
+- id: dynamodb-labs
+  title: "Amazon DynamoDB workshops"
+  author: "Amazon Web Services"
+  type: course
+  url: https://catalog.workshops.aws/dynamodb-labs/en-US
+  free: true
+  medium: practice
+  note: "In your own AWS account, check what each step costs and delete everything afterwards."
+
+- id: dynamodb-modeling-talk
+  title: "Data modeling core concepts for Amazon DynamoDB (re:Invent 2025)"
+  author: "AWS Events"
+  type: video
+  url: https://www.youtube.com/watch?v=oMVRvg_8m_I
+  free: true
+  medium: watch
+
+- id: dynamodb-single-table
+  title: "Single-Table Design with DynamoDB"
+  author: "Alex DeBrie"
+  type: video
+  url: https://www.youtube.com/watch?v=BnDKD_Zv0og
+  free: true
+  medium: watch
+
+- id: iceberg-spec
+  title: "Apache Iceberg table specification"
+  author: "Apache Software Foundation"
+  type: site
+  url: https://iceberg.apache.org/spec/
+  free: true
+  medium: read
+
+- id: iceberg-dremio
+  title: "Apache Iceberg: An Architectural Look Under the Covers"
+  author: "Dremio"
+  type: site
+  url: https://www.dremio.com/resources/guides/apache-iceberg-an-architectural-look-under-the-covers/
+  free: true
+  medium: read
+
+- id: iceberg-quickstart
+  title: "Spark and Iceberg quickstart"
+  author: "Apache Software Foundation"
+  type: site
+  url: https://iceberg.apache.org/spark-quickstart/
+  free: true
+  medium: practice
+  note: "Runs on your own computer with Docker."
+
+- id: pyiceberg-start
+  title: "Getting started with PyIceberg"
+  author: "Apache Software Foundation"
+  type: site
+  url: https://py.iceberg.apache.org/
+  free: true
+  medium: practice
+
+- id: iceberg-video
+  title: "Apache Iceberg Architecture Overview"
+  author: "Dremio"
+  type: video
+  url: https://www.youtube.com/watch?v=tZ3C_CAALfE
+  free: true
+  medium: watch
+
+- id: trino-concepts
+  title: "Trino concepts"
+  author: "Trino Software Foundation"
+  type: site
+  url: https://trino.io/docs/current/overview/concepts.html
+  free: true
+  medium: read
+
+- id: trino-getting-started
+  title: "Trino Getting Started"
+  author: "Brian Olsen"
+  type: site
+  url: https://github.com/bitsondatadev/trino-getting-started
+  free: true
+  medium: practice
+  note: "Ready-made Docker set-ups, each with its own walk-through."
+
+- id: trino-training
+  title: "Trino SQL training"
+  author: "Trino"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLFnr63che7wYzZoo5yyEF5R1QrOH6VRq3
+  free: true
+  medium: watch
+
+- id: learning-ray
+  title: "Learning Ray"
+  author: "Max Pumperla, Edward Oakes, Richard Liaw"
+  type: book
+  url: https://maxpumperla.com/learning_ray/
+  free: true
+  medium: read
+  note: "The authors keep it free to read online."
+
+- id: ray-start
+  title: "Getting Started with Ray"
+  author: "The Ray team"
+  type: site
+  url: https://docs.ray.io/en/latest/ray-overview/getting-started.html
+  free: true
+  medium: read
+
+- id: ray-education
+  title: "Ray educational materials"
+  author: "The Ray team"
+  type: site
+  url: https://github.com/ray-project/ray-educational-materials
+  free: true
+  medium: practice
+
+- id: ray-pydata
+  title: "Introduction to Ray for distributed and machine learning applications in Python"
+  author: "Jules S. Damji, PyData"
+  type: video
+  url: https://www.youtube.com/watch?v=d6VK3czJ44I
+  free: true
+  medium: watch
+
+- id: slurm-quickstart
+  title: "Slurm Quick Start User Guide"
+  author: "SchedMD"
+  type: site
+  url: https://slurm.schedmd.com/quickstart.html
+  free: true
+  medium: read
+
+- id: epcc-hpc
+  title: "Introduction to High-Performance Computing"
+  author: "EPCC, University of Edinburgh"
+  type: course
+  url: https://epcced.github.io/hpc-intro/
+  free: true
+  medium: read
+
+- id: hpc-carpentry
+  title: "Introduction to High-Performance Computing"
+  author: "HPC Carpentry"
+  type: course
+  url: https://hpc-carpentry.github.io/hpc-intro/
+  free: true
+  medium: practice
+
+- id: slurm-docker
+  title: "Slurm Docker Cluster"
+  author: "Giovanni Torres"
+  type: site
+  url: https://github.com/giovtorres/slurm-docker-cluster
+  free: true
+  medium: practice
+
+- id: slurm-eurocc
+  title: "Practical Slurm: Batch Job Scheduling on HPC clusters"
+  author: "EuroCC@Greece"
+  type: video
+  url: https://www.youtube.com/watch?v=NAAH7ufJrK0
+  free: true
+  medium: watch
+
+- id: temporal-docs
+  title: "What is Temporal?"
+  author: "Temporal"
+  type: site
+  url: https://docs.temporal.io/temporal
+  free: true
+  medium: read
+
+- id: temporal-101
+  title: "Temporal 101"
+  author: "Temporal"
+  type: course
+  url: https://learn.temporal.io/courses/temporal_101/
+  free: true
+  medium: read
+  note: "Free. Pick your language on the page."
+
+- id: temporal-hello-python
+  title: "Run your first Temporal application with Python"
+  author: "Temporal"
+  type: site
+  url: https://learn.temporal.io/getting_started/python/hello_world_in_python/
+  free: true
+  medium: practice
+
+- id: temporal-samples
+  title: "Temporal Python samples"
+  author: "Temporal"
+  type: site
+  url: https://github.com/temporalio/samples-python
+  free: true
+  medium: practice
+
+- id: temporal-video
+  title: "Bulletproof Workflows with Temporal"
+  author: "Marco Lenzo"
+  type: video
+  url: https://www.youtube.com/watch?v=LulonIoYOP8
+  free: true
+  medium: watch
+
+- id: eunomia-ebpf
+  title: "eBPF Tutorial by Example"
+  author: "eunomia"
+  type: site
+  url: https://eunomia.dev/tutorials/
+  free: true
+  medium: read
+
+- id: gregg-ebpf
+  title: "Linux eBPF Tracing Tools"
+  author: "Brendan Gregg"
+  type: site
+  url: https://www.brendangregg.com/ebpf.html
+  free: true
+  medium: read
+
+- id: bcc-tutorial
+  title: "bcc Tutorial"
+  author: "The bcc project"
+  type: site
+  url: https://github.com/iovisor/bcc/blob/master/docs/tutorial.md
+  free: true
+  medium: practice
+
+- id: bpftrace-one-liners
+  title: "bpftrace One-Liner Tutorial"
+  author: "The bpftrace project"
+  type: site
+  url: https://bpftrace.org/tutorial-one-liners
+  free: true
+  medium: practice
+
+- id: learning-ebpf-code
+  title: "Learning eBPF: the code"
+  author: "Liz Rice"
+  type: site
+  url: https://github.com/lizrice/learning-ebpf
+  free: true
+  medium: practice
+  note: "The examples from Liz Rice's book. The code is free; the book is sold separately."
+
+- id: ebpf-liz-video
+  title: "Tutorial: Getting Started with eBPF"
+  author: "Liz Rice, The Linux Foundation"
+  type: video
+  url: https://www.youtube.com/watch?v=TJgxjVTZtfw
+  free: true
+  medium: watch
+
+- id: vault-docs
+  title: "What is Vault?"
+  author: "HashiCorp"
+  type: site
+  url: https://developer.hashicorp.com/vault/docs/about-vault/what-is-vault
+  free: true
+  medium: read
+
+- id: vault-tutorials
+  title: "Get started with Vault"
+  author: "HashiCorp"
+  type: course
+  url: https://developer.hashicorp.com/vault/tutorials/get-started
+  free: true
+  medium: read
+
+- id: vault-dev-server
+  title: "Set up a Vault dev server"
+  author: "HashiCorp"
+  type: site
+  url: https://developer.hashicorp.com/vault/tutorials/get-started/setup
+  free: true
+  medium: practice
+
+- id: vault-video
+  title: "Introduction to Vault"
+  author: "HashiCorp"
+  type: video
+  url: https://www.youtube.com/watch?v=eA_9WwYwXp0
+  free: true
+  medium: watch
+
+- id: okta-concepts
+  title: "Okta concepts"
+  author: "Okta"
+  type: site
+  url: https://developer.okta.com/docs/concepts/
+  free: true
+  medium: read
+
+- id: okta-quickstart
+  title: "Okta quickstart guides"
+  author: "Okta"
+  type: site
+  url: https://developer.okta.com/docs/guides/quickstart/main/
+  free: true
+  medium: read
+
+- id: oauth-playground
+  title: "OAuth 2.0 Playground"
+  author: "Okta"
+  type: site
+  url: https://www.oauth.com/playground/
+  free: true
+  medium: practice
+
+- id: okta-lifecycle
+  title: "Okta Lifecycle Management 101: Joiners, Movers, Leavers"
+  author: "Okta"
+  type: video
+  url: https://www.youtube.com/watch?v=QFhrq5MGq0s
+  free: true
+  medium: watch
+
+- id: bazel-basics
+  title: "Build Basics"
+  author: "The Bazel project"
+  type: site
+  url: https://bazel.build/basics
+  free: true
+  medium: read
+
+- id: bazel-cpp
+  title: "Bazel Tutorial: Build a C++ Project"
+  author: "The Bazel project"
+  type: site
+  url: https://bazel.build/start/cpp
+  free: true
+  medium: practice
+
+- id: bazel-examples
+  title: "Bazel examples"
+  author: "The Bazel project"
+  type: site
+  url: https://github.com/bazelbuild/examples
+  free: true
+  medium: practice
+
+- id: bazel-codedive
+  title: "Introduction to Bazel to build C++ and Python"
+  author: "Xavier Bonaventura, code::dive 2020"
+  type: video
+  url: https://www.youtube.com/watch?v=vEQQ9QOVpdU
+  free: true
+  medium: watch
+
+- id: hogan-first-1on1
+  title: "Questions for our first 1:1"
+  author: "Lara Hogan"
+  type: site
+  url: https://larahogan.me/blog/first-one-on-one-questions/
+  free: true
+  medium: read
+
+- id: gitlab-leadership
+  title: "Leadership at GitLab"
+  author: "GitLab"
+  type: site
+  url: https://handbook.gitlab.com/handbook/leadership/
+  free: true
+  medium: read
+
+- id: gitlab-1on1
+  title: "How GitLab runs one-to-ones"
+  author: "GitLab"
+  type: site
+  url: https://handbook.gitlab.com/handbook/leadership/1-1/
+  free: true
+  medium: read
+
+- id: larson-management
+  title: "Irrational Exuberance: management"
+  author: "Will Larson"
+  type: site
+  url: https://lethain.com/tags/management/
+  free: true
+  medium: read
+
+- id: manager-pendulum
+  title: "The Engineer/Manager Pendulum"
+  author: "Charity Majors"
+  type: site
+  url: https://charity.wtf/p/the-engineer-manager-pendulum
+  free: true
+  medium: read
+
+- id: rework-managers
+  title: "The research behind great managers"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/following-the-data-the-research-behind-great-managers
+  free: true
+  medium: read
+
+- id: rework-teams
+  title: "Understand team effectiveness"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness
+  free: true
+  medium: read
+
+- id: rework-grow
+  title: "Coach using the GROW model"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/coach-using-the-grow-model
+  free: true
+  medium: practice
+
+- id: rework-okrs
+  title: "Set goals with OKRs"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+  free: true
+  medium: read
+
+- id: openstax-management
+  title: "Principles of Management"
+  author: "OpenStax"
+  type: book
+  url: https://openstax.org/books/principles-management/pages/1-introduction
+  free: true
+  medium: read
+
+- id: fournier-teams
+  title: "Building a High-Performance Team is Everyone's Job"
+  author: "Camille Fournier, GOTO 2016"
+  type: video
+  url: https://www.youtube.com/watch?v=Pd7ObKc6NrY
+  free: true
+  medium: watch
+
+- id: majors-teams
+  title: "The Sociotechnical Path to High-Performing Teams"
+  author: "Charity Majors, GOTO 2023"
+  type: video
+  url: https://www.youtube.com/watch?v=oV8VSBSBrr4
+  free: true
+  medium: watch
+
+- id: rework-interviews
+  title: "A guide to structured interviewing"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices
+  free: true
+  medium: read
+
+- id: rework-candidates
+  title: "How to create a positive experience for candidates"
+  author: "Google re:Work"
+  type: site
+  url: https://rework.withgoogle.com/intl/en/guides/how-to-create-a-positive-experience-for-candidates
+  free: true
+  medium: read
+
+- id: opm-interviews
+  title: "Structured Interviews: A Practical Guide"
+  author: "U.S. Office of Personnel Management"
+  type: book
+  url: https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/guide.pdf
+  free: true
+  medium: practice
+  note: "A free 36-page PDF with checklists and sample forms."
+
+- id: gitlab-hiring
+  title: "Hiring at GitLab"
+  author: "GitLab"
+  type: site
+  url: https://handbook.gitlab.com/handbook/hiring/
+  free: true
+  medium: read
+
+- id: eeoc-hiring
+  title: "What shouldn't I ask when hiring?"
+  author: "U.S. Equal Employment Opportunity Commission"
+  type: site
+  url: https://www.eeoc.gov/employers/small-business/what-shouldnt-i-ask-when-hiring
+  free: true
+  medium: read
+  note: "United States law. Check the rules where you hire."
+
+- id: bock-mozilla
+  title: "Data and People: Interview with Laszlo Bock"
+  author: "Mozilla"
+  type: video
+  url: https://www.youtube.com/watch?v=qaLuf958HMk
+  free: true
+  medium: watch
+
+- id: mit-logistics
+  title: "Logistics and Supply Chain Management (MIT ESD.273J)"
+  author: "David Simchi-Levi"
+  type: course
+  url: https://ocw.mit.edu/courses/esd-273j-logistics-and-supply-chain-management-fall-2009/
+  free: true
+  medium: read
+  short: "ESD.273J"
+
+- id: mit-sc-planning-problems
+  title: "Supply Chain Planning: assignments (MIT 15.762J)"
+  author: "Stephen Graves, David Simchi-Levi"
+  type: course
+  url: https://ocw.mit.edu/courses/15-762j-supply-chain-planning-spring-2011/pages/assignments/
+  free: true
+  medium: practice
+  short: "15.762J"
+
+- id: openstax-operations
+  title: "Introduction to Business: operations and supply"
+  author: "OpenStax"
+  type: book
+  url: https://openstax.org/books/introduction-business/pages/10-introduction
+  free: true
+  medium: read
+
+- id: mit-esd290
+  title: "Special Topics in Supply Chain Management (MIT ESD.290)"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://www.youtube.com/playlist?list=PLF9071540F59BA1F0
+  free: true
+  medium: watch
+  short: "ESD.290"
+
+- id: eoq-video
+  title: "EOQ (Economic Order Quantity): Supply Chain in 3 minutes"
+  author: "Lokad"
+  type: video
+  url: https://www.youtube.com/watch?v=MmuLoDA3Nuo
+  free: true
+  medium: watch
+
+- id: apple-deployment
+  title: "Apple Platform Deployment"
+  author: "Apple"
+  type: book
+  url: https://support.apple.com/guide/deployment/welcome/web
+  free: true
+  medium: read
+
+- id: intune-intro
+  title: "What is Microsoft Intune?"
+  author: "Microsoft"
+  type: site
+  url: https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune
+  free: true
+  medium: read
+
+- id: md102-labs
+  title: "MD-102 labs: Microsoft 365 Endpoint Administrator"
+  author: "Microsoft Learning"
+  type: course
+  url: https://microsoftlearning.github.io/MD-102T00-Microsoft-365-Endpoint-Administrator/
+  free: true
+  medium: practice
+  note: "Six labs. They need a Microsoft 365 test tenant."
+
+- id: munki-wiki
+  title: "Munki wiki"
+  author: "The Munki project"
+  type: site
+  url: https://github.com/munki/munki/wiki
+  free: true
+  medium: practice
+
+- id: jamf-100
+  title: "Jamf 100 Course"
+  author: "Jamf"
+  type: course
+  url: https://www.jamf.com/training/100-course/
+  free: true
+  medium: read
+
+- id: fleet-guides
+  title: "Fleet guides"
+  author: "Fleet"
+  type: site
+  url: https://fleetdm.com/guides
+  free: true
+  medium: read
+
+- id: messer-aplus
+  title: "CompTIA A+ 220-1201 Training Course"
+  author: "Professor Messer"
+  type: video
+  url: https://www.youtube.com/playlist?list=PLG49S3nxzAnnes8ZGI-OBlKEukHCX46N8
+  free: true
+  medium: watch
+
+- id: schulman-research
+  title: "An Opinionated Guide to ML Research"
+  author: "John Schulman"
+  type: site
+  url: http://joschu.net/blog/opinionated-guide-ml-research.html
+  free: true
+  medium: read
+
+- id: hamming-research
+  title: "You and Your Research"
+  author: "Richard Hamming"
+  type: site
+  url: https://www.cs.virginia.edu/~robins/YouAndYourResearch.html
+  free: true
+  medium: read
+
+- id: olah-taste
+  title: "Research Taste Exercises"
+  author: "Chris Olah"
+  type: site
+  url: https://colah.github.io/notes/taste/
+  free: true
+  medium: practice
+
+- id: research-debt
+  title: "Research Debt"
+  author: "Chris Olah, Shan Carter"
+  type: site
+  url: https://distill.pub/2017/research-debt/
+  free: true
+  medium: read
+
+- id: shewchuk-sins
+  title: "Three Sins of Authors in Computer Science and Math"
+  author: "Jonathan Shewchuk"
+  type: site
+  url: https://www.cs.cmu.edu/~jrs/sins.html
+  free: true
+  medium: read
+
+- id: mlrc
+  title: "Machine Learning Reproducibility Challenge"
+  author: "The MLRC organisers"
+  type: site
+  url: https://reproml.org/
+  free: true
+  medium: practice
+
+- id: spj-paper
+  title: "How to Write a Great Research Paper"
+  author: "Simon Peyton Jones, Microsoft Research"
+  type: video
+  url: https://www.youtube.com/watch?v=WP-FkUaOcOM
+  free: true
+  medium: watch
+
+- id: spj-talk
+  title: "How to Give a Great Research Talk"
+  author: "Simon Peyton Jones, Microsoft Research"
+  type: video
+  url: https://www.youtube.com/watch?v=sT_-owjKIbA
+  free: true
+  medium: watch
+
+- id: goat-book
+  title: "Test-Driven Development with Python"
+  author: "Harry Percival"
+  type: book
+  url: https://www.obeythetestinggoat.com/pages/book.html
+  free: true
+  medium: read
+  short: "The Goat Book"
+
+- id: dlwp-3
+  title: "Deep Learning with Python, 3rd edition"
+  author: "François Chollet, Matthew Watson"
+  type: book
+  url: https://deeplearningwithpython.io/
+  free: true
+  medium: read
+  note: "The authors keep the third edition free to read online."
+
+- id: nginx-agentzh
+  title: "Nginx Tutorials"
+  author: "Yichun Zhang (agentzh)"
+  type: book
+  url: https://openresty.org/download/agentzh-nginx-tutorials-en.html
+  free: true
+  medium: read
+
+- id: exploring-splunk
+  title: "Exploring Splunk"
+  author: "David Carasso"
+  type: book
+  url: https://www.splunk.com/en_us/pdfs/exploring-splunk.pdf
+  free: true
+  medium: read
+  note: "A free 156-page PDF from Splunk."
+
+- id: og-aws
+  title: "The Open Guide to Amazon Web Services"
+  author: "Community contributors"
+  type: book
+  url: https://github.com/open-guides/og-aws
+  free: true
+  medium: read
+
+- id: hci-encyclopedia
+  title: "The Encyclopedia of Human-Computer Interaction, 2nd edition"
+  author: "Interaction Design Foundation"
+  type: book
+  url: https://www.interaction-design.org/literature/book/the-encyclopedia-of-human-computer-interaction-2nd-ed
+  free: true
+  medium: read
+
+- id: govuk-research
+  title: "GOV.UK Service Manual: user research"
+  author: "UK Government"
+  type: site
+  url: https://www.gov.uk/service-manual/user-research
+  free: true
+  medium: read
+
+- id: nasa-se
+  title: "NASA Systems Engineering Handbook"
+  author: "NASA"
+  type: book
+  url: https://www.nasa.gov/reference/systems-engineering-handbook/
+  free: true
+  medium: read
+
+- id: bpmn-quick
+  title: "BPMN Quick Guide"
+  author: "bpmnquickguide.com"
+  type: site
+  url: https://www.bpmnquickguide.com/
+  free: true
+  medium: read
+
+- id: learn-fpga
+  title: "learn-fpga"
+  author: "Bruno Levy"
+  type: site
+  url: https://github.com/BrunoLevy/learn-fpga
+  free: true
+  medium: practice
+
+- id: zipcpu-tutorial
+  title: "Verilog, Formal Verification and Verilator Beginner's Tutorial"
+  author: "Dan Gisselquist"
+  type: course
+  url: https://zipcpu.com/tutorial/
+  free: true
+  medium: read
+
+- id: projectf-tutorials
+  title: "Project F: FPGA tutorials"
+  author: "Will Green"
+  type: site
+  url: https://projectf.io/tutorials/
+  free: true
+  medium: read
+
+- id: opentitan-dv
+  title: "Design Verification Methodology"
+  author: "OpenTitan"
+  type: site
+  url: https://opentitan.org/book/doc/contributing/dv/methodology/
+  free: true
+  medium: read
+
+- id: cocotb-docs
+  title: "cocotb documentation"
+  author: "The cocotb project"
+  type: site
+  url: https://docs.cocotb.org/en/stable/
+  free: true
+  medium: practice
+
+- id: cpp-annotations
+  title: "C++ Annotations"
+  author: "Frank B. Brokken"
+  type: book
+  url: https://fbb-git.gitlab.io/cppannotations/
+  free: true
+  medium: read
+
+- id: mit-emd
+  title: "Electromechanical Dynamics (MIT RES.6-003)"
+  author: "Herbert Woodson, James Melcher"
+  type: book
+  url: https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/
+  free: true
+  medium: read
+  short: "RES.6-003"
+
+- id: webb-power
+  title: "Energy Transmission and Distribution (Oregon State ESE 470)"
+  author: "Kyle Webb"
+  type: course
+  url: https://web.engr.oregonstate.edu/~webbky/ESE470.htm
+  free: true
+  medium: watch
+  short: "ESE 470"
+
+- id: pandapower-start
+  title: "Getting started with pandapower"
+  author: "The pandapower team"
+  type: site
+  url: https://www.pandapower.org/start/
+  free: true
+  medium: practice
+
+- id: mit-6622-problems
+  title: "Power Electronics: notes and problem sets (MIT 6.622)"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/
+  free: true
+  medium: practice
+  short: "6.622"
+
+- id: articulated-ros
+  title: "Articulated Robotics tutorials"
+  author: "Josh Newans"
+  type: site
+  url: https://articulatedrobotics.xyz/tutorials/
+  free: true
+  medium: read
+
+- id: algs4-sorting
+  title: "Algorithms, 4th edition: Sorting"
+  author: "Robert Sedgewick, Kevin Wayne"
+  type: book
+  url: https://algs4.cs.princeton.edu/20sorting/
+  free: true
+  medium: read
+  short: "Algorithms, 4e"
+
+- id: algs4-analysis
+  title: "Algorithms, 4th edition: Analysis of Algorithms"
+  author: "Robert Sedgewick, Kevin Wayne"
+  type: book
+  url: https://algs4.cs.princeton.edu/14analysis/
+  free: true
+  medium: read
+  short: "Algorithms, 4e"
+
+- id: gently-kafka
+  title: "Gently Down the Stream"
+  author: "Mitch Seymour"
+  type: book
+  url: https://www.gentlydownthe.stream/
+  free: true
+  medium: read
+
+- id: rabbitmq-tutorials
+  title: "RabbitMQ tutorials"
+  author: "The RabbitMQ team"
+  type: site
+  url: https://www.rabbitmq.com/tutorials
+  free: true
+  medium: practice
+
+- id: can-intro
+  title: "CAN Bus Explained: A Simple Intro"
+  author: "CSS Electronics"
+  type: site
+  url: https://www.csselectronics.com/pages/can-bus-simple-intro-tutorial
+  free: true
+  medium: read
+
+- id: usb-nutshell
+  title: "USB in a NutShell"
+  author: "Craig Peacock"
+  type: site
+  url: https://www.beyondlogic.org/usbnutshell/usb1.shtml
+  free: true
+  medium: read
+
+- id: sqlbi-dax
+  title: "Introducing DAX"
+  author: "SQLBI"
+  type: course
+  url: https://www.sqlbi.com/p/introducing-dax-video-course/
+  free: true
+  medium: watch
+  note: "Free."
+
+- id: dax-guide
+  title: "DAX Guide"
+  author: "SQLBI"
+  type: site
+  url: https://dax.guide/
+  free: true
+  medium: read
+
+- id: spark-sql-internals
+  title: "The Internals of Spark SQL"
+  author: "Jacek Laskowski"
+  type: book
+  url: https://books.japila.pl/spark-sql-internals/
+  free: true
+  medium: read
+
+- id: db-tutorial
+  title: "Let's Build a Simple Database"
+  author: "Connor Stack"
+  type: course
+  url: https://cstack.github.io/db_tutorial/
+  free: true
+  medium: practice
+
+- id: llm-foundations
+  title: "Foundations of Large Language Models"
+  author: "Tong Xiao, Jingbo Zhu"
+  type: book
+  url: https://arxiv.org/abs/2501.09223
+  free: true
+  medium: read
+
+- id: hamel-evals-faq
+  title: "AI Evals: Everything You Need to Know"
+  author: "Hamel Husain, Shreya Shankar"
+  type: site
+  url: https://hamel.dev/blog/posts/evals-faq/
+  free: true
+  medium: read
+
+- id: hf-eval-guide
+  title: "LLM Evaluation Guidebook"
+  author: "Hugging Face"
+  type: book
+  url: https://github.com/huggingface/evaluation-guidebook
+  free: true
+  medium: read
+
+- id: nist-aml
+  title: "Adversarial Machine Learning: A Taxonomy (AI 100-2 E2025)"
+  author: "NIST"
+  type: book
+  url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  free: true
+  medium: read
+
+- id: html-for-people
+  title: "HTML for People"
+  author: "Blake Watson"
+  type: book
+  url: https://htmlforpeople.com/
+  free: true
+  medium: read
+
+- id: resilient-web
+  title: "Resilient Web Design"
+  author: "Jeremy Keith"
+  type: book
+  url: https://resilientwebdesign.com/
+  free: true
+  medium: read
+
+- id: google-aip
+  title: "API Improvement Proposals"
+  author: "Google"
+  type: site
+  url: https://google.aip.dev/general
+  free: true
+  medium: read
+  short: "AIPs"
+
+- id: cosmic-python
+  title: "Architecture Patterns with Python"
+  author: "Harry Percival, Bob Gregory"
+  type: book
+  url: https://www.cosmicpython.com/book/preface.html
+  free: true
+  medium: read
+  short: "Cosmic Python"
+
+- id: docker-curriculum
+  title: "Docker Curriculum"
+  author: "Prakhar Srivastav"
+  type: site
+  url: https://docker-curriculum.com/
+  free: true
+  medium: practice
+
+- id: iximiuz-net
+  title: "How Container Networking Works"
+  author: "Ivan Velichko"
+  type: site
+  url: https://labs.iximiuz.com/tutorials/container-networking-from-scratch
+  free: true
+  medium: practice
+
+- id: hacking-the-cloud
+  title: "Hacking The Cloud"
+  author: "Nick Frichette and contributors"
+  type: site
+  url: https://hackingthe.cloud/
+  free: true
+  medium: read
+
+- id: htdp
+  title: "How to Design Programs, 2nd edition"
+  author: "Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi"
+  type: book
+  url: https://htdp.org/
+  free: true
+  medium: read
+  short: "HtDP"
+
+- id: lawler-finance
+  title: "Stochastic Calculus: An Introduction with Applications"
+  author: "Gregory F. Lawler"
+  type: book
+  url: https://www.math.uchicago.edu/~lawler/finbook.pdf
+  free: true
+  medium: read
+  note: "A free 260-page PDF from the author."
+
+- id: befs-book
+  title: "Practical File System Design"
+  author: "Dominic Giampaolo"
+  type: book
+  url: http://www.nobius.org/dbg/
+  free: true
+  medium: read
+  note: "The author gives the PDF away free."
+
+- id: ext4-docs
+  title: "ext4 Data Structures and Algorithms"
+  author: "The Linux kernel documentation"
+  type: site
+  url: https://www.kernel.org/doc/html/latest/filesystems/ext4/index.html
+  free: true
+  medium: read
+
+- id: oehlert-doe
+  title: "A First Course in Design and Analysis of Experiments"
+  author: "Gary W. Oehlert"
+  type: book
+  url: http://users.stat.umn.edu/~gary/Book.html
+  free: true
+  medium: read
+  note: "The author gives the PDF away free."
+
+- id: exp-platform
+  title: "ExP Platform"
+  author: "Ron Kohavi and others"
+  type: site
+  url: https://exp-platform.com/
+  free: true
+  medium: read
+
+- id: bda3
+  title: "Bayesian Data Analysis, 3rd edition"
+  author: "Andrew Gelman and others"
+  type: book
+  url: https://sites.stat.columbia.edu/gelman/book/
+  free: true
+  medium: read
+  short: "BDA3"
+  note: "The PDF is free for non-commercial use."
+
+- id: pg-internals
+  title: "PostgreSQL 14 Internals"
+  author: "Egor Rogov"
+  type: book
+  url: https://postgrespro.com/community/books/internals
+  free: true
+  medium: read
+
+- id: pg-using-explain
+  title: "Using EXPLAIN"
+  author: "PostgreSQL"
+  type: site
+  url: https://www.postgresql.org/docs/current/using-explain.html
+  free: true
+  medium: read
+
+- id: pgmustard-explain
+  title: "Postgres EXPLAIN glossary"
+  author: "pgMustard"
+  type: site
+  url: https://www.pgmustard.com/docs/explain
+  free: true
+  medium: read
+
+- id: fastapi-best
+  title: "FastAPI Best Practices"
+  author: "zhanymkanov"
+  type: site
+  url: https://github.com/zhanymkanov/fastapi-best-practices
+  free: true
+  medium: read
+
+- id: databricks-free
+  title: "Databricks Free Edition"
+  author: "Databricks"
+  type: site
+  url: https://www.databricks.com/learn/free-edition
+  free: true
+  medium: practice
+
+- id: cboe-options
+  title: "The Options Institute"
+  author: "Cboe"
+  type: course
+  url: https://www.cboe.com/optionsinstitute/
+  free: true
+  medium: read
+
+- id: openstax-org-behavior
+  title: "Organizational Behavior"
+  author: "OpenStax"
+  type: book
+  url: https://openstax.org/books/organizational-behavior/pages/1-introduction
+  free: true
+  medium: read
+
+- id: drake-cli
+  title: "Command-line Tools can be 235x Faster than your Hadoop Cluster"
+  author: "Adam Drake"
+  type: site
+  url: https://adamdrake.com/command-line-tools-can-be-235x-faster-than-your-hadoop-cluster.html
+  free: true
+  medium: read
+
+- id: loghub
+  title: "Loghub"
+  author: "LogPAI"
+  type: site
+  url: https://github.com/logpai/loghub
+  free: true
+  medium: practice
+  note: "Sample logs from real systems. Check the licence before any use beyond research."
+
+- id: acwj
+  title: "A Compiler Writing Journey"
+  author: "Warren Toomey"
+  type: site
+  url: https://github.com/DoctorWkt/acwj
+  free: true
+  medium: practice
+
+- id: cs6120
+  title: "CS 6120: Advanced Compilers, self-guided (Cornell)"
+  author: "Adrian Sampson"
+  type: course
+  url: https://www.cs.cornell.edu/courses/cs6120/2025fa/self-guided/
+  free: true
+  medium: watch
+  short: "CS 6120"
+
+- id: mit-6s184
+  title: "Flow Matching and Diffusion Models (MIT 6.S184, 2026)"
+  author: "Peter Holderrieth, Ezra Erives"
+  type: course
+  url: https://diffusion.csail.mit.edu/2026/index.html
+  free: true
+  medium: watch
+  short: "6.S184"
+
+- id: node-best
+  title: "Node.js Best Practices"
+  author: "Yoni Goldberg and contributors"
+  type: site
+  url: https://github.com/goldbergyoni/nodebestpractices
+  free: true
+  medium: read
+
+- id: js-testing-best
+  title: "JavaScript Testing Best Practices"
+  author: "Yoni Goldberg"
+  type: site
+  url: https://github.com/goldbergyoni/javascript-testing-best-practices
+  free: true
+  medium: read
+
+- id: google-testing-blog
+  title: "Google Testing Blog"
+  author: "Google"
+  type: site
+  url: https://testing.googleblog.com/
+  free: true
+  medium: read
+
+- id: http-dev
+  title: "HTTP explained"
+  author: "http.dev"
+  type: site
+  url: https://http.dev/
+  free: true
+  medium: read
+
+- id: jepsen-consistency
+  title: "Consistency models"
+  author: "Jepsen"
+  type: site
+  url: https://jepsen.io/consistency
+  free: true
+  medium: read
+
+- id: azure-arch-guide
+  title: "Azure application architecture fundamentals"
+  author: "Microsoft"
+  type: site
+  url: https://learn.microsoft.com/en-us/azure/architecture/guide/
+  free: true
+  medium: read
+
+- id: sf-architects
+  title: "Salesforce Architects"
+  author: "Salesforce"
+  type: site
+  url: https://architect.salesforce.com/
+  free: true
+  medium: read
+
+- id: grafana-fundamentals
+  title: "Grafana fundamentals"
+  author: "Grafana Labs"
+  type: site
+  url: https://grafana.com/tutorials/grafana-fundamentals/
+  free: true
+  medium: practice
+
+- id: dagster-university
+  title: "Dagster University"
+  author: "Dagster Labs"
+  type: course
+  url: https://courses.dagster.io/
+  free: true
+  medium: practice
+  note: "Free. You need an account."
+
+- id: howtographql
+  title: "How to GraphQL"
+  author: "Prisma and the GraphQL community"
+  type: course
+  url: https://www.howtographql.com/
+  free: true
+  medium: read
+
+- id: sre-ai-reliability
+  title: "AI in SRE: How Google is Engineering the Future of Reliable Operations"
+  author: "Ioannis Papapanagiotou and others, Google"
+  type: site
+  url: https://sre.google/resources/practices-and-processes/ai-engineering-reliable-operations/
+  free: true
+  medium: read
+
+- id: missing-2026
+  title: "The Missing Semester, 2026 lectures"
+  author: "Missing Semester (MIT)"
+  type: course
+  url: https://www.youtube.com/playlist?list=PLyzOVJj3bHQunmnnTXrNbZnBaCA-ieK4L
+  free: true
+  medium: watch
+
+- id: vehtari-bda
+  title: "Bayesian Data Analysis lectures"
+  author: "Aki Vehtari"
+  type: course
+  url: https://www.youtube.com/playlist?list=PLBqnAso5Dy7O0IVoVn2b-WtetXQk5CDk6
+  free: true
+  medium: watch
+
+- id: tomes-spark
+  title: "Apache Spark Core: Deep Dive, Proper Optimization"
+  author: "Daniel Tomes, Databricks"
+  type: video
+  url: https://www.youtube.com/watch?v=daXEp4HmS-E
+  free: true
+  medium: watch
+
+- id: brunton-ode
+  title: "Differential Equations and Dynamical Systems"
+  author: "Steve Brunton"
+  type: course
+  url: https://www.youtube.com/playlist?list=PLMrJAkhIeNNTYaOnVI3QpH7jgULnAmvPA
+  free: true
+  medium: watch
+
+- id: geerling-ansible
+  title: "Ansible 101"
+  author: "Jeff Geerling"
+  type: course
+  url: https://www.youtube.com/playlist?list=PL2_OBreMn7FqZkvMYt6ATmgC0KAGGJNAN
+  free: true
+  medium: watch
+
+- id: kohavi-lessons
+  title: "Online Controlled Experiments: Lessons from Running A/B/n Tests for 12 Years"
+  author: "Ron Kohavi, San Francisco Bay ACM"
+  type: video
+  url: https://www.youtube.com/watch?v=qtboCGd_hTA
+  free: true
+  medium: watch
+
+- id: fcc-spring-boot
+  title: "Building web applications in Java with Spring Boot 3"
+  author: "freeCodeCamp"
+  type: video
+  url: https://www.youtube.com/watch?v=31KTdfRH6nY
+  free: true
+  medium: watch
+
+- id: element14-interfaces
+  title: "Introduction to Interfaces"
+  author: "element14 presents"
+  type: video
+  url: https://www.youtube.com/watch?v=nMZJwspSkAc
+  free: true
+  medium: watch
+
+- id: mit-18642
+  title: "Topics in Mathematics with Applications in Finance (MIT 18.642, 2024)"
+  author: "MIT OpenCourseWare"
+  type: course
+  url: https://www.youtube.com/playlist?list=PLUl4u3cNGP601Q2jo-J_3raNCMMs6Jves
+  free: true
+  medium: watch
+  short: "18.642"
+
+- id: zarnett-journal
+  title: "ECE 350 Lecture 23: Consistency and Journalling"
+  author: "Jeff Zarnett"
+  type: video
+  url: https://www.youtube.com/watch?v=M1UwheCs6Ko
+  free: true
+  medium: watch
+
+- id: life-of-a-packet
+  title: "Life of a Packet"
+  author: "Michael Rubin, CNCF"
+  type: video
+  url: https://www.youtube.com/watch?v=0Omvgd7Hg1I
+  free: true
+  medium: watch
+
+- id: rice-containers
+  title: "Containers From Scratch"
+  author: "Liz Rice, GOTO 2018"
+  type: video
+  url: https://www.youtube.com/watch?v=8fi7uSYlOdc
+  free: true
+  medium: watch
+
+- id: farley-pipelines
+  title: "Continuous Delivery Pipelines: How to Build Better Software Faster"
+  author: "Dave Farley, GOTO 2021"
+  type: video
+  url: https://www.youtube.com/watch?v=eoaDr5PpT2c
+  free: true
+  medium: watch
+
+- id: error-budgets-video
+  title: "Risk and Error Budgets"
+  author: "Google Cloud Tech"
+  type: video
+  url: https://www.youtube.com/watch?v=y2ILKr8kCJU
+  free: true
+  medium: watch
+
+- id: bloch-api
+  title: "How To Design A Good API and Why it Matters"
+  author: "Joshua Bloch, Google TechTalks"
+  type: video
+  url: https://www.youtube.com/watch?v=aAb7hSCtvGw
+  free: true
+  medium: watch
+
+- id: event-loop-talk
+  title: "What the heck is the event loop anyway?"
+  author: "Philip Roberts, JSConf EU"
+  type: video
+  url: https://www.youtube.com/watch?v=8aGhZQkoFbQ
+  free: true
+  medium: watch
+
+- id: cs253
+  title: "CS 253 Web Security (Stanford)"
+  author: "Feross Aboukhadijeh"
+  type: course
+  url: https://www.youtube.com/playlist?list=PL1y1iaEtjSYiiSGVlL1cHsXN_kvJOOhu-
+  free: true
+  medium: watch
+  short: "CS 253"
+
+- id: swd-workshop
+  title: "Before and after: storytelling with data mini-workshop"
+  author: "Cole Nussbaumer Knaflic"
+  type: video
+  url: https://www.youtube.com/watch?v=7TiX-tTSRVU
+  free: true
+  medium: watch
+
+- id: iam-power-hour
+  title: "IAM policy power hour (re:Inforce 2024)"
+  author: "AWS Events"
+  type: video
+  url: https://www.youtube.com/watch?v=MKhkLqN0AyY
+  free: true
+  medium: watch
+
+- id: kubiatowicz-os
+  title: "CS 162 Lecture 1: What is an Operating System? (Berkeley)"
+  author: "John Kubiatowicz"
+  type: video
+  url: https://www.youtube.com/watch?v=pPzVV2kkGHc
+  free: true
+  medium: watch
+  short: "CS 162"
+
+- id: mcenerney-writing
+  title: "The Craft of Writing Effectively"
+  author: "Larry McEnerney, University of Chicago"
+  type: video
+  url: https://www.youtube.com/watch?v=vtIzMaLkCaM
+  free: true
+  medium: watch
+
+- id: mutlu-verilog
+  title: "Digital Design and Computer Architecture, Lecture 7: HDL and Verilog"
+  author: "Onur Mutlu"
+  type: video
+  url: https://www.youtube.com/watch?v=tV9uDN-ngZs
+  free: true
+  medium: watch
+
+- id: gregg-lisa19
+  title: "Linux Systems Performance (LISA19)"
+  author: "Brendan Gregg, USENIX"
+  type: video
+  url: https://www.youtube.com/watch?v=fhBHvsi0Ql0
+  free: true
+  medium: watch
+
+- id: bigquery-partition-video
+  title: "Partitioning and Clustering with BigQuery"
+  author: "Google Cloud Tech"
+  type: video
+  url: https://www.youtube.com/watch?v=wapi0aR4BZE
+  free: true
+  medium: watch

@@ -213,6 +213,10 @@
       locator: "Chapter 46, on monthly and yearly turnover, with its sample data"
       role: alternative
       verified: true
+    - resource: openstax-org-behavior
+      locator: "Chapters 1 and 2"
+      role: deep-dive
+      verified: true
 
 - id: project-business-case
   title: 'Project: solve a real business problem and present it'

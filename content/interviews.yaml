@@ -3,7 +3,7 @@
 # routes that usually follow this loop (titles follow their route). `practice`
 # are resource ids; `revise` are Terminus stops worth going over before it.
 # Reviewed November 2026; the shape of these loops changes slowly.
-# The last five were added 31 December 2026. Where `who` names a company, its
+# The last twelve were added 31 December 2026. Where `who` names a company, its
 # own job ad or hiring page lists those steps. Where it says few publish
 # their steps, the rounds follow what the listings in research/postings ask for.
 
@@ -380,3 +380,155 @@
       what: "A problem you tracked down step by step. Say what you checked, what you wrote down and when you asked for help."
       practice: [tih-behavioral]
   revise: [networking, linux-admin, shell-tools, computer-architecture, concurrency]
+
+- id: engineering-managers
+  prompt: "Two of your engineers disagree about a design and work has stopped. What do you do today?"
+  check: "Find out what each one is worried about, name who decides and by when, and get work moving. Then say what you would change so it doesn’t happen again."
+  title: Engineering managers
+  who: "Software companies hiring someone to lead a team of engineers. Few publish their steps, so this follows what the listings ask for."
+  routes: [engineering-manager]
+  rounds:
+    - name: First call
+      what: "Your team’s size, what it built and why you want to manage. Have one clear example of something the team did better because of you."
+    - name: Leading people
+      what: "Feedback that was hard to give, someone who struggled, someone you helped move up. Tell it in order, with what you said and what happened. Leave out names."
+      practice: [rework-grow, tih-behavioral]
+    - name: System design
+      what: "A design discussion like the ones for engineers, with more on trade-offs, cost, running it and what you would leave out."
+      practice: [architectural-katas]
+    - name: Planning and delivery
+      what: "A project that ran late. Explain when you knew, whom you told, what you cut and what you changed afterwards."
+    - name: Working with product
+      what: "How you agree what to build, and how you say no. Expect questions on balancing new features with repair work."
+  revise: [people-management, recruiting, system-design, incident-management, agile-scrum]
+
+- id: ml-infrastructure
+  prompt: "A shared cluster is full, yet the GPUs are mostly idle. How can both be true?"
+  check: "Jobs can hold machines they aren’t using, or wait for enough machines at once. Compare what was asked for with what was used, then look at data loading."
+  title: ML and AI infrastructure
+  who: "AI labs, and companies with their own AI platform team. Few publish their steps for this job, so the rounds follow what the listings ask for."
+  routes: [ml-infrastructure-engineer]
+  rounds:
+    - name: Coding
+      what: "Ordinary programming, often with several things happening at once. Queues, caches and rate limits are good practice."
+      practice: [neetcode-150, exercism]
+    - name: Systems design
+      what: "Design a model gateway with limits and fallbacks, or a training platform that several teams share. Talk about failures and cost without being asked."
+      practice: [architectural-katas]
+    - name: Machine learning systems
+      what: "How a model is split over several GPUs, why a run stalls, and how batching changes speed for one person and for everybody."
+      practice: [ray-education, slurm-docker]
+    - name: Running it
+      what: "A fault you tracked down in a live system: what you saw first, what you ruled out and what you added so it’s caught sooner."
+      practice: [sadservers, killercoda-k8s]
+    - name: Working with researchers
+      what: "How you find out what people need, and a time you made something simpler for them."
+      practice: [tih-behavioral]
+  revise: [distributed-systems, kubernetes, inference-serving, parallel-computing, observability]
+
+- id: strategy-operations-loop
+  prompt: "Sign-ups rose 20% this month and revenue stayed flat. What do you look at first?"
+  check: "Split revenue into customers and money per customer. Check whether the new sign-ups pay yet, where they came from and whether anything was counted twice."
+  title: Strategy and operations
+  who: "Technology and consumer companies. Few publish their steps for this job, so the rounds follow what the listings ask for."
+  routes: [strategy-operations]
+  rounds:
+    - name: First call
+      what: "Your story in two minutes, and one piece of work that changed a decision. Lead with what changed."
+    - name: Case
+      what: "An open question about the company’s own business. Say how you’d split it, do the sums aloud and finish with a recommendation."
+    - name: Spreadsheet or SQL task
+      what: "A messy sheet and a question. Show your assumptions, check the total another way and say what you couldn’t tell."
+    - name: Working across teams
+      what: "How you moved something forward when nobody involved worked for you."
+      practice: [tih-behavioral]
+    - name: Presenting to a leader
+      what: "Two or three slides, then questions. Give the answer first, and know which number you trust least."
+  revise: [problem-structuring, spreadsheets, sql, corporate-finance, data-visualization]
+
+- id: recruiters
+  prompt: "A hiring manager rejects every candidate and can’t say why. What do you do?"
+  check: "Go back to what the job needs. Look at three real profiles together, agree what matters and write down how you’ll score it."
+  title: Recruiters
+  who: "In-house hiring teams. GitLab writes about its own hiring in its public handbook. Few others publish the steps for recruiters, so the rest follows the listings."
+  routes: [technical-recruiter]
+  rounds:
+    - name: First call
+      what: "The kinds of job you’ve filled, how many at once and how long they took. If you’re new, bring one hiring project with numbers."
+    - name: Finding people
+      what: "You get a job and explain where you’d look, what you’d search for and what your first message would say. Show the message."
+    - name: Meeting a hiring manager
+      what: "A practice meeting to agree what a job needs. Ask what the person will have done after six months, and push back on a long list of must-haves."
+      practice: [opm-interviews]
+    - name: Numbers
+      what: "Given how many people reach each step, say where the problem is and what you’d try."
+    - name: Candidates
+      what: "Telling someone no, keeping someone waiting informed, and a time you raised a fairness problem."
+      practice: [tih-behavioral]
+  revise: [recruiting, hr-fundamentals, spreadsheets, technical-writing]
+
+- id: it-systems
+  prompt: "Nobody in one office can sign in to email, and everyone at home can. Where do you look?"
+  check: "The accounts work, so look at what the office shares: its connection, name lookup, or a rule that blocks that network. Test one from inside and one from a phone."
+  title: Company IT
+  who: "Companies hiring for their own IT team. Few publish their steps, so the rounds follow what the listings ask for."
+  routes: [it-systems-engineer]
+  rounds:
+    - name: First call
+      what: "How many people you’ve supported, on which systems. If you’re new, describe the machines and accounts you run at home."
+    - name: Troubleshooting
+      what: "Someone acts out a problem and you ask the questions. Find out what changed and who else has it before you touch anything."
+      practice: [sadservers]
+    - name: Devices and sign-in
+      what: "Take a new laptop from its box to ready, then close an account the day somebody leaves. Name what could be missed."
+      practice: [md102-labs, munki-wiki, oauth-playground]
+    - name: Scripting
+      what: "A short script that reads a list of people or devices and reports what’s wrong. Explain what it does when the list has an error in it."
+      practice: [pskoans]
+    - name: Helping people
+      what: "A worried or angry person you helped, and a repeated request you made disappear."
+      practice: [tih-behavioral]
+  revise: [device-management, enterprise-identity, networking, shell-tools, security-fundamentals]
+
+- id: supply-chain-loop
+  prompt: "Your only supplier of a part says it will be six weeks late. What do you do in the next hour?"
+  check: "Find out how many you have, when they run out and what stops then. Ask what could arrive sooner, tell the people affected, and start on a second source."
+  title: Supply chain and procurement
+  who: "Makers of physical products, and companies that buy a lot of software and services. Few publish their steps, so the rounds follow what the listings ask for."
+  routes: [supply-chain-specialist]
+  rounds:
+    - name: First call
+      what: "What you’ve bought or planned, how much of it and what you saved or prevented."
+    - name: Numbers
+      what: "Compare quotes once delivery, minimum order and quality are counted, or work out when to reorder. Expect a spreadsheet."
+      practice: [mit-sc-planning-problems]
+    - name: Negotiation
+      what: "A practice talk with a supplier. Know what you want, what you’d accept and what else you could trade besides price."
+    - name: Something went wrong
+      what: "A late or faulty delivery. Say how you found out, what you did first and what you changed."
+      practice: [tih-behavioral]
+    - name: Working with engineers and finance
+      what: "How you bring in a second source without delaying a design, and how you explain a cost that went up."
+  revise: [supply-chain, spreadsheets, accounting, process-improvement, risk-management]
+
+- id: ai-research
+  prompt: "Your new method beats the baseline by one point. How do you find out whether that’s real?"
+  check: "Tune the baseline just as carefully, run both with several seeds and compare the gap with the spread. Then remove one part at a time to see where the gain comes from."
+  title: AI research
+  who: "AI labs and research teams inside companies. Steps vary a lot and few teams publish them, so the rounds follow what the listings ask for."
+  routes: [ai-research-scientist]
+  rounds:
+    - name: First call
+      what: "Your best piece of work in five minutes, for someone who hasn’t read it. Say what you did yourself."
+    - name: Coding
+      what: "Clean Python, and often a model part written from memory, such as attention or a training loop."
+      practice: [neetcode-150]
+    - name: Machine learning depth
+      what: "Why a loss stops falling, what a choice costs and what you’d measure. Expect to go on until you say you don’t know, and say it."
+    - name: Research talk
+      what: "Your work to a group that will interrupt. Keep one slide for what didn’t work, and one for what you’d do next."
+      practice: [mlrc]
+    - name: Research taste
+      what: "Pick a recent paper apart, or plan an experiment for an open question. Start with the cheapest test that could prove you wrong."
+      practice: [olah-taste]
+  revise: [research-methods, deep-learning, statistics, experiments, transformers]

@@ -28,6 +28,11 @@
     - resource: leetcode-150
       locator: "Top Interview 150: Binary Search, then Divide & Conquer"
       verified: true
+    - resource: algs4-analysis
+      locator: "The whole section"
+      role: alternative
+      verified: true
+      why: "Starts from timing real programs."
 
 - id: linear-structures
   title: Arrays, lists, stacks and queues
@@ -132,6 +137,10 @@
       verified: true
     - resource: cses-problemset
       locator: "Sorting and Searching"
+      verified: true
+    - resource: algs4-sorting
+      locator: "Sections 2.1 to 2.4"
+      role: alternative
       verified: true
 
 - id: trees-heaps

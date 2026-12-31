@@ -368,6 +368,14 @@
       locator: "Problem Sets 8 and 9"
       role: alternative
       verified: true
+    - resource: lawler-finance
+      locator: "Chapters 1 to 3"
+      role: alternative
+      verified: true
+    - resource: mit-18642
+      locator: "The lectures on stochastic processes and Itô calculus"
+      role: alternative
+      verified: true
 
 
 - id: real-analysis

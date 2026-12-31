@@ -193,7 +193,7 @@
   title: "Build Systems à la Carte"
   by: "Mokhov, Mitchell and Peyton Jones, 2018"
   url: "https://www.microsoft.com/en-us/research/uploads/prod/2018/03/build-systems.pdf"
-  topics: [build-tools]
+  topics: [build-tools, bazel]
   found: "Make, Excel, Bazel and others look unrelated, but each comes down to two choices: the order to run tasks in, and how to tell that a task must run again."
   read: "Section 2 needs no Haskell. Sections 4.1 and 4.2 cover the two choices."
 - id: regex-denial-of-service
@@ -2108,7 +2108,7 @@
   title: "Amazon DynamoDB: A Scalable, Predictably Performant, and Fully Managed NoSQL Database Service"
   by: "Elhemali et al., 2022"
   url: "https://www.usenix.org/system/files/atc22-elhemali.pdf"
-  topics: [aws]
+  topics: [aws, dynamodb]
   first: [database-internals]
   found: "During one shopping event DynamoDB peaked at 89.2 million requests per second and still answered in a few milliseconds. The authors say that being predictable matters more than being fast on average."
   read: "Sections 1 to 3, then section 4 on sharing capacity."
@@ -3685,3 +3685,111 @@
   first: [distributed-systems]
   found: "A streaming job must remember things, and must not lose them in a crash. Flink takes a matching snapshot across all its machines while the work goes on, and returns to it when something fails."
   read: "Sections 1 and 2, then section 3.2 on how the snapshot is taken."
+- id: metr-ai-study
+  title: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"
+  by: "Becker, Rush, Barnes and Rein, 2025"
+  url: "https://arxiv.org/abs/2507.09089"
+  topics: [ai-coding-agents]
+  found: "Sixteen developers did 246 real tasks, with AI allowed on some at random. They thought it had saved them 20% of the time. It had cost them 19% more. The tools were from early 2025, in projects the developers already knew well."
+  read: "Sections 1 to 3, then the discussion of why."
+- id: swe-bench
+  title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+  by: "Jimenez et al., 2024"
+  url: "https://arxiv.org/abs/2310.06770"
+  topics: [ai-coding-agents]
+  found: "A test made of 2,294 real problems from 12 Python projects. In 2023 the best model fixed fewer than 2 in 100, which gives you something to compare today's claims with."
+  read: "Sections 1, 2 and 5."
+- id: myrocks
+  title: "MyRocks: LSM-Tree Database Storage Engine Serving Facebook's Social Graph"
+  by: "Matsunobu, Dong and Lee, 2020"
+  url: "https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf"
+  topics: [mysql, storage-engines]
+  first: [database-internals]
+  found: "Facebook kept MySQL but swapped the engine underneath it. The data took 62.3% less space, so it needed fewer than half the database servers."
+  read: "Sections 1 and 2, then section 4 on moving over safely."
+- id: lakehouse-storage
+  title: "Analyzing and Comparing Lakehouse Storage Systems"
+  by: "Jain et al., 2023"
+  url: "https://www.cidrdb.org/cidr2023/papers/p92-jain.pdf"
+  topics: [iceberg]
+  first: [data-warehousing]
+  found: "Compares Delta Lake, Hudi and Iceberg by how each is designed, then by how fast each runs. Some of the authors work at Databricks, which makes Delta Lake."
+  read: "Sections 1 and 2, then the results that match how you use a table."
+- id: presto
+  title: "Presto: SQL on Everything"
+  by: "Sethi et al., 2019"
+  url: "https://trino.io/Presto_SQL_on_Everything.pdf"
+  topics: [trino]
+  first: [data-warehousing]
+  found: "How Facebook ran one SQL engine for quick reports and for jobs that take hours, over many kinds of storage. Trino is the later name of the project its creators carried on."
+  read: "Sections I to III, then VII on what they learned."
+- id: ray-paper
+  title: "Ray: A Distributed Framework for Emerging AI Applications"
+  by: "Moritz et al., 2018"
+  url: "https://arxiv.org/abs/1712.05889"
+  topics: [ray]
+  first: [distributed-systems]
+  found: "One system runs both plain functions and objects that remember things. In the authors' tests it handled more than 1.8 million small tasks a second."
+  read: "Sections 1 to 3, then section 4 on how it is built."
+- id: gpu-cluster-trace
+  title: "Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads"
+  by: "Jeon et al., 2019"
+  url: "https://www.usenix.org/system/files/atc19-jeon.pdf"
+  topics: [slurm, project-training-cluster]
+  first: [parallel-computing]
+  found: "Two months of records from a shared GPU cluster at Microsoft. It shows why jobs wait, why GPUs sit idle and why training runs fail."
+  read: "Sections 1 to 3, then section 5."
+- id: durable-functions
+  title: "Serverless Workflows with Durable Functions and Netherite"
+  by: "Burckhardt et al., 2021"
+  url: "https://arxiv.org/abs/2103.00033"
+  topics: [temporal]
+  first: [distributed-systems]
+  found: "Workflows are written as ordinary code, and the system saves each step so that they survive a crash. It describes Microsoft's system, built on the same idea as Temporal."
+  read: "Sections 1 to 3."
+- id: bsd-packet-filter
+  title: "The BSD Packet Filter: A New Architecture for User-level Packet Capture"
+  by: "McCanne and Jacobson, 1993"
+  url: "https://www.tcpdump.org/papers/bpf-usenix93.pdf"
+  topics: [ebpf]
+  first: [networking]
+  found: "The start of the idea behind eBPF: run a small filter inside the kernel and drop unwanted packets early. It was up to 20 times faster than the filter it replaced."
+  read: "Sections 1 to 3."
+- id: github-secrets
+  title: "How Bad Can It Git? Characterizing Secret Leakage in Public GitHub Repositories"
+  by: "Meli, McNiece and Reaves, 2019"
+  url: "https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf"
+  topics: [vault, git]
+  found: "More than 100,000 public repositories held leaked keys, and thousands of new ones appeared every day."
+  read: "Sections I, V and IX."
+- id: breaking-saml
+  title: "On Breaking SAML: Be Whoever You Want to Be"
+  by: "Somorovsky et al., 2012"
+  url: "https://www.usenix.org/system/files/conference/usenixsecurity12/sec12-final91.pdf"
+  topics: [okta, enterprise-identity]
+  first: [authentication]
+  found: "The authors tested 14 SAML systems and could get round the signature check in 11. A signature only helps if the app reads exactly the part that was signed."
+  read: "Sections 1 and 2, then section 4."
+- id: hiring-algorithms
+  title: "Mitigating Bias in Algorithmic Hiring: Evaluating Claims and Practices"
+  by: "Raghavan, Barocas, Kleinberg and Levy, 2019"
+  url: "https://arxiv.org/abs/1906.09208"
+  topics: [recruiting]
+  found: "The authors looked at 18 companies selling automatic candidate tests, and at what each one says about checking for bias."
+  read: "Sections 1 to 3, then section 6."
+- id: deep-inventory
+  title: "Deep Inventory Management"
+  by: "Madeka et al., 2022"
+  url: "https://arxiv.org/abs/2210.03137"
+  topics: [supply-chain, project-reorder-plan]
+  first: [reinforcement-learning]
+  found: "People at Amazon trained a program to decide how much stock to buy, using past data as a simulator. It did better than the textbook newsvendor rule in simulation and in real use."
+  read: "Sections 1 to 3. The maths after that is optional."
+- id: troubling-trends
+  title: "Troubling Trends in Machine Learning Scholarship"
+  by: "Lipton and Steinhardt, 2018"
+  url: "https://arxiv.org/abs/1807.03341"
+  topics: [research-methods, project-paper-reproduction]
+  first: [machine-learning]
+  found: "Four habits that make papers less useful: guesses written as explanations, not saying where a gain came from, maths for show, and misused words."
+  read: "All of section 3, with a paper you like beside you."

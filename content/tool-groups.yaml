@@ -20,19 +20,19 @@
 
 - id: ai-tools
   title: AI apps and automation
-  tools: [langgraph, mcp, ollama, n8n, vllm]
+  tools: [langgraph, mcp, ollama, n8n, vllm, ai-coding-agents, ray]
 
 - id: databases
   title: Databases, search and streaming
-  tools: [sql, redis, mongodb, elasticsearch, messaging, postgresql, sqlite, duckdb, neo4j, clickhouse]
+  tools: [sql, redis, mongodb, elasticsearch, messaging, postgresql, sqlite, duckdb, neo4j, clickhouse, mysql, dynamodb]
 
 - id: data
   title: Spreadsheets, BI and data engineering
-  tools: [spreadsheets, bi-tools, tableau, sas, dbt, snowflake, databricks, spark, orchestration, bigquery, flink]
+  tools: [spreadsheets, bi-tools, tableau, sas, dbt, snowflake, databricks, spark, orchestration, bigquery, flink, iceberg, trino]
 
 - id: devops
   title: Developer tools and DevOps
-  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex, powershell, github-actions, helm, argo-cd, opentelemetry]
+  tools: [git, shell-tools, linux-admin, docker, kubernetes, ci-cd, jenkins, ansible, nginx, observability, build-tools, vim, regex, powershell, github-actions, helm, argo-cd, opentelemetry, bazel, slurm, temporal, ebpf]
 
 - id: cloud
   title: Cloud
@@ -48,7 +48,7 @@
 
 - id: security
   title: Security
-  tools: [wireshark, nmap, burp-suite, splunk, ghidra, metasploit]
+  tools: [wireshark, nmap, burp-suite, splunk, ghidra, metasploit, vault, okta]
 
 - id: workplace
   title: Workplace platforms

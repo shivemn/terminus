@@ -35,6 +35,23 @@
       locator: "Parts 3–7: Verilog, clocks, state machines, modules and testbenches"
       role: alternative
       verified: true
+    - resource: learn-fpga
+      locator: "The Blinky to RISC-V tutorial"
+      role: alternative
+      verified: true
+      why: "You finish with a small processor."
+    - resource: zipcpu-tutorial
+      locator: "Lessons 1 to 3"
+      role: alternative
+      verified: true
+    - resource: projectf-tutorials
+      locator: "Vectors and Arrays, then Fixed-Point Numbers"
+      role: deep-dive
+      verified: true
+    - resource: mutlu-verilog
+      locator: "The whole lecture"
+      role: alternative
+      verified: true
 
 - id: design-verification
   title: Design verification (SystemVerilog and UVM)
@@ -64,6 +81,15 @@
       verified: true
     - resource: eda-playground
       locator: "Run every example yourself"
+      role: alternative
+      verified: true
+    - resource: opentitan-dv
+      locator: "The whole page"
+      role: deep-dive
+      verified: true
+      why: "How a real open chip project plans and signs off its testing."
+    - resource: cocotb-docs
+      locator: "The quickstart, testing a small counter from Python"
       role: alternative
       verified: true
 

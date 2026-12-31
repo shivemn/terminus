@@ -192,6 +192,11 @@
       locator: "The whole tutorial"
       role: alternative
       verified: true
+    - resource: goat-book
+      locator: "Part 1"
+      role: alternative
+      verified: true
+      why: "Teaches Django by writing the test first, with every step shown."
 
 - id: fastapi
   title: FastAPI
@@ -225,6 +230,10 @@
       role: alternative
       verified: true
       why: "A complete app from the FastAPI team, with sign-in, a database and tests."
+    - resource: fastapi-best
+      locator: "Project structure, async routes and dependencies"
+      role: deep-dive
+      verified: true
 
 - id: aspnet-core
   title: ASP.NET Core
@@ -509,6 +518,11 @@
       role: alternative
       verified: true
       why: "Short, working programs you can open in Colab."
+    - resource: dlwp-3
+      locator: "The chapters on Keras, TensorFlow and image models"
+      role: alternative
+      verified: true
+      why: "By the person who made Keras."
 
 - id: elasticsearch
   title: Elasticsearch
@@ -682,6 +696,11 @@
       locator: "first-ansible-playbook, nodejs, then nodejs-role"
       role: alternative
       verified: true
+    - resource: geerling-ansible
+      locator: "Episodes 1 to 4"
+      role: alternative
+      verified: true
+      why: "By the author of the best-known Ansible book."
 
 - id: nginx
   title: Nginx
@@ -715,6 +734,11 @@
       role: alternative
       verified: true
       why: "Try a config in the browser and see the reply."
+    - resource: nginx-agentzh
+      locator: "Nginx Variables, then Directive Execution Order"
+      role: deep-dive
+      verified: true
+      why: "Explains the parts that surprise everybody."
 
 - id: azure
   title: Microsoft Azure
@@ -748,6 +772,10 @@
     - resource: az104-labs
       locator: "Labs 01–11, which need an Azure account; delete what you create"
       role: alternative
+      verified: true
+    - resource: azure-arch-guide
+      locator: "Architecture styles"
+      role: deep-dive
       verified: true
 
 - id: gcp
@@ -1033,6 +1061,10 @@
       locator: "Load the dataset into Splunk, then answer the version 1 questions. The full download is 6.1 GB"
       role: alternative
       verified: true
+    - resource: exploring-splunk
+      locator: "Chapters 3 and 4, then the recipes in chapter 6"
+      role: alternative
+      verified: true
 
 - id: burp-suite
   title: Burp Suite
@@ -1166,6 +1198,10 @@
       role: alternative
       verified: true
       why: "Fields, formulas, record types and validation rules, checked as you go."
+    - resource: sf-architects
+      locator: "The well-architected guides"
+      role: deep-dive
+      verified: true
 
 - id: servicenow
   title: ServiceNow
@@ -1384,6 +1420,11 @@
       locator: "The AWS version, from the static site to CI/CD"
       role: alternative
       verified: true
+    - resource: og-aws
+      locator: "Specific AWS services in brief, then the services you use"
+      role: deep-dive
+      verified: true
+      why: "Honest about what each service is bad at."
 
 - id: playwright
   title: "Playwright and Cypress"

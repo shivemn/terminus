@@ -43,6 +43,10 @@
       locator: "Build a whole Linux system by hand, in a virtual machine"
       role: deep-dive
       verified: true
+    - resource: gregg-lisa19
+      locator: "The whole talk"
+      role: deep-dive
+      verified: true
 
 - id: docker
   title: Containers and Docker
@@ -81,6 +85,20 @@
       locator: "Docker for Beginners – Linux, then Stage 1: The Basics"
       role: alternative
       verified: true
+    - resource: docker-curriculum
+      locator: "Up to the multi-container section"
+      role: alternative
+      verified: true
+    - resource: iximiuz-net
+      locator: "The whole tutorial"
+      role: deep-dive
+      verified: true
+      why: "You build a container network by hand."
+    - resource: rice-containers
+      locator: "The whole talk"
+      role: deep-dive
+      verified: true
+      why: "Writes a tiny container program live."
 
 - id: kubernetes
   title: Kubernetes
@@ -175,6 +193,10 @@
       locator: "Chapter 16, Canarying Releases"
       role: deep-dive
       verified: true
+    - resource: farley-pipelines
+      locator: "The whole talk"
+      role: alternative
+      verified: true
 
 - id: cloud-basics
   title: Cloud basics
@@ -264,6 +286,14 @@
       verified: true
     - resource: sre-workbook
       locator: "Chapters 2, 4 and 5: SLOs, monitoring and alerting"
+      role: alternative
+      verified: true
+    - resource: grafana-fundamentals
+      locator: "The whole tutorial"
+      role: alternative
+      verified: true
+    - resource: error-budgets-video
+      locator: "The whole video"
       role: alternative
       verified: true
 
@@ -365,6 +395,14 @@
       role: alternative
       verified: true
       why: "It makes a new problem each time and marks it."
+    - resource: iximiuz-net
+      locator: "The whole tutorial"
+      role: deep-dive
+      verified: true
+    - resource: life-of-a-packet
+      locator: "The whole talk"
+      role: alternative
+      verified: true
 
 - id: cloud-iam
   title: Identity and access in the cloud
@@ -407,6 +445,14 @@
       verified: true
     - resource: cloudgoat
       locator: "One easy scenario, in an account with nothing else in it"
+      role: alternative
+      verified: true
+    - resource: hacking-the-cloud
+      locator: "The AWS pages on roles and permissions, to see what you are defending against"
+      role: deep-dive
+      verified: true
+    - resource: iam-power-hour
+      locator: "The whole talk"
       role: alternative
       verified: true
 
@@ -528,6 +574,11 @@
       locator: "Chapters 9 and 10: incident response and postmortems"
       role: alternative
       verified: true
+    - resource: sre-ai-reliability
+      locator: "The whole article"
+      role: deep-dive
+      verified: true
+      why: "How Google uses AI in this work, and where it keeps people in charge."
 
 - id: log-analysis
   title: Reading logs and troubleshooting
@@ -555,6 +606,14 @@
       verified: true
     - resource: overthewire
       locator: "Bandit, levels 0–20"
+      verified: true
+    - resource: drake-cli
+      locator: "The whole post"
+      role: alternative
+      verified: true
+    - resource: loghub
+      locator: "Take one small sample and count its ten most common messages"
+      role: alternative
       verified: true
 
 - id: query-performance
@@ -588,6 +647,14 @@
       verified: true
     - resource: pgexercises
       locator: "Every section, then rewrite your slowest answers after reading their EXPLAIN plans"
+      verified: true
+    - resource: pg-using-explain
+      locator: "The whole page"
+      role: alternative
+      verified: true
+    - resource: pgmustard-explain
+      locator: "Look up each line of a plan you don't recognise"
+      role: deep-dive
       verified: true
 
 - id: project-support-runbook

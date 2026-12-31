@@ -272,6 +272,10 @@
       locator: "The whole tutorial. Free Edition has serverless compute only, so skip creating a cluster"
       role: alternative
       verified: true
+    - resource: databricks-free
+      locator: "Sign up, load a small file and answer three questions about it"
+      role: alternative
+      verified: true
 
 - id: hugging-face
   title: Hugging Face

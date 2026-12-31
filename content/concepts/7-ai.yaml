@@ -362,6 +362,10 @@
     - resource: udl-notebooks
       locator: "Notebooks for chapters 15–18"
       verified: true
+    - resource: mit-6s184
+      locator: "The first three lectures with their notes and labs"
+      role: deep-dive
+      verified: true
 
 - id: reinforcement-learning
   title: Reinforcement learning
@@ -458,6 +462,10 @@
     - resource: tuning-playbook
       locator: "A scientific approach to improving model performance"
       role: deep-dive
+      verified: true
+    - resource: dlwp-3
+      locator: "The first half"
+      role: alternative
       verified: true
 
 - id: mlops
@@ -585,6 +593,10 @@
     - resource: minbpe
       locator: "Steps 1 to 3: train, encode and decode your own tokenizer"
       role: alternative
+      verified: true
+    - resource: llm-foundations
+      locator: "Chapters 1 and 2"
+      role: deep-dive
       verified: true
 
 - id: llm-apis
@@ -789,6 +801,15 @@
     - resource: applied-llms
       locator: "The part on evaluation and monitoring"
       role: alternative
+      verified: true
+    - resource: hamel-evals-faq
+      locator: "The section on error analysis"
+      role: alternative
+      verified: true
+      why: "Answers the questions teams ask when they start."
+    - resource: hf-eval-guide
+      locator: "The part on automated benchmarks"
+      role: deep-dive
       verified: true
 
 - id: project-llm-app
@@ -1207,6 +1228,11 @@
       locator: "Episodes 3–7: prompt injection, attacks and guardrails (13:29–49:53)"
       role: alternative
       verified: true
+    - resource: nist-aml
+      locator: "The generative AI chapter"
+      role: deep-dive
+      verified: true
+      why: "Gives each kind of attack one agreed name."
 
 - id: multimodal
   title: Multimodal models

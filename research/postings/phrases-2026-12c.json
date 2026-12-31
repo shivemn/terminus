@@ -1,0 +1,82 @@
+{
+  "_note": "Version f (31 December 2026), for the second batch of routes that day. Same as version e, plus phrases for managing people, recruiting, supply chain, devices, research and the tools added then. The counts on the route pages for things like hiring, process and cost use stricter patterns, described in README.md.",
+  "extends": "phrases-2026-12b.json",
+  "add": {
+    "people-management": [
+      "(hir(e|ing)|coach(ing)?|mentor(ing)?|manag(e|ing)|develop(ing)?|lead(ing)?|grow(ing)?) (and \\w+ )?(a |the |your )?(\\w+ ){0,4}(engineers|team members|direct reports)",
+      "people manag",
+      "performance (review|management)"
+    ],
+    "recruiting": [
+      "full[- ](life )?cycle (recruit|recruiting)",
+      "talent acquisition",
+      "sourc(e|ing) (\\w+ ){0,3}(candidates|talent)",
+      "recruit(er|ing|ment) (experience|process|strateg)"
+    ],
+    "supply-chain": [
+      "supply chain",
+      "procurement",
+      "strategic sourcing",
+      "inventory",
+      "lead times?"
+    ],
+    "device-management": [
+      "\\bmdm\\b",
+      "\\bjamf\\b",
+      "\\bintune\\b",
+      "\\bkandji\\b",
+      "(device|endpoint) management"
+    ],
+    "research-methods": [
+      "publication",
+      "\\bneurips\\b",
+      "\\bicml\\b",
+      "\\biclr\\b",
+      "peer[- ]review",
+      "research (agenda|direction|taste)",
+      "novel research"
+    ],
+    "ai-coding-agents": [
+      "claude code",
+      "\\bcodex\\b",
+      "coding agents?",
+      "copilot"
+    ],
+    "mysql": [
+      "\\bmysql\\b"
+    ],
+    "dynamodb": [
+      "dynamodb"
+    ],
+    "iceberg": [
+      "\\biceberg\\b"
+    ],
+    "trino": [
+      "\\btrino\\b",
+      "\\bpresto\\b"
+    ],
+    "ray": [
+      "\\bray (serve|train|data|cluster)",
+      "anyscale",
+      "kuberay",
+      "\\bray,",
+      "\\bray\\)",
+      "(slurm|kubernetes|spark|kubeflow)(,| and| or) ray\\b"
+    ],
+    "slurm": [
+      "\\bslurm\\b"
+    ],
+    "ebpf": [
+      "\\bebpf\\b"
+    ],
+    "bazel": [
+      "\\bbazel\\b"
+    ],
+    "okta": [
+      "\\bokta\\b"
+    ],
+    "vault": [
+      "hashicorp vault"
+    ]
+  }
+}

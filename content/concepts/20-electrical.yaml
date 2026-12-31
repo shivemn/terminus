@@ -251,6 +251,10 @@
       locator: "The problem sets, with solutions"
       role: alternative
       verified: true
+    - resource: mit-emd
+      locator: "Part I, chapters 1 to 4"
+      role: deep-dive
+      verified: true
 
 - id: power-systems
   title: Power systems
@@ -282,6 +286,14 @@
       verified: true
     - resource: mit-6061-psets
       locator: "Problem Sets 1–11, with solutions; set 7 comes with a simple load flow program"
+      role: alternative
+      verified: true
+    - resource: webb-power
+      locator: "Sections 1 to 3, notes and videos together"
+      role: alternative
+      verified: true
+    - resource: pandapower-start
+      locator: "A short introduction: build a small network and run a power flow"
       role: alternative
       verified: true
 
@@ -319,6 +331,10 @@
       verified: true
     - resource: nptel-power-dist
       locator: "After the basics, for converters that feed the grid"
+      role: deep-dive
+      verified: true
+    - resource: mit-6622-problems
+      locator: "Problem set 1, with the matching typed notes"
       role: deep-dive
       verified: true
 
@@ -437,6 +453,11 @@
       locator: "All of it, before the robot series"
       role: alternative
       verified: true
+    - resource: articulated-ros
+      locator: "Getting Ready to build a ROS robot, then Build a Mobile Robot"
+      role: alternative
+      verified: true
+      why: "Follows one real robot from start to finish."
 
 - id: project-robot
   title: "Project: a robot that does one job"

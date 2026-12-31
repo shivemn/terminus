@@ -130,6 +130,14 @@
     - resource: nand2tetris-projects
       locator: "Projects 7–11: the VM translator, then the Jack compiler"
       verified: true
+    - resource: acwj
+      locator: "Parts 1 to 6"
+      role: alternative
+      verified: true
+    - resource: cs6120
+      locator: "Lessons 1 to 5"
+      role: deep-dive
+      verified: true
 
 - id: cryptography
   title: Cryptography

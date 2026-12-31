@@ -255,6 +255,10 @@
       locator: "Assignment 3 on futures, which has solutions, then 4 on option simulation"
       role: alternative
       verified: true
+    - resource: cboe-options
+      locator: "The beginner courses"
+      role: alternative
+      verified: true
 
 - id: portfolio-theory
   title: Portfolio theory and factor models

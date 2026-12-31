@@ -124,6 +124,10 @@
     - resource: exercism
       locator: "Python track"
       verified: true
+    - resource: htdp
+      locator: "Part III, on abstraction"
+      role: alternative
+      verified: true
 
 - id: shell-tools
   title: The shell and command-line tools
@@ -157,6 +161,10 @@
       verified: true
     - resource: overthewire
       locator: "Bandit, levels 0–15"
+      verified: true
+    - resource: missing-2026
+      locator: "The first three lectures"
+      role: alternative
       verified: true
 
 - id: git
@@ -292,6 +300,15 @@
       locator: "Test the version with bugs by hand, and write up three of them"
       role: alternative
       verified: true
+    - resource: js-testing-best
+      locator: "Sections 0 and 1"
+      role: deep-dive
+      verified: true
+    - resource: google-testing-blog
+      locator: "The Tech on the Toilet posts"
+      role: deep-dive
+      verified: true
+      why: "One page each."
 
 - id: c-and-memory
   title: C and memory
@@ -487,6 +504,10 @@
       locator: "Automate one purchase from search to checkout"
       role: alternative
       verified: true
+    - resource: goat-book
+      locator: "Chapters 1 to 7"
+      role: deep-dive
+      verified: true
 
 - id: project-test-suite
   title: "Project: automate the tests for a real web app"
@@ -615,6 +636,11 @@
       locator: "Resource management (R) and functions (F), then look things up"
       role: deep-dive
       verified: true
+    - resource: cpp-annotations
+      locator: "The chapter on whatever you are stuck on"
+      role: deep-dive
+      verified: true
+      why: "Written for people who already know C."
 
 - id: rust
   title: Rust

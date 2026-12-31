@@ -127,6 +127,10 @@
       locator: "The first labs: utilities, system calls, page tables"
       role: alternative
       verified: true
+    - resource: kubiatowicz-os
+      locator: "The whole lecture"
+      role: alternative
+      verified: true
 
 - id: concurrency
   title: Concurrency
@@ -201,6 +205,19 @@
       verified: true
     - resource: ostep-homework
       locator: "The file-* homeworks"
+      verified: true
+    - resource: befs-book
+      locator: "Chapters 2 and 7"
+      role: alternative
+      verified: true
+      why: "One person explains every choice in a real file system."
+    - resource: ext4-docs
+      locator: "High Level Design"
+      role: deep-dive
+      verified: true
+    - resource: zarnett-journal
+      locator: "The whole lecture"
+      role: alternative
       verified: true
 
 - id: networking
@@ -297,6 +314,10 @@
       role: alternative
       verified: true
       why: "Short and repetitive on purpose, so the headers and methods stick."
+    - resource: http-dev
+      locator: "Methods, status codes and headers"
+      role: alternative
+      verified: true
 
 - id: distributed-systems
   title: Distributed systems
@@ -362,6 +383,10 @@
     - resource: gossip-glomers
       locator: "Echo, unique ids, then broadcast"
       role: alternative
+      verified: true
+    - resource: jepsen-consistency
+      locator: "The map of models, then linearizability"
+      role: deep-dive
       verified: true
 
 - id: systems-security
@@ -511,6 +536,15 @@
       locator: "The whole video"
       role: alternative
       verified: true
+    - resource: gently-kafka
+      locator: "The whole story"
+      role: alternative
+      verified: true
+      why: "Kafka explained with otters and a river."
+    - resource: rabbitmq-tutorials
+      locator: "The first three tutorials in your language"
+      role: alternative
+      verified: true
 
 - id: microcontrollers
   title: Microcontrollers
@@ -584,6 +618,18 @@
       verified: true
     - resource: electronoobs-serial
       locator: "The whole video; it doesn’t cover CAN"
+      role: alternative
+      verified: true
+    - resource: can-intro
+      locator: "The whole page"
+      role: alternative
+      verified: true
+    - resource: usb-nutshell
+      locator: "Chapters 1 to 4"
+      role: deep-dive
+      verified: true
+    - resource: element14-interfaces
+      locator: "The whole video"
       role: alternative
       verified: true
 
@@ -916,6 +962,10 @@
       role: alternative
       verified: true
       why: "A real storage system with the middle left out for you."
+    - resource: jepsen-consistency
+      locator: "The whole map"
+      role: deep-dive
+      verified: true
 
 - id: microservices
   title: Microservices and their patterns
@@ -1086,6 +1136,10 @@
       verified: true
     - resource: jax-scaling-book
       locator: "Sections 1 and 12: rooflines and GPUs"
+      role: alternative
+      verified: true
+    - resource: gregg-lisa19
+      locator: "The whole talk"
       role: alternative
       verified: true
 

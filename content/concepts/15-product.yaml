@@ -132,6 +132,15 @@
       locator: "User Interview first; keep what you make for a portfolio"
       role: alternative
       verified: true
+    - resource: hci-encyclopedia
+      locator: "The chapter on the topic in front of you"
+      role: deep-dive
+      verified: true
+    - resource: govuk-research
+      locator: "Planning, then finding participants"
+      role: alternative
+      verified: true
+      why: "A government team's own working guide."
 
 - id: technical-writing
   title: Technical writing
@@ -170,6 +179,11 @@
       locator: "Chapter 10, Documentation"
       role: alternative
       verified: true
+    - resource: mcenerney-writing
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "About writing for readers who are free to stop."
 
 - id: project-product-teardown
   title: 'Project: take a product apart and spec its next feature'
@@ -779,6 +793,10 @@
       role: alternative
       verified: true
       why: "An hour, with instructions and templates."
+    - resource: nasa-se
+      locator: "Chapter 6, on managing technical work"
+      role: deep-dive
+      verified: true
 
 - id: project-customer-pilot
   title: "Project: run a pilot for a real user"

@@ -2,7 +2,7 @@
 // first time someone focuses it.
 import { toolTerms } from '../lib/tools';
 import { designTerms } from '../lib/designs';
-import { compactSources, type SearchDoc } from '../lib/search';
+import { compact, type SearchDoc } from '../lib/search';
 import { content } from '../lib/site';
 import { plumbFor, repoAnchor } from '../lib/repos';
 import { paperAnchor } from '../lib/research';
@@ -21,6 +21,8 @@ export function GET() {
       .map((s) => resources.get(s.resource)!)
       .map((r) => `${r.title} ${r.short ?? ''} ${r.author}`)
       .join(' ')
+      // The headings under "What it covers", so "bullwhip" finds supply chain.
+      .concat(' ', x.covers.map((t) => t.topic).join(' '))
       .concat(shelved.has(x.id) ? ' ' + toolTerms(x) : ''),
     ...(shelved.has(x.id) ? { tool: true } : {}),
   }));
@@ -95,6 +97,6 @@ export function GET() {
         label: 'Repos',
       });
     }
-  const compact = docs.map(compactSources).map(({ id, ...doc }) => (doc.href ? doc : { id, ...doc }));
-  return new Response(JSON.stringify(compact), { headers: { 'Content-Type': 'application/json' } });
+  const small = docs.map(compact).map(({ id, ...doc }) => (doc.href ? doc : { id, ...doc }));
+  return new Response(JSON.stringify(small), { headers: { 'Content-Type': 'application/json' } });
 }

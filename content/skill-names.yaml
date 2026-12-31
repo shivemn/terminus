@@ -37,7 +37,7 @@ ignore: # phrases that contain a name but mean something else
   - as the operating system
 
 notCovered: # skills job ads ask for that Terminus has no stop for
-  [Perl, Objective-C, Visual Basic, VB.NET, Delphi, Fortran, Groovy, Clojure, Dart, Lua, WordPress, Drupal, Magento, Shopify, Joomla, SharePoint, Photoshop, Illustrator, InDesign, After Effects, Premiere Pro, Canva, CorelDRAW, Blender, AutoCAD, SolidWorks, CATIA, ANSYS, Revit, Creo, Abaqus, Staad Pro, Primavera, Tally, Tally ERP, NetSuite, QuickBooks, Zoho Books, Oracle ERP, Oracle Fusion, Oracle Apps, PeopleSoft, Workday, Microsoft Dynamics, Dynamics 365, Zuora, Zendesk, Freshdesk, Intercom, Jamf, Jamf Pro, Microsoft Intune, Intune, Google Workspace, G Suite, Microsoft 365, Office 365, VMware, vSphere, Hyper-V, Citrix, MuleSoft, Boomi, TIBCO, Informatica MDM, Collibra, Alteryx, KNIME, SPSS, Stata, EViews, Bloomberg Terminal, Capital IQ, Marketo, Pardot, Mailchimp, Ahrefs, SEMrush, Video editing, Graphic design, Copywriting, OutSystems, Mendix, Appian, Guidewire, Murex, Finacle, Temenos, Flexcube, LabVIEW, Allegro, ArcGIS Enterprise, Siemens NX, SAP Ariba, Jamf certification, Xamarin, Ionic, Ember.js, Backbone.js, Stripe API, Celonis]
+  [Perl, Objective-C, Visual Basic, VB.NET, Delphi, Fortran, Groovy, Clojure, Dart, Lua, WordPress, Drupal, Magento, Shopify, Joomla, SharePoint, Photoshop, Illustrator, InDesign, After Effects, Premiere Pro, Canva, CorelDRAW, Blender, AutoCAD, SolidWorks, CATIA, ANSYS, Revit, Creo, Abaqus, Staad Pro, Primavera, Tally, Tally ERP, NetSuite, QuickBooks, Zoho Books, Oracle ERP, Oracle Fusion, Oracle Apps, PeopleSoft, Workday, Microsoft Dynamics, Dynamics 365, Zuora, Zendesk, Freshdesk, Intercom, Google Workspace, G Suite, Microsoft 365, Office 365, VMware, vSphere, Hyper-V, Citrix, MuleSoft, Boomi, TIBCO, Informatica MDM, Collibra, Alteryx, KNIME, SPSS, Stata, EViews, Bloomberg Terminal, Capital IQ, Marketo, Pardot, Mailchimp, Ahrefs, SEMrush, Video editing, Graphic design, Copywriting, OutSystems, Mendix, Appian, Guidewire, Murex, Finacle, Temenos, Flexcube, LabVIEW, Allegro, ArcGIS Enterprise, Siemens NX, SAP Ariba, Xamarin, Ionic, Ember.js, Backbone.js, Stripe API, Celonis]
 
 swaps: # one of these can stand in for another, when an ad lists several as examples
   - [aws, azure, gcp]
@@ -53,6 +53,8 @@ broad: # knowing any of these counts when a usual job list asks for the wider sk
   ci-cd: [github-actions, jenkins]
   test-automation: [selenium, playwright]
   testing-debugging: [junit, pytest]
+  sql: [mysql, postgresql]
+  enterprise-identity: [okta]
 
 # Knowing one of these means you can program, so a route can skip the basics.
 # It doesn't mean you know Python, which is the language that stop teaches.
@@ -93,7 +95,7 @@ skills:
   digital-forensics: { names: [digital forensics, dfir, memory forensics, computer forensics, forensic analysis] }
   malware-analysis: { names: [malware analysis, reverse engineering malware, reverse engineering] }
   security-compliance: { names: [soc 2, soc2, iso 27001, iso27001, pci dss, pci-dss, fedramp, hipaa, security audit, security compliance, it audit, risk assessment, compliance framework, itgc], cased: [GRC, NIST, PCI] }
-  enterprise-identity: { names: [saml, oidc, openid connect, scim, single sign-on, single sign on, okta, entra id, azure ad, active directory, identity provider, access governance, identity provisioning, privileged access management, identity and access management, "identity & access management"], cased: [SSO, LDAP] }
+  enterprise-identity: { names: [saml, oidc, openid connect, scim, single sign-on, single sign on, entra id, azure ad, active directory, identity provider, access governance, identity provisioning, privileged access management, identity and access management, "identity & access management"], cased: [SSO, LDAP] }
   privacy-engineering: { names: [privacy engineering, differential privacy, privacy by design, gdpr, dpdp act] }
   ghidra: { names: [ghidra], near: [ida pro] }
   metasploit: { names: [metasploit] }
@@ -127,7 +129,7 @@ skills:
   python-depth: { names: [advanced python, python internals, asyncio, python packaging, pydantic] }
   regex: { names: [regex, regular expression] }
   vim: { names: [vim, neovim] }
-  build-tools: { names: [maven, gradle], near: [bazel, cmake] }
+  build-tools: { names: [maven, gradle], near: [cmake] }
   julia: { names: [julia language], listed: [Julia] }
   elixir: { names: [elixir, erlang] }
   haskell: { names: [haskell] }
@@ -168,20 +170,20 @@ skills:
   supabase: { names: [supabase] }
   databricks: { names: [databricks, delta lake] }
   operations-research: { names: [operations research] }
-  sql: { names: [sql, mysql, t-sql, tsql, pl/sql, plsql, sql server, ms sql, mssql, rdbms, dbms, relational database, mariadb, oracle database, oracle db, sql query, sql queries, stored procedure] }
+  sql: { names: [sql, t-sql, tsql, pl/sql, plsql, sql server, ms sql, mssql, rdbms, dbms, relational database, mariadb, oracle database, oracle db, sql query, sql queries, stored procedure] }
   database-internals: { names: [database internals, database architecture, database design, database administration] }
   statistics: { names: [statistics, statistical analysis, statistical methods, statistical modeling, statistical modelling, hypothesis testing, descriptive statistics, statistical model, statistical techniques] }
   spreadsheets: { names: [ms excel, microsoft excel, advanced excel, google sheets, spreadsheet, vlookup, xlookup, pivot table, ms office, microsoft office, vba], cased: [Excel] }
   pandas: { names: [pandas, data wrangling, data cleaning] }
   data-visualization: { names: [data visualization, data visualisation, dashboard, visualization, visualisation, matplotlib, seaborn, plotly, visualization tool], near: [d3.js] }
   bi-tools: { names: [power bi, powerbi, dax, power query, business intelligence, bi tool, bi development], near: [looker, looker studio, google data studio, metabase, superset, apache superset, qlik, qlikview, qlik sense, ssrs, quicksight, microstrategy, cognos] }
-  data-warehousing: { names: [data warehouse, data warehousing, data modeling, data modelling, dimensional modeling, star schema, etl, elt, data mart, data lake, redshift, azure synapse], near: [informatica, ssis, talend, teradata, apache iceberg] }
+  data-warehousing: { names: [data warehouse, data warehousing, data modeling, data modelling, dimensional modeling, star schema, etl, elt, data mart, data lake, redshift, azure synapse], near: [informatica, ssis, talend, teradata] }
   spark: { names: [apache spark, pyspark, spark sql, spark streaming], cased: [Spark], near: [hadoop, hive, mapreduce] }
   orchestration: { names: [airflow, apache airflow, data pipeline, workflow orchestration], near: [dagster, prefect, luigi, azure data factory, data factory, aws glue] }
   experiments: { names: [a/b test, a/b testing, ab testing, experimentation, causal inference, experiment design, experimental design, design experiments, designing experiments, design of experiments, causal methods] }
   feature-engineering: { names: [feature engineering, feature store, feature selection] }
   redis: { names: [redis] }
-  mongodb: { names: [mongodb, mongo db, mongo, nosql], near: [cassandra, dynamodb, cosmos db, couchbase, hbase, couchdb] }
+  mongodb: { names: [mongodb, mongo db, mongo, nosql], near: [cassandra, cosmos db, couchbase, hbase, couchdb] }
   tableau: { names: [tableau] }
   time-series: { names: [time series, time-series forecasting, arima, demand forecasting, forecasting model] }
   bayesian-statistics: { names: [bayesian, bayesian statistics, bayesian inference] }
@@ -349,7 +351,7 @@ skills:
   marketing-fundamentals: { names: [marketing strategy, market research, brand management, branding, consumer behaviour] }
   web-analytics: { names: [google analytics, ga4, web analytics, google tag manager], near: [mixpanel, amplitude, adobe analytics, clevertap, moengage] }
   digital-marketing: { names: [digital marketing, google ads, meta ads, facebook ads, social media marketing, email marketing, content marketing, performance marketing, search engine optimization, paid search], cased: [SEO, SEM, PPC] }
-  hr-fundamentals: { names: [human resources, talent acquisition, recruitment, payroll, employee relations, employee engagement, hrms, hr operations] }
+  hr-fundamentals: { names: [human resources, recruitment, payroll, employee relations, employee engagement, hrms, hr operations] }
 
   # Algorithms and theory
   complexity-analysis: { names: [big-o, time complexity, complexity analysis] }
@@ -388,7 +390,7 @@ skills:
   microservices: { names: [microservice, micro-service, micro service, service-oriented architecture] }
   reliability-patterns: { names: [site reliability, site reliability engineering, disaster recovery, fault tolerance, fault-tolerant, high availability, resiliency pattern, failure modes, slo, slos, slis], cased: [SRE] }
   performance-engineering: { names: [performance engineering, performance optimization, performance optimisation, low latency, profiling, benchmarking] }
-  linux-kernel: { names: [linux kernel, kernel module, device driver, ebpf] }
+  linux-kernel: { names: [linux kernel, kernel module, device driver] }
 
   # Tools added 31 December 2026
   laravel: { names: [laravel, eloquent] }
@@ -400,3 +402,22 @@ skills:
   vllm: { names: [vllm] }
   cuda: { names: [cuda, nvidia cuda] }
   ltspice: { names: [ltspice, pspice, spice simulation] }
+
+  # Tools and team subjects added 31 December 2026
+  ai-coding-agents: { names: [ai coding agent, ai coding tool, coding agent, claude code, openai codex, github copilot, ai-assisted development, agentic coding, grok build], cased: [Codex, Copilot], listed: [Cursor] }
+  mysql: { names: [mysql, innodb], near: [percona] }
+  dynamodb: { names: [dynamodb, dynamo db], near: [scylladb] }
+  iceberg: { names: [apache iceberg, pyiceberg], cased: [Iceberg], near: [apache hudi] }
+  trino: { names: [trino, prestodb], cased: [Presto], near: [aws athena, amazon athena] }
+  ray: { names: [ray serve, ray train, anyscale, ray.io], listed: [Ray] }
+  slurm: { names: [slurm] }
+  temporal: { names: [temporal.io, temporal workflow], listed: [Temporal] }
+  ebpf: { names: [ebpf, bpftrace] }
+  vault: { names: [hashicorp vault], listed: [Vault], near: [cyberark, aws secrets manager] }
+  okta: { names: [okta, auth0], near: [ping identity, onelogin] }
+  bazel: { names: [bazel], near: [buck2] }
+  people-management: { names: [people management, engineering management, team management, managing engineers, line management, coaching and mentoring] }
+  recruiting: { names: [recruiting, recruiter, talent acquisition, technical recruiting, candidate sourcing, full-cycle recruiting, structured interview] }
+  supply-chain: { names: [supply chain, supply chain management, procurement, strategic sourcing, inventory management, demand planning, materials planning] }
+  device-management: { names: [device management, mobile device management, endpoint management, jamf, jamf pro, microsoft intune, kandji], cased: [MDM, Intune] }
+  research-methods: { names: [research methods, research methodology, academic publication, peer-reviewed publication] }

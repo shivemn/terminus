@@ -34,6 +34,10 @@
       role: alternative
       verified: true
       why: "Common situations, each with a worked diagram."
+    - resource: bpmn-quick
+      locator: "Keep it open while you draw a process"
+      role: alternative
+      verified: true
 
 - id: sap-basics
   title: SAP S/4HANA basics

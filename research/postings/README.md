@@ -64,3 +64,17 @@ Ten new routes: fraud data scientist, network software engineer, data center tec
 - **Job titles:** 41 were added to `content/variants.yaml`. Each is posted by at least three of the companies.
 
 **Still too few for a route:** AI safety (14), operations research (17), analog design (18), trust and safety (17) and malware analysis (2).
+
+## 31 December 2026, second batch: 8 routes, 442 listings
+
+Seven new routes: engineering manager, ML and AI infrastructure engineer, strategy and operations manager, recruiter, IT systems engineer, supply chain and procurement specialist, and AI research scientist. One that was a draft: AI safety and evaluations engineer.
+
+- **Where:** the same 37,530 open listings on 256 companies' public job boards. Naukri was **not** searched. 13 of the 442 name a place in India.
+- **Which listings:** those whose title names the job, one from each company in turn, at most five per company and 60 per route. Directors were skipped.
+- **How they were tagged:** by a script, with the phrases in `phrases-2026-12c.json`. A listing can carry a tag from a passing mention.
+- **Company blurbs:** the first count was too high for hiring, process, cost and evaluation, because many ads describe their own hiring process. The counts on the pages use stricter patterns that need the word beside the work it describes.
+- **AI safety:** 22 listings from 13 companies this time. The first search counted 14. This one also took titles about evaluations and alignment. It is still the weakest sample here.
+
+**Still a draft:** analog design, with 21 listings from only eight companies. Economist, statistician, scrum master, mainframe, Pega, operations research, actuarial and management consulting had too few on these boards. Naukri is the place to look.
+
+**Not covered:** mechanical engineers (359 listings, 44 companies) and manufacturing engineers (343, 38 companies) are the largest jobs on these boards without a route. Terminus has no mechanical engineering topics yet, so they would need a new subject first.

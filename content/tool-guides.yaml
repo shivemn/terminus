@@ -839,3 +839,75 @@ ltspice:
   exercise: "Draw a 5 V source, a 1 kΩ resistor and a 1 µF capacitor. Predict the voltage after one millisecond, then run it."
   question: "What should the capacitor read after one millisecond?"
   answer: "About 3.2 V. That is one time constant, when it reaches about 63% of the supply."
+
+ai-coding-agents:
+  intro: "Hand a small coding task to an agent such as Claude Code, Codex or Grok Build (Cursor until November 2026), and stay in charge of the result. It reads files, edits them and runs commands until a check passes or it gives up."
+  exercise: "Pick one small bug. Write the failing test yourself, let an agent fix it, then read every line it changed."
+  question: "The agent changed the test instead of the code. What went wrong?"
+  answer: "“Make the test pass” allowed it. Say what correct behaviour is, and don't let it touch that test."
+
+mysql:
+  intro: "Store a web application's data in tables and keep queries quick as they grow. MySQL's InnoDB engine keeps each table sorted by its primary key."
+  exercise: "Make an orders table with 10,000 rows. Compare looking up one customer's orders before and after an index, using EXPLAIN."
+  question: "Why is a random primary key slower to insert than a rising number?"
+  answer: "Rows live in key order. Random keys land all over the table, so more pages are read, filled and split."
+
+dynamodb:
+  intro: "Look up items by key and get a steady answer however large the table grows. You choose the keys by listing the questions first."
+  exercise: "For a small shop, write five questions the app will ask. Choose a partition key and a sort key that answer the first three."
+  question: "A scan with a filter returns two items. Why does it cost so much?"
+  answer: "The filter runs after the items are read. You pay for everything the scan touched."
+
+iceberg:
+  intro: "Treat files in cheap storage as one reliable table. Iceberg records which files belong to each version, so readers never see half a write."
+  exercise: "Draw the files made by creating a table, adding rows and deleting one. Mark which ones a reader follows for each version."
+  question: "Why can two different engines share the table safely?"
+  answer: "Both follow the same metadata, and a write counts only when the catalog switches to the new version in one step."
+
+trino:
+  intro: "Ask one SQL question across systems that don't know about each other. Trino reads from each source and joins the answers itself, storing none of the data."
+  exercise: "Write a query that joins a customer table in one database with order files in another place. Mark which parts could run at the source."
+  question: "Is Trino a database?"
+  answer: "It is a query engine. The data stays in the systems it connects to."
+
+ray:
+  intro: "Run your own Python functions on many processors with small changes to the code. A call returns at once with a promise, and you collect the result later."
+  exercise: "Time a function over eight files one by one, then as eight Ray tasks. Explain why it isn't eight times faster."
+  question: "When do you want an actor and not a task?"
+  answer: "When something must be remembered between calls, such as a loaded model or a running count."
+
+slurm:
+  intro: "Share a cluster without stepping on each other. You describe the job and what it needs, and Slurm starts it when that much is free."
+  exercise: "Write a batch script that asks for two cores, 4 GB and ten minutes, and saves its output in a file."
+  question: "Your job is killed after ten minutes. Is it a bug in your code?"
+  answer: "Perhaps not. Check whether it reached the time limit, then ask for a little more or save checkpoints."
+
+temporal:
+  intro: "Write a process that takes days as if it were one function. Temporal records each finished step, so a crash doesn't lose your place."
+  exercise: "Write out an order as steps: take payment, reserve stock, send it, email. Mark which steps must be safe to repeat."
+  question: "Why must an activity be safe to run twice?"
+  answer: "It may finish just before the worker dies. Temporal can't tell, so it tries again."
+
+ebpf:
+  intro: "See what Linux is really doing without changing or restarting it. A small program, checked by the kernel first, runs each time an event happens."
+  exercise: "On a Linux virtual machine, count system calls by program for ten seconds. Explain the busiest one."
+  question: "Why is this safer than a kernel module?"
+  answer: "The kernel checks the program before it runs and refuses one that could loop for ever or read memory it shouldn't."
+
+vault:
+  intro: "Stop copying passwords into settings files. Programs prove who they are, ask Vault for a secret, and get one that can expire by itself."
+  exercise: "List every place one database password is kept in a project of yours. Draw how one program would fetch it instead."
+  question: "Why is a password that lasts an hour better than a strong one that lasts for ever?"
+  answer: "A leaked copy soon stops working, and each program's use can be traced and cut off alone."
+
+okta:
+  intro: "Give people one sign-in for all their work apps. Okta checks who they are, applies your rules and tells each app who has arrived."
+  exercise: "Write what should happen in Okta and in three apps when someone joins, changes team and leaves."
+  question: "Someone is removed from Okta. Are they out of every app?"
+  answer: "New sign-ins stop. An app they are already in may keep them until its session ends or the account itself is closed."
+
+bazel:
+  intro: "Build a large codebase in minutes by redoing only what changed. Every target lists what it needs, so Bazel knows what it can safely skip."
+  exercise: "Draw a program, its library and its test as three targets. Mark what is rebuilt when each file changes."
+  question: "Why do undeclared dependencies cause trouble?"
+  answer: "Bazel can't see them, so it may skip work it should have done, or fail on a machine that lacks them."

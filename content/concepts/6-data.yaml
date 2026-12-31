@@ -119,6 +119,10 @@
       locator: "Beside your own reading of a real database"
       role: deep-dive
       verified: true
+    - resource: db-tutorial
+      locator: "Parts 1 to 7"
+      role: alternative
+      verified: true
 
 - id: statistics
   title: Statistics
@@ -311,6 +315,10 @@
       locator: "One week’s data: say what is wrong with the original, then redraw it"
       role: alternative
       verified: true
+    - resource: swd-workshop
+      locator: "The whole workshop"
+      role: alternative
+      verified: true
 
 - id: bi-tools
   title: Power BI
@@ -342,6 +350,15 @@
       verified: true
     - resource: kaggle-datasets
       locator: "Pick a dataset you care about and build a one-page report"
+      verified: true
+    - resource: sqlbi-dax
+      locator: "The whole course"
+      role: alternative
+      verified: true
+      why: "DAX is where most people get stuck in Power BI."
+    - resource: dax-guide
+      locator: "Look up each function you use"
+      role: deep-dive
       verified: true
 
 - id: data-warehousing
@@ -416,6 +433,14 @@
       locator: "All 11 lessons, checking each against its solution"
       role: alternative
       verified: true
+    - resource: spark-sql-internals
+      locator: "Query Execution"
+      role: deep-dive
+      verified: true
+    - resource: tomes-spark
+      locator: "The whole talk"
+      role: deep-dive
+      verified: true
 
 - id: orchestration
   title: Pipelines and scheduling
@@ -452,6 +477,10 @@
       verified: true
     - resource: sre-book
       locator: "Chapter 25, Data Processing Pipelines"
+      role: alternative
+      verified: true
+    - resource: dagster-university
+      locator: "Dagster Essentials"
       role: alternative
       verified: true
 
@@ -542,6 +571,18 @@
       verified: true
     - resource: ab-sample-size
       locator: "The sample size calculator, then the chi-squared test and sequential sampling pages"
+      role: alternative
+      verified: true
+    - resource: oehlert-doe
+      locator: "Chapters 1 to 3"
+      role: deep-dive
+      verified: true
+    - resource: exp-platform
+      locator: "The rules of thumb and the puzzling outcomes papers"
+      role: deep-dive
+      verified: true
+    - resource: kohavi-lessons
+      locator: "The whole talk"
       role: alternative
       verified: true
 
@@ -805,6 +846,14 @@
       role: alternative
       verified: true
       why: "A whole book you can run and change in the browser."
+    - resource: bda3
+      locator: "Chapters 1 to 3"
+      role: deep-dive
+      verified: true
+    - resource: vehtari-bda
+      locator: "The first four lectures"
+      role: alternative
+      verified: true
 
 - id: statistical-inference
   title: "Mathematical statistics: estimation and testing"
@@ -1194,6 +1243,10 @@
       locator: The chapter on storage and retrieval
       role: deep-dive
       verified: true
+    - resource: db-tutorial
+      locator: "The parts on the B-tree"
+      role: alternative
+      verified: true
 
 - id: geospatial-data
   title: Maps and geospatial data
@@ -1332,6 +1385,10 @@
       locator: "Start with the chapters on query processing and concurrency control"
       role: deep-dive
       verified: true
+    - resource: pg-internals
+      locator: "The part on indexes, after you have used Postgres for a while"
+      role: deep-dive
+      verified: true
 
 - id: sqlite
   title: SQLite
@@ -1373,6 +1430,10 @@
       role: alternative
       verified: true
       why: "SQLite running in your browser, with nothing to install."
+    - resource: db-tutorial
+      locator: "Parts 1 to 5. You build a small copy of SQLite"
+      role: deep-dive
+      verified: true
 
 - id: duckdb
   title: DuckDB
@@ -1629,6 +1690,10 @@
     - resource: kaggle-learn
       locator: "Intro to SQL, which runs on BigQuery"
       role: deep-dive
+      verified: true
+    - resource: bigquery-partition-video
+      locator: "The whole video"
+      role: primary
       verified: true
 
 - id: clickhouse

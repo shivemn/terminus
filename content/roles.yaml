@@ -1792,7 +1792,34 @@
   tiers:
     hire: [python-depth, statistics, machine-learning, llm-apis, llm-evaluation, ai-safety, project-red-team-llm]
     firstYear: [ai-agents, experiments, interpretability, ai-security, pytorch]
-    extra: [reinforcement-learning, fine-tuning, transformers, data-visualization]
+    extra: [research-methods, reinforcement-learning, fine-tuning, transformers, data-visualization]
+  evidence:
+    postings: 22
+    region: "Global, mixed levels (none in India)"
+    collected: 2026-12
+    note: "These 22 listings come from 13 companies' own job boards. This is still a small field, so the sample is small. 77% mention evaluation, 73% experiments, 41% red-teaming or adversarial testing and 36% interpretability. Statistics (45%) and Python (50%) matter as much as knowing the latest model. 3 of the 22 are senior, staff, lead or principal roles, and one is for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 22
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company, skipping directors and repeats of one role in several cities. None is in India."
+    tagged: 22
+    titles: ["Research engineer, alignment", "Research scientist, interpretability", "Research engineer, evaluations", "AI red team engineer"]
+    experience: "3 of the 22 are senior, staff, lead or principal roles, and one is for interns or new graduates."
+    doing:
+      - "Decide what a model must never do, and build a test for it."
+      - "Try to make the model fail, then describe how you did it."
+      - "Check that a test measures what it claims to."
+      - "Tell the people who ship the model what you found, including what you don’t know."
+    asks:
+      - { skill: "Evaluating models", listings: 17 }
+      - { skill: "Experiments", listings: 16 }
+      - { skill: "Machine learning", listings: 12 }
+      - { skill: "Python or other programming", listings: 11 }
+      - { skill: "Statistics", listings: 10 }
+      - { skill: "Red-teaming or adversarial testing", listings: 9 }
+      - { skill: "Interpretability", listings: 8 }
+      - { skill: "Reinforcement learning or post-training", listings: 8 }
 
 # Added from company job boards, 31 December 2026
 - id: fraud-data-scientist
@@ -2178,3 +2205,268 @@
       - { skill: "Distributed systems", listings: 13 }
       - { skill: "Computer graphics", listings: 11 }
       - { skill: "A named simulator (MuJoCo, Isaac, Gazebo)", listings: 10 }
+
+- id: engineering-manager
+  title: Engineering manager
+  family: product
+  summary: "Leads a team of engineers: hires and coaches them, agrees what to build with product, and makes sure it ships and keeps running."
+  search: engineering manager
+  projects: {beginner: project-agile-board, intermediate: project-team-plan, advanced: project-ship-feature}
+  tiers:
+    hire: [people-management, recruiting, software-engineering, system-design, agile-scrum, project-team-plan]
+    firstYear: [program-management, incident-management, technical-writing, product-management, observability]
+    extra: [hr-fundamentals, llm-basics, ai-coding-agents, finops, cloud-basics]
+  evidence:
+    postings: 60
+    region: "Global, for experienced engineers (3 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Building or growing a team comes up in 80% of them and coaching, careers or reviews in 88%. 85% mention architecture, code reviews or hands-on work, so the technical side doesn’t go away. 55% mention incidents, reliability or being on call. Which languages matter depends on the team. 13 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates. Expect to have worked as an engineer first."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. 3 are in India."
+    tagged: 60
+    titles: ["Engineering manager", "Software engineering manager", "Engineering manager, data platform", "Engineering manager, infrastructure"]
+    experience: "13 of the 60 are senior, staff, lead or principal roles, and none is for interns or new graduates. Expect to have worked as an engineer first."
+    doing:
+      - "Hire engineers, and help each one get better at the job."
+      - "Agree a roadmap with product, then keep it realistic."
+      - "Guide technical decisions without making all of them yourself."
+      - "Own how the team’s systems behave in use, including when they break."
+    asks:
+      - { skill: "Coaching, careers or reviews", listings: 53 }
+      - { skill: "Architecture, reviews or hands-on work", listings: 51 }
+      - { skill: "Building a team", listings: 48 }
+      - { skill: "Planning a roadmap", listings: 43 }
+      - { skill: "Experience as an engineer", listings: 41 }
+      - { skill: "Working across teams", listings: 38 }
+      - { skill: "Incidents and reliability", listings: 33 }
+
+- id: ml-infrastructure-engineer
+  title: ML and AI infrastructure engineer
+  family: infra
+  summary: "Builds the platforms that AI teams train and serve models on, and keeps them fast, fair to share and affordable."
+  search: machine learning infrastructure engineer
+  projects: {beginner: project-dockerise, intermediate: project-training-cluster, advanced: project-llm-serving}
+  tiers:
+    hire: [programming-basics, distributed-systems, kubernetes, linux-admin, docker, observability, inference-serving, project-training-cluster]
+    firstYear: [pytorch, parallel-computing, ray, slurm, llm-apis, incident-management, performance-engineering]
+    extra: [go, cpp, infrastructure-as-code, mlflow, finops, cuda]
+  evidence:
+    postings: 60
+    region: "Global, mostly senior (1 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 57 companies' own job boards. The sample covers two jobs under similar names. Some build platforms that let other teams use language models safely, so model APIs (70%) and serving (55%) rank high. Others run the machines for training, with Kubernetes (50%) and parallel computing (50%). Both want distributed systems (57%) and good monitoring (58%). 47% mention GPUs. 40 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. One is in India."
+    tagged: 60
+    titles: ["ML infrastructure engineer", "Software engineer, AI platform", "Machine learning platform engineer", "Training infrastructure engineer"]
+    experience: "40 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+    doing:
+      - "Run the shared systems that teams use to train and serve models."
+      - "Route requests to the right model, with limits, fallbacks and a record of the cost."
+      - "Make jobs survive failures and use the machines well."
+      - "Build tools that let researchers and product teams help themselves."
+    asks:
+      - { skill: "Calling language models from software", listings: 42 }
+      - { skill: "Programming", listings: 36 }
+      - { skill: "Monitoring", listings: 35 }
+      - { skill: "Distributed systems", listings: 34 }
+      - { skill: "Serving models", listings: 33 }
+      - { skill: "Kubernetes", listings: 30 }
+      - { skill: "C++, Go or Rust", listings: 29 }
+      - { skill: "GPUs", listings: 28 }
+
+- id: strategy-operations
+  title: Strategy and operations manager
+  family: business
+  summary: "Works out what a business should do next, builds the numbers behind it and then helps teams carry it out."
+  search: strategy and operations
+  projects: {beginner: project-market-sizing, intermediate: project-business-case, advanced: project-strategy-engagement}
+  tiers:
+    hire: [problem-structuring, spreadsheets, sql, data-visualization, program-management, project-business-case]
+    firstYear: [corporate-finance, bi-tools, process-improvement, marketing-fundamentals, time-series, technical-writing]
+    extra: [salesforce, statistics, llm-basics, web-analytics]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (3 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Listings share a way of working more than a set of tools. Working across teams comes up in 90%, senior leaders in 62% and improving how work gets done in 52%. Spreadsheets (43%) and SQL (40%) are the most common tools. 57% mention consulting, banking, private equity or an MBA as a background. 25 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. 3 are in India."
+    tagged: 60
+    titles: ["Strategy and operations manager", "Business operations manager", "Business operations analyst", "Strategy and operations lead"]
+    experience: "25 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+    doing:
+      - "Turn an unclear question from a leader into a plan and a number."
+      - "Build the model or forecast behind a decision."
+      - "Run the regular review of how the business is doing."
+      - "Fix the process that slows several teams down."
+    asks:
+      - { skill: "Working across teams", listings: 54 }
+      - { skill: "Presenting to leaders", listings: 37 }
+      - { skill: "Consulting, banking or an MBA", listings: 34 }
+      - { skill: "Goals and metrics", listings: 32 }
+      - { skill: "Improving processes", listings: 31 }
+      - { skill: "Models and forecasts", listings: 29 }
+      - { skill: "Spreadsheets", listings: 26 }
+      - { skill: "SQL", listings: 24 }
+
+- id: technical-recruiter
+  title: Recruiter
+  family: business
+  summary: "Finds people for open jobs, runs fair interviews with the hiring team and looks after candidates from first message to offer."
+  search: technical recruiter
+  projects: {beginner: project-hr-dashboard, intermediate: project-structured-interview, advanced: project-people-analytics}
+  tiers:
+    hire: [recruiting, hr-fundamentals, spreadsheets, project-structured-interview]
+    firstYear: [data-visualization, technical-writing, marketing-fundamentals, software-engineering]
+    extra: [bi-tools, people-management, ai-agents]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (2 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Finding people comes up in 88%, working with the hiring manager in 73% and numbers or funnels in 62%. 28% name a hiring system such as Greenhouse or Ashby. Only some of these jobs hire engineers. The rest fill sales, office and leadership roles, and the work is much the same. 20 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. 2 are in India."
+    tagged: 60
+    titles: ["Technical recruiter", "Recruiter", "Senior recruiter", "Talent acquisition partner"]
+    experience: "20 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+    doing:
+      - "Agree with the hiring manager what the job really needs."
+      - "Search for people, and write messages that get a reply."
+      - "Keep interviews fair, quick and on the same scale."
+      - "Report where people drop out, and fix it."
+    asks:
+      - { skill: "Finding candidates", listings: 53 }
+      - { skill: "Working with hiring managers", listings: 44 }
+      - { skill: "Working across teams", listings: 44 }
+      - { skill: "Hiring data", listings: 37 }
+      - { skill: "Offers and closing", listings: 35 }
+      - { skill: "A hiring system", listings: 17 }
+      - { skill: "LinkedIn", listings: 13 }
+
+- id: it-systems-engineer
+  title: IT systems engineer
+  family: infra
+  summary: "Runs a company’s laptops, accounts and apps, helps people when things break, and automates whatever is asked for twice."
+  search: IT systems engineer
+  projects: {beginner: project-support-runbook, intermediate: project-device-lab, advanced: project-sso-lab}
+  tiers:
+    hire: [device-management, networking, enterprise-identity, shell-tools, technical-writing, security-fundamentals, project-device-lab]
+    firstYear: [okta, powershell, python-depth, incident-management, linux-admin, jira]
+    extra: [cloud-iam, infrastructure-as-code, security-compliance, ai-agents, rest-apis]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (none in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Device management comes up in 75% and sign-in and accounts in 63%, with Okta by name in 50%. 70% ask for Python, PowerShell or other scripting, and 55% mention tickets or a help desk. 67% mention Macs and 62% mention Windows, so it helps to know both. 24 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. None is in India."
+    tagged: 60
+    titles: ["IT engineer", "IT systems engineer", "IT support engineer", "Endpoint engineer"]
+    experience: "24 of the 60 are senior, staff, lead or principal roles, and 2 are for interns or new graduates."
+    doing:
+      - "Set up new starters, and close accounts the day someone leaves."
+      - "Keep laptops encrypted, updated and in the list."
+      - "Connect apps to one sign-in."
+      - "Solve tickets, then remove the cause of the common ones."
+    asks:
+      - { skill: "Device management", listings: 45 }
+      - { skill: "Scripting", listings: 42 }
+      - { skill: "Networks", listings: 41 }
+      - { skill: "Sign-in and accounts", listings: 38 }
+      - { skill: "Tickets or a help desk", listings: 33 }
+      - { skill: "Okta", listings: 30 }
+      - { skill: "Google Workspace or Microsoft 365", listings: 30 }
+      - { skill: "Setting up new starters", listings: 28 }
+
+- id: supply-chain-specialist
+  title: Supply chain and procurement specialist
+  family: business
+  summary: "Buys what a company needs, agrees prices and contracts with suppliers, and makes sure parts arrive before the work stops."
+  search: supply chain specialist
+  projects: {beginner: project-lp-spreadsheet, intermediate: project-reorder-plan, advanced: project-inventory-sim}
+  tiers:
+    hire: [supply-chain, spreadsheets, accounting, project-reorder-plan]
+    firstYear: [program-management, process-improvement, data-visualization, risk-management, sap-basics]
+    extra: [sql, linear-programming, time-series, bi-tools, operations-research]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (4 in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 60 companies' own job boards. Suppliers come up in 88%, cutting or modelling cost in 68%, contracts in 50% and negotiating in 68%. 60% mention manufacturing, often of rockets, robots or chips. Others buy software and services for an office. 52% name a business system such as SAP, Oracle or NetSuite. 19 of the 60 are senior, staff, lead or principal roles, and 6 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. 4 are in India."
+    tagged: 60
+    titles: ["Supply chain specialist", "Procurement manager", "Strategic sourcing manager", "Buyer", "Global supply manager"]
+    experience: "19 of the 60 are senior, staff, lead or principal roles, and 6 are for interns or new graduates."
+    doing:
+      - "Compare suppliers on price, quality, delivery and risk."
+      - "Agree contracts, and hold both sides to them."
+      - "Watch stock and delivery dates, and act before parts run out."
+      - "Find a second source for anything that could stop the work."
+    asks:
+      - { skill: "Working with suppliers", listings: 53 }
+      - { skill: "Working across teams", listings: 44 }
+      - { skill: "Cost", listings: 41 }
+      - { skill: "Negotiating", listings: 41 }
+      - { skill: "Manufacturing", listings: 36 }
+      - { skill: "Stock, forecasts and lead times", listings: 33 }
+      - { skill: "SAP, Oracle, NetSuite or similar", listings: 31 }
+      - { skill: "Contracts", listings: 30 }
+      - { skill: "Excel or other spreadsheets", listings: 15 }
+
+- id: ai-research-scientist
+  title: AI research scientist and engineer
+  family: data
+  summary: "Comes up with new ideas for AI models, tests them with careful experiments and shares what was learned, in papers or in products."
+  search: AI research scientist
+  projects: {beginner: project-image-classifier, intermediate: project-paper-reproduction, advanced: project-train-from-scratch}
+  tiers:
+    hire: [python-depth, machine-learning, deep-learning, pytorch, statistics, experiments, research-methods, project-paper-reproduction]
+    firstYear: [transformers, llm-basics, fine-tuning, llm-evaluation, reinforcement-learning, parallel-computing]
+    extra: [multimodal, jax, cpp, optimization, technical-writing, inference-serving]
+  evidence:
+    postings: 60
+    region: "Global, mixed levels (none in India)"
+    collected: 2026-12
+    note: "These 60 listings come from 55 companies' own job boards. 57% mention a PhD, as a requirement or a preference, and 47% mention publications. 47% name PyTorch or JAX. 62% talk about evaluating models and 60% about experiments. Research engineers spend more time on systems and research scientists more on ideas, but the listings overlap a great deal. 17 of the 60 are senior, staff, lead or principal roles, and 6 are for interns or new graduates."
+  posting:
+    source: "companies' own job boards (Greenhouse, Ashby and Lever)"
+    listings: 60
+    collected: 2026-12
+    method: "Listings whose title fits this job among 37,530 open listings on 256 companies' public job boards, read on 31 December 2026. At most five per company and 60 in all, skipping directors and repeats of one role in several cities. None is in India."
+    tagged: 60
+    titles: ["Research scientist", "Research engineer", "Machine learning research scientist", "Member of technical staff, research"]
+    experience: "17 of the 60 are senior, staff, lead or principal roles, and 6 are for interns or new graduates."
+    doing:
+      - "Pick a question that matters, and guess the answer before testing it."
+      - "Build and run experiments, large and small."
+      - "Work out whether a gain is real."
+      - "Write up the result, and help put it to use."
+    asks:
+      - { skill: "Evaluating models", listings: 37 }
+      - { skill: "Machine learning", listings: 36 }
+      - { skill: "Experiments", listings: 36 }
+      - { skill: "A PhD, or similar experience", listings: 34 }
+      - { skill: "Publications", listings: 28 }
+      - { skill: "PyTorch or JAX", listings: 28 }
+      - { skill: "Reinforcement learning or post-training", listings: 25 }
+      - { skill: "GPUs", listings: 16 }

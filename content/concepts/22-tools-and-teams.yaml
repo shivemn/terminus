@@ -1,0 +1,987 @@
+# Added 31 December 2026: tools that job boards ask for and Terminus had no
+# stop for, then five subjects and six projects for the new job routes.
+
+- id: ai-coding-agents
+  title: AI coding agents
+  area: ai
+  kind: tool
+  summary: Tools that read a codebase, edit files and run commands for you, such as Claude Code, Codex and Cursor (now Grok Build), and how to check what they produce.
+  hours: 6
+  requires: [git, testing-debugging]
+  recommends: [shell-tools, llm-basics]
+  covers:
+    - topic: What an agent does
+      detail: A model in a loop that reads files, runs tools and looks at the results.
+    - topic: Giving it a check
+      detail: Tests, builds and screenshots that tell the agent when it is wrong.
+    - topic: Context
+      detail: Short project notes such as AGENTS.md, and starting fresh when a session drifts.
+    - topic: Planning first
+      detail: Asking for a plan on larger changes, and correcting it before any code is written.
+    - topic: Reviewing
+      detail: Reading every change you put your name to, and spotting invented functions and weak tests.
+    - topic: Safety
+      detail: Permissions, sandboxes, secrets, and instructions hidden in files or web pages.
+  resources:
+    - resource: missing-agentic
+      locator: "The whole page, then the exercise that does one small feature four ways"
+      role: primary
+      verified: true
+      why: "From MIT's course on everyday tools. It isn't tied to one product."
+    - resource: missing-agentic-video
+      locator: "The whole lecture"
+      role: primary
+      verified: true
+    - resource: claude-code-practices
+      locator: "The section on giving the agent a check to run, then keeping context small"
+      role: alternative
+      verified: true
+      why: "The advice on checks helps with any agent."
+    - resource: agentic-patterns
+      locator: "The principles, then the anti-patterns"
+      role: alternative
+      verified: true
+      why: "Written by an experienced programmer who doesn't sell an agent."
+    - resource: claude-code-talk
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+    - resource: agents-md
+      locator: "The example file, then write one for your own project"
+      role: deep-dive
+      verified: true
+    - resource: claude-code-course
+      locator: "The whole course, using a small project of your own"
+      role: primary
+      verified: true
+
+- id: mysql
+  title: MySQL
+  area: data
+  kind: tool
+  summary: The open-source database behind a large share of web applications, and how its InnoDB engine stores and locks rows.
+  hours: 10
+  requires: [sql]
+  recommends: [database-internals]
+  covers:
+    - topic: Working in MySQL
+      detail: Creating databases and tables, loading data and asking questions from the command line.
+    - topic: Choosing types
+      detail: Small, exact column types, character sets and when NULL costs you.
+    - topic: Indexes
+      detail: B+tree indexes, column order, and indexes that hold the whole answer.
+    - topic: InnoDB storage
+      detail: Tables stored in primary-key order, and why that makes the key's choice matter.
+    - topic: EXPLAIN
+      detail: Reading how a query will run and finding the scan you didn't expect.
+    - topic: Transactions and locks
+      detail: Isolation levels, row and gap locks, and deadlocks.
+  resources:
+    - resource: mysql-tutorial
+      locator: "Chapter 5, with a server running beside you"
+      role: primary
+      verified: true
+    - resource: planetscale-mysql
+      locator: "The schema and indexes sections first"
+      role: primary
+      verified: true
+      why: "Short lessons aimed at people building applications."
+    - resource: sakila-db
+      locator: "Install it, then find the ten most-rented films and the query plan behind your answer"
+      role: primary
+      verified: true
+    - resource: jcole-innodb
+      locator: "The posts in order, starting with the space file layout"
+      role: deep-dive
+      verified: true
+      why: "Shows what is really inside the files."
+    - resource: pg-mysql-indexes
+      locator: "The whole video"
+      role: alternative
+      verified: true
+      why: "Useful if you already know Postgres."
+    - resource: mysql-employees
+      locator: "Load it, time a slow query, add one index and time it again"
+      role: alternative
+      verified: true
+
+- id: dynamodb
+  title: DynamoDB
+  area: data
+  kind: tool
+  summary: Amazon's managed key-value and document database. You design the table around the questions you will ask, not around the data.
+  hours: 8
+  requires: [cloud-basics]
+  recommends: [aws, partitioning-replication]
+  covers:
+    - topic: Keys
+      detail: Partition keys, sort keys and items that belong together.
+    - topic: Reading data
+      detail: Query against Scan, and why a filter doesn't make a scan cheaper.
+    - topic: Secondary indexes
+      detail: Local and global indexes for questions the main key can't answer.
+    - topic: Access patterns
+      detail: Listing every question first, then shaping keys to answer them.
+    - topic: Single-table design
+      detail: Several kinds of item in one table, and when that isn't worth it.
+    - topic: Hot partitions
+      detail: What happens when one key gets most of the traffic.
+  resources:
+    - resource: dynamodb-guide
+      locator: "Introduction to Filtering, then Secondary Indexes"
+      role: primary
+      verified: true
+      why: "Short, and written by the author of the best-known book on it."
+    - resource: dynamodb-modeling-talk
+      locator: "The whole talk"
+      role: primary
+      verified: true
+    - resource: dynamodb-labs
+      locator: "The first hands-on lab, then one on data modeling"
+      role: primary
+      verified: true
+    - resource: dynamodb-single-table
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+      why: "Goes deeper on putting several kinds of item in one table."
+    - resource: dynamodb-best
+      locator: "Partition key design and secondary indexes"
+      role: deep-dive
+      verified: true
+
+- id: iceberg
+  title: Apache Iceberg
+  area: data
+  kind: tool
+  summary: A table format that makes files in cheap cloud storage behave like a database table, so several engines can safely share them.
+  hours: 7
+  requires: [data-warehousing]
+  recommends: [spark, sql]
+  covers:
+    - topic: Why a table format
+      detail: What goes wrong when a table is only a folder of files.
+    - topic: Snapshots
+      detail: Every write makes a new version, so readers never see half a change.
+    - topic: Metadata
+      detail: The catalog, metadata file, manifest list and manifests that lead to the data.
+    - topic: Hidden partitioning
+      detail: Skipping files without the person querying knowing how the table is split.
+    - topic: Schema changes
+      detail: Adding, renaming and reordering columns without rewriting old files.
+    - topic: Upkeep
+      detail: Joining small files and removing old snapshots.
+  resources:
+    - resource: iceberg-dremio
+      locator: "The whole guide"
+      role: primary
+      verified: true
+      why: "Follows a read and a write through every layer of files."
+    - resource: iceberg-video
+      locator: "The whole video"
+      role: primary
+      verified: true
+    - resource: iceberg-quickstart
+      locator: "All of it, then make a change and read the table as it was before"
+      role: primary
+      verified: true
+    - resource: pyiceberg-start
+      locator: "Create a table and read it back without Spark"
+      role: alternative
+      verified: true
+    - resource: iceberg-spec
+      locator: "Overview, then snapshots and manifests"
+      role: deep-dive
+      verified: true
+
+- id: trino
+  title: Trino
+  area: data
+  kind: tool
+  summary: A fast SQL engine that queries data where it already sits, from cloud files to other databases, and can join them in one query.
+  hours: 6
+  requires: [sql]
+  recommends: [data-warehousing, iceberg]
+  covers:
+    - topic: Parts of a cluster
+      detail: A coordinator that plans and workers that do the reading.
+    - topic: Connectors
+      detail: Catalogs, schemas and tables that point at outside systems.
+    - topic: How a query runs
+      detail: Stages, tasks and splits spread over the workers.
+    - topic: Joining sources
+      detail: One query over two systems, and what has to travel between them.
+    - topic: Data layout
+      detail: How partitions and columnar files let Trino read less.
+  resources:
+    - resource: trino-concepts
+      locator: "The whole page"
+      role: primary
+      verified: true
+    - resource: trino-training
+      locator: "The first video, then the one on whatever you need"
+      role: primary
+      verified: true
+      why: "From the Trino project itself."
+    - resource: trino-getting-started
+      locator: "One database example, then the Iceberg one"
+      role: primary
+      verified: true
+
+- id: ray
+  title: Ray
+  area: ai
+  kind: tool
+  summary: Runs ordinary Python functions and classes across many machines. Often used to prepare data for models, train them and serve them.
+  hours: 9
+  requires: [python-depth]
+  recommends: [concurrency, machine-learning]
+  covers:
+    - topic: Tasks
+      detail: Functions that run elsewhere and hand back a promise of a result.
+    - topic: Actors
+      detail: Classes that keep state on one worker while others call them.
+    - topic: Objects
+      detail: Shared results, and avoiding sending the same data again and again.
+    - topic: Libraries
+      detail: Ray Data, Train, Tune and Serve, and which job each one does.
+    - topic: Common mistakes
+      detail: Tasks that are too small, and waiting for results inside a loop.
+  resources:
+    - resource: learning-ray
+      locator: "Chapters 1 to 3, then the library you need"
+      role: primary
+      verified: true
+      why: "Chapter 2 builds everything from ordinary functions and classes."
+    - resource: ray-pydata
+      locator: "The whole talk"
+      role: primary
+      verified: true
+    - resource: ray-education
+      locator: "The Ray Core notebooks, in order"
+      role: primary
+      verified: true
+    - resource: ray-start
+      locator: "Ray Core, then the library closest to your job"
+      role: alternative
+      verified: true
+
+- id: slurm
+  title: Slurm
+  area: infra
+  kind: tool
+  summary: The queue that shares out a cluster. You ask for processors, GPUs and time, and Slurm runs your job when they are free.
+  hours: 5
+  requires: [shell-tools]
+  recommends: [linux-admin, parallel-computing]
+  covers:
+    - topic: Clusters
+      detail: Login nodes, compute nodes and shared storage.
+    - topic: Submitting work
+      detail: Batch scripts with sbatch, and interactive work with srun.
+    - topic: Asking for resources
+      detail: Cores, memory, GPUs and time, and why asking for too much makes you wait.
+    - topic: Watching jobs
+      detail: squeue, sacct and scancel, and reading why a job stopped.
+    - topic: Job arrays
+      detail: One script run over many inputs.
+    - topic: Sharing fairly
+      detail: Partitions, priorities and good manners on a shared machine.
+  resources:
+    - resource: epcc-hpc
+      locator: "Episodes 1 to 3, then using resources"
+      role: primary
+      verified: true
+      why: "Assumes you have never logged in to a cluster."
+    - resource: slurm-eurocc
+      locator: "The whole video"
+      role: primary
+      verified: true
+    - resource: hpc-carpentry
+      locator: "Scheduler Fundamentals to Job Arrays"
+      role: primary
+      verified: true
+    - resource: slurm-docker
+      locator: "Start the cluster on your own computer and submit a job"
+      role: alternative
+      verified: true
+      why: "For when you have no cluster to log in to."
+    - resource: slurm-quickstart
+      locator: "Overview, then the commands and examples"
+      role: deep-dive
+      verified: true
+
+- id: temporal
+  title: Temporal
+  area: systems
+  kind: tool
+  summary: Lets you write a long process, such as an order or a sign-up, as plain code that carries on after a crash.
+  hours: 7
+  requires: [backend-framework]
+  recommends: [distributed-systems, reliability-patterns]
+  covers:
+    - topic: Durable execution
+      detail: Saving each step so that a restarted program picks up where it stopped.
+    - topic: Workflows and activities
+      detail: Code that decides, kept apart from code that touches the outside world.
+    - topic: Replay
+      detail: Why workflow code has to do the same thing every time it runs.
+    - topic: Retries and timeouts
+      detail: What Temporal retries by itself, and why an activity must be safe to repeat.
+    - topic: Waiting
+      detail: Timers and signals for processes that last days.
+    - topic: Changing live code
+      detail: New versions while old workflows are still running.
+  resources:
+    - resource: temporal-docs
+      locator: "What is Temporal, then Workflows and Activities"
+      role: primary
+      verified: true
+    - resource: temporal-video
+      locator: "The whole video"
+      role: primary
+      verified: true
+    - resource: temporal-hello-python
+      locator: "The whole tutorial, then stop the worker halfway and watch what happens"
+      role: primary
+      verified: true
+    - resource: temporal-101
+      locator: "The whole course in the language you know"
+      role: alternative
+      verified: true
+    - resource: temporal-samples
+      locator: "One sample close to a process you know, changed to fit it"
+      role: deep-dive
+      verified: true
+
+- id: ebpf
+  title: eBPF
+  area: systems
+  kind: tool
+  summary: Small, checked programs that run inside the Linux kernel, used to watch, filter and secure a machine without changing the kernel.
+  hours: 12
+  requires: [os-processes-memory, c-and-memory]
+  recommends: [linux-kernel, networking]
+  covers:
+    - topic: What it is
+      detail: Programs loaded into the kernel and run when an event happens.
+    - topic: The verifier
+      detail: The check that refuses a program that might crash or never finish.
+    - topic: Hooks
+      detail: Kernel functions, tracepoints and network events a program can attach to.
+    - topic: Maps
+      detail: Shared storage between the kernel program and your own program.
+    - topic: Tracing tools
+      detail: Answering a question in one line with bpftrace, or with the bcc tools.
+    - topic: Networking
+      detail: Handling packets early with XDP and traffic control.
+  resources:
+    - resource: gregg-ebpf
+      locator: "One-liners, BCC and bpftrace"
+      role: primary
+      verified: true
+    - resource: ebpf-liz-video
+      locator: "The whole tutorial"
+      role: primary
+      verified: true
+    - resource: bpftrace-one-liners
+      locator: "All the lessons, on a Linux virtual machine"
+      role: primary
+      verified: true
+      why: "Each lesson is one line you can change."
+    - resource: ebpf-intro
+      locator: "The introduction and the verifier"
+      role: alternative
+      verified: true
+    - resource: bcc-tutorial
+      locator: "General performance, running each tool"
+      role: alternative
+      verified: true
+    - resource: eunomia-ebpf
+      locator: "Lessons 0 to 3, then the one nearest your problem"
+      role: deep-dive
+      verified: true
+    - resource: learning-ebpf-code
+      locator: "The examples for chapters 2 to 4"
+      role: deep-dive
+      verified: true
+
+- id: vault
+  title: HashiCorp Vault
+  area: security
+  kind: tool
+  summary: Keeps passwords, keys and certificates in one guarded place, and hands out short-lived ones so there is less to steal.
+  hours: 5
+  requires: [security-fundamentals]
+  recommends: [linux-admin, infrastructure-as-code]
+  covers:
+    - topic: The problem
+      detail: Secrets copied into code, chat and settings files.
+    - topic: Storing secrets
+      detail: Secrets engines, paths and versions.
+    - topic: Proving who you are
+      detail: Sign-in methods for people and for machines.
+    - topic: Policies
+      detail: Who may read which path, refusing everything else.
+    - topic: Dynamic secrets
+      detail: Database logins created on request that expire by themselves.
+    - topic: Sealing
+      detail: What it means for Vault to be sealed, and who can open it.
+  resources:
+    - resource: vault-docs
+      locator: "The whole page"
+      role: primary
+      verified: true
+    - resource: vault-video
+      locator: "The whole video"
+      role: primary
+      verified: true
+      why: "From HashiCorp, who make it."
+    - resource: vault-dev-server
+      locator: "Start a dev server, then write a secret and read it back"
+      role: primary
+      verified: true
+    - resource: vault-tutorials
+      locator: "The get-started set, in order"
+      role: alternative
+      verified: true
+
+- id: okta
+  title: Okta
+  area: security
+  kind: tool
+  summary: A service many companies use to sign staff and customers in once, then give each person the right apps.
+  hours: 5
+  requires: [authentication]
+  recommends: [enterprise-identity]
+  covers:
+    - topic: Single sign-on
+      detail: One sign-in for many apps, using OpenID Connect or SAML.
+    - topic: Joining and leaving
+      detail: Accounts made and removed for each app automatically with SCIM.
+    - topic: Policies
+      detail: Rules on who may sign in, from where and with which second step.
+    - topic: Tokens
+      detail: ID tokens, access tokens and what an app has to check.
+    - topic: Finding faults
+      detail: Reading the system log when somebody can't get in.
+  resources:
+    - resource: okta-concepts
+      locator: "Identity Engine, then authorization servers and policies"
+      role: primary
+      verified: true
+    - resource: okta-lifecycle
+      locator: "The whole video"
+      role: primary
+      verified: true
+    - resource: oauth-playground
+      locator: "The authorization code flow with PKCE, one step at a time"
+      role: primary
+      verified: true
+    - resource: okta-quickstart
+      locator: "The guide for the framework you already use"
+      role: alternative
+      verified: true
+    - resource: oauth-simplified
+      locator: "Single-page and web server apps"
+      role: alternative
+      verified: true
+    - resource: okta-saml
+      locator: "The whole page"
+      role: deep-dive
+      verified: true
+    - resource: okta-scim
+      locator: "The whole page"
+      role: deep-dive
+      verified: true
+
+- id: bazel
+  title: Bazel
+  area: programming
+  kind: tool
+  summary: Google's open-source build tool for large codebases. It rebuilds only what changed and can share results between machines.
+  hours: 6
+  requires: [build-tools]
+  recommends: [ci-cd, cpp]
+  covers:
+    - topic: Why another build tool
+      detail: What goes wrong with task-based builds as code grows.
+    - topic: Workspaces and packages
+      detail: MODULE.bazel, BUILD files and labels that name a target.
+    - topic: Rules and dependencies
+      detail: Saying what a target needs, and nothing it doesn't.
+    - topic: Hermetic builds
+      detail: Same inputs, same result, on any machine.
+    - topic: Caching
+      detail: Skipping work that somebody else has already done.
+    - topic: Asking questions
+      detail: Using bazel query to see what depends on what.
+  resources:
+    - resource: bazel-basics
+      locator: "Why a build system, then task-based and artifact-based systems"
+      role: primary
+      verified: true
+      why: "The best short account of the problem Bazel solves."
+    - resource: bazel-codedive
+      locator: "The whole talk"
+      role: primary
+      verified: true
+    - resource: bazel-cpp
+      locator: "All three stages"
+      role: primary
+      verified: true
+    - resource: bazel-examples
+      locator: "The example for your language"
+      role: alternative
+      verified: true
+
+- id: people-management
+  title: Managing people
+  area: product
+  summary: "Helping a team do good work: one-to-ones, clear goals, useful feedback, fair reviews and the hard conversations."
+  hours: 12
+  requires: []
+  recommends: [agile-scrum, technical-writing]
+  covers:
+    - topic: The change of job
+      detail: Being judged by what the team gets done, and whether you want that.
+    - topic: One-to-ones
+      detail: A regular meeting that belongs to the other person.
+    - topic: Feedback
+      detail: Saying what you saw and what it caused, soon after it happened.
+    - topic: Coaching
+      detail: Asking questions that help someone find their own next step.
+    - topic: Goals
+      detail: A few clear results, checked during the quarter and not only at its end.
+    - topic: How teams work
+      detail: Whether people feel safe to speak up, can rely on each other and know the plan.
+  resources:
+    - resource: rework-managers
+      locator: "The whole guide"
+      role: primary
+      verified: true
+      why: "What Google learned from studying its own managers."
+    - resource: hogan-first-1on1
+      locator: "The whole post"
+      role: primary
+      verified: true
+      why: "A list you can use in your first week."
+    - resource: fournier-teams
+      locator: "The whole talk"
+      role: primary
+      verified: true
+    - resource: rework-grow
+      locator: "Try the four steps with a friend who has a real decision to make"
+      role: primary
+      verified: true
+    - resource: rework-teams
+      locator: "The five things that mattered, then the tools"
+      role: alternative
+      verified: true
+    - resource: gitlab-1on1
+      locator: "The suggested agenda"
+      role: alternative
+      verified: true
+    - resource: manager-pendulum
+      locator: "The whole post"
+      role: alternative
+      verified: true
+      why: "For anyone unsure about leaving engineering."
+    - resource: majors-teams
+      locator: "The whole talk"
+      role: alternative
+      verified: true
+    - resource: larson-management
+      locator: "The starred posts"
+      role: deep-dive
+      verified: true
+    - resource: gitlab-leadership
+      locator: "The sections on feedback and underperformance"
+      role: deep-dive
+      verified: true
+    - resource: openstax-management
+      locator: "Chapters 1 and 2, then the ones on leadership and motivation"
+      role: deep-dive
+      verified: true
+      why: "A free textbook if you want the theory."
+
+- id: recruiting
+  title: Recruiting and interviewing
+  area: business
+  summary: "Finding people for a job and choosing fairly: agreeing what the job needs, searching, structured interviews and a decent experience for everyone."
+  hours: 8
+  requires: [hr-fundamentals]
+  recommends: []
+  covers:
+    - topic: Agreeing the job
+      detail: What the person will do in the first year, and what is truly needed to start.
+    - topic: Finding people
+      detail: Searching, referrals and first messages that somebody would answer.
+    - topic: Structured interviews
+      detail: The same questions, the same scale and notes written before anyone compares.
+    - topic: Asking lawfully
+      detail: Questions to leave out, and why the rules depend on the country.
+    - topic: Candidates
+      detail: Quick answers, clear steps and a proper no.
+    - topic: Numbers
+      detail: Where people drop out, how long hiring takes and whether the people hired do well.
+  resources:
+    - resource: rework-interviews
+      locator: "The whole guide"
+      role: primary
+      verified: true
+      why: "Short, with example questions and a way to score answers."
+    - resource: bock-mozilla
+      locator: "The whole interview"
+      role: primary
+      verified: true
+    - resource: opm-interviews
+      locator: "Section I, building one question and its rating scale as you read"
+      role: primary
+      verified: true
+    - resource: rework-candidates
+      locator: "The whole guide"
+      role: alternative
+      verified: true
+    - resource: eeoc-hiring
+      locator: "The whole page"
+      role: alternative
+      verified: true
+    - resource: gitlab-hiring
+      locator: "How the hiring process works"
+      role: deep-dive
+      verified: true
+      why: "A real company's process, written down in public."
+
+- id: supply-chain
+  title: Supply chain and inventory
+  area: business
+  summary: "Getting the right parts to the right place: demand, stock, lead times, suppliers and the cost of being wrong in either direction."
+  hours: 14
+  requires: [spreadsheets]
+  recommends: [statistics, linear-programming]
+  covers:
+    - topic: The whole chain
+      detail: Suppliers, factories, warehouses and customers, and the goods, money and information that move.
+    - topic: How much to order
+      detail: Balancing the cost of ordering against the cost of holding stock.
+    - topic: When to order
+      detail: Lead time, safety stock and a reorder point.
+    - topic: Uncertain demand
+      detail: The newsvendor problem, where unsold stock and missed sales both cost.
+    - topic: The bullwhip effect
+      detail: How small changes in demand grow as orders travel back up the chain.
+    - topic: Suppliers
+      detail: Comparing quotes on more than price, contracts and a second source.
+  resources:
+    - resource: openstax-operations
+      locator: "Chapter 10, resource planning and supply chain management"
+      role: primary
+      verified: true
+      why: "Plain English, no maths."
+    - resource: eoq-video
+      locator: "The whole video"
+      role: primary
+      verified: true
+    - resource: mit-sc-planning-problems
+      locator: "The inventory problem set"
+      role: primary
+      verified: true
+    - resource: mit-logistics
+      locator: "Lecture notes: introduction, then Inventory and EOQ Models"
+      role: alternative
+      verified: true
+      why: "Goes much further into the maths."
+    - resource: mit-esd290
+      locator: "The first lecture"
+      role: deep-dive
+      verified: true
+
+- id: device-management
+  title: Managing company laptops and phones
+  area: infra
+  summary: Setting up, updating and securing a whole company's Macs, Windows PCs and phones from one place.
+  hours: 12
+  requires: [networking, security-fundamentals]
+  recommends: [enterprise-identity, powershell]
+  covers:
+    - topic: Enrolment
+      detail: A new laptop that sets itself up when somebody opens it at home.
+    - topic: Settings
+      detail: Profiles for disk encryption, screen lock and Wi-Fi.
+    - topic: Apps and updates
+      detail: Packaging apps, testing on a small group, then everyone.
+    - topic: Compliance
+      detail: Only letting a healthy device reach company data.
+    - topic: Lost and leaving
+      detail: Locking, wiping and handing a machine to the next person.
+    - topic: Helping people
+      detail: A troubleshooting method, good notes and fixing the cause of a repeated ticket.
+  resources:
+    - resource: apple-deployment
+      locator: "Intro to device management and enrolment methods"
+      role: primary
+      verified: true
+    - resource: messer-aplus
+      locator: "Mobile devices, networking and troubleshooting"
+      role: primary
+      verified: true
+      why: "Covers the support side of the job from zero."
+    - resource: md102-labs
+      locator: "Lab 1, on enrolment and Autopilot"
+      role: primary
+      verified: true
+    - resource: intune-intro
+      locator: "The whole page"
+      role: alternative
+      verified: true
+    - resource: jamf-100
+      locator: "The macOS modules"
+      role: alternative
+      verified: true
+    - resource: munki-wiki
+      locator: "The demonstration set-up, with one app and one test machine"
+      role: alternative
+      verified: true
+      why: "Free and open source."
+    - resource: fleet-guides
+      locator: "One guide on enrolling a machine"
+      role: deep-dive
+      verified: true
+
+- id: research-methods
+  title: Doing research
+  area: ai
+  summary: "How to choose a problem, read papers, run experiments you can trust and write up what you found."
+  hours: 12
+  requires: [statistics]
+  recommends: [machine-learning, technical-writing]
+  covers:
+    - topic: Choosing a problem
+      detail: Working towards a goal or following an idea, and building your own taste.
+    - topic: Reading papers
+      detail: A quick pass, a careful one, and rebuilding the argument yourself.
+    - topic: Baselines
+      detail: Making the simple method work well before claiming to beat it.
+    - topic: Experiments
+      detail: Changing one thing at a time, several random seeds and a written log.
+    - topic: Reproducing work
+      detail: What a paper leaves out, and what to do when the numbers don't match.
+    - topic: Writing
+      detail: One clear idea, evidence for every claim and honest limits.
+  resources:
+    - resource: schulman-research
+      locator: "The whole essay"
+      role: primary
+      verified: true
+      why: "How to choose problems and keep going, from a researcher with a long record."
+    - resource: spj-paper
+      locator: "The whole talk"
+      role: primary
+      verified: true
+    - resource: olah-taste
+      locator: "Do the first two exercises"
+      role: primary
+      verified: true
+    - resource: hamming-research
+      locator: "The talk, leaving the questions for later"
+      role: alternative
+      verified: true
+    - resource: tuning-playbook
+      locator: "The scientific approach to improving a model"
+      role: alternative
+      verified: true
+    - resource: mlrc
+      locator: "Read two accepted reports, then plan one of your own"
+      role: alternative
+      verified: true
+    - resource: research-debt
+      locator: "The whole essay"
+      role: deep-dive
+      verified: true
+    - resource: shewchuk-sins
+      locator: "The whole page"
+      role: deep-dive
+      verified: true
+    - resource: spj-talk
+      locator: "The whole talk"
+      role: deep-dive
+      verified: true
+
+- id: project-team-plan
+  title: "Project: lead a small team for six weeks"
+  area: product
+  kind: project
+  summary: Three or more people, one goal and six weeks of one-to-ones, feedback and a written review at the end.
+  hours: 30
+  requires: [people-management]
+  recommends: [agile-scrum, program-management]
+  brief:
+    build: "Lead three to five people on something real: an open-source fix, a college event or a small app. Hold a short one-to-one with each person every week or two, agree one goal for the team and change something about how you work halfway through."
+    shows:
+      - One written goal with a result you can measure
+      - Notes on what you promised in each one-to-one, and whether you did it
+      - One piece of feedback you gave and one you received, told with permission and without names
+      - A decision you changed because of what the team told you
+    stretch:
+      - Hand a part you enjoyed to somebody else, and write down what that taught you
+      - Ask the team for anonymous feedback on you, and share what you will change
+    present: Two pages on the goal, what happened, what you would do differently, and what each person got better at. Leave out names and anything private.
+  resources:
+    - resource: hogan-first-1on1
+      locator: "Use it for your first conversations"
+      role: primary
+      verified: true
+    - resource: rework-okrs
+      locator: "Writing one objective and its results"
+      role: primary
+      verified: true
+
+- id: project-structured-interview
+  title: "Project: a structured interview kit"
+  area: business
+  kind: project
+  summary: Questions, a scoring guide and practice interviews for one real job, tested on friends.
+  hours: 10
+  requires: [recruiting]
+  recommends: [spreadsheets]
+  brief:
+    build: "Pick one public job ad. Write down the four things that matter most, two questions for each and a five-point guide that says what a weak, fair and strong answer sounds like. Then run it with three volunteers and two interviewers."
+    shows:
+      - Each question tied to something the job needs
+      - A scoring guide a stranger could use
+      - Two interviewers' separate scores, and how far apart they were
+      - One question you rewrote or dropped after the trial
+    stretch:
+      - Turn the ad into a search, and write a first message you would answer yourself
+      - A one-page guide for candidates that says what to expect
+    present: The kit as a short document, with a table of the trial scores and the changes you made. Don't publish volunteers' names or answers.
+  resources:
+    - resource: opm-interviews
+      locator: "The checklists and sample forms"
+      role: primary
+      verified: true
+    - resource: rework-interviews
+      locator: "Use it while you write the scoring guide"
+      role: primary
+      verified: true
+
+- id: project-reorder-plan
+  title: "Project: when to reorder"
+  area: business
+  kind: project
+  summary: A sheet that tells a small shop what to order, how much and when, checked against a month of real or sample sales.
+  hours: 14
+  requires: [supply-chain, spreadsheets]
+  recommends: [statistics]
+  brief:
+    build: "Take ten items from a shop you can visit, or from a public sales dataset. Work out the usual demand, how long a delivery takes and how much stock to keep spare. Then build a sheet that says what to order today."
+    shows:
+      - Lead time and demand for each item, with where each number came from
+      - A reorder point and an order size, with the formula in plain words
+      - What it costs to hold stock and what it costs to run out
+      - A month replayed day by day, with the days you would have run out
+    stretch:
+      - Compare two suppliers on price, delivery time and smallest order
+      - Show what happens when a delivery is a week late
+    present: The sheet, and one page the shop owner could follow. Say which numbers are guesses.
+  resources:
+    - resource: mit-logistics
+      locator: "Lecture notes on Inventory and EOQ Models"
+      role: primary
+      verified: true
+    - resource: openstax-operations
+      locator: "Resource planning, for the plain-words version"
+      role: alternative
+      verified: true
+
+- id: project-device-lab
+  title: "Project: look after three computers like a company"
+  area: infra
+  kind: project
+  summary: Enrol test machines in a management tool, set the rules once and prove that a lost laptop is safe.
+  hours: 16
+  requires: [device-management]
+  recommends: [linux-admin]
+  brief:
+    build: "Use virtual machines or old computers you own. Enrol them in an open-source or trial management tool, then set encryption, updates and one app for all of them from one place. Never enrol a machine that somebody else relies on."
+    shows:
+      - A new machine that ends up ready without you touching its settings
+      - The rules kept as files, with a history of changes
+      - An update tried on one machine before the rest
+      - A written drill for a lost laptop, with proof that it worked on a test machine
+    stretch:
+      - Block a machine that fails a check from an app you host
+      - A script that answers the question you get asked most
+    present: A README with a diagram, the settings files, and a short recording of a machine going from new to ready.
+  resources:
+    - resource: munki-wiki
+      locator: "The demonstration set-up"
+      role: primary
+      verified: true
+    - resource: fleet-guides
+      locator: "Enrolling machines and keeping settings in Git"
+      role: alternative
+      verified: true
+
+- id: project-paper-reproduction
+  title: "Project: reproduce one result from a paper"
+  area: ai
+  kind: project
+  summary: One table or figure from a published paper, rebuilt from its description, with an honest account of what matched.
+  hours: 40
+  requires: [research-methods, pytorch]
+  recommends: [experiments, git]
+  brief:
+    build: "Choose a paper with one result small enough for the computer you have. Write down the exact claim you will test. Build it yourself first, look at the authors' code second, and run it with at least three random seeds."
+    shows:
+      - The claim, and what would count as reproducing it, written before you start
+      - A simple baseline that you tuned with the same care
+      - Results over several seeds, with their spread
+      - Every place where the paper didn't say enough, and what you chose
+    stretch:
+      - One change the authors didn't try, with a guess written down before you run it
+      - Send the authors a short, polite note about anything unclear
+    present: A repository that runs with one command, and a four-page report in the shape of a paper. A result that didn't match is still a finished project.
+  resources:
+    - resource: mlrc
+      locator: "The call for papers, for what a good report contains"
+      role: primary
+      verified: true
+    - resource: tuning-playbook
+      locator: "Use it to tune the baseline fairly"
+      role: primary
+      verified: true
+
+- id: project-training-cluster
+  title: "Project: a small training cluster"
+  area: infra
+  kind: project
+  summary: A practice cluster with a job queue, a training run that survives being stopped, and a page showing how busy the machines are.
+  hours: 35
+  requires: [slurm, docker, pytorch]
+  recommends: [ray, observability]
+  brief:
+    build: "Run Slurm on your own computer in containers, with one controller and two workers. Submit a small PyTorch job through the queue, save checkpoints, kill a worker halfway and have the job carry on. A laptop without a GPU is enough."
+    shows:
+      - A batch script that asks for what it needs and no more
+      - A job that restarts from its last checkpoint
+      - How long jobs waited and how busy the workers were, on one chart
+      - A fair rule for two people who both want the whole cluster
+    stretch:
+      - The same job on Ray, with what was easier and what was harder
+      - Two processes training together, with the speed-up you measured
+    present: A repository with one command to start the cluster, the chart, and a write-up of the failure you caused.
+  resources:
+    - resource: slurm-docker
+      locator: "The cluster to start from"
+      role: primary
+      verified: true
+    - resource: slurm-quickstart
+      locator: "Keep it open for the commands"
+      role: primary
+      verified: true
+    - resource: ml-engineering-book
+      locator: "The chapters on orchestration and training"
+      role: deep-dive
+      verified: true

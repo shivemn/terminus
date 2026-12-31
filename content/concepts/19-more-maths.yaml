@@ -70,6 +70,10 @@
       locator: "Part II of each set, which has full solutions, with the linked Mathlets"
       role: alternative
       verified: true
+    - resource: brunton-ode
+      locator: "The first ten videos"
+      role: alternative
+      verified: true
 
 - id: partial-differential-equations
   title: Partial differential equations
